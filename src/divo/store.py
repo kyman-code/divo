@@ -27,12 +27,12 @@ from .run import TABLES
 from .schema import STATS, Addr
 from .series import Value
 
-FORMAT = 5                              # 2: susunan pohon dan riwayat (v0.3); 3: dasbor dan variabel sendiri (v0.4); 4: riwayat versi (v0.5); 5: satuan berbahasa Inggris (v1.1)
+FORMAT = 6                              # 2: susunan pohon dan riwayat (v0.3); 3: dasbor dan variabel sendiri (v0.4); 4: riwayat versi (v0.5); 5: satuan berbahasa Inggris (v1.1); 6: GRK selain CO2 (v1.2)
 APP_ID = 0x4449564F                     # "DIVO", penanda jenis berkas di kepala SQLite
 LISTS = {"currencies": Currency, "fuels": Fuel, "flows": FlowInfo, "techs": TechInfo, "limits": LimitInfo,
          "suppliers": SupplierInfo, "scenarios": Scenario, "variables": UserVar}
-LOOKS = ("name", "region", "boundary", "note", "folders", "placed", "board", "lct", "links", "layouts", "pfd", "alat")        # tidak memengaruhi hasil
-EXTRAS = ("links", "layouts", "pfd", "alat")              # baru ditulis bila dipakai, jadi berkas proyek lama tidak berubah
+LOOKS = ("name", "region", "boundary", "note", "folders", "placed", "board", "lct", "links", "layouts", "pfd", "alat", "keuangan")        # tidak memengaruhi hasil
+EXTRAS = ("links", "layouts", "pfd", "alat", "keuangan")              # baru ditulis bila dipakai, jadi berkas proyek lama tidak berubah
 SCALARS = [f.name for f in fields(Book) if f.name not in (*LISTS, "cells")]
 
 
@@ -89,7 +89,8 @@ def fingerprint(b: Book, scenario: str) -> str:
     data = dict(
         info={k: v for k, v in d["info"].items() if k not in LOOKS},
         currencies=[[c.code, c.rate] for c in b.currencies],
-        fuels=[[f.name, f.heat, f.ef_fossil, f.ef_bio] for f in b.fuels if any(x.fuel == f.name for x in b.flows)],
+        fuels=[[f.name, f.heat, f.ef_fossil, f.ef_bio] + ([f.ef_ch4, f.ef_n2o] if (f.ef_ch4, f.ef_n2o) != (None, None) else [])
+               for f in b.fuels if any(x.fuel == f.name for x in b.flows)],
         flows=sorted([f.name, f.kind, f.unit, f.fuel] for f in b.flows),        # urutan di pohon bukan data
         techs=sorted([t.name, t.process, t.output, t.capacity_unit] for t in b.techs),
         limits=sorted([x.name, x.type, x.techs, x.flow, x.mix, x.processes, x.scope2] for x in b.limits),
@@ -99,6 +100,8 @@ def fingerprint(b: Book, scenario: str) -> str:
     # Modul Pasokan ikut hanya bila dipakai, supaya hasil dari versi sebelumnya tetap dianggap terbaru
     if b.suppliers:
         data["suppliers"] = sorted([x.name, x.flow, x.kind] for x in b.suppliers)
+    if any(x.gas != "co2" for x in b.limits):
+        data["gas"] = sorted([x.name, x.gas] for x in b.limits if x.gas != "co2")
     if any(x.basis != "lokasi" for x in b.limits):
         data["basis"] = sorted([x.name, x.basis] for x in b.limits if x.basis != "lokasi")
     texts = [v["text"] for s, *a, v in d["cells"] if s in chain and v.get("way") == "rumus"]

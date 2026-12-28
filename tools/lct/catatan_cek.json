@@ -1,6 +1,6 @@
 {
-"tanggal": "2026-12-27",
-"versi": "1.0.0",
+"tanggal": "2026-12-28",
+"versi": "1.1.0",
 "angka": [
 {
 "teknologi": "semen-konveyor",
@@ -3119,6 +3119,46 @@
 "cocok": true
 },
 {
+"teknologi": "ccs-amonia-npc",
+"jenis": "investasi",
+"nilai": 1169010.6551,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "ammonia carbon capture retrofit / investment",
+"cocok": true
+},
+{
+"teknologi": "ccs-amonia-npc",
+"jenis": "tetap",
+"nilai": 5.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "ammonia carbon capture retrofit / FOM",
+"cocok": true
+},
+{
+"teknologi": "ccs-amonia-npc",
+"jenis": "umur",
+"nilai": 20.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "ammonia carbon capture retrofit / lifetime",
+"cocok": true
+},
+{
+"teknologi": "ccs-amonia-npc",
+"jenis": "tangkap",
+"nilai": 99.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "ammonia carbon capture retrofit / capture_rate",
+"cocok": true
+},
+{
+"teknologi": "ccs-amonia-npc",
+"jenis": "pakai",
+"nilai": 0.1,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "ammonia carbon capture retrofit / electricity-input",
+"cocok": true
+},
+{
 "teknologi": "klinker-kering",
 "jenis": "investasi",
 "nilai": 1462704.4046,
@@ -4302,6 +4342,2203 @@
 "nilai": 90.0,
 "berkas": "pypsa_costs_2025.csv",
 "baris": "SMR CC / capture_rate",
+"cocok": true
+},
+{
+"teknologi": "kertas-digester-batch",
+"jenis": "investasi",
+"nilai": 6.6,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"6.6"
+],
+"baris": "Batch digester modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-digester-batch",
+"jenis": "hemat",
+"nilai": 3.2,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"3.2"
+],
+"baris": "Batch digester modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-digester-batch",
+"jenis": "operasi",
+"nilai": 0.49,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.49"
+],
+"baris": "Batch digester modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-digester-batch",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"20"
+],
+"baris": "Batch digester modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-digester-kontinu",
+"jenis": "investasi",
+"nilai": 1.25,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"1.25"
+],
+"baris": "Continuous digester modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-digester-kontinu",
+"jenis": "hemat",
+"nilai": 0.97,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.97"
+],
+"baris": "Continuous digester modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-digester-kontinu",
+"jenis": "operasi",
+"nilai": 0.16,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.16"
+],
+"baris": "Continuous digester modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-digester-kontinu",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"20"
+],
+"baris": "Continuous digester modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-evaporator-film",
+"jenis": "investasi",
+"nilai": 90.0,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"90"
+],
+"baris": "Falling film black liquor evaporation",
+"cocok": true
+},
+{
+"teknologi": "kertas-evaporator-film",
+"jenis": "hemat",
+"nilai": 0.8,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.8"
+],
+"baris": "Falling film black liquor evaporation",
+"cocok": true
+},
+{
+"teknologi": "kertas-evaporator-film",
+"jenis": "umur",
+"nilai": 25,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"25"
+],
+"baris": "Falling film black liquor evaporation",
+"cocok": true
+},
+{
+"teknologi": "kertas-lindi-pekat",
+"jenis": "investasi",
+"nilai": 31.76,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"31.76"
+],
+"baris": "Black liquor concentration",
+"cocok": true
+},
+{
+"teknologi": "kertas-lindi-pekat",
+"jenis": "hemat",
+"nilai": 0.76,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.76"
+],
+"baris": "Black liquor concentration",
+"cocok": true
+},
+{
+"teknologi": "kertas-lindi-pekat",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"20"
+],
+"baris": "Black liquor concentration",
+"cocok": true
+},
+{
+"teknologi": "kertas-kiln-kapur",
+"jenis": "investasi",
+"nilai": 2.5,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"2.5"
+],
+"baris": "Lime kiln modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-kiln-kapur",
+"jenis": "hemat",
+"nilai": 0.46,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.46"
+],
+"baris": "Lime kiln modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-kiln-kapur",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"15"
+],
+"baris": "Lime kiln modifications",
+"cocok": true
+},
+{
+"teknologi": "kertas-refiner-ubah",
+"jenis": "investasi",
+"nilai": 7.7,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"7.7"
+],
+"baris": "Refiner improvements",
+"cocok": true
+},
+{
+"teknologi": "kertas-refiner-ubah",
+"jenis": "hemat",
+"nilai": 305,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"305"
+],
+"baris": "Refiner improvements",
+"cocok": true
+},
+{
+"teknologi": "kertas-refiner-ubah",
+"jenis": "operasi",
+"nilai": 2.6,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"2.6"
+],
+"baris": "Refiner improvements",
+"cocok": true
+},
+{
+"teknologi": "kertas-refiner-ubah",
+"jenis": "umur",
+"nilai": 25,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"25"
+],
+"baris": "Refiner improvements",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-tmp",
+"jenis": "investasi",
+"nilai": 21.0,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"21"
+],
+"baris": "Heat recovery in TMP mill",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-tmp",
+"jenis": "hemat",
+"nilai": 3.2,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"3.2"
+],
+"baris": "Heat recovery in TMP mill",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-tmp",
+"jenis": "hemat",
+"nilai": -149,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"-149"
+],
+"baris": "Heat recovery in TMP mill",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-tmp",
+"jenis": "operasi",
+"nilai": 18.0,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"18"
+],
+"baris": "Heat recovery in TMP mill",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-tmp",
+"jenis": "umur",
+"nilai": 25,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"25"
+],
+"baris": "Heat recovery in TMP mill",
+"cocok": true
+},
+{
+"teknologi": "kertas-klorin-panas",
+"jenis": "investasi",
+"nilai": 2.06,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"2.06"
+],
+"baris": "Chlorine dioxide preheating",
+"cocok": true
+},
+{
+"teknologi": "kertas-klorin-panas",
+"jenis": "hemat",
+"nilai": 0.59,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.59"
+],
+"baris": "Chlorine dioxide preheating",
+"cocok": true
+},
+{
+"teknologi": "kertas-klorin-panas",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"15"
+],
+"baris": "Chlorine dioxide preheating",
+"cocok": true
+},
+{
+"teknologi": "kertas-refiner-cakram",
+"jenis": "investasi",
+"nilai": 0.89,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.89"
+],
+"baris": "High-efficiency double-disc refiners",
+"cocok": true
+},
+{
+"teknologi": "kertas-refiner-cakram",
+"jenis": "hemat",
+"nilai": 17,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"17"
+],
+"baris": "High-efficiency double-disc refiners",
+"cocok": true
+},
+{
+"teknologi": "kertas-refiner-cakram",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"20"
+],
+"baris": "High-efficiency double-disc refiners",
+"cocok": true
+},
+{
+"teknologi": "kertas-shoe-press",
+"jenis": "investasi",
+"nilai": 30.24,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"30.24"
+],
+"baris": "Shoe press",
+"cocok": true
+},
+{
+"teknologi": "kertas-shoe-press",
+"jenis": "hemat",
+"nilai": 1.56,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"1.56"
+],
+"baris": "Shoe press",
+"cocok": true
+},
+{
+"teknologi": "kertas-shoe-press",
+"jenis": "hemat",
+"nilai": -17.63,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"-17.63"
+],
+"baris": "Shoe press",
+"cocok": true
+},
+{
+"teknologi": "kertas-shoe-press",
+"jenis": "operasi",
+"nilai": 0.75,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.75"
+],
+"baris": "Shoe press",
+"cocok": true
+},
+{
+"teknologi": "kertas-shoe-press",
+"jenis": "umur",
+"nilai": 25,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"25"
+],
+"baris": "Shoe press",
+"cocok": true
+},
+{
+"teknologi": "kertas-sifon",
+"jenis": "investasi",
+"nilai": 0.05,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.05"
+],
+"baris": "Stationary siphons",
+"cocok": true
+},
+{
+"teknologi": "kertas-sifon",
+"jenis": "hemat",
+"nilai": 0.89,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.89"
+],
+"baris": "Stationary siphons",
+"cocok": true
+},
+{
+"teknologi": "kertas-sifon",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"20"
+],
+"baris": "Stationary siphons",
+"cocok": true
+},
+{
+"teknologi": "kertas-turbulator",
+"jenis": "investasi",
+"nilai": 0.5,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.5"
+],
+"baris": "Turbulent bars",
+"cocok": true
+},
+{
+"teknologi": "kertas-turbulator",
+"jenis": "hemat",
+"nilai": 0.59,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.59"
+],
+"baris": "Turbulent bars",
+"cocok": true
+},
+{
+"teknologi": "kertas-turbulator",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"20"
+],
+"baris": "Turbulent bars",
+"cocok": true
+},
+{
+"teknologi": "kertas-tudung",
+"jenis": "investasi",
+"nilai": 7.93,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"7.93"
+],
+"baris": "Enclose paper machine hood",
+"cocok": true
+},
+{
+"teknologi": "kertas-tudung",
+"jenis": "hemat",
+"nilai": 1.56,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"1.56"
+],
+"baris": "Enclose paper machine hood",
+"cocok": true
+},
+{
+"teknologi": "kertas-tudung",
+"jenis": "hemat",
+"nilai": 7.44,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"7.44"
+],
+"baris": "Enclose paper machine hood",
+"cocok": true
+},
+{
+"teknologi": "kertas-tudung",
+"jenis": "umur",
+"nilai": 25,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"25"
+],
+"baris": "Enclose paper machine hood",
+"cocok": true
+},
+{
+"teknologi": "kertas-udara",
+"jenis": "investasi",
+"nilai": 1.68,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"1.68"
+],
+"baris": "Air system optimization",
+"cocok": true
+},
+{
+"teknologi": "kertas-udara",
+"jenis": "hemat",
+"nilai": 0.2,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.2"
+],
+"baris": "Air system optimization",
+"cocok": true
+},
+{
+"teknologi": "kertas-udara",
+"jenis": "operasi",
+"nilai": 0.07,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.07"
+],
+"baris": "Air system optimization",
+"cocok": true
+},
+{
+"teknologi": "kertas-udara",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"15"
+],
+"baris": "Air system optimization",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-buang",
+"jenis": "investasi",
+"nilai": 17.6,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"17.6"
+],
+"baris": "Waste heat recovery",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-buang",
+"jenis": "hemat",
+"nilai": 0.5,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.5"
+],
+"baris": "Waste heat recovery",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-buang",
+"jenis": "operasi",
+"nilai": 1.6,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"1.6"
+],
+"baris": "Waste heat recovery",
+"cocok": true
+},
+{
+"teknologi": "kertas-panas-buang",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"20"
+],
+"baris": "Waste heat recovery",
+"cocok": true
+},
+{
+"teknologi": "kertas-anaerobik",
+"jenis": "investasi",
+"nilai": 3.72,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"3.72"
+],
+"baris": "Anaerobic wastewater treatment",
+"cocok": true
+},
+{
+"teknologi": "kertas-anaerobik",
+"jenis": "hemat",
+"nilai": 0.21,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.21"
+],
+"baris": "Anaerobic wastewater treatment",
+"cocok": true
+},
+{
+"teknologi": "kertas-anaerobik",
+"jenis": "hemat",
+"nilai": -2.52,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"-2.52"
+],
+"baris": "Anaerobic wastewater treatment",
+"cocok": true
+},
+{
+"teknologi": "kertas-anaerobik",
+"jenis": "operasi",
+"nilai": 0.22,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.22"
+],
+"baris": "Anaerobic wastewater treatment",
+"cocok": true
+},
+{
+"teknologi": "kertas-anaerobik",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"20"
+],
+"baris": "Anaerobic wastewater treatment",
+"cocok": true
+},
+{
+"teknologi": "kertas-lumpur",
+"jenis": "investasi",
+"nilai": 1.26,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"1.26"
+],
+"baris": "Sludge recovery and utilization",
+"cocok": true
+},
+{
+"teknologi": "kertas-lumpur",
+"jenis": "hemat",
+"nilai": 0.28,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.28"
+],
+"baris": "Sludge recovery and utilization",
+"cocok": true
+},
+{
+"teknologi": "kertas-lumpur",
+"jenis": "hemat",
+"nilai": 0.65,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.65"
+],
+"baris": "Sludge recovery and utilization",
+"cocok": true
+},
+{
+"teknologi": "kertas-lumpur",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"20"
+],
+"baris": "Sludge recovery and utilization",
+"cocok": true
+},
+{
+"teknologi": "kertas-vakum",
+"jenis": "investasi",
+"nilai": 0,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0"
+],
+"baris": "Vacuum system optimization",
+"cocok": true
+},
+{
+"teknologi": "kertas-vakum",
+"jenis": "hemat",
+"nilai": 5.56,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"5.56"
+],
+"baris": "Vacuum system optimization",
+"cocok": true
+},
+{
+"teknologi": "kertas-vakum",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"15"
+],
+"baris": "Vacuum system optimization",
+"cocok": true
+},
+{
+"teknologi": "kertas-vsd",
+"jenis": "investasi",
+"nilai": 0.95,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.95"
+],
+"baris": "Adjustable-speed drives",
+"cocok": true
+},
+{
+"teknologi": "kertas-vsd",
+"jenis": "hemat",
+"nilai": 10.5,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"10.5"
+],
+"baris": "Adjustable-speed drives",
+"cocok": true
+},
+{
+"teknologi": "kertas-vsd",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"15"
+],
+"baris": "Adjustable-speed drives",
+"cocok": true
+},
+{
+"teknologi": "kertas-lampu",
+"jenis": "investasi",
+"nilai": 1.2,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"1.2"
+],
+"baris": "Energy-efficient lighting",
+"cocok": true
+},
+{
+"teknologi": "kertas-lampu",
+"jenis": "hemat",
+"nilai": 14,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"14"
+],
+"baris": "Energy-efficient lighting",
+"cocok": true
+},
+{
+"teknologi": "kertas-lampu",
+"jenis": "operasi",
+"nilai": 0.01,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.01"
+],
+"baris": "Energy-efficient lighting",
+"cocok": true
+},
+{
+"teknologi": "kertas-lampu",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"10"
+],
+"baris": "Energy-efficient lighting",
+"cocok": true
+},
+{
+"teknologi": "kertas-steam-trap",
+"jenis": "investasi",
+"nilai": 1.24,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"1.24"
+],
+"baris": "Steam traps maintenance",
+"cocok": true
+},
+{
+"teknologi": "kertas-steam-trap",
+"jenis": "hemat",
+"nilai": 1.79,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"1.79"
+],
+"baris": "Steam traps maintenance",
+"cocok": true
+},
+{
+"teknologi": "kertas-steam-trap",
+"jenis": "operasi",
+"nilai": 0.06,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.06"
+],
+"baris": "Steam traps maintenance",
+"cocok": true
+},
+{
+"teknologi": "kertas-steam-trap",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"15"
+],
+"baris": "Steam traps maintenance",
+"cocok": true
+},
+{
+"teknologi": "kertas-kondensat",
+"jenis": "investasi",
+"nilai": 1.18,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"1.18"
+],
+"baris": "Condensate return",
+"cocok": true
+},
+{
+"teknologi": "kertas-kondensat",
+"jenis": "hemat",
+"nilai": 0.21,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.21"
+],
+"baris": "Condensate return",
+"cocok": true
+},
+{
+"teknologi": "kertas-kondensat",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"15"
+],
+"baris": "Condensate return",
+"cocok": true
+},
+{
+"teknologi": "kertas-ems",
+"jenis": "investasi",
+"nilai": 4.41,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"4.41"
+],
+"baris": "Real-time energy management system",
+"cocok": true
+},
+{
+"teknologi": "kertas-ems",
+"jenis": "hemat",
+"nilai": 0.4,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.4"
+],
+"baris": "Real-time energy management system",
+"cocok": true
+},
+{
+"teknologi": "kertas-ems",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_kertas.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"20"
+],
+"baris": "Real-time energy management system",
+"cocok": true
+},
+{
+"teknologi": "amonia-katalis",
+"jenis": "investasi",
+"nilai": 280.5,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"280.5"
+],
+"baris": "New catalyst for ammonia synthesis",
+"cocok": true
+},
+{
+"teknologi": "amonia-katalis",
+"jenis": "hemat",
+"nilai": 0.38,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"0.38"
+],
+"baris": "New catalyst for ammonia synthesis",
+"cocok": true
+},
+{
+"teknologi": "amonia-menara",
+"jenis": "investasi",
+"nilai": 225.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"225"
+],
+"baris": "Large-scale axial and radial ammonia",
+"cocok": true
+},
+{
+"teknologi": "amonia-menara",
+"jenis": "hemat",
+"nilai": 3.22,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"3.22"
+],
+"baris": "Large-scale axial and radial ammonia",
+"cocok": true
+},
+{
+"teknologi": "amonia-menara",
+"jenis": "hemat",
+"nilai": 20.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"20"
+],
+"baris": "Large-scale axial and radial ammonia",
+"cocok": true
+},
+{
+"teknologi": "amonia-internal-jr",
+"jenis": "investasi",
+"nilai": 165.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"165"
+],
+"baris": "internals with multi-stage",
+"cocok": true
+},
+{
+"teknologi": "amonia-internal-jr",
+"jenis": "hemat",
+"nilai": 73.3,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"73.3"
+],
+"baris": "internals with multi-stage",
+"cocok": true
+},
+{
+"teknologi": "amonia-tanpa-daya",
+"jenis": "investasi",
+"nilai": 8.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"8"
+],
+"baris": "Unpowered ammonia-recovery",
+"cocok": true
+},
+{
+"teknologi": "amonia-tanpa-daya",
+"jenis": "hemat",
+"nilai": 0.94,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"0.94"
+],
+"baris": "Unpowered ammonia-recovery",
+"cocok": true
+},
+{
+"teknologi": "amonia-pengering-sintesis",
+"jenis": "investasi",
+"nilai": 57.6,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"57.6"
+],
+"baris": "Synthesis-gas molecular sieve dryer",
+"cocok": true
+},
+{
+"teknologi": "amonia-pengering-sintesis",
+"jenis": "hemat",
+"nilai": 0.67,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"0.67"
+],
+"baris": "Synthesis-gas molecular sieve dryer",
+"cocok": true
+},
+{
+"teknologi": "amonia-kendali-suhu",
+"jenis": "investasi",
+"nilai": 5.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"5"
+],
+"baris": "Automatic control and optimization of",
+"cocok": true
+},
+{
+"teknologi": "amonia-kendali-suhu",
+"jenis": "hemat",
+"nilai": 0.51,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"0.51"
+],
+"baris": "Automatic control and optimization of",
+"cocok": true
+},
+{
+"teknologi": "amonia-kendali-suhu",
+"jenis": "hemat",
+"nilai": 40.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"40"
+],
+"baris": "Automatic control and optimization of",
+"cocok": true
+},
+{
+"teknologi": "amonia-tungku-limbah",
+"jenis": "investasi",
+"nilai": 65.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"65"
+],
+"baris": "Three-waste fluidized-mix combustion",
+"cocok": true
+},
+{
+"teknologi": "amonia-tungku-limbah",
+"jenis": "hemat",
+"nilai": 2.32,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"2.32"
+],
+"baris": "Three-waste fluidized-mix combustion",
+"cocok": true
+},
+{
+"teknologi": "amonia-panas-reformer",
+"jenis": "investasi",
+"nilai": 3.5,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"3.5"
+],
+"baris": "Heat recovery from re-former flue gas",
+"cocok": true
+},
+{
+"teknologi": "amonia-panas-reformer",
+"jenis": "hemat",
+"nilai": 0.17,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"0.17"
+],
+"baris": "Heat recovery from re-former flue gas",
+"cocok": true
+},
+{
+"teknologi": "amonia-reforming-rendah",
+"jenis": "investasi",
+"nilai": 1100.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"1100"
+],
+"baris": "Low-energy natural-gas re-forming",
+"cocok": true
+},
+{
+"teknologi": "amonia-reforming-rendah",
+"jenis": "hemat",
+"nilai": 3.31,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"3.31"
+],
+"baris": "Low-energy natural-gas re-forming",
+"cocok": true
+},
+{
+"teknologi": "amonia-reforming-rendah",
+"jenis": "hemat",
+"nilai": -250.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"-250"
+],
+"baris": "Low-energy natural-gas re-forming",
+"cocok": true
+},
+{
+"teknologi": "amonia-pre-reformer",
+"jenis": "investasi",
+"nilai": 67.7,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"67.7"
+],
+"baris": "Adiabatic pre-re-former",
+"cocok": true
+},
+{
+"teknologi": "amonia-pre-reformer",
+"jenis": "hemat",
+"nilai": 58.1,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"58.1"
+],
+"baris": "Adiabatic pre-re-former",
+"cocok": true
+},
+{
+"teknologi": "amonia-gasifikasi-tekanan",
+"jenis": "investasi",
+"nilai": 60.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"60"
+],
+"baris": "High-pressure coal-gasification",
+"cocok": true
+},
+{
+"teknologi": "amonia-gasifikasi-tekanan",
+"jenis": "hemat",
+"nilai": 27.8,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"27.8"
+],
+"baris": "High-pressure coal-gasification",
+"cocok": true
+},
+{
+"teknologi": "amonia-gasifikasi-nozel",
+"jenis": "investasi",
+"nilai": 925.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"925"
+],
+"baris": "Multi-nozzle opposed coal-water slurry",
+"cocok": true
+},
+{
+"teknologi": "amonia-gasifikasi-nozel",
+"jenis": "hemat",
+"nilai": 6.44,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"6.44"
+],
+"baris": "Multi-nozzle opposed coal-water slurry",
+"cocok": true
+},
+{
+"teknologi": "amonia-gasifikasi-serbuk",
+"jenis": "investasi",
+"nilai": 900.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"900"
+],
+"baris": "Pulverized coal pressure-gasification",
+"cocok": true
+},
+{
+"teknologi": "amonia-gasifikasi-serbuk",
+"jenis": "hemat",
+"nilai": 6.44,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"6.44"
+],
+"baris": "Pulverized coal pressure-gasification",
+"cocok": true
+},
+{
+"teknologi": "amonia-gasifikasi-slag",
+"jenis": "investasi",
+"nilai": 800.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"800"
+],
+"baris": "Slag and non-slag coal-water slurry",
+"cocok": true
+},
+{
+"teknologi": "amonia-gasifikasi-slag",
+"jenis": "hemat",
+"nilai": 6.44,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"6.44"
+],
+"baris": "Slag and non-slag coal-water slurry",
+"cocok": true
+},
+{
+"teknologi": "amonia-panas-gas-reformer",
+"jenis": "investasi",
+"nilai": 8.5,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"8.5"
+],
+"baris": "Recovering waste heat from reformer",
+"cocok": true
+},
+{
+"teknologi": "amonia-panas-gas-reformer",
+"jenis": "hemat",
+"nilai": 0.05,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"0.05"
+],
+"baris": "Recovering waste heat from reformer",
+"cocok": true
+},
+{
+"teknologi": "amonia-panas-gas-reformer",
+"jenis": "hemat",
+"nilai": 13.9,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"13.9"
+],
+"baris": "Recovering waste heat from reformer",
+"cocok": true
+},
+{
+"teknologi": "amonia-mdea",
+"jenis": "investasi",
+"nilai": 28.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"28"
+],
+"baris": "CO2 removal system using N-",
+"cocok": true
+},
+{
+"teknologi": "amonia-mdea",
+"jenis": "hemat",
+"nilai": 3.52,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"3.52"
+],
+"baris": "CO2 removal system using N-",
+"cocok": true
+},
+{
+"teknologi": "amonia-psa",
+"jenis": "investasi",
+"nilai": 200.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"200"
+],
+"baris": "adsorption) CO2 removal",
+"cocok": true
+},
+{
+"teknologi": "amonia-psa",
+"jenis": "hemat",
+"nilai": 1.86,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"1.86"
+],
+"baris": "adsorption) CO2 removal",
+"cocok": true
+},
+{
+"teknologi": "amonia-psa",
+"jenis": "operasi",
+"nilai": 65,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"65"
+],
+"baris": "adsorption) CO2 removal",
+"cocok": true
+},
+{
+"teknologi": "amonia-nhd",
+"jenis": "investasi",
+"nilai": 310.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"310"
+],
+"baris": "e.g., NHD",
+"cocok": true
+},
+{
+"teknologi": "amonia-nhd",
+"jenis": "hemat",
+"nilai": 5.8,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"5.8"
+],
+"baris": "e.g., NHD",
+"cocok": true
+},
+{
+"teknologi": "amonia-nhd",
+"jenis": "operasi",
+"nilai": 140,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"140"
+],
+"baris": "e.g., NHD",
+"cocok": true
+},
+{
+"teknologi": "amonia-rectisol",
+"jenis": "investasi",
+"nilai": 370.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"370"
+],
+"baris": "Low-temperature methanol absorption",
+"cocok": true
+},
+{
+"teknologi": "amonia-rectisol",
+"jenis": "hemat",
+"nilai": 0.57,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"0.57"
+],
+"baris": "Low-temperature methanol absorption",
+"cocok": true
+},
+{
+"teknologi": "amonia-rectisol",
+"jenis": "operasi",
+"nilai": 120,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"120"
+],
+"baris": "Low-temperature methanol absorption",
+"cocok": true
+},
+{
+"teknologi": "amonia-metanolisasi-autotermik",
+"jenis": "investasi",
+"nilai": 250.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"250"
+],
+"baris": "Full autothermic non-constant pressure",
+"cocok": true
+},
+{
+"teknologi": "amonia-metanolisasi-autotermik",
+"jenis": "hemat",
+"nilai": 1.13,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"1.13"
+],
+"baris": "Full autothermic non-constant pressure",
+"cocok": true
+},
+{
+"teknologi": "amonia-metanolisasi-pemurnian",
+"jenis": "investasi",
+"nilai": 140.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"140"
+],
+"baris": "Methanolization-hydrocarbylation",
+"cocok": true
+},
+{
+"teknologi": "amonia-metanolisasi-pemurnian",
+"jenis": "hemat",
+"nilai": 0.88,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"0.88"
+],
+"baris": "Methanolization-hydrocarbylation",
+"cocok": true
+},
+{
+"teknologi": "amonia-metanolisasi-pemurnian",
+"jenis": "hemat",
+"nilai": 50.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"50"
+],
+"baris": "Methanolization-hydrocarbylation",
+"cocok": true
+},
+{
+"teknologi": "amonia-geser-rendah",
+"jenis": "investasi",
+"nilai": 100.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"100"
+],
+"baris": "All low-temperature conversion",
+"cocok": true
+},
+{
+"teknologi": "amonia-geser-rendah",
+"jenis": "hemat",
+"nilai": 0.45,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"0.45"
+],
+"baris": "All low-temperature conversion",
+"cocok": true
+},
+{
+"teknologi": "amonia-geser-menengah",
+"jenis": "investasi",
+"nilai": 60.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"60"
+],
+"baris": "Medium-low-low temperature",
+"cocok": true
+},
+{
+"teknologi": "amonia-geser-menengah",
+"jenis": "hemat",
+"nilai": 1.5,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"1.5"
+],
+"baris": "Medium-low-low temperature",
+"cocok": true
+},
+{
+"teknologi": "amonia-siklus-gabungan",
+"jenis": "investasi",
+"nilai": 250.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"250"
+],
+"baris": "Combined-cycle technology",
+"cocok": true
+},
+{
+"teknologi": "amonia-siklus-gabungan",
+"jenis": "hemat",
+"nilai": 2.32,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"2.32"
+],
+"baris": "Combined-cycle technology",
+"cocok": true
+},
+{
+"teknologi": "amonia-kondensor",
+"jenis": "investasi",
+"nilai": 15.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"15"
+],
+"baris": "Evaporative condenser cooling",
+"cocok": true
+},
+{
+"teknologi": "amonia-kondensor",
+"jenis": "hemat",
+"nilai": 25.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"25"
+],
+"baris": "Evaporative condenser cooling",
+"cocok": true
+},
+{
+"teknologi": "amonia-rotor",
+"jenis": "investasi",
+"nilai": 2.0,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"2"
+],
+"baris": "High-efficiency rotor technology",
+"cocok": true
+},
+{
+"teknologi": "amonia-rotor",
+"jenis": "hemat",
+"nilai": 1.22,
+"berkas": "lbnl_amonia.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"1.22"
+],
+"baris": "High-efficiency rotor technology",
+"cocok": true
+},
+{
+"teknologi": "nitrat-primer",
+"jenis": "kurangi gas",
+"nilai": 57.5,
+"berkas": "epa_nitrat.pdf",
+"halaman_pdf": 13,
+"dicari": [
+"30",
+"85"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "nitrat-sekunder",
+"jenis": "kurangi gas",
+"nilai": 80,
+"berkas": "epa_nitrat.pdf",
+"halaman_pdf": 13,
+"dicari": [
+"70",
+"90"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "nitrat-tersier",
+"jenis": "kurangi gas",
+"nilai": 80,
+"berkas": "epa_nitrat.pdf",
+"halaman_pdf": 13,
+"dicari": [
+"80"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "nitrat-nscr",
+"jenis": "kurangi gas",
+"nilai": 80,
+"berkas": "epa_nitrat.pdf",
+"halaman_pdf": 13,
+"dicari": [
+"80"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-pita-spindel",
+"jenis": "hemat",
+"nilai": 92.5,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"92.5"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-panas-cuci",
+"jenis": "hemat",
+"nilai": 5,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 36,
+"dicari": [
+"5"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-air-pendingin",
+"jenis": "hemat",
+"nilai": 1.85,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 36,
+"dicari": [
+"1.6",
+"2.1"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-pad-batch",
+"jenis": "hemat",
+"nilai": 16.3,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 36,
+"dicari": [
+"16.3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-air-bilas",
+"jenis": "hemat",
+"nilai": 4.45,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 37,
+"dicari": [
+"1.4",
+"7.5"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-gelombang-mikro",
+"jenis": "hemat",
+"nilai": 107,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 37,
+"dicari": [
+"107"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-frekuensi-tinggi",
+"jenis": "hemat",
+"nilai": 200,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 37,
+"dicari": [
+"200"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-kondensat",
+"jenis": "hemat",
+"nilai": 1.65,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 38,
+"dicari": [
+"1.3",
+"2"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-penukar-limbah",
+"jenis": "hemat",
+"nilai": 1.25,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 38,
+"dicari": [
+"1.1",
+"1.4"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-isolasi",
+"jenis": "hemat",
+"nilai": 4,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 46,
+"dicari": [
+"4"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-isolasi",
+"jenis": "hemat",
+"nilai": 6.3,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 46,
+"dicari": [
+"6.3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-isolasi",
+"jenis": "investasi",
+"nilai": 5.2,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 46,
+"dicari": [
+"5.2"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-bocor-udara",
+"jenis": "hemat",
+"nilai": 30.7,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 98,
+"dicari": [
+"2.3",
+"59.1"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-saringan-batu-bara",
+"jenis": "hemat",
+"nilai": 1.8,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 110,
+"dicari": [
+"1.8"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-ekonomiser",
+"jenis": "hemat",
+"nilai": 1.5,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 111,
+"dicari": [
+"1.5"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "tekstil-pipa-uap",
+"jenis": "hemat",
+"nilai": 0.4445,
+"berkas": "lbnl_tekstil.pdf",
+"halaman_pdf": 112,
+"dicari": [
+"5",
+"884"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "bir-kondensor-uap",
+"jenis": "hemat",
+"nilai": 0.1035,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"1",
+"22"
+],
+"baris": "Vapor condensers",
+"cocok": true
+},
+{
+"teknologi": "bir-kompresi-termal",
+"jenis": "hemat",
+"nilai": 0.153,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"16",
+"18"
+],
+"baris": "Thermal vapor recompression",
+"cocok": true
+},
+{
+"teknologi": "bir-merlin",
+"jenis": "hemat",
+"nilai": 0.279,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"31",
+"31"
+],
+"baris": "Steineker Merlin system",
+"cocok": true
+},
+{
+"teknologi": "bir-tekanan-rendah",
+"jenis": "hemat",
+"nilai": 0.324,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"32",
+"40"
+],
+"baris": "Low pressure wort boiling",
+"cocok": true
+},
+{
+"teknologi": "bir-stripping",
+"jenis": "hemat",
+"nilai": 0.279,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"20",
+"42"
+],
+"baris": "Wort stripping",
+"cocok": true
+},
+{
+"teknologi": "bir-pendingin-wort",
+"jenis": "hemat",
+"nilai": 0.153,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"17",
+"17"
+],
+"baris": "Wort cooling",
+"cocok": true
+},
+{
+"teknologi": "bir-panas-pasteurisasi",
+"jenis": "hemat",
+"nilai": 0.009,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"1",
+"1"
+],
+"baris": "Heat recovery-pasteurization",
+"cocok": true
+},
+{
+"teknologi": "bir-pasteurisasi-kilat",
+"jenis": "hemat",
+"nilai": 0.09,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"6",
+"14"
+],
+"baris": "Flash pasteurization",
+"cocok": true
+},
+{
+"teknologi": "bir-panas-cuci",
+"jenis": "hemat",
+"nilai": 0.054,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 53,
+"dicari": [
+"6",
+"6"
+],
+"baris": "Heat recovery washing",
+"cocok": true
+},
+{
+"teknologi": "bir-rawat-ketel",
+"jenis": "hemat",
+"nilai": 0.036,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 54,
+"dicari": [
+"4",
+"4"
+],
+"baris": "Maintenance <1",
+"cocok": true
+},
+{
+"teknologi": "bir-kendali-ketel",
+"jenis": "hemat",
+"nilai": 0.027,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 54,
+"dicari": [
+"3",
+"3"
+],
+"baris": "Improved process control",
+"cocok": true
+},
+{
+"teknologi": "bir-gas-buang",
+"jenis": "hemat",
+"nilai": 0.018,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 54,
+"dicari": [
+"2",
+"2"
+],
+"baris": "Flue gas heat recovery",
+"cocok": true
+},
+{
+"teknologi": "bir-blowdown",
+"jenis": "hemat",
+"nilai": 0.0225,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 54,
+"dicari": [
+"2",
+"3"
+],
+"baris": "Blowdown steam recovery",
+"cocok": true
+},
+{
+"teknologi": "bir-steam-trap",
+"jenis": "hemat",
+"nilai": 0.0306,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 54,
+"dicari": [
+"3.4",
+"3.4"
+],
+"baris": "Steam trap maintenance",
+"cocok": true
+},
+{
+"teknologi": "bir-kebocoran",
+"jenis": "hemat",
+"nilai": 0.054,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 54,
+"dicari": [
+"6",
+"6"
+],
+"baris": "Leak repair",
+"cocok": true
+},
+{
+"teknologi": "bir-kondensat",
+"jenis": "hemat",
+"nilai": 0.18,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 54,
+"dicari": [
+"19",
+"21"
+],
+"baris": "Condensate return",
+"cocok": true
+},
+{
+"teknologi": "bir-isolasi-pipa",
+"jenis": "hemat",
+"nilai": 0.153,
+"berkas": "lbnl_bir.pdf",
+"halaman_pdf": 54,
+"dicari": [
+"6",
+"28"
+],
+"baris": "Insulation of steam pipes",
 "cocok": true
 },
 {

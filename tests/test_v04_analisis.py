@@ -45,6 +45,7 @@ def api():
 @pytest.fixture
 def kaca(api):
     api.new(name="Kaca")
+    api.fuel_set("ipcc")                             # hitungan tangan uji ini memakai faktor IPCC
     api.branch("set", "proyek", prop="end_year", value="2027")
     for n, kind, unit, fuel in (("Kaca", "produk", "kt", ""), ("Gas", "energi", "TJ", "Gas alam"), ("Listrik", "energi", "GWh", "")):
         api.branch("add", what="Aliran", name=n, kind=kind, unit=unit, **(dict(fuel=fuel) if fuel else {}))

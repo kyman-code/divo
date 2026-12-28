@@ -95,6 +95,7 @@ def cost(book, s):
 
 def test_model_kecil_dari_kosong(api):
     api.new(name="Kaca")
+    api.fuel_set("ipcc")                             # hitungan tangan uji ini memakai faktor IPCC
     p = api.branch("add", what="Aliran", name="Kaca", kind="produk", unit="kt")["key"]
     put(api, p, BASE, ("Aliran", "Kaca", "permintaan"), "2025", "100")
     put(api, p, BASE, ("Aliran", "Kaca", "permintaan"), "2050", "160")

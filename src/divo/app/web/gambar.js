@@ -55,6 +55,36 @@ export function hbars(el, {rows, parts, unit, line = null, lineLabel = '', title
     return `<b>${esc(r.n)}</b> ${esc(r.sub || '')}${lines([...parts.filter(p => r.parts[p]).map(p => [`<i style="background:${C(parts.indexOf(p))}"></i> ${esc(p)}`, num(r.parts[p])]), [`<b>${esc(total)}</b>`, `<b>${num(r.total ?? parts.reduce((a, p) => a + (r.parts[p] || 0), 0))}</b>`]])}${esc(unit)}`; });
 }
 
+// ---- Tornado: seberapa jauh satu ukuran bergeser saat tiap angka ditaruh di batas bawah (atas) atau atas (bawah)
+export function tornado(el, {rows, base, unit, title = '', low = '', high = ''}) {
+  if (!rows.length) { el.innerHTML = `<p class="empty">${tr('Tidak ada angka yang mengubah ukuran ini.')}</p>`; return; }
+  const W = Math.max(320, el.clientWidth || 640), RH = 34, top = 40, H = top + rows.length * RH + 6, mark = r => (r.changed ? ' ◆' : '') + (r.broken ? ' ✕' : '');
+  const side = Math.min(W * .4, Math.max(...rows.map(r => wide(r.n + mark(r), 12, true))) + 14), room = 62;      // tempat angka selisih di ujung batang
+  let lo = Math.min(base, ...rows.flatMap(r => [r.lo, r.hi])), hi = Math.max(base, ...rows.flatMap(r => [r.lo, r.hi])); if (lo === hi) { lo -= 1; hi += 1; }
+  const x0 = side + room, x1 = Math.max(x0 + 60, W - room), T = ticks(lo, hi, Math.max(2, Math.floor((x1 - x0) / 90)));
+  lo = Math.min(lo, T[0]); hi = Math.max(hi, T.at(-1));
+  const X = v => x0 + (v - lo) / (hi - lo) * (x1 - x0), delta = v => (v >= base ? '+' : '−') + num(Math.abs(v - base), 3);
+  let g = '', ends = '', tail = -99;
+  for (const v of T) { const t = num(v, 4), w = wide(t) / 2, ok = X(v) - w > tail + 8; if (ok) tail = X(v) + w; g += `<path d="M${X(v)} ${top - 4}V${H - 6}" stroke="var(--grid)"/>${ok ? `<text x="${X(v)}" y="${top - 9}" text-anchor="middle" class="m">${t}</text>` : ''}`; }
+  g += `<text x="0" y="12" class="m">${esc(unit)}</text>`;
+  rows.forEach((r, i) => {
+    const y = top + i * RH;
+    g += `<g data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${RH}" fill="transparent"/><text x="0" y="${y + RH / 2 + 4}" font-weight="600">${esc(cut(r.n, side - 12 - wide(mark(r), 12, true), 12))}${mark(r)}</text>`;
+    [r.lo, r.hi].forEach((v, j) => {
+      const top_ = y + 5 + j * 13, a = X(Math.min(base, v)), w = Math.abs(X(v) - X(base)), left = v < base;
+      if (w < .5) return;
+      g += `<rect x="${a}" y="${top_}" width="${w}" height="11" fill="${C(j)}"/>`;
+      ends += `<text x="${left ? a - 4 : a + w + 4}" y="${top_ + 9.5}"${left ? ' text-anchor="end"' : ''} font-size="11">${delta(v)}</text>`;
+    });
+    g += '</g>';
+  });
+  g += `<path d="M${X(base)} ${top - 4}V${H - 6}" stroke="var(--ink)" stroke-width="1"/>${ends}`;
+  const t = `${tr('Tanpa perubahan')} ${num(base, 4)}`, w = wide(t, 11); g += `<text x="${Math.max(0, Math.min(W - w, X(base) - w / 2))}" y="${top - 24}" font-size="11">${esc(t)}</text>`;
+  el.innerHTML = legend([[C(0), low], [C(1), high]]) + svg(W, H, tr('Grafik {0} dalam {1}', title, unit), g);
+  hover(el, e => { const i = e?.target.closest?.('[data-i]')?.dataset.i; if (i === undefined) return null; const r = rows[i];
+    return `<b>${esc(r.n)}</b>${lines([[`<i style="background:${C(0)}"></i> ${esc(r.loAt)}`, `${num(r.lo)} (${delta(r.lo)})`], [`<i style="background:${C(1)}"></i> ${esc(r.hiAt)}`, `${num(r.hi)} (${delta(r.hi)})`]])}${esc(unit)}`; });
+}
+
 // ---- Menata simpul ke kolom, juga bila rantainya berputar (panas buang menjadi listrik)
 export function layers(ids, links) {
   const out = new Map(ids.map(i => [i, []])), into = new Map(ids.map(i => [i, 0])); links.forEach(l => { out.get(l.a).push(l); into.set(l.b, into.get(l.b) + 1); });

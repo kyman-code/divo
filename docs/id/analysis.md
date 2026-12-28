@@ -83,3 +83,35 @@ $w$ adalah kehilangan yang wajar. Alat ditandai bila persennya melewati tolerans
 ## Variabel sendiri
 
 Anda bisa menulis indikator dari hasil, misalnya emisi per ton semen. Rumusnya dihitung dari hasil setiap tahun dan tidak pernah masuk ke perhitungan.
+
+## Uji sensitivitas
+
+Setiap angka yang diuji diubah di salinan proyek, lalu skenarionya dihitung ulang penuh; tidak ada pendekatan linier. Di skenario optimasi pilihan teknologinya boleh berubah, di accounting rencananya tetap. Yang bisa diuji dan cara membacanya ada di [Panduan layar](guide.md#sensitivitas).
+
+## Keuangan
+
+Mode Keuangan memakai selisih dua skenario yang sudah dihitung, lalu membagikannya kepada para pihak menurut skema pembiayaan. Hasil teknisnya tidak berubah.
+
+Penghematan tahun $t$, dalam uang tahun berjalan:
+
+$$H_t = \left( C^{\text{acuan}}_t - C^{\text{skenario}}_t \right) (1 + \pi)^{t - t_0}$$
+
+Cicilan tetap sesudah masa tenggang:
+
+$$A = \frac{P \, r}{1 - (1 + r)^{-n}}$$
+
+Indikator tiap pihak dan kemampuan bayar utang:
+
+$$\text{NPV} = \sum_t \frac{F_t}{(1 + d)^{t - t_0}} \qquad \text{DSCR}_t = \frac{S_t}{B_t}$$
+
+*Rumus keuangan umum, bukan dari manual acuan. Kode: `finance.evaluate`, `finance.npv`*
+
+| Lambang | Arti |
+|---|---|
+| $C$ | biaya energi, bahan, harga karbon, pajak energi, operasi, dan pembongkaran |
+| $\pi$ | inflasi |
+| $P$, $r$, $n$ | pokok pinjaman, bunga, dan tenor dikurangi masa tenggang |
+| $F_t$, $d$ | arus kas sebuah pihak dan imbal hasil yang dimintanya |
+| $S_t$, $B_t$ | penghematan paket dan cicilannya di tahun itu |
+
+Aturan setiap skema, sembilan risiko, dan ekspor Excel ada di [Panduan layar](guide.md#keuangan). Angkanya bukan nasihat investasi.

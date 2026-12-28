@@ -6,7 +6,7 @@ Press F1 in the app to open the part that matches the screen you are on. First t
 
 Begin with **New project**, **Open project**, or **Start from Excel**, which reads a template that you filled in. You get an empty template by exporting a new project.
 
-**Explore the examples** shows Divo's own results for the three example projects: cement, steel, and supply and demand. Choose a scenario, then slide the year or press **Play**; the plant and the chart change with it. **Open this example** opens the project with that scenario selected. Changing an example does not damage it: each time it is opened it starts from the original contents.
+**Explore the examples** shows Divo's own results for every example project: cement, steel, supply and demand, pulp and paper, ammonia and fertilizer, textiles, and food and beverages. Choose a scenario, then slide the year or press **Play**; the plant and the chart change with it. **Open this example** opens the project with that scenario selected. Changing an example does not damage it: each time it is opened it starts from the original contents.
 
 **Unsaved work** appears if the app closed before you saved. Press **Restore** to continue with it.
 
@@ -230,6 +230,41 @@ Why each technology is used or not in a year: the cost per unit of product, the 
 
 Compares the base year results with statistics. Fill in the statistics column, then press **Apply** to save its multiplier in Base data. **Remove all factors** sets them back to 100%.
 
+### Sensitivity
+
+Shows which figures decide the result the most. This tab does not need **Calculate** first, and your project does not change.
+
+1. Choose the **Scenario** to test, the **Reference scenario**, and the **Test type**: **Tornado** or **Two-way**.
+2. For **Tornado**, open the list of figures to test, tick the ones you want, and set the **Lower bound** and **Upper bound**. For **Two-way**, choose two figures and the number of steps.
+3. Press **Run test**. **Stop** cancels it at any time. The result can be exported with **Export…**.
+
+What can be tested:
+
+| Figure | What changes | Default bounds |
+| --- | --- | --- |
+| Energy and material prices | The price and demand charge of that flow, from all its suppliers | ±20% |
+| Investment per technology | Investment, installation, infrastructure, and retrofit | ±20% |
+| Energy use per technology | All of its energy use | ±10% |
+| Production per product | Its demand | ±10% |
+| Carbon price | The carbon price of the scenario | ±20% |
+| Exchange rate | Investment, by its foreign currency share | ±20% |
+| Discount rate | The rate of every technology and the social discount rate | ±2 points |
+
+- Percent means a change from the figure in the project. The default bounds are only a starting point for testing, not data and not probability estimates.
+- The exchange rate appears when a technology has its foreign currency share filled in. That share is set to 100% when a price from the LCT pack is used.
+- For an LCT installed as a retrofit, the range of its saving, gas reduction, or investment comes from the source when it has one (marked **from source**).
+- Changing the discount rate also changes how costs are added up, so its bar is often the longest.
+
+There are three measures, all over the whole simulation period:
+
+- **Total cost**: present value, at the social discount rate, of annualized investment, operation, energy and materials, carbon price, and energy tax, minus subsidies.
+- **Cumulative emissions**: Scope 1 and 2 added up.
+- **Cost per tonne**: as on Cost-benefit, against the reference scenario.
+
+In an optimization scenario every test is optimized again; in an accounting scenario the plan stays. The ◆ mark means the choice changes: the share of a technology, a mixed fuel, or a supplier moves by more than 1 percentage point in some year. The ✕ mark means a limit is broken.
+
+To check a row yourself: change that figure in Data by the same percentage, calculate, and compare the cost per tonne with the one on Cost-benefit; they must be the same. Other formulas that refer to the figure do not follow inside a test.
+
 ## Dashboard
 
 A collection of views from the Results screen. Add them with the **To dashboard** button.
@@ -241,7 +276,7 @@ The layout is saved in the project file and can be included in the [report](#rep
 
 ## LCT
 
-A collection of low-carbon technologies (LCTs) for cement, steel, and general utilities, with the cost, performance, and source of every figure. Nothing enters the project until you apply it.
+A collection of low-carbon technologies (LCTs) for cement, steel, pulp and paper, ammonia and fertilizer, textiles, food and beverages, and general utilities, with the cost, performance, and source of every figure. Nothing enters the project until you apply it.
 
 - **List**: filter by industry, process, or category, then select a technology. The panel on the right shows its figures, source pages, and links.
 - **Compare**: tick two to six technologies to see them in one table, with prices of the same year.
@@ -254,8 +289,13 @@ Everything that changes a price stays visible in the **LCT** folder under Key as
 
 Check these before using the figures for a decision:
 
-- Pack prices come from the United States and Europe, and some are old. The location factor starts at 1, so enter your own if you know the difference.
-- Those marked **no price** can only be applied after you enter a price.
+- Pack prices come from the United States, Europe, China, and worldwide case studies, not from Indonesia, and some are old. The location factor starts at 1, so enter your own if you know the difference.
+- Those marked **no price** can only be applied after you enter a price. This covers almost every textile, beverage, and nitric acid technology.
+- Prices from the Chinese source in yuan (2012) are converted at the source's exchange rate and are not adjusted for inflation, because the pack has no yuan price index.
+- The source of the ammonia data gives no equipment lifetime. Divo does not guess it: the retrofit loan follows the lifetime of the equipment it is fitted to.
+- The beverage data come from breweries, per kiloliter of product. Use them for other products only if the process is similar.
+- Cutting N2O at a nitric acid plant needs an N2O **Process gas** on that technology, and only shows in the results when the project's gas coverage is CO2e.
+- When a price from the pack is used, the technology's **Foreign currency share** is set to 100%. It does not change the results yet; lower it if part is bought locally.
 - The CO2 transport and storage cost counts as zero until you enter it.
 - For equipment with a shorter lifetime than the technology it is fitted to, the cost of replacing it is not counted.
 - Several savings on the same technology cannot always be added up.
@@ -265,6 +305,72 @@ Check these before using the figures for a decision:
 **Add your own LCT…** asks for a source for every figure. To add many at once, create the example Excel sheet, fill it in, then import it. **Export to propose…** writes your additions to Excel so you can send them to the pack's maintainer.
 
 Installing a new pack never changes figures in a project. Divo only marks the LCT icon when some figures differ.
+
+## Finance
+
+Answers who pays, who gets what, and who bears the risk. Calculate two scenarios first, then open **Finance** (Ctrl+9).
+
+1. Choose the **Scenario** to be financed and the **Reference scenario**. All figures are differences between the two, so choose a reference with the same carbon and energy prices, only without the investments.
+2. Press **Add package**, give it a name such as Rooftop solar, then tick its technologies. The list only holds technologies that get more investment than in the reference.
+3. Tick the **Financing schemes** and enter their terms. One package may use a mix; the rest is own equity.
+4. Read the results on the **Cash flow**, **Risk**, and **Comparison** tabs.
+
+The settings are saved in the project file and can be undone. The technical results do not change, and Divo gives no investment advice.
+
+### Schemes
+
+| Scheme | Pays up front | What you enter | Who bears performance risk by default |
+|---|---|---|---|
+| Own equity | Factory | Required return | Factory |
+| Bank or green loan | Bank and factory | Share, interest, tenor, grace period | Factory |
+| Leasing | Leasing company | Share, installment, lease term, purchase option | Factory |
+| ESCO shared savings | ESCO | Share, savings split, contract length | ESCO |
+| ESCO guaranteed savings | Factory or bank | Guaranteed savings, service fee, contract length | ESCO, up to the guarantee |
+| PPA (power purchase agreement) | Developer | Tariff, escalation, contract length, developer's investment | Developer |
+| Grant or incentive | Grant provider, in part | Share | Factory |
+
+**ESCO guaranteed savings** is not a way of paying but an extra contract on top of the chosen funding.
+
+### How the cash flows are worked out
+
+For every year:
+
+- **Savings** = the cost of the reference scenario less the cost of the scenario: energy, materials, carbon price, energy tax, operation, and dismantling and salvage value. It can be negative, for example when carbon capture uses more electricity.
+- **Additional investment** = the scenario's investment less the reference's, after investment subsidy. A package finances the part that grows; the factory pays the rest.
+- All figures are multiplied by inflation from the first year, and then installments and interest are worked out.
+- After the model's end year, the last year's savings continue in proportion to the investment still within its life, until that life ends.
+- A package's savings = its share times the savings of the whole project. The default share is in proportion to its investment; change it if the package clearly saves more or less.
+
+| Scheme | Rule |
+|---|---|
+| Loan | Disbursed in the investment year. Interest only during the grace period, then a level installment until the tenor ends. The tenor includes the grace period |
+| Leasing | Installment = a percentage of the asset value, from the following year. The purchase option is paid at the end of the lease |
+| ESCO shared savings | The ESCO pays its share and receives a percentage of the package's positive savings during the contract, from the investment year |
+| PPA | The factory pays the tariff times the energy from the package's technologies, from the investment year for the length of the contract. After that the asset belongs to the factory. Payments to the ticked contract suppliers are replaced by this tariff. The default developer investment is only the package technologies, so enter your own if the developer also builds the plant behind that contract |
+| ESCO guaranteed savings | The ESCO pays the shortfall when savings are below the guaranteed percentage. The factory pays a service fee in every contract year |
+| Grant | Covers its share in the investment year |
+
+The commitments of the bank, the leasing company, and the grant provider are the planned amounts; if the investment overruns, the factory pays the difference. The ESCO and the developer pay their actual costs.
+
+Income tax is off by default. When ticked, one rate applies to every party except the grant provider, depreciation is straight-line over the life of the asset, and losses reduce tax on other profits.
+
+### Indicators
+
+- NPV: the present value of a party's cash flow in the first year, at that party's required return. Blank means the project's social discount rate.
+- IRR and **Payback (years)**: empty when the cash flow is never negative, or the money is never recovered.
+- DSCR: the package's savings divided by that year's installment. Below 1 means the savings do not cover the installment.
+
+### Risk
+
+Each risk is shocked on its own, and the change in every party's NPV is shown. The default values are only test choices, not data; enter your own. **Delay** pushes the savings back while the investment is still paid on schedule. **Exchange rate** only affects technologies whose foreign currency share is filled in. Counterparty default is a note only.
+
+Under **Who bears it**, choose a party when the contract moves that risk to them; **As contracted** follows how the scheme works.
+
+### Export and cost of capital
+
+**Export to Excel…** produces a workbook with live formulas: change the blue figures in the Assumptions sheet, or fill in the shock cells to test several risks at once. The Risk and Comparison sheets hold figures, not formulas.
+
+**Copy cost of capital to discount rate…**, on the **Comparison** tab, writes each package's blended cost of capital (excluding inflation) into the discount rate of its technologies in that scenario. Calculate again afterwards; the technology choices may differ. This step can be undone.
 
 ## Entering numbers
 
@@ -328,6 +434,27 @@ Add one with **Model**, **Add limit…**, then enter its minimum or maximum.
 | Retrofit | Kilns changed at most 200 kt per year |
 
 A limit that cannot be met does not make the calculation fail. Divo reports which limits conflict and how large the gap is.
+
+## Greenhouse gases other than CO2
+
+A project counts CO2 only unless you choose otherwise. In the project branch, under **General**:
+
+| Field | Choices |
+|---|---|
+| gas coverage | **CO2** (default), or **CO2e**: CH4, N2O, and process gases are counted too |
+| GWP edition | **AR5** (default, the same as Indonesia's GHG inventory), AR4, or AR6 |
+| gases for carbon price | **CO2**, or **CO2e** if the other gases also pay the carbon price |
+
+While gas coverage is CO2, the screens and results are as before. After you choose CO2e:
+
+- **Combustion.** Enter CH4 and N2O factors in the **Reference fuel** list (kg/TJ) or directly on a flow branch. A technology can use its own factor through **Add row**, for example because of its furnace type.
+- **Process.** Add CH4, N2O, PFC, HFC, or SF6 to a technology through **Add row**, **Process gas**. The unit is mass of gas per unit of product.
+- **Limits.** In the **Properties** of an emission limit, **Gases limited** chooses CO2 or CO2e.
+- **Results.** Emission charts, reports, cost-benefit, and the abatement curve use CO2e, with a breakdown by gas. **Mass of non-CO2 gases** shows their mass in tonnes.
+
+Divo does not fill in CH4 and N2O factors yet. An empty factor counts as zero, and the **Problems** list names the fuel.
+
+CH4 and N2O from biomass are still counted although its biogenic CO2 is kept apart. Carbon capture takes CO2 only. CH4 uses one GWP, that of non-fossil CH4 (AR5: 28), for both combustion and process. Scope 2 emission factors are used as you enter them.
 
 ## Costs and technology
 
@@ -398,6 +525,21 @@ Divo does not send data anywhere and does not need the internet. Uninstalling th
 
 The web demo is different: its project exists only in that tab and is lost when the tab closes. Use the demo only for example data.
 
+## Moving from v1.1
+
+The v1.2 installer replaces v1.1 in the same folder. Your projects and settings are kept.
+
+- **The results are the same.** A v1.1 project gives the same numbers in v1.2 as long as you do not use the new features.
+- **The original file is copied.** The first time a v1.1 project is saved in v1.2, a copy of the original is made in the same folder. A file saved in v1.2 can no longer be opened in v1.1.
+- **New projects use the Indonesia fuel set (ESDM).** Existing projects keep the set they have.
+
+| What is new | Where |
+|---|---|
+| Greenhouse gases other than CO2 | [Greenhouse gases other than CO2](#greenhouse-gases-other-than-co2) |
+| Four new industries and their technologies | [LCT](#lct) |
+| Sensitivity test | [Sensitivity](#sensitivity) |
+| Finance mode | [Finance](#finance) |
+
 ## Moving from v1.0
 
 The v1.1 installer replaces v1.0 in the same folder. Your projects and settings are kept.
@@ -453,7 +595,7 @@ python\python.exe -m divo --bahasa en hitung data.xlsx
 | Ctrl+Z, Ctrl+Y | Undo, redo |
 | Ctrl+H | Find and replace |
 | Ctrl+F | Search branches in the tree |
-| Ctrl+1 to 8 | Data, Diagram, Scenario, Stock, Calculation, Results, Dashboard, LCT |
+| Ctrl+1 to 9 | Data, Diagram, Scenario, Stock, Calculation, Results, Dashboard, LCT, Finance |
 | Arrows, Shift+arrows | In Diagram: move the selected boxes, a little or a lot |
 | Ctrl+A, Esc | In Diagram: select all, clear the selection |
 | F2, Delete | Edit, clear or delete |

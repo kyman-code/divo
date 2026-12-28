@@ -1,6 +1,6 @@
 # Testing
 
-This page answers: **how far can Divo's numbers be trusted?** Every version must pass more than 1,200 automatic tests in the `tests` folder of this repository. The comparisons below matter most.
+This page answers: **how far can Divo's numbers be trusted?** Every version must pass more than 1,600 automatic tests in the `tests` folder of this repository. The comparisons below matter most.
 
 ## Compared with other programs
 
@@ -27,6 +27,9 @@ Every equation is also tested with small examples calculated by hand. The calcul
 
 | Test | What it makes sure of |
 |---|---|
+| Greenhouse gases | CO2e matches hand calculations, GWP values match the GHG Protocol table, and without CO2e the results do not change |
+| Sensitivity | Test results match recalculating a project with each number changed one at a time |
+| Finance | Cash flows are checked against a separate calculation from the result tables; the formulas in the Excel export are recalculated and must match Divo |
 | Two modes | An optimization result copied into accounting gives the same energy, emissions, and cost |
 | Compatibility | Without new features, the problem sent to the solver is exactly that of v1.0 |
 | Units | The cement and steel examples give the same result in any unit |

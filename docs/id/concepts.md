@@ -63,7 +63,7 @@ Model dibagi menjadi dua sisi. **Permintaan** berisi pabrik: produk, proses, dan
 - **Scope 2 berbasis lokasi**: CO2 dari listrik yang dibeli, memakai faktor emisi jaringan.
 - **Scope 2 berbasis pasar**: CO2 dari listrik yang dibeli menurut kontraknya. Hanya dasar ini yang turun karena REC.
 
-Pembagian dan dua dasar Scope 2 mengikuti [GHG Protocol](sources.md#standar-dan-faktor-emisi). Divo v1.1 menghitung CO2 saja, belum gas rumah kaca lain.
+Pembagian dan dua dasar Scope 2 mengikuti [GHG Protocol](sources.md#standar-dan-faktor-emisi). Bawaannya hanya CO2. Bila cakupan gas proyek dipilih CO2e, CH4, N2O, HFC, PFC, dan SF6 ikut dihitung; lihat [Gas rumah kaca selain CO2](model.md#gas-rumah-kaca-selain-co2).
 
 ## Dari mana cara ini berasal
 

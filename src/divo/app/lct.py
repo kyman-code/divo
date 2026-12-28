@@ -23,10 +23,14 @@ from ..series import SeriesError
 from . import objects, table
 from .objects import EditError
 
-INDUSTRI = ("semen", "baja", "utilitas umum")
-PROSES = ("pengolahan bahan baku", "boiler dan uap", "kiln", "tungku", "pengering", "motor dan pompa", "udara tekan", "pendingin", "aliran gas buang", "penggilingan", "sinter dan kokas", "pengerolan", "pembangkit di lokasi", "hidrogen di lokasi", "seluruh pabrik")
+INDUSTRI = ("semen", "baja", "pulp dan kertas", "amonia dan pupuk", "tekstil", "makanan dan minuman", "utilitas umum")
+PROSES = ("pengolahan bahan baku", "boiler dan uap", "kiln", "tungku", "pengering", "motor dan pompa", "udara tekan", "pendingin", "aliran gas buang", "penggilingan", "sinter dan kokas", "pengerolan", "pembangkit di lokasi", "hidrogen di lokasi", "seluruh pabrik",
+          "pembuatan pulp", "pemulihan bahan kimia", "pembuatan kertas", "sintesis amonia", "gasifikasi dan reforming", "pemurnian gas", "konversi geser", "asam nitrat", "pemintalan",
+          "pencelupan dan penyelesaian", "pengolahan minuman")
 PERAN = ("bahan bakar", "listrik", "panas", "gas", "biomassa", "limbah", "hidrogen", "panas buang", "bahan baku", "bijih besi")
-DASAR = ("semen", "klinker", "besi cair", "baja", "baja cair", "baja canai", "sinter", "kokas", "CO2")
+DASAR = ("semen", "klinker", "besi cair", "baja", "baja cair", "baja canai", "sinter", "kokas", "CO2", "pulp", "kertas", "amonia", "asam nitrat", "benang", "kain", "minuman")
+AWAL = (("semen", "semen"), ("baja", "baja"), ("pulp", "pulp dan kertas"), ("kertas", "pulp dan kertas"), ("amonia", "amonia dan pupuk"), ("asam nitrat", "amonia dan pupuk"),
+        ("benang", "tekstil"), ("kain", "tekstil"), ("minuman", "makanan dan minuman"))     # nama produk dan industrinya
 BARU = "+"
 LEWAT = "-"
 
@@ -206,7 +210,7 @@ def _angka(p, x) -> dict:
 def ringkas(t) -> list:
     """Kinerja utama untuk satu baris daftar: [(nilai, satuan, keterangan)]."""
     out = []
-    for j in ("tangkap", "hemat", "efisiensi", "pakai", "sinar matahari"):
+    for j in ("tangkap", "kurangi gas", "hemat", "efisiensi", "pakai", "sinar matahari"):
         for x in t["angka"]:
             if x["jenis"] == j and len(out) < 2:
                 out.append((x["nilai"], x["satuan"], x.get("peran", "")))
@@ -252,7 +256,7 @@ def pilihan(pustaka) -> dict:
 
 
 SATUAN = {"investasi": ["USD/(t/tahun)", "USD/kW", "USD/(t CO2/jam)"], "tetap": ["%"], "variabel": ["USD/t", "USD/MWh", "USD/t CO2"], "operasi": ["USD/t"], "penurunan": ["%"], "umur": ["tahun"], "ketersediaan": ["%"],
-          "hemat": ["GJ/t", "kWh/t", "%"], "pakai": ["GJ/t", "MWh/t", "t/t", "MWh/t CO2"], "efisiensi": ["%"], "hasil samping": ["%"], "tangkap": ["%"], "CO2 proses": ["t CO2/t"], "sinar matahari": ["kWh/kWp per hari"], "tahun tersedia": [""], "TRL": [""]}
+          "hemat": ["GJ/t", "kWh/t", "%"], "pakai": ["GJ/t", "MWh/t", "t/t", "MWh/t CO2"], "efisiensi": ["%"], "hasil samping": ["%"], "tangkap": ["%"], "CO2 proses": ["t CO2/t"], "sinar matahari": ["kWh/kWp per hari"], "tahun tersedia": [""], "TRL": [""], "kurangi gas": ["%"]}
 
 
 def rinci(b, pustaka, kunci) -> dict:
@@ -327,13 +331,13 @@ def banding(b, pustaka, kunci) -> dict:
             nama, k_, satuan = lct.NAMA[x["jenis"]], 1.0, x["satuan"]
             if x["jenis"] == "investasi":
                 r, k_ = lct.rupa(x["satuan"], t["uang"])
-                satuan = f"{uang}/" + {"massa": "(t/tahun)", "daya": "kW", "laju": "(t/jam)", "energi": "(MWh/tahun)"}[r]
+                satuan = f"{uang}/" + {"massa": "(t/tahun)", "daya": "kW", "laju": "(t/jam)", "energi": "(MWh/tahun)", "volume": "(kL/tahun)"}[r]
                 k_ *= (kurs or 1) * idx
             elif x["jenis"] in ("variabel", "operasi"):
                 parts, m = units.parse(x["satuan"], {t["uang"]: 1})
-                massa = parts[1].dim == "massa"
-                k_ = float(m / parts[1].factor * (units.UNITS["t"][1] if massa else units.UNITS["MWh"][1])) * (kurs or 1) * idx
-                satuan, nama = f"{uang}/" + ("t" if massa else "MWh"), T("Biaya operasi")
+                per = {"massa": "t", "volume": "kL"}.get(parts[1].dim, "MWh")
+                k_ = float(m / parts[1].factor * units.UNITS[per][1]) * (kurs or 1) * idx
+                satuan, nama = f"{uang}/{per}", T("Biaya operasi")
             elif x["jenis"] in ("hemat", "pakai") and x["satuan"].strip() != "%":
                 parts, m = units.parse(x["satuan"])
                 if parts[0].dim == "energi" and parts[1].dim == "massa":
@@ -411,7 +415,7 @@ def _bebas(nama, b) -> str:
 
 def _industri_awal(b) -> str:
     """Industri yang dibuka lebih dulu, ditebak dari aliran proyek."""
-    return next((i for i in ("semen", "baja") if any(f.kind == "produk" and lct.cocok(i, f.name) for f in b.flows)), "")
+    return next((i for kata, i in AWAL if any(f.kind == "produk" and lct.cocok(kata, f.name) for f in b.flows)), "")
 
 
 def _tampil(x, dec) -> str:

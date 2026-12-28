@@ -23,11 +23,13 @@ Divo is modelling software built to answer one question: **how can an industry c
 - Apply low-carbon technologies from a built-in list in which every number has a source.
 - Draw a process flow diagram of the plant and check its mass and energy balance.
 - Read results as charts, balances, Sankey diagrams, cost-benefit tables, and abatement curves, then create a report.
+- Count greenhouse gases other than CO2, in CO2e.
+- Test which numbers matter most for the result.
+- Work out who pays, who gets what, and who bears the risk of an investment.
 
 ## What it cannot do yet
 
 - Hourly electricity, batteries, and peak-hour tariffs.
-- Greenhouse gases other than CO2.
 - Several regions at once.
 - Optimization that looks ahead to later years.
 - Whole-number decisions, such as "build one kiln or two".

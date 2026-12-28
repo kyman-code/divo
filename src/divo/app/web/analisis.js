@@ -2,14 +2,17 @@
 import {tr} from './bahasa.js';
 import {$, esc, cap, num, raw, locale, ic} from './dasar.js';
 import {draw, drawn, kindsOf, kindOf, tableHtml, picture, png} from './gambar.js';
+import {setupSens} from './sensitivitas.js';
 
-const WHAT = {grafik: 'Grafik', neraca: 'Neraca', sankey: 'Sankey', manfaat: 'Biaya-manfaat', abatement: 'Kurva abatement', teknologi: 'Pilihan teknologi', kalibrasi: 'Kalibrasi'};
+const WHAT = {grafik: 'Grafik', neraca: 'Neraca', sankey: 'Sankey', manfaat: 'Biaya-manfaat', abatement: 'Kurva abatement', teknologi: 'Pilihan teknologi', kalibrasi: 'Kalibrasi', sensitivitas: 'Sensitivitas'};
 const BASE = 'Data dasar', own = n => n === BASE ? tr(BASE) : n, clean = s => String(s).replace(/[\\/:*?"<>|\n]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 110);
 
 export function setup(app) {
   const {api, ui, dlg, menu, say, fail, go, ask, opts, field, choose, many} = app, S = () => app.S();
   let what = 'grafik', pick = {}, R = null, more = false, ticket = 0;
-  const C = () => pick[what] ||= {}, reset = () => { what = 'grafik'; pick = {}; R = null; more = false; };
+  const C = () => pick[what] ||= {}, reset = () => { what = 'grafik'; pick = {}; R = null; more = false; sens.reset(); };
+  const tabs = () => `<div class="tabs sub" role="tablist">${Object.entries(WHAT).map(([k, t]) => `<button role="tab" data-w="${k}" aria-selected="${k === what}">${tr(t)}</button>`).join('')}</div>`;
+  const sens = setupSens(app, {tabs, here: () => ui.view === 'hasil' && what === 'sensitivitas'});
 
   // ---- Kendali di atas gambar
   const sel = (label, key, list, val) => `<label title="${esc(label)}"><span>${esc(label)}</span><select data-r="${esc(key)}" id="r-${esc(key)}" aria-label="${esc(label)}">${opts(list, val)}</select></label>`;
@@ -46,10 +49,11 @@ export function setup(app) {
 
   async function load() { const t = ++ticket, c = {...C()}; if (!['manfaat'].includes(what)) c.scenario = ui.sc; const {result} = await api('view', {what, choice: c}); return t === ticket && ui.view === 'hasil' ? result : null; }
   async function drawResult(fetchIt = true) {
+    if (what === 'sensitivitas') { ticket++; return sens.draw(); }        // diuji di tempat, tidak butuh hasil hitung yang tersimpan
     const v = $('#view'); if (fetchIt || !R) { try { const got = await load(); if (!got) return; R = got; } catch (e) { return fail(e); } }
-    if (R.empty) { v.innerHTML = app.nothing(); return; }
+    if (R.empty) { v.innerHTML = tabs() + app.nothing(); return; }
     const old = v.querySelector('#rb')?.scrollTop || 0, had = document.activeElement?.id, n = active(), stale = what === 'manfaat' || R.choice.by === 'skenario' ? R.stale : R.stale.filter(s => s === R.choice.scenario), X = extra();
-    v.innerHTML = `<div class="tabs sub" role="tablist">${Object.entries(WHAT).map(([k, t]) => `<button role="tab" data-w="${k}" aria-selected="${k === what}">${tr(t)}</button>`).join('')}</div>${stale.length || R.missing.length ? `<div class="note">${stale.length ? tr('Hasil {0} tidak sesuai lagi dengan data terakhir.', esc(stale.join(', '))) : ''} ${R.missing.length ? tr('Belum ada hasil untuk {0}.', esc(R.missing.join(', '))) : ''}<button data-c="run">${tr('Hitung (F9)')}</button></div>` : ''}
+    v.innerHTML = `${tabs()}${stale.length || R.missing.length ? `<div class="note">${stale.length ? tr('Hasil {0} tidak sesuai lagi dengan data terakhir.', esc(stale.join(', '))) : ''} ${R.missing.length ? tr('Belum ada hasil untuk {0}.', esc(R.missing.join(', '))) : ''}<button data-c="run">${tr('Hitung (F9)')}</button></div>` : ''}
     <div class="ctl one" id="rc">${controls()}<span class="r">${X.length ? `<button data-more aria-expanded="${more}">${tr('Pilihan lain{0}', n ? ` (${n})` : '')}</button>` : ''}${what === 'kalibrasi' ? '' : `${what === 'sankey' && R.data.letak ? `<button data-rapi title="${tr('Kembalikan susunan bawaan')}">${ic('rapi')}${tr('Rapikan otomatis')}</button>` : ''}<button data-pin title="${tr('Simpan tampilan ini ke dasbor')}">${tr('Ke dasbor')}</button>`}<button data-out>${tr('Ekspor…')}</button></span></div>${more && X.length ? `<div class="ctl more">${X.join('')}</div>` : ''}<div class="scroll pad" id="rb"></div>`;
     body(); $('#rb').scrollTop = old; if (had?.startsWith('r-')) document.getElementById(had)?.focus();
   }
@@ -88,7 +92,7 @@ export function setup(app) {
     drawResult();
   }
   const view = $('#view');
-  view.addEventListener('change', e => { if (ui.view !== 'hasil') return; const t = e.target, k = t.dataset.r, off = t.dataset.off, st = t.dataset.st, m = t.closest('[data-rm]');
+  view.addEventListener('change', e => { if (ui.view !== 'hasil' || what === 'sensitivitas') return; const t = e.target, k = t.dataset.r, off = t.dataset.off, st = t.dataset.st, m = t.closest('[data-rm]');
     if (k && k !== 'year') change(k, t.value);
     if (off) { C().off = t.checked ? R.choice.off.filter(x => x !== off) : [...R.choice.off, off]; drawResult(); }
     if (st) go('calibrate', {do: 'statistik', name: st, value: t.value, scenario: ui.sc}).then(ok => ok || drawResult());
@@ -97,6 +101,7 @@ export function setup(app) {
   view.addEventListener('click', e => {
     if (ui.view !== 'hasil') return; const at = a => e.target.closest(`[data-${a}]`), w = at('w')?.dataset.w, y = at('y')?.dataset.y, cal = at('cal');
     if (w) { what = w; R = null; drawResult(); app.follow(); }
+    if (what === 'sensitivitas') return;
     if (at('more')) { more = !more; drawResult(false); }
     if (y) { const Y = R.options.years, n = Math.max(Y[0], Math.min(Y.at(-1), +$('#r-year').value + +y)); $('#r-year').value = n; slide(n); }
     if (at('rapi')) go('letak', {tampilan: R.data.tampilan}); if (at('pin')) pin(); if (at('out')) { const r = at('out').getBoundingClientRect(); outMenu(R, $('#rp'), {kind: C().kind}, r.left, r.bottom); }
@@ -191,5 +196,5 @@ export function setup(app) {
       ok: async v => { if (!v.scenarios.length || !v.sections.length) throw new Error(tr('Pilih minimal satu skenario dan satu bagian.')); ui.rep = v;
         setTimeout(() => app.saveAs({title: tr('Simpan laporan'), kinds: 'laporan', name: clean(v.title || S().name) + '.pdf', note: tr('Berkas Word dengan nama yang sama ikut dibuat.'), wait: tr('Membuat laporan. Biasanya kurang dari satu menit…'), done: x => [tr('Laporan selesai: {0} dan versi Word-nya.', x.pdf.split(/[\\/]/).pop()), x.pdf], put: (path, overwrite) => api('report', {path, overwrite, ...v})})); }});
   }
-  return {drawResult, drawBoard, reset, topic: () => tr(WHAT[what]), variables, extract, report, pin: () => R && !R.empty && what !== 'kalibrasi' ? pin() : say(tr('Buka dulu grafiknya di Hasil.')), resize: () => { if (ui.view === 'hasil' && R && !R.empty) body(); if (ui.view === 'dasbor') $('#view').querySelectorAll('.tile').forEach(fillTile); }};
+  return {drawResult, drawBoard, reset, topic: () => tr(WHAT[what]), variables, extract, report, pin: () => R && !R.empty && what !== 'kalibrasi' && what !== 'sensitivitas' ? pin() : say(tr('Buka dulu grafiknya di Hasil.')), resize: () => { if (ui.view === 'hasil' && what === 'sensitivitas') sens.draw(); else if (ui.view === 'hasil' && R && !R.empty) body(); if (ui.view === 'dasbor') $('#view').querySelectorAll('.tile').forEach(fillTile); }};
 }

@@ -207,7 +207,7 @@ def test_f09_setiap_layar_punya_bantuan_dan_tidak_ada_tautan_putus():
     views = re.search(r"const VIEWS = \{(.+?)\}", text(WEB / "app.js"))[1]
     layar = re.findall(r"'([^']+)'", views)
     analisis = re.findall(r"'([^']+)'", re.search(r"const WHAT = \{(.+?)\}", text(WEB / "analisis.js"))[1])
-    assert len(layar) == 8 and len(analisis) >= 7
+    assert len(layar) == 9 and len(analisis) >= 7          # v1.2 menambah layar Keuangan
     assert {*layar, "Halaman awal"} <= top.keys() and all(sub.get(n) == "Hasil" for n in analisis)
     for n in (*layar, "Halaman awal", *analisis):                                  # bukan judul kosong
         isi = re.split(r"^#{2,3} ", guide.split(f"# {n}\n", 1)[1], maxsplit=1, flags=re.M)[0]

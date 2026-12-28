@@ -13,7 +13,7 @@ from .model import PURCHASE, REST, DataError, EmissionLimit, Project, State, at,
 from .physics import buys, carry_over, coef, ended, evaluate, initial_stock
 from .yearly import Fixed, active, best, build_year, conflict, flow_prices, violations
 
-TABLES = ("aktivitas", "aliran_teknologi", "emisi", "neraca", "pembangunan", "biaya", "emisi_total", "pensiun", "perpanjangan", "pembelian")
+TABLES = ("aktivitas", "aliran_teknologi", "emisi", "neraca", "pembangunan", "biaya", "emisi_total", "pensiun", "perpanjangan", "pembelian", "emisi_gas")
 
 
 @dataclass

@@ -76,6 +76,9 @@ def compose(book, runs, order=(), title="", author="", scenarios=(), sections=No
         out.append(dict(t="h1", text=SECTIONS[part]))
         if part == "ringkasan":
             out.append(dict(t="tabel", table=_summary(book, picked)))
+            if wider := [r for r in picked if results.wide(r)]:
+                out.append(dict(t="p", text=T("Emisi dinyatakan dalam CO2e dengan GWP 100 tahun IPCC {0}. CH4, N2O, dan gas proses sudah termasuk.",
+                                                   an.model(wider[0]).p.gwp)))
             if book.boundary:
                 out.append(dict(t="p", text=T("Batas model: {0}", book.boundary)))
         elif part == "emisi":
@@ -149,7 +152,7 @@ def _summary(book, runs) -> dict:
     rows = []
     x = {r["skenario"]: r for r in an.cost_benefit([an.model(r) for r in runs], runs[0].scenario)["baris"]}
     for r in runs:
-        e = r.result["tables"]["emisi_total"]
+        e = [y | dict(scope1=y.get("scope1_co2e", y["scope1"])) for y in r.result["tables"]["emisi_total"]]
         t = x.get(r.scenario, {}).get("jumlah")
         rows.append([r.scenario, cap(T(r.mode)), e[0]["scope1"], e[-1]["scope1"], 100 * (e[-1]["scope1"] - e[0]["scope1"]) / e[0]["scope1"] if e[0]["scope1"] else None,
                      sum(y["scope1"] + y["scope2"] for y in e), k * sum(t[p] for p in an.PARTS) if t else None, T("Melanggar batas") if r.result["violations"] else T("Semua batas terpenuhi")])

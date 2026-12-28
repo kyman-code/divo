@@ -50,7 +50,7 @@ def test_p4_salinan_asli_dibuat_sebelum_format_berubah(api, old):
     api.scenario("catatan", "Acuan", note="diubah")
     api.save()
     spare = p.with_name("semen (asli, format 4).divo")
-    assert spare.read_bytes() == isi and store.format_of(p) == store.FORMAT == 5
+    assert spare.read_bytes() == isi and store.format_of(p) == store.FORMAT == 6
     assert spare.name in api.s.state()["notice"]
     api.scenario("catatan", "Acuan", note="diubah lagi")
     api.save()

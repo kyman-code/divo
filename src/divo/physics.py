@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .gases import CO2E, GWP, co2e
 from .model import PURCHASE, Project, State, Technology, at
 
 
@@ -69,10 +70,12 @@ def initial_stock(p: Project) -> dict:
 
 @dataclass
 class Use:
-    """Pemakaian satu aliran per satuan aktivitas beserta CO2-nya."""
+    """Pemakaian satu aliran per satuan aktivitas beserta CO2-nya, dan kg CH4 serta N2O bila dihitung."""
     qty: float
     fossil: float
     bio: float
+    ch4: float = 0.0
+    n2o: float = 0.0
 
 
 @dataclass
@@ -87,6 +90,7 @@ class Coef:
     opex_subsidy: float
     rate: float             # aktivitas paling tinggi per satuan kapasitas, sesudah faktor ketersediaan
     least: float = 0.0      # aktivitas paling rendah per satuan kapasitas
+    gases: dict = field(default_factory=dict)       # {gas: kg gas proses}
 
 
 def coef(p: Project, s: State, year: int) -> Coef:
@@ -97,7 +101,13 @@ def coef(p: Project, s: State, year: int) -> Coef:
     def use(flow, qty):
         f = p.flow[flow]
         burned = qty * (1.0 - at(t.feedstock.get(flow, 0.0), s.perf))            # (1 - U)
-        return Use(qty, burned * at(f.ef_fossil, year), burned * at(f.ef_bio, year))
+        u = Use(qty, burned * at(f.ef_fossil, year), burned * at(f.ef_bio, year))
+        if wide:                                       # faktor teknologi ikut tahun kinerja; faktor aliran ikut tahun hitung
+            u.ch4 = burned * (at(t.ch4[flow], s.perf) if flow in t.ch4 else at(f.ef_ch4, year))
+            u.n2o = burned * (at(t.n2o[flow], s.perf) if flow in t.n2o else at(f.ef_n2o, year))
+        return u
+
+    wide = p.ghg == CO2E
 
     inputs = {k: use(k, at(q, s.perf) * (save if p.flow[k].kind == "energi" else 1.0))
               for k, q in t.inputs.items()}
@@ -106,7 +116,16 @@ def coef(p: Project, s: State, year: int) -> Coef:
     return Coef(out={k: at(q, s.perf) for k, q in t.outputs.items()}, inputs=inputs, mixes=mixes,
                 process_co2=at(t.process_co2, s.perf), capture=at(t.capture, s.perf),
                 opex=at(t.opex, year), opex_subsidy=at(t.opex_subsidy, year), rate=at(t.rate, year) * at(t.available, year),
-                least=at(t.rate, year) * at(t.least, year))
+                least=at(t.rate, year) * at(t.least, year), gases={g: at(v, s.perf) for g, v in t.gases.items()} if wide else {})
+
+
+def other_gases(p: Project, masses: dict) -> float:
+    """CO2e dari gas selain CO2 (kg), dalam satuan emisi proyek. Tidak ikut ditangkap."""
+    return co2e(masses, p.gwp) * p.per_kg
+
+
+def added(u: Use) -> dict:
+    return {"CH4": u.ch4, "N2O": u.n2o}
 
 
 def net_co2(capture: float, fossil: float, bio: float) -> float:
@@ -239,8 +258,9 @@ def evaluate(p: Project, year: int, x: dict, stock: dict, assets: list, lost: di
     """
     made = {k: 0.0 for k in p.flow}                # produksi yang sampai ke pemakai
     used = {k: 0.0 for k in p.flow}
-    activity, uses, emissions = [], [], []
-    opex = opex_subsidy = scope1 = fixed = 0.0
+    activity, uses, emissions, by_gas = [], [], [], []
+    opex = opex_subsidy = scope1 = fixed = more = 0.0
+    wide = p.ghg == CO2E
     for s in sorted(stock):
         a, c, t = x.get(("X", s), 0.0), coef(p, s, year), p.tech[s.tech]
         activity.append(dict(tahun=year, proses=t.process, teknologi=s.tech, dibangun=s.built,
@@ -251,12 +271,16 @@ def evaluate(p: Project, year: int, x: dict, stock: dict, assets: list, lost: di
             uses.append(dict(tahun=year, proses=t.process, teknologi=s.tech, dibangun=s.built,
                              aliran=k, arah="hasil", jumlah=q * a))
         fossil = bio = 0.0
+        masses = {g: m * a for g, m in c.gases.items()}
         took = [(k, u, a) for k, u in c.inputs.items()]
         took += [(k, u, x.get(("F", s, m, k), 0.0)) for m, (_, opts) in c.mixes.items() for k, u in opts.items()]
         for k, u, level in took:
             used[k] += u.qty * level
             fossil += u.fossil * level
             bio += u.bio * level
+            if wide:
+                for g, m in added(u).items():
+                    masses[g] = masses.get(g, 0.0) + m * level
             uses.append(dict(tahun=year, proses=t.process, teknologi=s.tech, dibangun=s.built,
                              aliran=k, arah="pakai", jumlah=u.qty * level))
         proc = c.process_co2 * a
@@ -265,6 +289,12 @@ def evaluate(p: Project, year: int, x: dict, stock: dict, assets: list, lost: di
         emissions.append(dict(tahun=year, proses=t.process, teknologi=s.tech, dibangun=s.built, co2_proses=proc,
                               co2_energi=fossil, co2_biogenik=bio, ditangkap=c.capture * (proc + fossil + bio),
                               bersih=net))
+        if wide:
+            extra = other_gases(p, masses)
+            more += extra
+            emissions[-1]["co2e"] = net + extra
+            by_gas += [dict(tahun=year, proses=t.process, teknologi=s.tech, dibangun=s.built, gas=g, massa_t=m / 1000.0,
+                            co2e=m * GWP[p.gwp][g] * p.per_kg) for g, m in masses.items() if m]
         opex += c.opex * a
         opex_subsidy += c.opex * c.opex_subsidy * a
 
@@ -326,7 +356,7 @@ def evaluate(p: Project, year: int, x: dict, stock: dict, assets: list, lost: di
         early += cap * t.discount * (out - back) if how == "dini" else 0.0
         retired.append(dict(tahun=year, teknologi=s.tech, dibangun=s.built, kinerja=s.perf, cara=how, kapasitas=cap, sisa_umur=left,
                             sisa_nilai=cap * sum(build_cost(p, t, s.built)) * min(1.0, left / t.life), pembongkaran=cap * out, nilai_sisa=cap * back))
-    taxed = scope1 + ((market if p.basis == "pasar" else scope2) if p.carbon_price_scope2 else 0.0)
+    taxed = scope1 + ((market if p.basis == "pasar" else scope2) if p.carbon_price_scope2 else 0.0) + (more if p.carbon_gas == CO2E else 0.0)
     carbon = at(p.carbon_price, year) * taxed
     pay = [z.annuity(year) for z in assets]
     social = [z.annuity(year, p.social_discount) for z in assets]
@@ -342,5 +372,8 @@ def evaluate(p: Project, year: int, x: dict, stock: dict, assets: list, lost: di
     cost["biaya_sistem"] = cost["cicilan_semua"] + opex + energy + fixed + cost["pembongkaran"] - cost["nilai_sisa"]       # sebelum pajak dan subsidi
     total = dict(tahun=year, scope1=scope1, scope2=scope2, scope2_pasar=market,
                  **{k: sum(e[k] for e in emissions) for k in ("co2_proses", "co2_energi", "co2_biogenik", "ditangkap")})
+    if wide:
+        total["scope1_co2e"] = scope1 + more
     return dict(aktivitas=activity, aliran_teknologi=uses, emisi=emissions, neraca=balance,
-                pembangunan=builds, biaya=[cost], emisi_total=[total], pensiun=retired, perpanjangan=extended, pembelian=bought)
+                pembangunan=builds, biaya=[cost], emisi_total=[total], pensiun=retired, perpanjangan=extended, pembelian=bought,
+                emisi_gas=by_gas)

@@ -29,7 +29,7 @@ A `.divo` file is an ordinary SQLite database. You can open it with other tools 
 | `riwayat` | Calculation log |
 | `versi` | Version history of the project |
 
-The `application_id` in the file header is `0x4449564F` ("DIVO"), and `user_version` is the format number (5 for v1.1).
+The `application_id` in the file header is `0x4449564F` ("DIVO"), and `user_version` is the format number (6 for v1.2; 5 for v1.1). The settings of Finance mode are saved inside it too.
 
 Reading the data with Python, without Divo:
 

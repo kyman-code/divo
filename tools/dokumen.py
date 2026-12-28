@@ -9,18 +9,20 @@ Tutorial, panduan layar, dan Expression disalin dari bantuan di aplikasi. Di hal
 import json
 import re
 import sys
+from copy import copy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from divo.bahasa import T, cap, say, unit                                 # noqa: E402
-from divo.fuels import ipcc_fuels                                     # noqa: E402
+from divo.examples import english_fuel                               # noqa: E402
+from divo.fuels import TANGGAL, VERSI, esdm_fuels, ipcc_fuels                                     # noqa: E402
 from divo.lct import lengkap                                          # noqa: E402
 from divo.schema import KINDS, LIMIT_TYPES, SUPPLIER_TYPES, VARS      # noqa: E402
 
 WEB, DATA, DOCS = ROOT / "src/divo/app/web", ROOT / "src/divo/data", ROOT / "docs"
 SALINAN = {"tutorial": "tutorial", "panduan": "guide", "expression": "expression"}
-BAGIAN = {"uang": ("mata uang", "currency"), "co2": ("CO2", "CO2"), "aliran": ("satuan aliran", "flow unit"), "kapasitas": ("kapasitas", "capacity"), "utama": ("produk utama", "main product"),
+BAGIAN = {"uang": ("mata uang", "currency"), "co2": ("CO2", "CO2"), "ch4": ("kg CH4", "kg CH4"), "n2o": ("kg N2O", "kg N2O"), "gas": ("kg gas", "kg gas"), "aliran": ("satuan aliran", "flow unit"), "kapasitas": ("kapasitas", "capacity"), "utama": ("produk utama", "main product"),
           "polos": ("angka", "number"), "daya": ("MW", "MW"), "tahun": ("tahun", "year"), "batas": ("menurut batasnya", "depends on the limit"), "luas": ("luas", "area"), "bebas": ("bebas", "free"),
           "kalor": ("energi per massa", "energy per mass"), "campuran": ("panas campuran", "mix heat"), "aliran:item": ("satuan aliran", "flow unit"), "aliran:sub": ("satuan aliran", "flow unit")}
 
@@ -86,13 +88,22 @@ class Isi:
         return tabel([self.pilih("Jenis", "Type"), self.pilih("Arti", "Meaning")], [(f"**{self.kata(str(n))}**", self.kata(str(h))) for n, h, _ in SUPPLIER_TYPES.values()])
 
     def tabel_bahan_bakar(self):
-        rows = []
-        for f in ipcc_fuels():
-            nama = f.note.split(".")[0] if self.en else f.name
-            rows.append((nama, "–" if f.heat is None else self.angka(f.heat), self.angka(round(f.ef_fossil * 1000, 4)), "–" if f.ef_bio is None else self.angka(round(f.ef_bio * 1000, 4))))
-        head = [self.pilih("Bahan bakar", "Fuel"), self.pilih("Nilai kalor (GJ/t)", "Net calorific value (GJ/t)"), self.pilih("CO2 fosil (kg/GJ)", "Fossil CO2 (kg/GJ)"), self.pilih("CO2 biogenik (kg/GJ)", "Biogenic CO2 (kg/GJ)")]
-        return tabel(head, rows) + "\n\n" + self.pilih("*Sumber: Peraturan (EU) 2018/2066, Lampiran VI Tabel 1; CO2 biogenik kayu dari Brack (2017). Lihat [Sumber](sources.md#standar-dan-faktor-emisi).*",
-                                                      "*Source: Regulation (EU) 2018/2066, Annex VI Table 1; biogenic CO2 of wood from Brack (2017). See [Sources](sources.md#standards-and-emission-factors).*")
+        def baris(daftar):
+            rows = []
+            for f in daftar:
+                nama = english_fuel(copy(f)).name if self.en else f.name
+                rows.append((nama, "–" if f.heat is None else self.angka(f.heat), "–" if f.ef_fossil is None else self.angka(round(f.ef_fossil * 1000, 4)), "–" if f.ef_bio is None else self.angka(round(f.ef_bio * 1000, 4))))
+            head = [self.pilih("Bahan bakar", "Fuel"), self.pilih("Nilai kalor (GJ/t)", "Net calorific value (GJ/t)"), self.pilih("CO2 fosil (kg/GJ)", "Fossil CO2 (kg/GJ)"), self.pilih("CO2 biogenik (kg/GJ)", "Biogenic CO2 (kg/GJ)")]
+            return tabel(head, rows)
+        baru = esdm_fuels()
+        diganti = [f for f in ipcc_fuels() if f.name not in {x.name for x in baru}]
+        return "\n\n".join([
+            self.pilih(f"### Set Indonesia (ESDM), versi {VERSI} ({TANGGAL})", f"### Indonesia set (ESDM), version {VERSI} ({TANGGAL})"), baris(baru),
+            self.pilih("### Yang berbeda di set IPCC 2006", "### What differs in the IPCC 2006 set"),
+            self.pilih("Enam jenis ini menggantikan jenis per mutu di atas. Bahan bakar lain sama, tetapi CO2 biogenik hanya terisi untuk kayu.",
+                       "These six replace the graded fuels above. All other fuels are the same, but biogenic CO2 is filled in for wood only."), baris(diganti),
+            self.pilih("*Sumber: ESDM dan Peraturan (EU) 2018/2066, Lampiran VI Tabel 1. Lihat [Sumber](sources.md#standar-dan-faktor-emisi).*",
+                       "*Sources: ESDM and Regulation (EU) 2018/2066, Annex VI Table 1. See [Sources](sources.md#standards-and-emission-factors).*")])
 
     def tabel_lct(self):
         d, out, urut = self.lct, [], {}

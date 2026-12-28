@@ -32,6 +32,10 @@ def test_dari_template_kosong_sampai_gabungan(tmp_path, capsys):
     """D-09 dan milestone v0.2, dengan industri di luar contoh."""
     f = tmp_path / "kaca.xlsx"
     assert main(["baru", str(f)]) == 0
+    wb = load_workbook(f)                            # hitungan tangan uji ini memakai faktor gas IPCC
+    gas = next(r for r in wb["Bahan bakar"].iter_rows(min_row=2) if r[0].value == "Gas alam")
+    gas[1].value, gas[2].value = 48.0, 0.0561
+    wb.save(f)
     add(f, "Aliran", dict(Nama="Kaca", Jenis="produk", Satuan="kt"),
         {"Nama": "Gas", "Jenis": "energi", "Satuan": "TJ", "Bahan bakar acuan": "Gas alam"}, dict(Nama="Listrik", Jenis="energi", Satuan="GWh"))
     add(f, "Teknologi", *({"Nama": n, "Proses": "Peleburan", "Produk utama": "Kaca"} for n in ("Tungku gas", "Tungku listrik")))
@@ -178,8 +182,9 @@ def test_salin_ekspor_ulang_dan_gandakan(tmp_path, cement, capsys):
 def test_daftar_pilihan_memakai_nama_rentang(tmp_path):
     """Rujukan langsung ke lembar lain akan hilang setelah berkas disimpan Excel.
 
-    Jumlahnya 11 sampai tahap 3; tahap 4 menambah empat: basis Scope 2, tanda modul Pasokan, serta aliran dan jenis di lembar Pemasok."""
+    Jumlahnya 11 sampai tahap 3; tahap 4 menambah empat: basis Scope 2, tanda modul Pasokan, serta aliran dan jenis di lembar Pemasok.
+    v1.2 menambah satu: gas pada batas emisi."""
     write_workbook(tiny(), tmp_path / "a.xlsx")
     wb = load_workbook(tmp_path / "a.xlsx")
     names = [v.formula1 for ws in wb for v in ws.data_validations.dataValidation]
-    assert len(names) == 15 and all(n in wb.defined_names for n in names)
+    assert len(names) == 16 and all(n in wb.defined_names for n in names)

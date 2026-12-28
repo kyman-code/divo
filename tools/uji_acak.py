@@ -26,7 +26,7 @@ class T(server.App):
 server.App = T; server.QUIET = server.GRACE = 10**9; server.launch(None, False, int(sys.argv[1]))
 """
 SKIP = ("Laporan", "Report", "PDF", "Word", "folder", "Terminal", "Putar", "Play")      # membuka program lain atau lama
-KEYS = ["Escape", "Enter", "Tab", "ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Delete", "F2", "F9", "F1", "Control+z", "Control+y", "Control+f", "Control+d", "Control+h", *(f"Control+{i}" for i in range(1, 9))]
+KEYS = ["Escape", "Enter", "Tab", "ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Delete", "F2", "F9", "F1", "Control+z", "Control+y", "Control+f", "Control+d", "Control+h", *(f"Control+{i}" for i in range(1, 10))]
 VALUES = ["0", "12", "-3", "150", "tumbuh 2%", "=[Harga karbon Indonesia] * 2", "abc", "", "1e9", "=1/0", "Nama yang sangat panjang sekali supaya kolomnya penuh"]
 BUTTONS = """() => { const top = document.querySelector('#dlg[open]') || (document.querySelector('#pop:not([hidden])')) || document;
   return [...top.querySelectorAll('button,[role=menuitem],[data-n],select,td,input,textarea,#menu>*')].filter(e => !e.disabled && e.offsetParent && e.getBoundingClientRect().width).length }"""
@@ -69,6 +69,7 @@ def main(seed, seconds=45, python=sys.executable, project=""):
             g.on("pageerror", lambda e: bad.append(f"layar: {e}"))
             g.on("console", lambda m: m.type == "error" and "400" not in m.text and "409" not in m.text and bad.append(f"konsol: {m.text[:900]}"))
             g.on("dialog", lambda d: d.accept())
+            g.on("response", lambda r: r.status >= 500 and bad.insert(0, f"{r.status} {r.url.rsplit('/', 1)[-1]} {r.request.post_data} sesudah: {' > '.join(log[-12:])}"))
             g.goto(url)
             g.wait_for_selector("[data-ex]")
             if project:                                  # salinannya, supaya berkas aslinya tidak ikut berubah

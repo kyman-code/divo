@@ -14,6 +14,9 @@ Semua data yang bisa diisi, dikelompokkan menurut tempatnya di pohon model. Kolo
 | **Harga karbon untuk Scope 2** | – | `tidak` | Apakah CO2 listrik jaringan ikut dikenai harga karbon. Pilihan: `ya`, `tidak`. |
 | **Basis Scope 2 untuk harga karbon** | – | `lokasi` | lokasi = memakai faktor emisi jaringan; pasar = memakai faktor emisi kontrak, sehingga REC ikut mengurangi biayanya. Pilihan: `lokasi`, `pasar`. |
 | **Diskonto sosial** | – | 5% | Tingkat diskonto untuk melaporkan biaya program. |
+| **Cakupan gas** (Basis) | – | `CO2` | Gas rumah kaca yang dihitung. CO2e menambahkan CH4, N2O, dan gas proses, lalu menyetarakannya dengan CO2. Pilihan: `CO2`, `CO2e`. |
+| **Edisi GWP** (Basis) | – | `AR5` | Edisi IPCC untuk nilai pemanasan global. AR5 sama dengan inventarisasi GRK Indonesia. Pilihan: `AR4`, `AR5`, `AR6`. |
+| **Gas untuk harga karbon** | – | `CO2` | CO2: harga karbon hanya mengenai CO2. CO2e: gas lain ikut dikenai. Pilihan: `CO2`, `CO2e`. |
 | **Statistik emisi Scope 1** (Basis) | CO2 | kosong | Emisi tahun dasar menurut catatan resmi, untuk kalibrasi. Tidak ikut dihitung. |
 | **Statistik emisi Scope 2** (Basis) | CO2 | kosong | Emisi listrik tahun dasar menurut catatan resmi, untuk kalibrasi. Tidak ikut dihitung. |
 
@@ -35,6 +38,8 @@ Semua data yang bisa diisi, dikelompokkan menurut tempatnya di pohon model. Kolo
 | **Faktor emisi biogenik** | CO2 per satuan aliran | 0 | CO2 biogenik per satuan yang dibakar. |
 | **Faktor emisi Scope 2** | CO2 per satuan aliran | 0 | CO2 per satuan yang dibeli, untuk listrik jaringan. |
 | **Faktor emisi Scope 2 pasar** | CO2 per satuan aliran | kosong | CO2 per satuan yang dibeli menurut kontraknya (berbasis pasar). Kosong berarti sama dengan faktor emisi Scope 2. |
+| **Faktor emisi CH4** | kg CH4 per satuan aliran | 0 | CH4 per satuan yang dibakar. Dipakai hanya bila cakupan gas CO2e. |
+| **Faktor emisi N2O** | kg N2O per satuan aliran | 0 | N2O per satuan yang dibakar. Dipakai hanya bila cakupan gas CO2e. |
 | **Biaya beban** | mata uang per MW | 0 | Biaya per MW daya tersambung per tahun. Tarif per kVA per bulan boleh ditulis apa adanya, misalnya Rp/kVA/bulan. |
 | **Daya tersambung** | MW | 0 | Daya yang tetap dibayar walau pemakaiannya lebih rendah. Di atasnya, daya mengikuti pembelian. |
 | **Batas daya** | MW | kosong | Daya tersambung paling besar. Kosong berarti tidak dibatasi. |
@@ -58,12 +63,16 @@ Semua data yang bisa diisi, dikelompokkan menurut tempatnya di pohon model. Kolo
 | **Pangsa campuran** | – | kosong | Accounting: pangsa setiap bahan bakar dalam campuran. |
 | **CO2 proses** | CO2 per produk utama | 0 | CO2 bukan dari pembakaran, misalnya kalsinasi. |
 | **Tingkat penangkapan** | – | 0% | Bagian CO2 yang ditangkap. |
+| **Faktor CH4 pembakaran** | kg CH4 per satuan aliran | kosong | Menggantikan faktor CH4 bahan bakar itu khusus di teknologi ini, misalnya karena jenis tungkunya. |
+| **Faktor N2O pembakaran** | kg N2O per satuan aliran | kosong | Menggantikan faktor N2O bahan bakar itu khusus di teknologi ini. |
+| **Gas proses** | kg gas per produk utama | kosong | Gas rumah kaca dari proses, bukan pembakaran, misalnya N2O asam nitrat atau PFC peleburan aluminium. Tidak ikut ditangkap. |
 | **Investasi** | mata uang per kapasitas | 0 | Investasi per satuan kapasitas tahunan. Bila pemasangan dan infrastruktur diisi terpisah, di sini cukup alatnya. |
 | **Investasi pemasangan** | mata uang per kapasitas | 0 | Biaya pemasangan, ditambahkan ke investasi. |
 | **Investasi infrastruktur** | mata uang per kapasitas | 0 | Biaya infrastruktur pendukung, misalnya gardu atau pipa. Ditambahkan ke investasi. |
 | **Penurunan investasi** | – | 0% | Penurunan investasi setiap tahun sesudah tahun dasar, mengikuti tahun pasang. Berlaku untuk ketiga bagian investasi. |
 | **Masa bangun** | tahun | 0 | Lama pembangunan. Menambah bunga selama pembangunan; tidak menunda tahun mulai beroperasi. |
 | **Subsidi investasi** | – | 0% | Bagian investasi yang ditanggung subsidi. |
+| **Porsi valuta asing** | – | 0% | Bagian biaya investasi yang dibayar menurut harga luar negeri. Diisi 100% saat harga dari paket LCT dipakai. Dipakai uji kurs di layar Sensitivitas. |
 | **Biaya operasi** | mata uang per produk utama | 0 | Biaya operasi variabel di luar energi dan bahan. Dibayar sesuai produksi. |
 | **Biaya operasi tetap** | mata uang per kapasitas | 0 | Dibayar setiap tahun selama alatnya berdiri, dipakai atau tidak. Bisa menjadi alasan pensiun dini. |
 | **Biaya operasi tetap dari investasi** | – | 0% | Seperti biaya operasi tetap, tetapi diisi sebagai persen dari investasi per tahun. Bila keduanya diisi, keduanya dijumlahkan. |

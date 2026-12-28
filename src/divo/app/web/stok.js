@@ -32,9 +32,10 @@ export function setupStock({S, ui, api, opts, fail, go, run, open}) {
   const slide = y => { year = y; const o = $('#view .yr output'); if (o) o.textContent = y; clearTimeout(slow); slow = setTimeout(async () => { try { const got = await load(); if (got) { D = got; tables(); } } catch (e) { fail(e); } }, 40); };
   const view = $('#view');
   view.addEventListener('input', e => { if (ui.view === 'stok' && e.target.id === 'st-y') slide(+e.target.value); });
-  view.addEventListener('change', e => { if (ui.view !== 'stok') return; const w = e.target.dataset.way; if (e.target.id === 'st-p') { pick = e.target.value; draw(); }
+  view.addEventListener('change', e => { if (ui.view !== 'stok' || !D) return; const w = e.target.dataset.way; if (e.target.id === 'st-p') { pick = e.target.value; draw(); }
     if (w !== undefined) { const c = D.cara[w]; go('edit', {branch: c.branch, scenario: ui.sc, changes: [{id: c.id, col: 'nilai', v: e.target.value}]}).then(ok => ok || draw()); } });
-  view.addEventListener('click', e => { if (ui.view !== 'stok') return; const s = e.target.closest('[data-sy]')?.dataset.sy, g = e.target.closest('[data-go]')?.dataset.go;
+  // Selagi data Stok dimuat, layar sebelumnya masih tampil: kliknya bukan urusan layar ini
+  view.addEventListener('click', e => { if (ui.view !== 'stok' || !D) return; const s = e.target.closest('[data-sy]')?.dataset.sy, g = e.target.closest('#stk [data-go]')?.dataset.go;
     if (s) { const i = $('#st-y'), n = Math.max(+i.min, Math.min(+i.max, +i.value + +s)); i.value = n; slide(n); }
     if (g !== undefined && D.cara[g]) { const tab = e.target.closest('[data-go]').dataset.tab; open(D.cara[g].branch, tab, D.cara[g].isi[tab]); } });
   return {draw, resize: () => { if (ui.view === 'stok' && D && !D.empty) chart(); }, reset: () => { D = null; pick = ''; year = null; }, pick: k => { pick = k; }};

@@ -55,11 +55,16 @@ The software: [HiGHS](https://highs.dev), MIT licence.
 
 | What was taken | Source |
 |---|---|
-| Calorific values and fossil emission factors of all fuels | [Regulation (EU) 2018/2066](https://eur-lex.europa.eu/eli/reg_impl/2018/2066/2024-07-01/eng/pdf), Annex VI Table 1, which cites the IPCC 2006 Guidelines |
-| Biogenic CO2 of wood, 112 t CO2/TJ | [Brack, D. (2017), *Woody Biomass for Power and Heat*](https://www.chathamhouse.org/2017/02/woody-biomass-power-and-heat), Chatham House |
+| Calorific values and fossil emission factors of the IPCC 2006 set, and of the other fuels in the Indonesia set | [Regulation (EU) 2018/2066](https://eur-lex.europa.eu/eli/reg_impl/2018/2066/2024-07-01/eng/pdf), Annex VI Table 1, which cites the IPCC 2006 Guidelines |
+| National CO2 emission factors and calorific values of oil fuels, gas, and coal | [ESDM, emission factors of oil fuels and coal](https://www.esdm.go.id/assets/media/content/content-faktor-emisi-bahan-bakar-minyak-bbm-dan-batubara.pdf) |
+| Biogenic CO2 and calorific values of biomass, biodiesel, and biogas in the Indonesia set; diesel density 837.5 kg/m3 | [ESDM, GHG inventory guideline for the electricity sub-sector (2019 revision)](https://apple-gatrik.esdm.go.id/public/pdf/Pedoman_Penghitungan_dan_Inventarisasi_GRK_Sub_Bidang_Ketenagalistrikan%20_Revisi_Jan_2019.pdf), appendices 3 and 5 |
+| Biodiesel density, range of SNI 04-7182-2006 | [Lemigas journal](https://journal.lemigas.esdm.go.id/index.php/LPMGB/article/view/148/136) |
+| Energy per litre of biodiesel relative to diesel | [US DOE AFDC, Fuel Properties Comparison](https://afdc.energy.gov/fuels/properties) |
+| Biogenic CO2 of wood in the IPCC set, 112 t CO2/TJ | [Brack, D. (2017), *Woody Biomass for Power and Heat*](https://www.chathamhouse.org/2017/02/woody-biomass-power-and-heat), Chatham House |
+| 100-year global warming potentials (GWP) of AR4, AR5, and AR6 | [GHG Protocol, IPCC Global Warming Potential Values](https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf), version 2.0 (August 2024) |
 | Location-based and market-based Scope 2 | [GHG Protocol Scope 2 Guidance](https://ghgprotocol.org/sites/default/files/2023-03/Scope%202%20Guidance.pdf), WRI and WBCSD |
 
-Biogenic factors of biomass other than wood are deliberately left empty, because the sources above do not contain them.
+In the IPCC 2006 set, biogenic factors other than wood are left empty because its source does not contain them.
 
 ## Technology and equipment data
 
@@ -92,14 +97,14 @@ These formulas are not in that manual. Some are common engineering economics, so
 
 If you use Divo for a report or paper, state the version, and also cite Hanaoka et al. (2015) as the origin of its formulas:
 
-> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, version 1.1.0. https://github.com/kyman-code/divo
+> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, version 1.2.0. https://github.com/kyman-code/divo
 
 ```bibtex
 @software{divo2026,
   title   = {Divo: Industrial Decarbonization Modeling Platform},
   author  = {Firmansyah, Vicky},
   year    = {2026},
-  version = {1.1.0},
+  version = {1.2.0},
   license = {Apache-2.0},
   url     = {https://github.com/kyman-code/divo}
 }

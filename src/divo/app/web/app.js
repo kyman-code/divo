@@ -8,13 +8,14 @@ import {Grid} from './tabel.js';
 import {picker, suggest, functions, functionAt} from './rumus.js';
 import {setupStock} from './stok.js';
 import {setupLct} from './lct.js';
+import {setupFinance} from './keuangan.js';
 import {tr, bhs, language} from './bahasa.js';
 import {drawHome as drawStart, onHome, chosen, load as loadHome} from './beranda.js';
 
 const BASE = 'Data dasar', own = n => n === BASE || n === '(beli)' ? tr(n) : n, VERSION = document.body.dataset.versi, APP = document.body.dataset.nama || 'Divo';
 export const TAGLINE = 'Industrial Decarbonization Modeling Platform';      // tidak diterjemahkan
 const logo = () => document.documentElement.dataset.tema === 'gelap' ? 'logo-terang.svg' : 'logo.svg';
-const VIEWS = {data: 'Data', diagram: 'Diagram', skenario: 'Skenario', stok: 'Stok', hitung: 'Perhitungan', hasil: 'Hasil', dasbor: 'Dasbor', lct: 'LCT'};
+const VIEWS = {data: 'Data', diagram: 'Diagram', skenario: 'Skenario', stok: 'Stok', hitung: 'Perhitungan', hasil: 'Hasil', dasbor: 'Dasbor', lct: 'LCT', keuangan: 'Keuangan'};
 const SUSUNAN = [['tumpuk', 'Tumpuk'], ['baris', 'Satu baris'], ['daftar', 'Daftar']];
 const BILAH = [['pita', 'Pita dengan ikon besar'], ['samping', 'Ikon di sisi kiri'], ['klasik', 'Klasik, tab di atas layar']];
 const MODES = () => [['optimasi', tr('Optimasi biaya')], ['accounting', tr('Accounting (pangsa sendiri)')], ['optimasi pasokan', tr('Optimasi pasokan saja')], ['optimasi permintaan', tr('Optimasi permintaan saja')]];
@@ -324,6 +325,11 @@ async function addLimit() {
     ready: f => { f.elements.type.onchange = e => f.querySelector('#lim').innerHTML = inner(e.target.value); },
     ok: v => ask('branch', {do: 'add', what: 'Batas', group, name: v.name, type: v.type, flow: v.flow || '', mix: v.mix || '', processes: v.processes || [], techs: v.techs || [v.a, v.b].filter(Boolean)}, made())});
 }
+const fuelSet = name => confirm_(name === 'esdm' ? tr('Pakai set Indonesia (ESDM)') : tr('Pakai set IPCC 2006'), tr('Angka bawaan diganti dengan set ini, termasuk bahan bakar senama yang dipakai aliran, jadi hasil bisa berubah. Angka yang Anda ubah atau buat sendiri tetap. Tindakan ini bisa diurungkan.'), tr('Pakai'), () => ask('fuel_set', {name}));
+function fuelBlend() {
+  const names = T.table.rows.map(r => r.name), solar = names.filter(n => /solar|gas oil|diesel oil/i.test(n) && !/blend|biosolar/i.test(n));
+  dlg({title: tr('Campuran biodiesel'), label: tr('Tambah'), body: `<div class="fm">${field(tr('Biodiesel dalam campuran (% volume)'), 'percent', '40')}${choose(tr('Solar dasar'), 'base', (solar.length ? solar : names).map(n => [n, n]), names.includes('Solar CN 48') ? 'Solar CN 48' : solar[0])}<small>${tr('CO2 fosil dan biogenik dibagi menurut porsi energi. Hasilnya masuk ke daftar bahan bakar proyek ini.')}</small></div>`, ok: v => ask('fuel_blend', v)});
+}
 async function addRow() {
   const k = ui.node;
   if (k === 'acuan' || k === 'uang') return dlg({title: k === 'uang' ? tr('Tambah mata uang') : tr('Tambah bahan bakar'), label: tr('Tambah'), body: `<div class="fm">${field(k === 'uang' ? tr('Kode') : tr('Nama'), 'name', '', k === 'uang' ? `placeholder="${tr('misalnya EUR')}"` : '')}</div>`, ok: v => ask('branch', {do: 'row', key: k, name: v.name})});
@@ -333,6 +339,8 @@ async function addRow() {
     ...(mix.length ? {'pilihan campuran': [tr('Bahan bakar lain dalam campuran'), () => choose(tr('Campuran'), 'item', mix) + choose(tr('Bahan bakar'), 'sub', energy)]} : {}),
     efisiensi: [tr('Efisiensi, sebagai ganti pemakaian'), () => choose(tr('Energi'), 'item', energy) + `<small>${tr('Isi berapa persen energi yang menjadi produk, misalnya 90 untuk ketel uap. Pemakaiannya dihitung sendiri. Hanya untuk teknologi yang produknya bersatuan energi.')}</small>`],
     'kapasitas awal': [tr('Kapasitas yang sudah ada'), () => field(tr('Tahun pasang'), 'item', o.base - 10) + `<small>${tr('Satu baris untuk setiap tahun pemasangan, supaya umurnya dihitung benar.')}</small>`], 'porsi bahan baku': [tr('Bagian yang tidak dibakar'), () => choose(tr('Energi'), 'item', energy)],
+    ...(o.co2e ? {'gas proses': [tr('Gas proses (CH4, N2O, PFC, HFC, SF6)'), () => choose(tr('Gas'), 'item', o.gases) + `<small>${tr('Massa gas per satuan produk. CO2 proses diisi di barisnya sendiri.')}</small>`],
+      ...(o.burned.length ? {'faktor CH4 pembakaran': [tr('Faktor CH4 khusus teknologi ini'), () => choose(tr('Energi'), 'item', o.burned)], 'faktor N2O pembakaran': [tr('Faktor N2O khusus teknologi ini'), () => choose(tr('Energi'), 'item', o.burned)]} : {})} : {}),
     ...(other.length ? {'biaya retrofit': [tr('Retrofit dari teknologi lain'), () => choose(tr('Teknologi asal'), 'item', other)], ...(ui.sc === BASE || planned(k) ? {'rencana retrofit': [tr('Rencana retrofit (accounting)'), () => choose(tr('Teknologi asal'), 'item', other)]} : {})} : {})};
   dlg({title: tr('Tambah data {0}', tech), label: tr('Tambah'), body: `<div class="fm">${choose(tr('Yang ditambah'), 'var', Object.entries(kinds).map(([a, b]) => [a, b[0]]))}</div><div class="fm" id="row" style="margin-top:7px">${kinds.pemakaian[1]()}</div>`,
     ready: f => { f.elements.var.onchange = e => f.querySelector('#row').innerHTML = kinds[e.target.value][1](); },
@@ -382,7 +390,7 @@ function drawData() {
     let sug; i.onfocus = () => { sug?.close(); const r = cellNow(); sug = r?.form === 'deret' && grid.col(grid.sel.c)?.k === 'nilai' && !i.readOnly ? suggest(i, {names: () => namesOf(r.id), help: n => help.rumus(n)}) : null; }; i.addEventListener('blur', () => { const s = sug; sug = null; setTimeout(() => s?.close(), 200); });
     $('#fx [data-fx]').onpointerdown = e => { e.preventDefault(); openFx(); }; $('#fx [data-fx]').onclick = e => { if (!e.detail) openFx(); }; $('#fx [data-tanya]').onclick = helpHere;
   }
-  v.querySelector('.path').innerHTML = `${ic(x?.i || 'proyek')}<span>${up ? `<i>${esc(up.n)} › </i>` : ''}${esc(x?.n || '')}</span><span class="r">${rowsAddable() ? `<button data-row>${ic('tambah')}${tr('Tambah baris')}</button>` : ''}${/^(bagian|proses|kelompok):/.test(ui.node) ? `<button data-add>${ic('tambah')}${tr('Tambah')}</button>` : ''}${sectionOf(ui.node) === 'energi' && !isTech(ui.node) ? `<button data-pasok>${ic('tambah')}${tr('Tambah pemasok')}</button>` : ''}${t.kind === 'data' ? `${t.vars.length > 1 ? `<button data-var aria-haspopup="true">${tr('Variabel{0}', off ? tr(' ({0} disembunyikan)', off) : '')}</button><label>${tr('Susunan')}<select id="ls">${opts(SUSUNAN.map(([k, n]) => [k, tr(n)]), S.settings.susunan)}</select></label>` : ''}${t.trl_ada ? `<label title="${tr('Tingkat kesiapan teknologi')}">${tr('TRL minimal')}<select id="trl">${opts([[0, tr('Semua')], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => [n, n])], ui.trl)}</select></label>` : ''}<label>${tr('Kolom tahun')}<select id="yr">${opts([[1, tr('Semua')], [5, tr('Tiap 5 tahun')], [10, tr('Tiap 10 tahun')]], S.settings.tahun)}</select></label>` : ''}</span>`;
+  v.querySelector('.path').innerHTML = `${ic(x?.i || 'proyek')}<span>${up ? `<i>${esc(up.n)} › </i>` : ''}${esc(x?.n || '')}</span><span class="r">${ui.node === 'acuan' ? `<button data-set="esdm">${tr('Pakai set Indonesia (ESDM)')}</button><button data-set="ipcc">${tr('Pakai set IPCC 2006')}</button><button data-campur>${ic('tambah')}${tr('Campuran biodiesel…')}</button>` : ''}${rowsAddable() ? `<button data-row>${ic('tambah')}${tr('Tambah baris')}</button>` : ''}${/^(bagian|proses|kelompok):/.test(ui.node) ? `<button data-add>${ic('tambah')}${tr('Tambah')}</button>` : ''}${sectionOf(ui.node) === 'energi' && !isTech(ui.node) ? `<button data-pasok>${ic('tambah')}${tr('Tambah pemasok')}</button>` : ''}${t.kind === 'data' ? `${t.vars.length > 1 ? `<button data-var aria-haspopup="true">${tr('Variabel{0}', off ? tr(' ({0} disembunyikan)', off) : '')}</button><label>${tr('Susunan')}<select id="ls">${opts(SUSUNAN.map(([k, n]) => [k, tr(n)]), S.settings.susunan)}</select></label>` : ''}${t.trl_ada ? `<label title="${tr('Tingkat kesiapan teknologi')}">${tr('TRL minimal')}<select id="trl">${opts([[0, tr('Semua')], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => [n, n])], ui.trl)}</select></label>` : ''}<label>${tr('Kolom tahun')}<select id="yr">${opts([[1, tr('Semua')], [5, tr('Tiap 5 tahun')], [10, tr('Tiap 10 tahun')]], S.settings.tahun)}</select></label>` : ''}</span>`;
   drawTabs();
   v.querySelector('.steps').innerHTML = T.steps.length && !T.steps.every(s => s.done) ? `<b>${tr('Langkah membuat model')}</b><ol class="steps">${T.steps.map((s, i) => `<li class="${s.done ? 'd' : ''}"><i>${s.done ? '✓' : i + 1}</i><button class="link" data-step="${i}">${esc(s.text)}</button></li>`).join('')}</ol>` : '';
   const none = !t.rows.length; if (ui.at !== `${ui.node}|${t.tab}`) { ui.at = `${ui.node}|${t.tab}`; grid.home(); }
@@ -424,7 +432,7 @@ $('#view').addEventListener('input', e => { if (e.target.id === 'qv') { ui.qv = 
 $('#view').addEventListener('click', e => {
   const q = e.target.closest('[data-tab]'), s = e.target.closest('[data-step]');
   if (q && ui.view === 'data') { ui.tab = q.dataset.tab; refresh(); }
-  if (ui.view !== 'data') return; if (e.target.closest('button[data-row]')) addRow(); if (e.target.closest('[data-add]')) addHere(); if (e.target.closest('[data-pasok]')) addSupplier();
+  if (ui.view !== 'data') return; if (e.target.closest('button[data-row]')) addRow(); if (e.target.closest('[data-set]')) fuelSet(e.target.closest('[data-set]').dataset.set); if (e.target.closest('[data-campur]')) fuelBlend(); if (e.target.closest('[data-add]')) addHere(); if (e.target.closest('[data-pasok]')) addSupplier();
   if (s) { const x = T.steps[s.dataset.step]; if (x.add) x.add === 'Proses' ? addTech() : addFlow(x.add); else if (x.run) run(); else pickNode(x.go); }
 });
 $('#view').addEventListener('change', e => { if (e.target.id === 'yr') set({tahun: +e.target.value}).then(refresh); if (e.target.id === 'trl') { ui.trl = +e.target.value; refresh(); } if (e.target.id === 'ls') set({susunan: e.target.value}).then(refresh); });
@@ -660,6 +668,7 @@ $('#beranda').onclick = e => {
 };
 
 // ---- Menyegarkan layar -------------------------------------------------------------
+const finance = setupFinance({S: () => S, ui, api, say, fail, opts, ask, saveAs, confirm: confirm_, run: () => run()});
 function take(d) { if (d?.state) { const was = S.settings; S = d.state; if (was) S.settings = {...S.settings, panel: was.panel, ukuran: was.ukuran}; cleanPanels(); applySettings(); if (S.open && !scn(ui.sc)) ui.sc = firstSc(); if (S.open && !node(ui.node)) ui.node = 'proyek'; } return d; }
 // Perintah yang mengubah sesuatu: jalankan, ambil keadaan baru, gambar ulang
 async function go(name, args = {}, then) { try { await ask(name, args, then); return true; } catch (e) { fail(e); drawTree(); return false; } }
@@ -677,9 +686,9 @@ function draw() {
 }
 function drawView() {
   drawNav();
-  ({data: drawData, diagram: drawFlow, skenario: drawScenarios, stok: stock.draw, hitung: drawCalc, hasil: A.drawResult, dasbor: A.drawBoard, lct: () => lctView.draw()})[ui.view]();
+  ({data: drawData, diagram: drawFlow, skenario: drawScenarios, stok: stock.draw, hitung: drawCalc, hasil: A.drawResult, dasbor: A.drawBoard, lct: () => lctView.draw(), keuangan: finance.draw})[ui.view]();
 }
-const redrawView = () => ui.view === 'diagram' ? drawFlow() : ui.view === 'stok' ? stock.resize() : ui.view === 'lct' ? null : A.resize();
+const redrawView = () => ui.view === 'diagram' ? drawFlow() : ui.view === 'stok' ? stock.resize() : ui.view === 'lct' ? null : ui.view === 'keuangan' ? finance.resize() : A.resize();
 let seen = '';     // Stok dibuka pada teknologi yang sedang dipilih di pohon
 function show(v) { if (v === 'stok' && ui.node !== seen) { seen = ui.node; if (seen?.startsWith('objek:Teknologi/')) stock.pick('teknologi:' + seen.slice(16)); } grid.commit(); $('#toast').hidden = true; ui.view = v; refresh(); }
 function drawFoot() {
@@ -722,7 +731,7 @@ addEventListener('keydown', e => {
   if (x && e.altKey && k === 'n') return did(newProject);
   if (x && k === 'h') return did(() => S.open && findDialog());
   if (x && k === 'f') return did(() => { if (S.open) { togglePanel('model', true); $('#q')?.focus(); } });
-  if (x && /^[1-8]$/.test(k)) return did(() => S.open && show(Object.keys(VIEWS)[k - 1]));
+  if (x && /^[1-9]$/.test(k)) return did(() => S.open && show(Object.keys(VIEWS)[k - 1]));
   if (x && k === 'r') return e.preventDefault();
   if (typing) return;
   if (x && k === 'z' && !e.shiftKey) return did(() => S.undo && undo());

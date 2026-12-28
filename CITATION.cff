@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use Divo, please cite it together with the manual behind its core formulas, listed under references."
 title: "Divo: Industrial Decarbonization Modeling Platform"
 type: software
-version: 1.1.0
-date-released: 2026-12-28
+version: 1.2.0
+date-released: 2026-12-31
 license: Apache-2.0
 url: "https://kyman-code.github.io/divo/"
 repository-code: "https://github.com/kyman-code/divo"

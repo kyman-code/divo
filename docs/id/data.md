@@ -56,12 +56,50 @@ Massa atau volume bahan bakar diubah ke energi lewat nilai kalornya. Satuan yang
 
 ## Bahan bakar
 
-Nilai awal di setiap proyek baru. Semuanya bisa diganti.
+Proyek baru memakai **set Indonesia (ESDM)**: faktor nasional untuk BBM, gas, dan batu bara, ditambah jenis lain dari IPCC 2006. Contoh bawaan dan proyek lama tetap memakai set **IPCC 2006**. Semua angka bisa diganti, dan kolom Sumber menyebut asal tiap angka.
+
+Di layar **Bahan bakar acuan**, tombol **Pakai set** memindahkan proyek ke set yang lain. Bahan bakar senama ikut memakai angka set itu, jadi hasil bisa berubah. Angka yang Anda ubah atau buat sendiri tetap, dan tindakan ini bisa diurungkan.
+
+### Campuran biodiesel
+
+Tombol **Campuran biodiesel** menghitung B35, B40, atau persen lain dari solar di daftar. Persen diisi menurut volume. CO2 fosil dan biogenik dibagi menurut **porsi energi**, dengan $v$ porsi volume dan $r = 119\,550 / 128\,488$ energi per liter biodiesel dibanding solar:
+
+$$s = \frac{v\,r}{v\,r + (1 - v)}$$
+
+CO2 fosil campuran = $(1 - s)$ x faktor solar, dan CO2 biogenik = $s$ x 70,8 kg/GJ. Nilai kalornya memakai massa jenis solar 837,5 kg/m3 dan biodiesel 870 kg/m3 (tengah rentang SNI). Contoh B40 dari Solar CN 48: 41,42 GJ/t, fosil 45,23 dan biogenik 27,10 kg/GJ.
+
+### Bahan bakar alternatif
+
+Cangkang sawit, sekam padi, dan serbuk gergaji diisi nilai umum IPCC. Ganti dengan hasil uji laboratorium Anda. **RDF, ban bekas, dan lumpur sengaja kosong**, karena porsi fosil dan nilai kalornya sangat beragam dan belum ada sumber resminya. Selama kosong, Divo memperingatkan bahwa emisinya dihitung nol.
+
+Faktor emisi listrik per jaringan belum disertakan. Isi sendiri pada pemasok listrik.
 
 <!-- tabel:bahan-bakar -->
 
+### Set Indonesia (ESDM), versi 1.0.0 (2026-12-28)
+
 | Bahan bakar | Nilai kalor (GJ/t) | CO2 fosil (kg/GJ) | CO2 biogenik (kg/GJ) |
 |---|---|---|---|
+| Bensin RON 98 | 44,62 | 68,91 | – |
+| Bensin RON 92 | 44,61 | 69,04 | – |
+| Bensin RON 90 | 44,61 | 69,29 | – |
+| Bensin RON 88 | 44,61 | 69,67 | – |
+| Avtur | 43,81 | 72,36 | – |
+| Minyak tanah | 43,75 | 72,43 | – |
+| Solar CN 53 | 43,55 | 72,85 | – |
+| Solar CN 51 | 43,43 | 72,93 | – |
+| Solar CN 48 | 43,27 | 73,28 | – |
+| Minyak diesel | 42,63 | 74,52 | – |
+| Minyak bakar | 40,79 | 77,9 | – |
+| LPG | 46,12 | 65,41 | – |
+| LGV | 46,29 | 64,89 | – |
+| Gas alam | 45,22 | 57,64 | – |
+| LNG | 47,12 | 57,27 | – |
+| Batu bara Indonesia kalori rendah | 14,8 | 106,476 | – |
+| Batu bara Indonesia kalori sedang | 18,7 | 100,575 | – |
+| Batu bara Indonesia kalori tinggi | 24,1 | 94,715 | – |
+| Batu bara Indonesia kalori sangat tinggi | 28,5 | 95,062 | – |
+| Batu bara Indonesia rata-rata | 19,8 | 99,718 | – |
 | Antrasit | 26,7 | 98,3 | – |
 | Batu bara kokas | 28,2 | 94,6 | – |
 | Batu bara bituminus | 25,8 | 94,6 | – |
@@ -74,13 +112,7 @@ Nilai awal di setiap proyek baru. Semuanya bisa diganti.
 | Gas oven kokas | 38,7 | 44,4 | – |
 | Gas tanur tinggi | 2,47 | 260 | – |
 | Gas tanur oksigen | 7,06 | 182 | – |
-| Gas alam | 48 | 56,1 | – |
 | Minyak mentah | 42,3 | 73,3 | – |
-| Bensin | 44,3 | 69,3 | – |
-| Minyak tanah | 43,8 | 71,9 | – |
-| Solar | 43 | 74,1 | – |
-| Minyak bakar | 40,4 | 77,4 | – |
-| LPG | 47,3 | 63,1 | – |
 | Etana | 46,4 | 61,6 | – |
 | Nafta | 44,5 | 73,3 | – |
 | Kokas minyak bumi | 32,5 | 97,5 | – |
@@ -88,13 +120,28 @@ Nilai awal di setiap proyek baru. Semuanya bisa diganti.
 | Minyak bekas | 40,2 | 73,3 | – |
 | Limbah industri | – | 143 | – |
 | Kayu dan limbah kayu | 15,6 | 0 | 112 |
-| Biomassa padat lain | 11,6 | 0 | – |
+| Biomassa padat lain | 11,6 | 0 | 100 |
 | Arang | 29,5 | 0 | – |
-| Biodiesel | 27 | 0 | – |
+| Biodiesel | 27 | 0 | 70,8 |
 | Bioetanol | 27 | 0 | – |
-| Biogas | 50,4 | 0 | – |
+| Biogas | 50,4 | 0 | 54,6 |
+| Cangkang sawit | 11,6 | 0 | 100 |
+| Sekam padi | 11,6 | 0 | 100 |
+| Serbuk gergaji | 15,6 | 0 | 112 |
+| RDF | – | – | – |
+| Ban bekas | – | – | – |
+| Lumpur | – | – | – |
 
-*Sumber: Peraturan (EU) 2018/2066, Lampiran VI Tabel 1; CO2 biogenik kayu dari Brack (2017). Lihat [Sumber](sources.md#standar-dan-faktor-emisi).*
+### Yang berbeda di set IPCC 2006
+
+Enam jenis ini menggantikan jenis per mutu di atas. Bahan bakar lain sama, tetapi CO2 biogenik hanya terisi untuk kayu.
+
+| Bahan bakar | Nilai kalor (GJ/t) | CO2 fosil (kg/GJ) | CO2 biogenik (kg/GJ) |
+|---|---|---|---|
+| Bensin | 44,3 | 69,3 | – |
+| Solar | 43 | 74,1 | – |
+
+*Sumber: ESDM dan Peraturan (EU) 2018/2066, Lampiran VI Tabel 1. Lihat [Sumber](sources.md#standar-dan-faktor-emisi).*
 
 <!-- akhir -->
 
@@ -106,4 +153,4 @@ Nilai awal di setiap proyek baru. Semuanya bisa diganti.
 | Baja kecil | Tanur tinggi, reduksi langsung, busur listrik, lima skenario |
 | Pasokan dan permintaan | Pabrik makanan dengan PLN, PLTS atap, PPA, REC, dan kogenerasi, lima skenario |
 
-**Angka di ketiga contoh adalah ilustrasi.** Angkanya dipilih supaya setiap fitur terlihat bekerja, bukan untuk menggambarkan pabrik atau kebijakan tertentu. Jangan mengutipnya.
+**Angka di semua contoh adalah ilustrasi.** Angkanya dipilih supaya setiap fitur terlihat bekerja, bukan untuk menggambarkan pabrik atau kebijakan tertentu. Jangan mengutipnya.

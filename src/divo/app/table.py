@@ -31,17 +31,20 @@ ADVANCED = {"pajak energi", "tingkat pasokan", "porsi bahan baku", "penghematan 
             "basis Scope 2 untuk harga karbon", "faktor emisi Scope 2 pasar", "biaya beban", "daya tersambung", "batas daya", "faktor beban"}
 ROOM = ("kapasitas maksimum", "luas tersedia", "kebutuhan luas", "pangsa pasokan maksimum")
 POWER = ("biaya beban", "daya tersambung", "batas daya", "faktor beban")
+CO2E_ONLY = ("edisi GWP", "gas untuk harga karbon", "faktor emisi CH4", "faktor emisi N2O")
 BOUGHT = ("harga", "pajak energi", "faktor emisi Scope 2", "faktor emisi Scope 2 pasar", *POWER)       # isian pemasok "Beli"
 GROUPS = {
-    PROJECT: {"Umum": ("harga karbon", "harga karbon untuk Scope 2", "basis Scope 2 untuk harga karbon", "diskonto sosial"), "Kalibrasi": STATS[:2]},
+    PROJECT: {"Umum": ("harga karbon", "harga karbon untuk Scope 2", "basis Scope 2 untuk harga karbon", "diskonto sosial",
+                       "cakupan gas", "edisi GWP", "gas untuk harga karbon"), "Kalibrasi": STATS[:2]},
     ASSUMPTION: {"Asumsi": ("nilai",)},
     FLOW: {"Permintaan dan harga": ("permintaan", "harga", "pajak energi", "tingkat pasokan"),
-           "Emisi dan nilai kalor": ("faktor emisi fosil", "faktor emisi biogenik", "faktor emisi Scope 2", "faktor emisi Scope 2 pasar", "nilai kalor"),
+           "Emisi dan nilai kalor": ("faktor emisi fosil", "faktor emisi biogenik", "faktor emisi CH4", "faktor emisi N2O", "faktor emisi Scope 2",
+                                     "faktor emisi Scope 2 pasar", "nilai kalor"),
            "Biaya beban": POWER,
            "Pangsa pemasok": ("pangsa",), "Kalibrasi": ("statistik pemakaian", "faktor kalibrasi")},
     TECH: {"Energi dan bahan": ("hasil", "pemakaian", "efisiensi", "porsi bahan baku", "kebutuhan campuran", "pilihan campuran", "penghematan operasi", "penurunan kinerja"),
-           "Emisi": ("CO2 proses", "tingkat penangkapan"),
-           "Biaya": ("investasi", "investasi pemasangan", "investasi infrastruktur", "penurunan investasi", "masa bangun", "subsidi investasi",
+           "Emisi": ("CO2 proses", "tingkat penangkapan", "faktor CH4 pembakaran", "faktor N2O pembakaran", "gas proses"),
+           "Biaya": ("investasi", "investasi pemasangan", "investasi infrastruktur", "penurunan investasi", "masa bangun", "subsidi investasi", "porsi valuta asing",
                      "biaya operasi", "biaya operasi tetap", "biaya operasi tetap dari investasi", "subsidi operasi", "tingkat diskonto"),
            "Kapasitas dan umur": ("umur", "kapasitas awal", "boleh dibangun", "tahun tersedia", "TRL", "tingkat operasi", "faktor ketersediaan", "beban minimum",
                                   "cara pensiun", "bentuk Weibull"),
@@ -59,7 +62,8 @@ LABEL = {"hasil": "Hasil: {0}", "pemakaian": "Pemakaian: {0}", "porsi bahan baku
          "pangsa campuran": "Pangsa campuran {0}: {1}", "kapasitas awal": "Kapasitas awal, dipasang {0}",
          "biaya retrofit": "Biaya retrofit dari {0}", "subsidi retrofit": "Subsidi retrofit dari {0}",
          "umur cicilan retrofit": "Umur cicilan retrofit dari {0}", "rencana retrofit": "Rencana retrofit dari {0}", "pangsa": "Pangsa: {0}",
-         "efisiensi": "Efisiensi: {0}", "biaya operasi": "Biaya operasi variabel", "tingkat diskonto": "Biaya modal (tingkat diskonto)"}
+         "efisiensi": "Efisiensi: {0}", "biaya operasi": "Biaya operasi variabel", "tingkat diskonto": "Biaya modal (tingkat diskonto)",
+         "faktor CH4 pembakaran": "Faktor CH4 pembakaran: {0}", "faktor N2O pembakaran": "Faktor N2O pembakaran: {0}", "gas proses": "Gas proses: {0}"}
 # Peran setiap isian (T7-1). Yang dihitung optimasi memakai sebutan hasilnya, bukan "rencana".
 ROLES = {"isi": T("Anda isi"), "batas": T("Batas"), "periksa": T("Batas, hanya diperiksa"), "hitung": T("Dihitung optimasi"), "hasil": T("Hasil perhitungan")}
 MADE = {"rencana pembangunan": "Pembangunan", "rencana retrofit": "Retrofit dari {0}", "rencana pensiun dini": "Pensiun dini", "rencana perpanjangan": "Perpanjangan umur", "rencana pembelian": "Pembelian REC"}
@@ -99,6 +103,7 @@ def title(a: Addr) -> str:
 def addresses(b: Book, view: View, kind: str, name: str) -> list:
     """Semua baris satu objek, termasuk yang belum diisi."""
     out = []
+    co2e = view.scalar(Addr(PROJECT, "", "cakupan gas")) == "CO2e"
     kinds = LIMIT_TYPES[b.limit(name).type][2] if kind == LIMIT and b.limit(name).type in LIMIT_TYPES else SUPPLIER_TYPES[b.supplier(name).kind][2] if kind == SUPPLIER else None
     power = kind not in (FLOW, SUPPLIER) or b.energy(name if kind == FLOW else b.supplier(name).flow) is not None and _dim(b, name if kind == FLOW else b.supplier(name).flow) == "energi"
     for g in GROUPS[kind].values():
@@ -107,6 +112,8 @@ def addresses(b: Book, view: View, kind: str, name: str) -> list:
                 continue
             if var in POWER and not power and all(Addr(kind, name, var) not in cells for cells in b.cells.values()):
                 continue                                 # daya tersambung hanya berarti untuk aliran bersatuan energi
+            if var in CO2E_ONLY and not co2e and all(Addr(kind, name, var) not in cells for cells in b.cells.values()):
+                continue                                 # layar proyek CO2 tetap seperti sebelumnya
             spec, have = SPEC[kind, var], view.items(kind, name, var)
             if var in NEEDS and view.scalar(Addr(kind, name, "cara pergantian")) != NEEDS[var]:
                 continue                                 # nilainya tetap tersimpan
@@ -515,10 +522,11 @@ def _value(b, a, spec, new, raw, decimal, scenario):
     text = canon(raw, (*spec.choices, REST, "kosong", "tidak berlaku")).lower() if isinstance(raw, str) else ""
     try:
         if spec.form == "pilihan":
-            if text not in spec.choices:
+            picked = next((c for c in spec.choices if c.lower() == text), None)
+            if picked is None:
                 raise EditError(T("{0}: pilih salah satu: {1}.", title(a), listed(spec.choices)))
             new.unit = ""
-            become("pilihan", text=text)
+            become("pilihan", text=picked)
         elif text == REST:
             if a.var not in SHARE:
                 raise EditError(T("{0}: 'sisanya' hanya berlaku untuk pangsa.", title(a)))
@@ -633,13 +641,15 @@ def drop_item(b: Book, a: Addr) -> None:
 
 # ---- Bahan bakar acuan dan mata uang ----------------------------------------
 
-_FUEL = [("heat", T("Nilai kalor (GJ/t)"), 1), ("ef_fossil", T("CO2 fosil (kg/GJ)"), 1000), ("ef_bio", T("CO2 biogenik (kg/GJ)"), 1000)]
+_FUEL = [("heat", T("Nilai kalor (GJ/t)"), 1), ("ef_fossil", T("CO2 fosil (kg/GJ)"), 1000), ("ef_bio", T("CO2 biogenik (kg/GJ)"), 1000),
+         ("ef_ch4", T("CH4 (kg/TJ)"), 1), ("ef_n2o", T("N2O (kg/TJ)"), 1)]
 
 
 def _list_table(b, k) -> dict:
     if k == "acuan":
-        cols = [dict(k=f, label=t, type="num") for f, t, _ in _FUEL] + [dict(k="source", label=T("Sumber"), type="text"), dict(k="note", label=T("Keterangan"), type="text")]
-        rows = [(f.name, {c: _clean(x * m) if (x := getattr(f, c)) is not None else "" for c, _, m in _FUEL} | dict(source=source(f.source), note=f.note)) for f in b.fuels]
+        cols = [dict(k=f, label=t, type="num") for f, t, _ in _FUEL] + [dict(k="source", label=T("Sumber"), type="text"),
+            dict(k="ghg_source", label=T("Sumber CH4 dan N2O"), type="text"), dict(k="note", label=T("Keterangan"), type="text")]
+        rows = [(f.name, {c: _clean(x * m) if (x := getattr(f, c)) is not None else "" for c, _, m in _FUEL} | dict(source=source(f.source), ghg_source=source(f.ghg_source), note=f.note)) for f in b.fuels]
     else:
         cols = [dict(k="rate", label=T("Nilai 1 satuan dalam {0}", b.currencies[0].code), type="num"), dict(k="source", label=T("Sumber"), type="text")]
         rows = [(c.code, dict(rate=c.rate, source=source(c.source))) for c in b.currencies]
@@ -650,7 +660,7 @@ def _list_table(b, k) -> dict:
 def put_list(b: Book, k: str, name: str, col: str, raw, decimal=",") -> None:
     raw = raw.strip() if isinstance(raw, str) else raw
     x = next(x for x in (b.fuels if k == "acuan" else b.currencies) if (x.name if k == "acuan" else x.code) == name)
-    if col in ("source", "note"):
+    if col in ("source", "note", "ghg_source"):
         setattr(x, col, str(raw or ""))
         return
     try:

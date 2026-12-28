@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from fractions import Fraction as Fr
 
 from .bahasa import J, T, Unit
+from .gases import LABEL as _GAS
 
 SCALE = {"ribu": 10**3, "juta": 10**6, "miliar": 10**9, "triliun": 10**12, "thousand": 10**3, "million": 10**6, "billion": 10**9, "trillion": 10**12}
 CAL = Fr("4.1868")                      # J, kalori tabel uap internasional
@@ -38,6 +39,7 @@ for _k in UNITS:
 _AMBIGUOUS = {"mt", "mj", "mwh", "mw", "gt", "pj"}      # huruf besar-kecilnya mengubah arti atau sering tertukar
 YEAR = {"tahun", "thn", "th", "year", "years", "yr"}
 MONTH = {"bulan", "bln", "month", "months"}
+LABELS = {"co2": "CO2", **_GAS}          # label yang menyebut gas, ditulis seperti namanya
 HOURS = Fr(8760)                        # jam per tahun, untuk tingkat operasi pembangkit
 
 
@@ -70,8 +72,11 @@ def parse(text: str, currencies: dict | None = None) -> tuple:
         if not words:
             raise UnitError(T("Satuan '{0}' hanya berisi pengali tanpa satuan.", text))
         name, label = words[0], " ".join(words[1:]).casefold()
-        if name.lower().endswith("co2") and len(name) > 3:             # "tCO2"
-            name, label = name[:-3], "co2"
+        tail = next((x for x in ("co2e", "co2", "ch4", "n2o") if name.lower().endswith(x) and len(name) > len(x)), "")
+        if tail:                                         # "tCO2", "kgCH4"
+            name, label = name[:-len(tail)], tail
+        if label == "co2e":                              # satuan setara CO2 ditulis sama saja
+            label = "co2"
         if name.lower() in YEAR:
             continue                                     # semua hitungan bersifat tahunan
         if name.lower() in MONTH:                        # per bulan menjadi per tahun
@@ -157,11 +162,11 @@ def factor(text: str, target: list, currencies: dict | None = None) -> Fr:
         if found is None:
             hint = ""
             if any(g.power == s.power and {g.dim, p.dim} in ({"energi", "massa"}, {"energi", "volume"}) for g in left) \
-                    and s.heat is None and s.label != "co2":
+                    and s.heat is None and s.label not in LABELS:
                 hint = T(" Isi nilai kalor alirannya bila ingin memakai satuan itu.")
             raise UnitError(T("Satuan '{0}' tidak cocok. Contoh yang cocok: {1}.{2}", text, want, hint))
         if found.label and s.label != found.label and not (found.label == "co2" and s.label == "co2"):
-            raise UnitError(T("Satuan '{0}' menyebut '{1}', padahal yang diminta {2}. Contoh yang cocok: {3}.", text, found.label, s.label.upper() if s.label == 'co2' else s.label or s.unit, want))
+            raise UnitError(T("Satuan '{0}' menyebut '{1}', padahal yang diminta {2}. Contoh yang cocok: {3}.", text, found.label if found.label == 'co2' else LABELS.get(found.label, found.label), LABELS.get(s.label) or s.label or s.unit, want))
         k *= (found.factor * bridge / p.factor) ** s.power
         left.remove(found)
     if left:
@@ -171,7 +176,8 @@ def factor(text: str, target: list, currencies: dict | None = None) -> Fr:
 
 def _show(target):
     for s in target:
-        yield s.unit + (" CO2" if s.label == "co2" and "CO2" not in s.unit else "")
+        name = LABELS.get(s.label, "")
+        yield s.unit + (f" {name}" if name and name not in s.unit else "")
 
 
 def show(target: list) -> str:

@@ -14,6 +14,9 @@ Every number that can be entered, grouped by its place in the model tree. The Un
 | **Carbon price on Scope 2** | – | `no` | Whether CO2 from grid electricity also pays the carbon price. Options: `yes`, `no`. |
 | **Scope 2 basis for the carbon price** | – | `location` | location = uses the grid emission factor; market = uses contract emission factors, so RECs reduce the cost too. Options: `location`, `market`. |
 | **Social discount rate** | – | 5% | Discount rate for reporting programme costs. |
+| **Gas coverage** (Base) | – | `CO2` | Which greenhouse gases are counted. CO2e adds CH4, N2O, and process gases, converted to CO2 equivalent. Options: `CO2`, `CO2e`. |
+| **GWP edition** (Base) | – | `AR5` | IPCC edition for global warming potentials. AR5 matches Indonesia's GHG inventory. Options: `AR4`, `AR5`, `AR6`. |
+| **Gases for carbon price** | – | `CO2` | CO2: the carbon price applies to CO2 only. CO2e: other gases are charged too. Options: `CO2`, `CO2e`. |
 | **Scope 1 emission statistic** (Base) | CO2 | empty | Base year emissions according to official records, for calibration. Not part of the calculation. |
 | **Scope 2 emission statistic** (Base) | CO2 | empty | Base year electricity emissions according to official records, for calibration. Not part of the calculation. |
 
@@ -35,6 +38,8 @@ Every number that can be entered, grouped by its place in the model tree. The Un
 | **Biogenic emission factor** | CO2 per flow unit | 0 | Biogenic CO2 per unit burned. |
 | **Scope 2 emission factor** | CO2 per flow unit | 0 | CO2 per unit purchased, for grid electricity. |
 | **Market-based Scope 2 emission factor** | CO2 per flow unit | empty | CO2 per unit purchased according to its contract (market-based). Empty means equal to the Scope 2 emission factor. |
+| **CH4 emission factor** | kg CH4 per flow unit | 0 | CH4 per unit burned. Used only when gas coverage is CO2e. |
+| **N2O emission factor** | kg N2O per flow unit | 0 | N2O per unit burned. Used only when gas coverage is CO2e. |
 | **Demand charge** | currency per MW | 0 | Cost per MW of connected power per year. A tariff per kVA per month can be entered as it is, for example Rp/kVA/month. |
 | **Connected power** | MW | 0 | Power that is paid for even when use is lower. Above it, power follows purchases. |
 | **Power limit** | MW | empty | The largest connected power. Empty means no limit. |
@@ -58,12 +63,16 @@ Every number that can be entered, grouped by its place in the model tree. The Un
 | **Mix share** | – | empty | Accounting: the share of each fuel in the mix. |
 | **Process CO2** | CO2 per main product | 0 | CO2 that does not come from combustion, for example calcination. |
 | **Capture rate** | – | 0% | The part of CO2 that is captured. |
+| **CH4 combustion factor** | kg CH4 per flow unit | empty | Replaces that fuel's CH4 factor for this technology only, for example because of its furnace type. |
+| **N2O combustion factor** | kg N2O per flow unit | empty | Replaces that fuel's N2O factor for this technology only. |
+| **Process gas** | kg gas per main product | empty | Greenhouse gases from the process rather than combustion, for example N2O from nitric acid or PFC from aluminium smelting. Not captured. |
 | **Investment** | currency per capacity | 0 | Investment per unit of annual capacity. If installation and infrastructure are entered separately, enter only the equipment here. |
 | **Installation investment** | currency per capacity | 0 | Installation cost, added to the investment. |
 | **Infrastructure investment** | currency per capacity | 0 | Cost of supporting infrastructure, such as a substation or pipeline. Added to the investment. |
 | **Investment cost decline** | – | 0% | Yearly decline of the investment after the base year, by installation year. Applies to all three parts of the investment. |
 | **Construction time** | year | 0 | Time needed for construction. Adds interest during construction; it does not delay the first year of operation. |
 | **Investment subsidy** | – | 0% | The part of the investment paid by a subsidy. |
+| **Foreign currency share** | – | 0% | Share of the investment cost paid at foreign prices. Set to 100% when a price from the LCT pack is used. Used by the exchange-rate test on the Sensitivity screen. |
 | **Operating cost** | currency per main product | 0 | Variable operating cost excluding energy and materials. Paid according to production. |
 | **Fixed operating cost** | currency per capacity | 0 | Paid every year while the equipment stands, used or not. It can be a reason for early retirement. |
 | **Fixed operating cost as a share of investment** | – | 0% | Like the fixed operating cost, but entered as a percentage of the investment per year. If both are filled in, they are added together. |

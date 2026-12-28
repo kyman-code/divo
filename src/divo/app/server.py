@@ -16,6 +16,7 @@ import threading
 import time
 import traceback
 import webbrowser
+from copy import copy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -24,10 +25,13 @@ from urllib.request import Request, urlopen
 from ..bahasa import J, T, Unit, low, result_name, revive, say, walk
 from .. import APP, __version__
 from ..book import BASE, View
+from ..examples import english_fuel
+from ..fuels import SETS, blend, switch
 from ..alat import AlatError, bersihkan
 from ..lct import LctError, terapkan
 from ..model import DataError
-from ..schema import LIMIT_TYPES, SPEC
+from ..gases import GASES
+from ..schema import LIMIT_TYPES, SPEC, TECH
 from ..series import SeriesError, Value
 from ..sheet import SheetError
 from ..store import FileError
@@ -186,6 +190,7 @@ class Api:
         """Ringkasan persoalan di layar Perhitungan."""
         with self.s.lock:
             self.s._need()
+            self.s.book.order(scenario)                  # nama basi ditolak dengan pesan, bukan galat program
             run = self.s.result(scenario)
             return dict(problem=problem.summary(self.s.book, scenario, run, run is not None and self.s.status(scenario) == "usang"))
 
@@ -227,7 +232,10 @@ class Api:
             return dict(flows=[dict(name=f.name, kind=f.kind, unit=f.unit) for f in b.flows], processes=objects.processes(b), techs=[t.name for t in b.techs],
                         fuels=[f.name for f in b.fuels], limits={k: dict(help=v[0], needs=list(v[1])) for k, v in LIMIT_TYPES.items()}, sections=objects.SECTIONS, offers=objects.OFFERS,
                         bought=[f.name for f in b.flows if objects.bought(b, f.name)], money=b.money,
-                        mixes={t.name: objects.mixes(b, t.name) for t in b.techs}, output=tech.output if tech else "", folders=b.folders, base=b.base_year)
+                        mixes={t.name: objects.mixes(b, t.name) for t in b.techs}, output=tech.output if tech else "", folders=b.folders, base=b.base_year,
+                        co2e=b.co2e(), gases=list(GASES),
+                        burned=list(dict.fromkeys(a.item if a.var == "pemakaian" else a.sub for cells in b.cells.values() for a in cells
+                                                  if tech and a.kind == TECH and a.name == tech.name and a.var in ("pemakaian", "pilihan campuran"))))
 
     # ---- Basis data LCT (T3)
     def _lct(self, make):
@@ -413,12 +421,72 @@ class Api:
     def undo(self):
         return dict(did=self.s.undo())
 
+    # ---- Set bahan bakar dan campuran biodiesel
+    def fuel_set(self, name):
+        if name not in SETS:
+            raise EditError(T("Set bahan bakar itu tidak ada."))
+        translate = english_fuel if self.s.settings.lang == "en" else lambda f: f
+        self.s.change(T("Pakai set bahan bakar"), lambda b: setattr(b, "fuels", switch(b.fuels, name, {f.fuel for f in b.flows}, translate)), dict(branch="acuan"))
+
+    def fuel_blend(self, percent, base):
+        wrong = T("Persen campuran harus lebih dari 0 dan paling banyak 100.")
+        try:
+            p = table.number(percent, self.dec)
+        except SeriesError:
+            raise EditError(wrong) from None
+
+        def do(b):
+            dasar = next((f for f in b.fuels if f.name == base), None)
+            if dasar is None:
+                raise EditError(T("Pilih solar dasarnya dari daftar."))
+            if dasar.heat is None or dasar.ef_fossil is None:
+                raise EditError(T("'{0}' belum punya nilai kalor dan faktor emisi.", base))
+            try:
+                f = blend(p, dasar, next((x for x in b.fuels if x.name == "Biodiesel"), None))
+            except ValueError:
+                raise EditError(wrong) from None
+            if self.s.settings.lang == "en":
+                f.name = f"Biodiesel blend B{p:g}"
+                f.source = english_fuel(copy(f)).source
+            if any(x.name == f.name for x in b.fuels):
+                raise EditError(T("'{0}' sudah ada di daftar.", f.name))
+            b.fuels.append(f)
+            return f.name
+        return dict(name=self.s.change(T("Tambah campuran biodiesel"), do, dict(branch="acuan")))
+
     def redo(self):
         return dict(did=self.s.redo())
 
     # ---- Analisis, dasbor, ekspor, dan laporan
     def view(self, what="grafik", choice=None):
         return dict(result=self.s.view(what, **(choice or {})))
+
+    def sens_items(self, scenario=None, reference=None):
+        return self.s.sens_items(scenario, reference)
+
+    def sens_start(self, scenario, reference, mode="tornado", items=None, x=None, y=None, nx=5, ny=5):
+        return self.s.sens_start(scenario=scenario, reference=reference, mode=mode, items=items or [], x=x, y=y, nx=nx, ny=ny)
+
+    def sens_stop(self):
+        return dict(ok=self.s.sens_stop())
+
+    def sens_state(self):
+        return self.s.sens_state()
+
+    def sens_save(self, path, overwrite=False, lang=""):
+        return dict(path=self.s.sens_save(path, overwrite, lang))
+
+    def keuangan(self, skenario=None, acuan=None):
+        return self.s.keuangan(skenario, acuan)
+
+    def keu_simpan(self, isi):
+        self.s.keu_simpan(isi)
+
+    def keu_biaya_modal(self):
+        return self.s.keu_biaya_modal()
+
+    def keu_ekspor(self, path, overwrite=False, lang=""):
+        return dict(path=self.s.keu_ekspor(path, overwrite, lang))
 
     def diagram(self, scenario=BASE, what="proses", year=None, detail="proses"):
         """Tampilan Proses, atau RES bila `what` "res"."""
@@ -445,7 +513,10 @@ class Api:
     def fx_names(self, scenario, id):
         with self.s.lock:
             self.s._need()
-            return fx.options(self.s.book, scenario, table.to_addr(id), self.s.settings.lang)
+            a = table.to_addr(id)
+            if reason := View(self.s.book, scenario).misplaced(a):       # cabangnya baru saja dihapus
+                raise EditError(reason)
+            return fx.options(self.s.book, scenario, a, self.s.settings.lang)
 
     def fx_try(self, scenario, id, text):
         """Pratinjau rumus yang belum disimpan. Proyek tidak berubah."""
@@ -553,7 +624,8 @@ class Api:
 
 ALLOWED = {n for n in vars(Api) if not n.startswith("_") and n not in ("dec", "told")}
 LIGHT = {"fx_list", "fx_names", "fx_try", "fx_practice", "excel_links", "lct", "lct_rinci", "lct_banding", "lct_formulir", "lct_upload", "lct_excel", "alat", "alat_rinci", "alat_ikon", "alat_upload", "alat_ekspor", "pfd", "pfd_usul", "pfd_neraca", "trouble", "notice", "versions", "compare_versions", "ping", "table", "stock", "problem", "chart", "find", "options", "compare", "problems", "files", "dialog", "view", "diagram", "names", "save_view", "save_image", "catalog", "extract", "copy_extract",
-         "save_extract", "sections", "report", "open_file", "report_page", "report_images"}      # tidak mengubah apa pun, jadi tidak perlu mengirim seluruh keadaan
+         "save_extract", "sections", "report", "open_file", "report_page", "report_images",
+         "sens_items", "sens_start", "sens_stop", "sens_state", "sens_save", "keuangan", "keu_ekspor"}      # tidak mengubah apa pun, jadi tidak perlu mengirim seluruh keadaan
 
 
 def native_dialog(mode, name, kinds, session) -> str | None:

@@ -295,7 +295,11 @@ def rowname(text: str, own=()) -> str:
 
 # Keterangan sumber yang ditulis Divo sendiri. Sumber lain ditulis pengguna, jadi tidak pernah diubah
 SOURCES = ("Kalibrasi terhadap statistik {0}", "Mata uang utama", "IPCC 2006, dikutip di Lampiran VI Tabel 1 Peraturan (EU) 2018/2066",
-           "IPCC 2006, dikutip di Lampiran VI Tabel 1 Peraturan (EU) 2018/2066; CO2 biogenik: IPCC 2006, dikutip di Chatham House (2017), Woody Biomass for Power and Heat")
+           "IPCC 2006, dikutip di Lampiran VI Tabel 1 Peraturan (EU) 2018/2066; CO2 biogenik: IPCC 2006, dikutip di Chatham House (2017), Woody Biomass for Power and Heat",
+           "ESDM, tabel faktor emisi CO2 dan nilai kalor netto bahan bakar nasional",
+           "IPCC 2006, dikutip di Pedoman GRK Sub Bidang Ketenagalistrikan ESDM (2019), lampiran 3",
+           "Belum ada sumber resmi; isi dari hasil uji",
+           "Dihitung Divo: campuran per volume; energi per liter dari US DOE AFDC, massa jenis dari Lemigas dan SNI 04-7182-2006")
 
 
 def source(text: str) -> str:

@@ -21,7 +21,7 @@ body:
     id: version
     attributes:
       label: Divo and Windows version / Versi Divo dan Windows
-      placeholder: Divo 1.1.0, Windows 11
+      placeholder: Divo 1.2.0, Windows 11
     validations:
       required: true
   - type: textarea

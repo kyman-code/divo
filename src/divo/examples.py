@@ -11,6 +11,7 @@ from .bahasa import FILE, T, revive, say, source
 from .book import ACCOUNT, BASE, Book, Currency, FlowInfo, LimitInfo, TechInfo
 from .example_book import DEMO, IPCC, cement_book
 from .example_pfd import cement_pfd
+from .example_industry import ammonia_book, beverage_book, paper_book, textile_book
 from .example_supply import supply_book
 from .model import PURCHASE, REST
 from .pfd import acuan
@@ -129,10 +130,16 @@ def _english(text: str) -> str:
     return say(source(text) if source(text) is not text else revive(text), "en")
 
 
+def english_fuel(f):
+    """Satu bahan bakar bawaan dalam bahasa Inggris."""
+    f.name, f.source, f.note = _english(f.name), _english(f.source), _english(f.note)
+    return f
+
+
 def english_fuels(b: Book) -> None:
     """Daftar bahan bakar dan mata uang bawaan dengan nama Inggris, untuk proyek yang dibuat dalam bahasa Inggris."""
     for f in b.fuels:
-        f.name, f.source, f.note = _english(f.name), _english(f.source), _english(f.note)
+        english_fuel(f)
     for c in b.currencies:
         c.source = _english(c.source)
 
@@ -194,4 +201,8 @@ EXAMPLES = {
     "semen": (T("Semen kecil"), T("Tiga kiln, dua cara penggilingan, pembangkit panas buang, dan enam skenario. Angkanya ilustrasi."), lambda: cement_pfd(cement_book())),
     "baja": (T("Baja kecil"), T("Tanur tinggi, tanur reduksi langsung, busur listrik, dan lima skenario. Angkanya ilustrasi."), steel_book),
     "pasokan": (T("Pasokan dan permintaan"), T("Pabrik makanan yang memilih listrik (PLN, PLTS atap, PPA, REC, kogenerasi), sumber uap, dan teknologi prosesnya sekaligus. Angkanya ilustrasi."), supply_book),
+    "kertas": (T("Pulp dan kertas"), T("Pabrik kertas terpadu dengan digester, mesin kertas, dan ketel batu bara, gas, biomassa, atau pompa panas. Angkanya ilustrasi."), paper_book),
+    "amonia": (T("Amonia dan pupuk"), T("Amonia dari gas, CCS, atau hidrogen hijau, dan asam nitrat dengan atau tanpa katalis N2O. Emisinya CO2e. Angkanya ilustrasi."), ammonia_book),
+    "tekstil": (T("Tekstil"), T("Pemintalan, pencelupan, dan ketel uap batu bara, gas, biomassa, atau pompa panas. Angkanya ilustrasi."), textile_book),
+    "minuman": (T("Makanan dan minuman"), T("Pabrik minuman dengan uap dari gas, biomassa, atau pompa panas, dan kogenerasi gas. Angkanya ilustrasi."), beverage_book),
 }

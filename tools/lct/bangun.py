@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import data as D
+import industri as I
 
 AKAR = Path(__file__).resolve().parents[2]
 TUJUAN = AKAR / "src/divo/data/lct.json"
@@ -201,7 +202,7 @@ def tangkap(dok):
     out = []
     for id_, nid, en, baris, _, industri, proses in D.TANGKAP:
         g = lambda par, jenis, satuan, k=1.0, **x: baris_csv(dok, id_, baris, par, jenis, satuan, k, **x)
-        uang = "USD" if baris.startswith("cement carbon") else "EUR"
+        uang = "USD" if "carbon capture retrofit" in baris else "EUR"
         r = dok.csv["pypsa_costs_2025.csv"]
         A = [g("investment", "investasi", f"{uang}/(t CO2/jam)")] + turun(dok, id_, baris) + [g("FOM", "tetap", "%"), g("VOM", "variabel", f"{uang}/t CO2"), g("lifetime", "umur", "tahun"),
              g("capture_rate", "tangkap", "%", 100.0), g("heat-input", "pakai", "MWh/t CO2", peran="panas"), g("gas-input", "pakai", "MWh/t CO2", peran="bahan bakar")]
@@ -212,7 +213,7 @@ def tangkap(dok):
         A = [x for x in [*A, listrik] if x]
         out.append(tek(id_, nid, en, kategori="CCS/CCUS", industri=industri, proses=proses, pasang="penangkap", dasar="CO2", uang=uang, tahun_harga=2025, wilayah=D.SUMBER[A[0]["sumber"]]["wilayah"],
                        kepercayaan="tengah" if uang == "EUR" else "rendah", angka=A, ciri=[],
-                       catatan="Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan." + (" Panasnya berasal dari pembakaran gas alam." if uang == "USD" else "")))
+                       catatan="Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan." + (" Panasnya berasal dari pembakaran gas alam." if baris.startswith("cement carbon") else "")))
     return out
 
 
@@ -239,9 +240,76 @@ def lain(dok):
     return [klinker, baja_h2]
 
 
+def industri(dok):
+    """Empat industri v1.2. Yang tidak ada di sumbernya (umur, harga) tidak diisi."""
+    out = []
+
+    def satu(id_, nid, en, industri_, proses, dasar, uang, tahun, wilayah, A, catatan="", kategori="", yakin="tengah"):
+        kat = kategori or (I.L if id_ in I.PANAS else I.P_ if id_ in I.RENDAH else I.E)
+        out.append(tek(id_, nid, en, kategori=kat, industri=[industri_], proses=proses, pasang="retrofit", dasar=dasar, tempat=dasar, uang=uang, tahun_harga=tahun,
+                       wilayah=wilayah, kepercayaan=yakin, angka=A, ciri=[], **({"catatan": catatan} if catatan else {})))
+
+    def cek(A, id_, x, berkas, pdf, cetak, baris="", cara="-raw"):
+        A.append(dok.cek(id_, x, berkas, pdf, cetak, baris, cara))
+
+    cetak = lambda v: f"{v:.10g}"
+
+    for id_, nid, en, proses, dasar, listrik, bakar, _, inv, op, umur, pdf, baris in I.KERTAS:
+        A, hal = [], f"hal. {pdf - 7}"
+        def t(jenis, nilai, satuan, **k):
+            cek(A, id_, angka(jenis, nilai, satuan, "lbnl-kertas", hal, **k), "lbnl_kertas.pdf", pdf, [cetak(nilai)], baris, "-table")
+        t("investasi", inv, "USD/(t/tahun)")
+        if bakar:
+            t("hemat", bakar, "GJ/t", peran="bahan bakar")
+        if listrik:
+            t("hemat", listrik, "kWh/t", peran="listrik")
+        if op:
+            t("operasi", op, "USD/t")
+        t("umur", umur, "tahun")
+        satu(id_, nid, en, "pulp dan kertas", proses, dasar, "USD", 2010, "Tiongkok", A)
+
+    for id_, nid, en, proses, listrik, bakar, inv, op, pdf, baris in I.AMONIA:
+        A, hal = [], f"hal. {pdf - 6}"
+        def t(jenis, nilai, satuan, **k):
+            cek(A, id_, angka(jenis, nilai, satuan, "lbnl-amonia", hal, **k), "lbnl_amonia.pdf", pdf, [cetak(nilai)], baris, "-table")
+        t("investasi", inv, "CNY/(t/tahun)")
+        if bakar:
+            t("hemat", bakar, "GJ/t", peran="bahan bakar")
+        if listrik:
+            t("hemat", listrik, "kWh/t", peran="listrik")
+        if op:
+            t("operasi", op, "CNY/t")
+        satu(id_, nid, en, "amonia dan pupuk", proses, "amonia", "CNY", 2012, "Tiongkok", A, "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri.", yakin="rendah")
+
+    for id_, nid, en, nilai, lo, hi, cari in I.NITRAT:
+        A = []
+        cek(A, id_, angka("kurangi gas", nilai, "%", "epa-nitrat", "hal. 9", lo, hi, peran="N2O", turunan="titik tengah rentang" if lo else ""), "epa_nitrat.pdf", 13, cari)
+        satu(id_, nid, en, "amonia dan pupuk", "asam nitrat", "asam nitrat", "USD", 2010, "Amerika Serikat", A,
+             "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri." + ("" if lo else " Sumbernya menulis lebih dari 80%; Divo memakai 80%."),
+             kategori="pengurangan gas proses", yakin="tengah" if lo else "rendah")
+
+    for id_, nid, en, proses, dasar, bakar, listrik, inv, pdf, catatan in I.TEKSTIL:
+        A, hal = [], f"hal. {pdf - 5}"
+        for x, peran in ((bakar, "bahan bakar"), (listrik, "listrik")):
+            if x:
+                nilai, lo, hi, satuan, cari = x
+                cek(A, id_, angka("hemat", nilai, satuan, "lbnl-tekstil", hal, lo, hi, peran=peran, turunan="titik tengah rentang" if lo else ""), "lbnl_tekstil.pdf", pdf, cari)
+        if inv:
+            cek(A, id_, angka("investasi", inv[0], "USD/(t/tahun)", "lbnl-tekstil", hal), "lbnl_tekstil.pdf", pdf, inv[1])
+        satu(id_, nid, en, "tekstil", proses, dasar, "USD", 2010, "Dunia", A, catatan, yakin="rendah")
+
+    for id_, nid, en, proses, lo, hi, pdf, baris in I.BIR:
+        A, rentang = [], lo != hi
+        x = angka("hemat", round((lo + hi) / 2 * .009, 6), "GJ/kL", "lbnl-bir", f"hal. {pdf - 8}", round(lo * .009, 6) if rentang else 0, round(hi * .009, 6) if rentang else 0,
+                  peran="bahan bakar", turunan="dikonversi dari kBtu per barel")
+        cek(A, id_, x, "lbnl_bir.pdf", pdf, [cetak(lo), cetak(hi)], baris, "-table" if id_ in ("bir-pasteurisasi-kilat", "bir-pendingin-wort") else "-raw")
+        satu(id_, nid, en, "makanan dan minuman", proses, "minuman", "USD", 2003, "Amerika Serikat", A, I.BIR_CATATAN, yakin="rendah")
+    return out
+
+
 def main(folder):
     dok = Dokumen(folder)
-    tekno = semen(dok) + baja(dok) + tangkap(dok) + lain(dok) + utilitas(dok)
+    tekno = semen(dok) + baja(dok) + tangkap(dok) + lain(dok) + utilitas(dok) + industri(dok)
     kejadian = {x["id"] for x in tekno}
     assert len(kejadian) == len(tekno), "id ganda"
     if dok.salah:
@@ -268,7 +336,7 @@ def main(folder):
     Path(__file__).with_name("catatan_cek.json").write_bytes((json.dumps(dict(tanggal=D.TANGGAL, versi=D.VERSI, angka=dok.catatan), ensure_ascii=False, indent=0) + "\n").encode())
     lengkap = [t for t in tekno if {"investasi", "umur"} <= {x["jenis"] for x in t["angka"]} and {"hemat", "pakai", "efisiensi", "sinar matahari"} & {x["jenis"] for x in t["angka"]}]
     print(f"{len(tekno)} teknologi, {len(lengkap)} lengkap, {len(dok.catatan)} angka dicocokkan")
-    print({i: sum(i in t["industri"] for t in lengkap) for i in ("semen", "baja", "utilitas umum")})
+    print({i: (sum(i in t["industri"] for t in lengkap), sum(i in t["industri"] for t in tekno)) for i in sorted({x for t in tekno for x in t["industri"]})}, "(lengkap, semua)")
 
 
 if __name__ == "__main__":

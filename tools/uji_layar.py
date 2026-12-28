@@ -224,8 +224,29 @@ def main(lang, width, height, python=sys.executable):
             ok("T8-3", "klik simpul membuka rinciannya", g.locator("#dlg[open]").count() == 1)
             g.keyboard.press("Escape")
 
+            # Klik pada isi layar sebelumnya selagi data Stok masih dimuat (ditahan supaya pasti terjadi)
+            g.reload()
+            g.wait_for_selector("#nodes .nd")
+            g.keyboard.press("Control+2")
+            g.wait_for_selector("#view [data-go]")
+            held, seen = [], len(errs)
+            g.route("**/api/stock", held.append)
+            g.keyboard.press("Control+4")
+            wait(300)
+            g.locator("#view [data-go]").first.dispatch_event("click")
+            wait(300)
+            for r in held:
+                r.continue_()
+            g.unroute("**/api/stock")
+            wait(700)
+            ok("layar", "klik selagi Stok dimuat tidak galat", held and not errs[seen:], errs[seen:seen + 2] or "permintaan stok tidak tertahan")
+
+            g.locator("#stk [data-go]").first.click()
+            wait(600)
+            ok("layar", "tombol di layar Stok membuka isiannya", not g.locator("#stk").count() and g.locator("#view").inner_text().strip())
+
             # Semua layar: tidak meluber, tidak ada galat
-            for i in range(1, 9):
+            for i in range(1, 10):
                 g.keyboard.press(f"Control+{i}")
                 wait(500)
                 over = js("() => [document.documentElement, document.querySelector('#work'), ...document.querySelectorAll('#tool, #nav, #view .ctl')].filter(e => e && e.scrollWidth > e.clientWidth + 2).map(e => e.id || e.className || e.tagName)")

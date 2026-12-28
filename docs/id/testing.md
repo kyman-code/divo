@@ -1,6 +1,6 @@
 # Pengujian
 
-Halaman ini menjawab: **seberapa bisa angka Divo dipercaya?** Setiap versi harus lolos lebih dari 1.200 uji otomatis yang ada di folder `tests` repositori ini. Yang terpenting adalah pembanding di bawah.
+Halaman ini menjawab: **seberapa bisa angka Divo dipercaya?** Setiap versi harus lolos lebih dari 1.600 uji otomatis yang ada di folder `tests` repositori ini. Yang terpenting adalah pembanding di bawah.
 
 ## Dibandingkan dengan program lain
 
@@ -27,6 +27,9 @@ Setiap persamaan juga diuji dengan contoh kecil yang dihitung tangan. Hitunganny
 
 | Uji | Yang dipastikan |
 |---|---|
+| Gas rumah kaca | CO2e sama dengan hitungan tangan, nilai GWP sama dengan tabel GHG Protocol, dan tanpa CO2e hasilnya tidak berubah |
+| Sensitivitas | Hasil uji sama dengan menghitung ulang proyek yang angkanya diubah satu per satu |
+| Keuangan | Arus kas dicocokkan dengan hitungan terpisah dari tabel hasil; rumus di ekspor Excel dihitung ulang dan harus sama dengan Divo |
 | Dua mode | Hasil optimasi yang disalin ke accounting memberi energi, emisi, dan biaya yang sama |
 | Kompatibilitas | Tanpa fitur baru, persoalan yang dikirim ke solver sama persis dengan v1.0 |
 | Satuan | Contoh semen dan baja memberi hasil yang sama dalam satuan apa pun |

@@ -13,7 +13,7 @@
   <a href="README.id.md">Bahasa Indonesia</a>
 </p>
 
-Divo is a free desktop application that calculates how an industry can cut its CO2 emissions, and what that costs. It finds the cheapest technology pathway year by year, or shows the outcome of a plan you set yourself.
+Divo is a free desktop application that calculates how an industry can cut its greenhouse gas emissions, and what that costs. It finds the cheapest technology pathway year by year, or shows the outcome of a plan you set yourself.
 
 ![The Divo start page: a small cement plant and its emission pathway to 2050](situs/gambar/awal-en.webp)
 
@@ -22,7 +22,10 @@ Divo is a free desktop application that calculates how an industry can cut its C
 - **Model a plant or a sector**: products, equipment, energy, materials, and the age of every asset.
 - **Optimize or account**: let the solver find the least-cost mix, or enter the shares yourself. Both use the same formulas.
 - **Plan supply and demand together**: grid power, rooftop solar, PPAs, RECs, and cogeneration next to plant technologies, with location-based and market-based Scope 2.
-- **Apply low-carbon technologies** from a built-in list of 101 entries for cement, steel, and general utilities. Every number names its source and page.
+- **Apply low-carbon technologies** from a built-in list of 186 entries for cement, steel, pulp and paper, ammonia and fertilizer, textiles, food and beverages, and general utilities. Every number names its source and page.
+- **Count more than CO2**: CH4, N2O, HFC, PFC, and SF6 in CO2e, with Indonesian fuel factors (ESDM) and biodiesel blends.
+- **Test what matters**: tornado and two-way sensitivity on prices, investment, energy use, production, carbon price, exchange rate, and discount rate.
+- **Work out the financing**: loans, leasing, ESCO, PPAs, and grants; cash flow, NPV, IRR, and debt cover for each party, the risks and who bears them, and an Excel export with live formulas.
 - **Draw the plant**: process flow diagrams with 61 equipment items and an automatic mass and energy balance.
 - **Explain the result**: charts, balances, Sankey, abatement curves, cost-benefit, and the reason each technology was chosen.
 - **Work in English or Indonesian**, switching at any time.
@@ -31,8 +34,8 @@ Divo is a free desktop application that calculates how an industry can cut its C
 
 | Option | What you need |
 |---|---|
-| [Installer](https://github.com/kyman-code/divo/releases/download/v1.1.0/Divo-1.1.0-pasang.exe) | Windows 10 or 11, 64-bit. No Python, administrator rights, or internet |
-| [Portable zip](https://github.com/kyman-code/divo/releases/download/v1.1.0/Divo-1.1.0-tanpa-pasang.zip) | The same, for computers where programs cannot be installed |
+| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.0/Divo-1.2.0-pasang.exe) | Windows 10 or 11, 64-bit. No Python, administrator rights, or internet |
+| [Portable zip](https://github.com/kyman-code/divo/releases/download/v1.2.0/Divo-1.2.0-tanpa-pasang.zip) | The same, for computers where programs cannot be installed |
 | [Browser demo](https://kyman-code.github.io/divo/demo/?bahasa=en) | A browser. It runs on your own computer; nothing you type is sent anywhere |
 | From source | Python 3.11 or later: `python -m pip install -e ".[test,excel]"`, then `divo` |
 
@@ -66,11 +69,13 @@ print(result.series("emisi_total", "scope1"))      # net Scope 1 CO2 per year
 
 More in [Python and terminal commands](docs/en/python.md).
 
-## Known limits of v1.1
+## Known limits of v1.2
 
 - Optimization runs year by year and does not look ahead.
 - Energy is calculated per year: no hourly electricity, no batteries.
-- CO2 only, one region, and no whole-number decisions.
+- One region, and no whole-number decisions.
+- Combustion CH4 and N2O factors are not prefilled; enter your own.
+- No market interest rates or tariffs are bundled, and the finance figures are not investment advice.
 - Technology prices come from the United States and Europe, some from 2008 and 2009. Enter a location factor before using them for decisions.
 - Numbers in the built-in examples are illustrative.
 - Tested on Windows only.

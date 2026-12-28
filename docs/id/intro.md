@@ -23,11 +23,13 @@ Divo adalah perangkat lunak pemodelan untuk menjawab satu pertanyaan: **bagaiman
 - Menerapkan teknologi rendah karbon dari daftar bawaan yang setiap angkanya bersumber.
 - Menggambar diagram proses pabrik dan memeriksa neraca massa dan energinya.
 - Membaca hasil lewat grafik, neraca, Sankey, biaya-manfaat, dan kurva abatement, lalu membuat laporan.
+- Menghitung gas rumah kaca selain CO2 dalam CO2e.
+- Menguji angka mana yang paling menentukan hasil.
+- Menghitung siapa membayar, siapa mendapat apa, dan siapa menanggung risiko dari sebuah investasi.
 
 ## Yang belum bisa
 
 - Listrik per jam, baterai, dan tarif beban puncak.
-- Gas rumah kaca selain CO2.
 - Beberapa wilayah sekaligus.
 - Optimasi yang melihat tahun-tahun ke depan.
 - Keputusan bilangan bulat, misalnya "bangun satu atau dua kiln".

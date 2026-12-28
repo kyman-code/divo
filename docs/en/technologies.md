@@ -14,9 +14,11 @@ $$I^{\text{model}} = I^{\text{source}} \cdot \frac{\text{CPI}_{t_0}}{\text{CPI}_
 |---|---|---|
 | $\text{CPI}$ | Consumer price index of the currency's home region, in the base year of the project and in the price year of the source | CPI-U (USD) or HICP (EUR) |
 | $L$ | Location factor: prices where you are compared with the source country | 1 |
-| $x$ | Exchange rate to the project currency | 1 EUR = 1.13 USD, average of 2025 |
+| $x$ | Exchange rate to the project currency | 1 EUR = 1.13 USD, average of 2025; 1 USD = 6.31 CNY, the rate used by the yuan source |
 
 All three are written as a formula in the cell, not as a finished number. You can always see the original number and change the adjustment. Prices per hourly capacity are converted with operating hours, 8,000 hours a year by default. Heat needs are converted into fuel with a gas boiler efficiency of 93%.
+
+Prices in yuan (2012) are not adjusted for inflation, because the pack has no yuan price index.
 
 The indices: [CPI-U, Federal Reserve Bank of Minneapolis](https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-), [HICP, Eurostat](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind), and the exchange rate from [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a).
 
@@ -35,7 +37,7 @@ Technologies marked "not yet" lack some numbers in their source. Divo shows them
 
 <!-- tabel:lct -->
 
-Package version 1.0.0 contains 101 technologies; 93 of them are ready to apply.
+Package version 1.1.0 contains 186 technologies; 117 of them are ready to apply.
 
 ### Energy efficiency
 
@@ -101,6 +103,70 @@ Package version 1.0.0 contains 101 technologies; 93 of them are ready to apply.
 | Rolling lubrication system | steel | retrofit | – | 2008 | not yet | [epa-baja](#epa-baja) |
 | New dry kiln with preheater and precalciner | cement | replacement | 1,462,704 EUR/(t/hour) | 2025 | yes | [jrc](#jrc), [ipcc](#ipcc), [epa-semen](#epa-semen) |
 | Gas turbine CHP | general utilities | replacement | 768.087 EUR/kW | 2025 | yes | [dea](#dea) |
+| Batch digester modifications | pulp and paper | retrofit | 6.6 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Continuous digester modifications | pulp and paper | retrofit | 1.25 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Falling film black liquor evaporation | pulp and paper | retrofit | 90 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Black liquor concentration | pulp and paper | retrofit | 31.76 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Lime kiln modifications | pulp and paper | retrofit | 2.5 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Refiner improvements | pulp and paper | retrofit | 7.7 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Chlorine dioxide preheating | pulp and paper | retrofit | 2.06 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| High-efficiency double-disc refiners | pulp and paper | retrofit | 0.89 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Shoe press | pulp and paper | retrofit | 30.24 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Stationary siphons | pulp and paper | retrofit | 0.05 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Turbulent bars | pulp and paper | retrofit | 0.5 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Enclosed paper machine hood | pulp and paper | retrofit | 7.93 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Air system optimization | pulp and paper | retrofit | 1.68 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Vacuum system optimization | pulp and paper | retrofit | 0 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Adjustable-speed drives, paper mill | pulp and paper | retrofit | 0.95 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Energy-efficient lighting, paper mill | pulp and paper | retrofit | 1.2 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Steam trap maintenance, paper mill | pulp and paper | retrofit | 1.24 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Condensate return, paper mill | pulp and paper | retrofit | 1.18 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Real-time energy management system, paper mill | pulp and paper | retrofit | 4.41 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| New ammonia synthesis catalyst | ammonia and fertilizer | retrofit | 280.5 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Large axial and radial synthesis tower | ammonia and fertilizer | retrofit | 225 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| JR type synthesis tower internals | ammonia and fertilizer | retrofit | 165 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Unpowered ammonia recovery | ammonia and fertilizer | retrofit | 8 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Synthesis gas molecular sieve dryer | ammonia and fertilizer | retrofit | 57.6 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Automatic synthesis reactor temperature control | ammonia and fertilizer | retrofit | 5 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Low-energy natural gas reforming | ammonia and fertilizer | retrofit | 1,100 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Adiabatic pre-reformer | ammonia and fertilizer | retrofit | 67.7 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| High-pressure coal gasification | ammonia and fertilizer | retrofit | 60 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Multi-nozzle coal-water slurry gasification | ammonia and fertilizer | retrofit | 925 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Pulverized coal pressure gasification | ammonia and fertilizer | retrofit | 900 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Slag and non-slag coal-water slurry gasification | ammonia and fertilizer | retrofit | 800 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| CO2 removal with MDEA solution | ammonia and fertilizer | retrofit | 28 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Two-stage PSA CO2 removal | ammonia and fertilizer | retrofit | 200 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Low-energy CO2 removal (NHD) | ammonia and fertilizer | retrofit | 310 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Low-temperature methanol absorption (Rectisol) | ammonia and fertilizer | retrofit | 370 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Autothermal methanolizing and methanation | ammonia and fertilizer | retrofit | 250 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Methanolization-hydrocarbylation purification | ammonia and fertilizer | retrofit | 140 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| All low-temperature shift conversion | ammonia and fertilizer | retrofit | 100 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Medium-low-low temperature shift conversion | ammonia and fertilizer | retrofit | 60 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Combined cycle, ammonia plant | ammonia and fertilizer | retrofit | 250 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Evaporative condenser cooling | ammonia and fertilizer | retrofit | 15 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| High-efficiency rotor | ammonia and fertilizer | retrofit | 2 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Synthetic sandwich spindle tapes | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Cold-pad-batch dyeing | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Low-pressure microwave bobbin dryer | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| High-frequency reduced-pressure bobbin dryer | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Condensate recovery in wet processing | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Reinforced insulation of machines and steam systems | textiles | retrofit | 5.2 USD/(t/year) | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Compressed air leak repair | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Spiral coal screen for boilers | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Insulation of steam pipes, valves, and flanges | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Wort kettle vapor condensers | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Thermal vapor recompression | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Merlin wort boiling system | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Low-pressure wort boiling | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Wort stripping | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Energy-efficient wort cooling | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Flash pasteurization | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Boiler maintenance, brewery | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Boiler process control, brewery | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Steam trap maintenance, brewery | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Steam leak repair, brewery | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Condensate return, brewery | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Steam pipe insulation, brewery | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
 
 ### Waste heat recovery
 
@@ -122,6 +188,19 @@ Package version 1.0.0 contains 101 technologies; 93 of them are ready to apply.
 | DC twin-shell with scrap preheating | steel | retrofit | 9.4 USD/(t/year) | 2008 | yes | [epa-baja](#epa-baja), [lbnl-baja](#lbnl-baja) |
 | Heat pump on excess heat, 10 MW | general utilities | replacement | 889.604 EUR/kW | 2025 | yes | [dea](#dea) |
 | ORC power from waste heat | cement, steel, general utilities | added equipment | 1,730.09 EUR/kW | 2025 | yes | [orc](#orc) |
+| Heat recovery in TMP mill | pulp and paper | retrofit | 21 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Paper machine waste heat recovery | pulp and paper | retrofit | 17.6 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Reformer flue gas heat recovery | ammonia and fertilizer | retrofit | 3.5 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Waste heat recovery from reformer flue gas | ammonia and fertilizer | retrofit | 8.5 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
+| Heat recovery on continuous washing machines | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Cooling water recovery in batch dyeing machines | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Heat recovery from hot rinse water | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Wastewater heat exchangers in wet processing | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Stack gas economizer, textile boiler | textiles | retrofit | – | 2010 | not yet | [lbnl-tekstil](#lbnl-tekstil) |
+| Heat recovery at pasteurization | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Heat recovery on packaging washing | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Flue gas heat recovery, brewery boiler | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
+| Blowdown steam recovery, brewery | food and beverages | retrofit | – | 2003 | not yet | [lbnl-bir](#lbnl-bir) |
 
 ### Low-carbon fuel
 
@@ -132,6 +211,9 @@ Package version 1.0.0 contains 101 technologies; 93 of them are ready to apply.
 | Direct firing of solid biomass | general utilities | replacement | 278.55 EUR/kW | 2025 | yes | [dea](#dea) |
 | Biomass CHP | general utilities | replacement | 4,597.92 EUR/kW | 2025 | yes | [dea](#dea) |
 | Waste-to-energy CHP | general utilities | replacement | 11,146 EUR/kW | 2025 | yes | [dea](#dea) |
+| Anaerobic wastewater treatment and methane utilization | pulp and paper | retrofit | 3.72 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Sludge recovery and utilization | pulp and paper | retrofit | 1.26 USD/(t/year) | 2010 | yes | [lbnl-kertas](#lbnl-kertas) |
+| Three-waste fluidized-bed combustion furnace | ammonia and fertilizer | retrofit | 65 CNY/(t/year) | 2012 | not yet | [lbnl-amonia](#lbnl-amonia) |
 
 ### CCS/CCUS
 
@@ -140,6 +222,7 @@ Package version 1.0.0 contains 101 technologies; 93 of them are ready to apply.
 | Post-combustion CO2 capture on a cement kiln | cement | capture retrofit | 3,520,537 EUR/(t CO2/hour) | 2025 | yes | [dea](#dea) |
 | Cement kiln CO2 capture, United States data | cement | capture retrofit | 3,253,639 USD/(t CO2/hour) | 2025 | yes | [npc](#npc) |
 | Post-combustion CO2 capture on a large boiler | general utilities | capture retrofit | 3,143,337 EUR/(t CO2/hour) | 2025 | yes | [dea](#dea) |
+| Ammonia plant CO2 capture | ammonia and fertilizer | capture retrofit | 1,169,011 USD/(t CO2/hour) | 2025 | yes | [npc](#npc) |
 | Biomass steam boiler with CO2 capture | general utilities | replacement | 1,290.81 EUR/kW | 2025 | yes | [dea](#dea) |
 | SMR with CO2 capture | steel, general utilities | added equipment | 764.648 EUR/kW | 2025 | yes | [dea](#dea), [iea](#iea) |
 
@@ -177,6 +260,15 @@ Package version 1.0.0 contains 101 technologies; 93 of them are ready to apply.
 |---|---|---|---|---|---|---|
 | Industrial rooftop solar | cement, steel, general utilities | added equipment | 904.098 EUR/kW | 2025 | yes | [dea](#dea), [bankdunia](#bankdunia) |
 | Ground-mounted solar on site | cement, steel, general utilities | added equipment | 594.865 EUR/kW | 2025 | yes | [dea](#dea), [bankdunia](#bankdunia) |
+
+### Process gas abatement
+
+| Technology | Industry | Installation | Investment | Price year | Ready | Source |
+|---|---|---|---|---|---|---|
+| Primary N2O control (ammonia oxidation catalyst) | ammonia and fertilizer | retrofit | – | 2010 | not yet | [epa-nitrat](#epa-nitrat) |
+| Secondary N2O decomposition catalyst | ammonia and fertilizer | retrofit | – | 2010 | not yet | [epa-nitrat](#epa-nitrat) |
+| Tertiary catalytic N2O reactor | ammonia and fertilizer | retrofit | – | 2010 | not yet | [epa-nitrat](#epa-nitrat) |
+| Non-selective catalytic reduction (NSCR) | ammonia and fertilizer | retrofit | – | 2010 | not yet | [epa-nitrat](#epa-nitrat) |
 
 <!-- akhir -->
 
@@ -324,5 +416,10 @@ Package version 1.0.0 contains 61 equipment items.
 | <a id="ipcc"></a>`ipcc` | [IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 3 chapter 2, via the PyPSA technology-data collection (file costs_2025.csv)](https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html) ([data](https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv)) | World | Figures quoted one by one |
 | <a id="vogl"></a>`vogl` | [Vogl, Åhman, and Nilsson (2018), Assessment of hydrogen direct reduction for fossil-free steelmaking, Journal of Cleaner Production 203](https://doi.org/10.1016/j.jclepro.2018.08.279) | Europe | CC BY 4.0 |
 | <a id="bankdunia"></a>`bankdunia` | [World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, section 3.2](https://documents1.worldbank.org/curated/en/466331592817725242/pdf/Global-Photovoltaic-Power-Potential-by-Country.pdf) | Indonesia | Copyright World Bank; one figure quoted |
+| <a id="lbnl-kertas"></a>`lbnl-kertas` | [Lawrence Berkeley National Laboratory, LBNL-6107E (2013), Analysis of Energy-Efficiency Opportunities for the Pulp and Paper Industry in China](https://www.osti.gov/servlets/purl/1172119) | China | United States government research report; figures quoted one by one |
+| <a id="lbnl-amonia"></a>`lbnl-amonia` | [Lawrence Berkeley National Laboratory, LBNL-183064 (2015), energy efficiency and CO2 reduction potential of the ammonia industry in China](https://eta-publications.lbl.gov/sites/default/files/lbnl-183064.pdf) | China | United States government research report; figures quoted one by one |
+| <a id="epa-nitrat"></a>`epa-nitrat` | [US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Nitric Acid Production Industry](https://19january2021snapshot.epa.gov/sites/static/files/2015-12/documents/nitricacid.pdf) | United States | United States government document |
+| <a id="lbnl-tekstil"></a>`lbnl-tekstil` | [Lawrence Berkeley National Laboratory, LBNL-3970E (2010), Energy-Efficiency Improvement Opportunities for the Textile Industry](https://www.osti.gov/servlets/purl/991751-BePVH5/) | World | United States government research report; figures quoted one by one |
+| <a id="lbnl-bir"></a>`lbnl-bir` | [Lawrence Berkeley National Laboratory, LBNL-50934 (2003), Energy Efficiency Improvement and Cost Saving Opportunities for Breweries](https://www.energystar.gov/sites/default/files/buildings/tools/LBNL-50934.pdf) | United States | United States government research report; figures quoted one by one |
 
 <!-- akhir -->

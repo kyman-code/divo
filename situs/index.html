@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Divo, [[pemodelan dekarbonisasi industri||industrial decarbonization modeling]]</title>
-<meta name="description" content="[[Aplikasi gratis untuk menghitung bagaimana pabrik menurunkan emisi CO2 dan berapa biayanya. Unduh untuk Windows atau coba di browser.||A free application that calculates how a plant can cut its CO2 emissions and what that costs. Download for Windows or try it in your browser.]]">
+<meta name="description" content="[[Aplikasi gratis untuk menghitung bagaimana pabrik menurunkan emisi gas rumah kaca dan berapa biayanya. Unduh untuk Windows atau coba di browser.||A free application that calculates how a plant can cut its greenhouse gas emissions and what that costs. Download for Windows or try it in your browser.]]">
 <meta property="og:title" content="Divo, Industrial Decarbonization Modeling Platform">
 <meta property="og:description" content="[[Hitung jalur dekarbonisasi pabrik dengan biaya terendah.||Find the least-cost path to a low-carbon plant.]]">
 <meta property="og:image" content="https://kyman-code.github.io/divo/gambar/[[berbagi-id||berbagi-en]].png">
@@ -67,10 +67,11 @@
     <div class="tab" role="tablist" aria-label="[[Layar aplikasi||Application screens]]">
       <button role="tab" id="t-data" aria-controls="panel" aria-selected="true" data-gambar="{{akar}}gambar/[[data-id||data-en]].webp"><b>Data</b><span>[[Isi angka per tahun, langsung atau dengan rumus. Setiap angka punya satuan dan tempat untuk mencatat sumbernya.||Enter yearly numbers directly or as formulas. Every number has a unit and a place to record its source.]]</span></button>
       <button role="tab" id="t-pfd" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[pfd-id||pfd-en]].webp"><b>[[Gambar pabrik||Plant drawing]]</b><span>[[Susun diagram proses dari 61 alat. Neraca massa dan energinya diperiksa otomatis.||Lay out the process from 61 equipment items. Mass and energy balances are checked for you.]]</span></button>
-      <button role="tab" id="t-lct" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[lct-id||lct-en]].webp"><b>[[Teknologi rendah karbon||Low-carbon technologies]]</b><span>[[Pilih dari 101 teknologi untuk semen, baja, dan utilitas umum, lalu terapkan ke model Anda.||Choose from 101 technologies for cement, steel, and general utilities, then apply them to your model.]]</span></button>
+      <button role="tab" id="t-lct" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[lct-id||lct-en]].webp"><b>[[Teknologi rendah karbon||Low-carbon technologies]]</b><span>[[Pilih dari 186 teknologi untuk enam industri dan utilitas umum, lalu terapkan ke model Anda.||Choose from 186 technologies for six industries and general utilities, then apply them to your model.]]</span></button>
       <button role="tab" id="t-stok" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[stok-id||stok-en]].webp"><b>[[Stok aset||Asset stock]]</b><span>[[Lihat umur setiap aset: kapan dibangun, dipensiunkan, atau diretrofit.||See the life of every asset: when it is built, retired, or retrofitted.]]</span></button>
       <button role="tab" id="t-hasil" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[hasil-id||hasil-en]].webp"><b>[[Hasil||Results]]</b><span>[[Bandingkan emisi, energi, biaya, dan kapasitas antarskenario dalam grafik dan tabel.||Compare emissions, energy, costs, and capacity across scenarios in charts and tables.]]</span></button>
       <button role="tab" id="t-sankey" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[sankey-id||sankey-en]].webp"><b>[[Aliran energi||Energy flows]]</b><span>[[Ikuti energi dari pembelian sampai ke proses dengan Sankey untuk tahun mana pun.||Follow energy from purchase to process with a Sankey for any year.]]</span></button>
+      <button role="tab" id="t-keuangan" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[keuangan-id||keuangan-en]].webp"><b>[[Keuangan||Finance]]</b><span>[[Hitung siapa membayar, siapa mendapat apa, dan siapa menanggung risiko: kredit, leasing, ESCO, PPA, dan hibah.||Work out who pays, who gets what, and who bears the risk: loans, leasing, ESCO, PPAs, and grants.]]</span></button>
     </div>
     <div class="bingkai" id="panel" role="tabpanel" aria-labelledby="t-data"><a href="{{akar}}gambar/[[data-id||data-en]].webp" aria-label="[[Buka gambar ukuran penuh||Open the full-size image]]"><img src="{{akar}}gambar/[[data-id||data-en]].webp" alt="[[Layar Data di Divo||The Data screen in Divo]]" width="2160" height="1290" loading="lazy"></a></div>
   </div>
@@ -134,7 +135,7 @@
       <ul>
         <li>[[Optimasi berjalan tahun demi tahun dan tidak melihat tahun berikutnya.||Optimization runs year by year and does not look ahead.]]</li>
         <li>[[Energi dihitung per tahun. Listrik per jam dan baterai belum ada.||Energy is calculated per year. There is no hourly electricity and no batteries.]]</li>
-        <li>[[Hanya CO2, dan satu wilayah dalam satu proyek.||CO2 only, and one region per project.]]</li>
+        <li>[[Satu wilayah dalam satu proyek.||One region per project.]]</li>
       </ul></details>
     <details><summary>[[Apakah data pabrik saya dikirim ke internet?||Is my plant data sent over the internet?]]</summary>
       <p>[[Tidak. Divo berjalan di komputer Anda, tanpa akun dan tanpa statistik pemakaian. Demo di browser juga menghitung di komputer Anda; yang diambil dari internet hanya programnya.||No. Divo runs on your computer, without accounts or usage statistics. The browser demo also calculates on your computer; only the program itself is loaded from the internet.]] <a href="{{docs}}files.html">[[Berkas dan privasi||Files and privacy]]</a></p></details>

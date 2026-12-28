@@ -14,7 +14,8 @@ import numpy as np
 from .model import (PURCHASE, BuildLimit, EmissionLimit, MixLimit, Project, RetrofitLimit, ShareLimit, State,
                     StockLimit, SupplyLimit, at, values)
 from .bahasa import T
-from .physics import buys, coef, crf, early_cost, fixed_cost, net_co2, pay_factor, unit_invest, years_left
+from .gases import CO2E
+from .physics import added, buys, coef, crf, early_cost, fixed_cost, net_co2, other_gases, pay_factor, unit_invest, years_left
 
 INF = highspy.kHighsInf
 
@@ -168,6 +169,8 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
     use = {k: {} for k in p.flow}
     by_tech = {k: {} for k in p.flow}              # {aliran: {teknologi: {kunci: koefisien}}}
     co2 = {}                                       # {proses: {kunci: CO2 bersih}}
+    wide = {}                                      # sama, ditambah CO2e gas lain
+    taxed = 1.0 if p.carbon_gas == CO2E else 0.0
     fuel = {}                                      # {(teknologi, campuran): [(kunci X, kebutuhan, {aliran: kunci F})]}
 
     for t in p.techs:
@@ -201,11 +204,13 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
 
     for s in m.states:
         c, t, key = coefs[s], p.tech[s.tech], ("X", s)
-        gas = co2.setdefault(t.process, {})
+        own, all_ = co2.setdefault(t.process, {}), wide.setdefault(t.process, {})
+        extra = other_gases(p, c.gases) + sum(other_gases(p, added(u)) for u in c.inputs.values())
         fossil = c.process_co2 + sum(u.fossil for u in c.inputs.values())
         net = net_co2(c.capture, fossil, sum(u.bio for u in c.inputs.values()))
-        var(key, c.opex * (1 - c.opex_subsidy) + tau * net, t.output, per[s])
-        add(gas, key, net)
+        var(key, c.opex * (1 - c.opex_subsidy) + tau * (net + taxed * extra), t.output, per[s])
+        add(own, key, net)
+        add(all_, key, net + extra)
         for k, q in c.out.items():
             q *= at(p.flow[k].supply_rate, year)
             add(supply[k], key, q)
@@ -216,10 +221,11 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
             keys = {}
             for k, u in opts.items():
                 fkey = keys[k] = ("F", s, name, k)
-                net = net_co2(c.capture, u.fossil, u.bio)
-                var(fkey, tau * net, t.output, per[s] * (need or 1.0))
+                net, extra = net_co2(c.capture, u.fossil, u.bio), other_gases(p, added(u))
+                var(fkey, tau * (net + taxed * extra), t.output, per[s] * (need or 1.0))
                 add(use[k], fkey, u.qty)
-                add(gas, fkey, net)
+                add(own, fkey, net)
+                add(all_, fkey, net + extra)
             fuel.setdefault((s.tech, name), []).append((key, need, keys))
             terms = {f: 1.0 for f in keys.values()}
             label = T("Campuran {0} di {1} ({2})", name, s.tech, s.built)
@@ -298,7 +304,7 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
             bound(x, use[x.flow], val(x.min), None, unit)
             bound(x, bought[x.flow], None, val(x.max), unit)
         elif isinstance(x, EmissionLimit):         # (4)
-            parts = [v for k, v in co2.items() if x.processes is None or k in x.processes]
+            parts = [v for k, v in (wide if x.gas == CO2E else co2).items() if x.processes is None or k in x.processes]
             # target emisi dilonggarkan paling dulu; ukurannya nilai terbesar sepanjang simulasi
             bound(x, _sum(parts + ([scope2[x.basis]] if x.scope2 else [])), None, val(x.max), p.emission_unit,
                   priority=1.0, floor=max((abs(v) for v in values(x.max)), default=0.0))

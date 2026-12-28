@@ -264,6 +264,38 @@ ul.lebar{padding-left:18px}
 #toast button{flex:none}
 .ck{display:flex;gap:7px;align-items:center}
 .acts{display:flex;gap:6px;margin:8px 0}
+.uji{margin:0 0 10px}
+details.uji>summary{cursor:pointer;font-weight:600;padding:2px 0}
+.uji td input.stat{width:58px;text-align:right}
+.uji td select{max-width:170px}
+.uji .tb th{padding-left:6px;padding-right:6px}
+.uji td .tanda{margin-left:6px;color:var(--mute);font-size:11px}
+p.acts{align-items:center}
+.tb.dua td,.tb.dua th{padding-left:5px;padding-right:5px}
+.tb.uji-hasil td{vertical-align:top}
+.tb.uji-hasil td.l:first-child{min-width:150px;white-space:normal}
+.tb.uji-hasil th{padding-left:6px;padding-right:6px}
+.tb.uji-hasil small{display:block;font-size:11px}
+/* Layar Keuangan */
+.ctl.one.selalu label span{display:inline}
+.kartu{border:1px solid var(--line);padding:6px 10px 8px;margin:0 0 10px;max-width:980px}
+.kartu h3{margin:2px 0 8px}
+.kartu h4{margin:4px 0 5px;font-size:inherit}
+.kartu .ck{margin:3px 0}
+.kartu details>summary{cursor:pointer;padding:3px 0}
+.kp{display:flex;gap:8px;margin:0 0 6px}
+.kp input{flex:1;max-width:340px;font-weight:600}
+.dua-kolom{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 24px;align-items:start}
+.angka-isi{display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:4px 10px;align-items:center;margin:5px 0}
+.angka-isi input.stat{width:96px;text-align:right;color:var(--in)}
+.angka-isi input.stat.lebar{width:150px;text-align:left}
+.isi-skema{margin:0 0 8px 6px;padding-left:14px;border-left:2px solid var(--line)}
+.ringkas{font-weight:600;margin:0 0 8px}
+.batas{margin-top:14px}
+.tb.risiko input.stat{width:64px}
+.tb td.turun{color:var(--err,#b91c1c)}
+.tb tr.utama td{font-weight:600}
+.tb tr.sambung td{border-top:2px solid var(--axis)}
 #rb>.tw:first-of-type{margin-top:8px}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;align-items:start}
 .tile{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -436,6 +468,7 @@ dialog .bt .ok:hover:not(:disabled),#run:hover,button.pokok:hover:not(:disabled)
 .jelajah header .pokok{margin-left:auto;padding:6px 14px;font-weight:600}
 .jelajah>p{margin:5px 0 10px}
 .pilih{display:flex;flex:none}
+.jelajah .pilih{flex:1 1 100%;order:1;flex-wrap:wrap;row-gap:4px;padding-left:1px}
 .pilih button{padding:5px 14px;margin-left:-1px}
 .pilih button[aria-pressed=true]{background:var(--selbg);border-color:var(--sel);font-weight:600;z-index:1}
 .pabrik{flex:none;display:flex;background:var(--al-langit);border:1px solid var(--line);border-bottom:0;align-items:stretch}

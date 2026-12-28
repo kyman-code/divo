@@ -10,6 +10,7 @@ from ..bahasa import J, Num, T, Unit, canon, revive, rowname, unit as unit_words
 from .. import units
 from ..analysis import model
 from ..book import Book, LimitInfo
+from ..gases import GROUP, co2e_unit
 from ..model import PURCHASE
 from ..series import SeriesError
 from ..store import Run
@@ -36,9 +37,11 @@ MEASURES = {
     "biaya_pemasok": (T("Biaya per pemasok"), ("pemasok", "aliran", "komponen")),
     "daya": (T("Daya tersambung"), ("pemasok", "aliran")),
     "scope2": (T("Scope 2 menurut basis"), ("komponen",)),
+    "emisi_gas": (T("Massa gas selain CO2"), ("komponen", "proses", "teknologi")),
 }
+GHG_TITLES = {"emisi": T("Emisi GRK Scope 1 bersih (CO2e)"), "emisi_total": T("Emisi GRK Scope 1 dan 2 (CO2e)"), "emisi_rinci": T("Rincian emisi GRK")}
 SUPPLY = ("pembelian", "biaya_pemasok", "daya", "scope2")      # hanya ditawarkan setelah modul Pasokan dipakai (P-5)
-APART = ("emisi_rinci", "scope2")       # komponennya berdiri sendiri, jadi tidak pernah dijumlahkan
+APART = ("emisi_rinci", "scope2", "emisi_gas")       # komponennya berdiri sendiri, jadi tidak pernah dijumlahkan
 DIMS = {"komponen": T("Komponen"), "aliran": T("Aliran"), "proses": T("Proses"), "teknologi": T("Teknologi"), "pemasok": T("Pemasok")}
 SLICE = ("komponen", "aliran", "proses", "teknologi", "pemasok")
 OWN = "var:"                            # awalan kunci untuk variabel buatan sendiri
@@ -55,7 +58,17 @@ def book_of(run: Run) -> Book:
 def measures(runs: list) -> dict:
     """Ukuran yang ditawarkan untuk hasil-hasil ini."""
     used = any(book_of(r).supply_used() for r in runs)
-    return {k: v for k, v in MEASURES.items() if used or k not in SUPPLY}
+    gas = any(r.result.get("tables", {}).get("emisi_gas") for r in runs)
+    out = {k: v for k, v in MEASURES.items() if (used or k not in SUPPLY) and (gas or k != "emisi_gas")}
+    if any(wide(r) for r in runs):
+        out |= {k: (title, out[k][1]) for k, title in GHG_TITLES.items()}
+    return out
+
+
+def wide(run: Run) -> bool:
+    """Hasil ini menghitung gas selain CO2, sehingga emisinya dinyatakan dalam CO2e."""
+    rows = run.result.get("tables", {}).get("emisi_total")
+    return bool(rows) and "scope1_co2e" in rows[0]
 
 
 def seller(r) -> str:
@@ -71,7 +84,7 @@ def unit_choices(b: Book, unit: str) -> dict:
         return {}
     if p.power != 1 or k != 1:
         return {}
-    tail = " CO2" if p.label == "co2" else ""
+    tail = (" CO2e" if unit.endswith("CO2e") else " CO2") if p.label == "co2" else ""
     names = [f"{s}{c.code}" for c in b.currencies for s in (("", "thousand ", "million ", "billion ") if unit_words(unit, "id") != unit else ("", "ribu ", "juta ", "miliar "))] if p.dim == "uang" else [x + tail for x in SIZES.get(p.dim, ())]
     return {n: float(p.factor / units.parse(n, b.rates())[0][0].factor) for n in dict.fromkeys([unit, *names])}
 
@@ -87,15 +100,25 @@ def long(run: Run, measure: str) -> list:
     def add(r, value, unit_, **dims):
         out.append(dict(tahun=r["tahun"], nilai=value, satuan=unit_, **dims))
 
+    ghg = wide(run)
+    emission = co2e_unit(b.emission_unit) if ghg else b.emission_unit
+
+    def gas_rows(label):
+        for r in t.get("emisi_gas", ()):
+            add(r, r["co2e"], emission, komponen=label(r["gas"]), proses=r["proses"], teknologi=r["teknologi"])
+
     if measure == "emisi_rinci":                         # R-04: setiap jenis berdiri sendiri, jadi tidak dijumlahkan
         for r in t["emisi"]:
             for name, col in ((T("Scope 1 bersih"), "bersih"), (T("CO2 proses##hasil"), "co2_proses"), (T("CO2 pembakaran fosil"), "co2_energi"), (T("CO2 biogenik"), "co2_biogenik"),
                               (T("CO2 tertangkap"), "ditangkap")):
-                add(r, r[col], b.emission_unit, komponen=name, proses=r["proses"], teknologi=r["teknologi"])
+                add(r, r[col], emission, komponen=name, proses=r["proses"], teknologi=r["teknologi"])
+            if ghg:
+                add(r, r["co2e"], emission, komponen=T("Scope 1 bersih CO2e"), proses=r["proses"], teknologi=r["teknologi"])
+        gas_rows(lambda g: T("{0} (CO2e)", GROUP[g]))
         for r in t["emisi_total"]:
-            add(r, r["scope2"], b.emission_unit, komponen=T("Scope 2 (listrik dibeli)"))
+            add(r, r["scope2"], emission, komponen=T("Scope 2 (listrik dibeli)"))
             if b.supply_used():
-                add(r, r.get("scope2_pasar", r["scope2"]), b.emission_unit, komponen=T("Scope 2 berbasis pasar"))
+                add(r, r.get("scope2_pasar", r["scope2"]), emission, komponen=T("Scope 2 berbasis pasar"))
     elif measure == "scope2":
         for r in t["emisi_total"]:
             add(r, r["scope2"], b.emission_unit, komponen=T("Scope 2 berbasis lokasi"))
@@ -115,13 +138,19 @@ def long(run: Run, measure: str) -> list:
     elif measure == "emisi":
         for r in t["emisi"]:
             d = dict(proses=r["proses"], teknologi=r["teknologi"])
-            add(r, r["co2_proses"], b.emission_unit, komponen=T("CO2 proses##hasil"), **d)
-            add(r, r["co2_energi"], b.emission_unit, komponen=T("CO2 pembakaran"), **d)
-            add(r, -r["ditangkap"], b.emission_unit, komponen=T("CO2 ditangkap"), **d)
+            add(r, r["co2_proses"], emission, komponen=T("CO2 proses##hasil"), **d)
+            add(r, r["co2_energi"], emission, komponen=T("CO2 pembakaran"), **d)
+            add(r, -r["ditangkap"], emission, komponen=T("CO2 ditangkap"), **d)
+        gas_rows(lambda g: GROUP[g])
     elif measure == "emisi_total":
         for r in t["emisi_total"]:
-            add(r, r["scope1"], b.emission_unit, komponen=T("Scope 1 bersih"))
-            add(r, r["scope2"], b.emission_unit, komponen=T("Scope 2 (listrik dibeli)"))
+            add(r, r["scope1"], emission, komponen=T("Scope 1 bersih"))
+            if ghg:
+                add(r, r["scope1_co2e"] - r["scope1"], emission, komponen=T("Gas selain CO2 (Scope 1)"))
+            add(r, r["scope2"], emission, komponen=T("Scope 2 (listrik dibeli)"))
+    elif measure == "emisi_gas":
+        for r in t.get("emisi_gas", ()):
+            add(r, r["massa_t"], "t", komponen=r["gas"], proses=r["proses"], teknologi=r["teknologi"])
     elif measure in ("energi", "bahan", "produksi"):
         way = "hasil" if measure == "produksi" else "pakai"
         heat = {f.name: _to_energy(b, f.name, f.unit) for f in b.flows if f.kind == "energi"} if measure == "energi" else {}
@@ -240,7 +269,7 @@ def query(runs: list, measure="emisi", by="komponen", scenario="", value="mutlak
     mine_ = {f"{OWN}{v.name}": v for v in variables}
     offered = measures(runs)
     measure = measure if measure in offered or measure in mine_ else "emisi"
-    title = mine_[measure].name if measure in mine_ else MEASURES[measure][0]
+    title = mine_[measure].name if measure in mine_ else offered[measure][0]
     dims, wanted, trouble = () if measure in mine_ else MEASURES[measure][1], unit, []
     by = by if by in (*dims, "skenario", "total") else (*dims, "skenario")[0]
     names = [r.scenario for r in runs]
@@ -348,6 +377,10 @@ def query(runs: list, measure="emisi", by="komponen", scenario="", value="mutlak
     notes = [*([note] if note else []), *trouble, *notes_]
     if measure == "emisi_rinci":
         notes.append(T("Setiap jenis emisi berdiri sendiri dan tidak dijumlahkan: Scope 1 bersih sudah memuat CO2 proses dan pembakaran, dikurangi yang tertangkap."))
+    if measure == "emisi_gas":
+        notes.append(T("Massa gas yang berbeda tidak dijumlahkan. Untuk totalnya, lihat emisi dalam CO2e."))
+    if measure in GHG_TITLES and (first_wide := next((r for r in runs if r.scenario in mine and wide(r)), None)) is not None:
+        notes.append(T("CO2e memakai GWP 100 tahun IPCC {0}.", model(first_wide).p.gwp))
     if measure == "scope2":
         notes.append(T("Berbasis lokasi memakai faktor emisi jaringan. Berbasis pasar memakai faktor emisi kontrak dan memperhitungkan REC. Keduanya emisi yang sama dilihat dari dua sisi, jadi tidak dijumlahkan."))
     if measure == "energi" and (left := without_energy(next(r for r in runs if r.scenario == scenario))):

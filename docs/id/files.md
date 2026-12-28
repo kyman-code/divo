@@ -29,7 +29,7 @@ Berkas `.divo` adalah basis data SQLite biasa. Anda bisa membukanya dengan alat 
 | `riwayat` | Catatan perhitungan |
 | `versi` | Riwayat versi proyek |
 
-Nilai `application_id` di kepala berkasnya `0x4449564F` ("DIVO"), dan `user_version` adalah nomor formatnya (5 untuk v1.1).
+Nilai `application_id` di kepala berkasnya `0x4449564F` ("DIVO"), dan `user_version` adalah nomor formatnya (6 untuk v1.2; 5 untuk v1.1). Pengaturan mode Keuangan ikut tersimpan di dalamnya.
 
 Contoh membaca data dengan Python tanpa Divo:
 

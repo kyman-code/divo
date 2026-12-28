@@ -28,14 +28,16 @@ from .expression import SERIES, compile_formula
 from .series import SeriesError, Value, expand
 
 FILE = Path(__file__).parent / "data" / "lct.json"
-KATEGORI = ("efisiensi energi", "elektrifikasi", "bahan bakar rendah karbon", "hidrogen", "CCS/CCUS", "pemanfaatan panas buang", "bahan baku alternatif", "energi terbarukan di lokasi", "pembanding")
+KATEGORI = ("efisiensi energi", "elektrifikasi", "bahan bakar rendah karbon", "hidrogen", "CCS/CCUS", "pemanfaatan panas buang", "bahan baku alternatif", "energi terbarukan di lokasi", "pembanding",
+            "pengurangan gas proses")
 PASANG = ("retrofit", "penangkap", "pengganti", "tambahan")
 HASIL = ("panas", "listrik", "hidrogen", "klinker", "baja", "lain")
-JENIS = ("investasi", "tetap", "variabel", "operasi", "penurunan", "umur", "ketersediaan", "hemat", "pakai", "efisiensi", "hasil samping", "tangkap", "CO2 proses", "sinar matahari", "tahun tersedia", "TRL")
+JENIS = ("investasi", "tetap", "variabel", "operasi", "penurunan", "umur", "ketersediaan", "hemat", "pakai", "efisiensi", "hasil samping", "tangkap", "CO2 proses", "sinar matahari", "tahun tersedia", "TRL", "kurangi gas")
 NAMA = {"investasi": T("Investasi"), "tetap": T("Biaya operasi tetap"), "variabel": T("Biaya operasi"), "operasi": T("Perubahan biaya operasi"), "penurunan": T("Penurunan harga per tahun"), "umur": T("Umur"), "ketersediaan": T("Faktor ketersediaan"),
         "hemat": T("Penghematan"), "pakai": T("Pemakaian"), "efisiensi": T("Efisiensi"), "hasil samping": T("Panas yang ikut dihasilkan"), "tangkap": T("CO2 yang ditangkap"), "CO2 proses": T("CO2 proses"), "sinar matahari": T("Hasil PLTS per hari"),
-        "tahun tersedia": T("Mulai tersedia"), "TRL": T("TRL")}
+        "tahun tersedia": T("Mulai tersedia"), "TRL": T("TRL"), "kurangi gas": T("Pengurangan gas proses")}
 YAKIN = ("rendah", "tengah", "tinggi")
+KINERJA = ("hemat", "pakai", "efisiensi", "sinar matahari", "kurangi gas")      # salah satunya harus ada
 TARAF = ("hati-hati", "tengah", "optimis")
 GRUP = "LCT"
 JAM = 8000                              # jam operasi setahun bila pengguna tidak mengisinya
@@ -171,19 +173,19 @@ def periksa_bentuk(t) -> list:
 
 # Batas wajar: angka di luar ini hampir pasti salah satuan atau salah ketik. Investasi dalam mata uang asalnya
 WAJAR = {"tetap": (0, 30), "penurunan": (-5, 15), "umur": (1, 80), "ketersediaan": (5, 100), "efisiensi": (5, 110), "hasil samping": (1, 100), "tangkap": (30, 100), "CO2 proses": (0, 5), "sinar matahari": (1, 8),
-         "tahun tersedia": (1990, 2100), "TRL": (1, 9)}
+         "tahun tersedia": (1990, 2100), "TRL": (1, 9), "kurangi gas": (1, 100)}
 WAJAR_KATEGORI = {("elektrifikasi", "efisiensi"): (50, 800), ("pemanfaatan panas buang", "efisiensi"): (5, 800), ("CCS/CCUS", "tangkap"): (50, 100), ("CCS/CCUS", "umur"): (10, 60), ("energi terbarukan di lokasi", "umur"): (10, 60)}
-WAJAR_INVESTASI = {"massa": (0, 5000), "daya": (5, 20000), "laju": (1e4, 3e7), "energi": (0, 5000)}
+WAJAR_INVESTASI = {"massa": (0, 5000), "daya": (5, 20000), "laju": (1e4, 3e7), "energi": (0, 5000), "volume": (0, 5000)}
 
 
 def rupa(satuan, uang) -> tuple:
     """(rupa, pengali ke t, kW, atau MWh) satuan investasi: per ton, per daya, atau per ton per jam."""
     laju = bool(re.search(r"/\s*(jam|hour|h)\b", satuan))
     parts, k = units.parse(re.sub(r"/\s*(jam|hour|h)\b", "", satuan), {uang: 1})
-    if len(parts) != 2 or parts[0].dim != "uang" or parts[1].power != -1 or parts[1].dim not in ("massa", "daya", "energi"):
+    if len(parts) != 2 or parts[0].dim != "uang" or parts[1].power != -1 or parts[1].dim not in ("massa", "daya", "energi", "volume"):
         raise units.UnitError(T("Satuan investasi '{0}' tidak cocok. Contoh yang cocok: {1}.", Unit(satuan), Unit(f"{uang}/(t/tahun), {uang}/kW")))
     d = parts[1].dim
-    dasar = {"massa": units.UNITS["t"][1], "daya": units.UNITS["kW"][1], "energi": units.UNITS["MWh"][1]}[d]
+    dasar = {"massa": units.UNITS["t"][1], "daya": units.UNITS["kW"][1], "energi": units.UNITS["MWh"][1], "volume": units.UNITS["kL"][1]}[d]
     return "laju" if laju and d == "massa" else d, float(k * parts[0].factor * dasar / parts[1].factor)
 
 
@@ -207,22 +209,22 @@ def periksa(p: Paket, t: dict) -> list:
                 kurs = 1 if uang in ("USD", "EUR", "GBP") else None
                 if kurs and not lo <= n * k <= hi:
                     out.append((j, T("Investasi {0} {1} di luar batas wajar.", Num(format(n, "g")), s), False))
-            elif j in ("tetap", "penurunan", "ketersediaan", "efisiensi", "hasil samping", "tangkap") or j == "hemat" and s.strip() == "%":
+            elif j in ("tetap", "penurunan", "ketersediaan", "efisiensi", "hasil samping", "tangkap", "kurangi gas") or j == "hemat" and s.strip() == "%":
                 if s.strip() != "%":
                     raise units.UnitError(T("Satuan '{0}' tidak cocok. Isi persen (%).", s))
             elif j == "umur":
                 if s.strip().lower() not in units.YEAR:
                     raise units.UnitError(T("Satuan '{0}' tidak cocok. Isi tahun.", s))
             elif j in ("variabel", "operasi"):
-                _dim(s, uang, ("uang", "massa"), ("uang", "energi"))
+                _dim(s, uang, ("uang", "massa"), ("uang", "energi"), ("uang", "volume"))
             elif j in ("hemat", "pakai"):
-                _dim(s, uang, ("energi", "massa"), ("massa", "massa"), ("energi", "energi"))
+                _dim(s, uang, ("energi", "massa"), ("massa", "massa"), ("energi", "energi"), ("energi", "volume"))
             elif j == "CO2 proses":
                 _dim(s, uang, ("massa", "massa"), ("massa", "energi"))
         except units.UnitError as e:
             out.append((j, e.args[0], True))
             continue
-        if n < 0 and j in ("investasi", "tetap", "variabel", "pakai", "hasil samping", "CO2 proses") or n <= 0 and j in ("umur", "efisiensi", "tangkap", "ketersediaan", "sinar matahari"):
+        if n < 0 and j in ("investasi", "tetap", "variabel", "pakai", "hasil samping", "CO2 proses") or n <= 0 and j in ("umur", "efisiensi", "tangkap", "ketersediaan", "sinar matahari", "kurangi gas"):
             out.append((j, T("{0} tidak boleh nol atau negatif.", NAMA[j]), True))
             continue
         batas = WAJAR_KATEGORI.get((t["kategori"], j), WAJAR.get(j))
@@ -230,8 +232,8 @@ def periksa(p: Paket, t: dict) -> list:
             batas = (-50, 80)
         elif j in ("hemat", "pakai"):
             parts, k = units.parse(s)
-            n = n * float(k * parts[0].factor / (units.UNITS["GJ"][1] if parts[0].dim == "energi" else units.UNITS["t"][1]) / parts[1].factor * (units.UNITS["t"][1] if parts[1].dim == "massa" else units.UNITS["MWh"][1]))
-            batas = (-5, 10) if j == "hemat" else (0, 40)
+            n = n * float(k * parts[0].factor / (units.UNITS["GJ"][1] if parts[0].dim == "energi" else units.UNITS["t"][1]) / parts[1].factor * units.UNITS[{"massa": "t", "volume": "kL"}.get(parts[1].dim, "MWh")][1])
+            batas = (-5, 20) if j == "hemat" else (0, 40)
         if batas and not batas[0] <= n <= batas[1]:
             out.append((j, T("{0} {1} {2} di luar batas wajar {3} sampai {4}.", NAMA[j], Num(format(x["nilai"], "g")), s, Num(format(batas[0], "g")), Num(format(batas[1], "g"))), False))
         lo, hi = x.get("rendah"), x.get("tinggi")
@@ -243,14 +245,14 @@ def periksa(p: Paket, t: dict) -> list:
         out.append(("umur", T("Umurnya belum diisi."), False))
     if angka(t, "investasi") is None:
         out.append(("investasi", T("Tanpa harga: isi harganya sebelum diterapkan."), False))
-    if not any(x["jenis"] in ("hemat", "pakai", "efisiensi", "sinar matahari") for x in t["angka"]):
+    if not any(x["jenis"] in KINERJA for x in t["angka"]):
         out.append(("hemat", T("Kinerjanya belum diisi."), False))
     return out
 
 
 def lengkap(t: dict) -> bool:
     ada = {x["jenis"] for x in t["angka"]}
-    return {"investasi", "umur"} <= ada and bool(ada & {"hemat", "pakai", "efisiensi", "sinar matahari"}) and all(str(x.get("sumber", "")).strip() for x in t["angka"])
+    return {"investasi", "umur"} <= ada and bool(ada & set(KINERJA)) and all(str(x.get("sumber", "")).strip() for x in t["angka"])
 
 
 def angka(t, jenis, peran=None) -> dict | None:
@@ -270,6 +272,8 @@ def pakai(x, taraf="tengah", hemat=False) -> float:
 KATA = {"semen": r"semen|cement", "klinker": r"klinker|clinker", "besi cair": r"besi cair|pig iron|hot metal|\biron\b(?! ore)", "baja": r"baja|steel", "sinter": r"sinter", "kokas": r"\bkokas\b(?<!batu bara kokas)|\bcoke\b",
         "listrik": r"listrik|electric|\bgrid\b|\bpower\b|\bPLN\b", "gas": r"gas alam|natural gas|\blng\b|\bcng\b", "biomassa": r"biomas|kayu|wood|sekam|cangkang|\bhusk", "hidrogen": r"hidrogen|hydrogen|\bh2\b",
         "limbah": r"limbah|sampah|waste(?! heat)|\brdf\b", "panas buang": r"panas buang|waste heat|excess heat", "panas": r"uap|steam|panas(?! buang)|\bheat\b", "bahan baku": r"batu kapur|limestone|bahan baku|raw m", "bijih besi": r"bijih|pelet|pellet|iron ore",
+        "pulp": r"pulp", "kertas": r"kertas|karton|paper", "amonia": r"amonia|ammonia", "asam nitrat": r"asam nitrat|nitric",
+        "benang": r"benang|\byarn", "kain": r"\bkain\b|tekstil|fabric|textile", "minuman": r"minuman|beverage|\bbir\b|\bbeer\b",
         "busur listrik": r"busur listrik|electric arc|\bEAF\b", "konverter oksigen": r"konverter|basic oxygen|\bBOF\b|oxygen (converter|furnace)",
         "bahan bakar": r"batu bara|coal|gas alam|natural gas|solar|diesel|minyak|\boil\b"}
 KATA |= {k: KATA["baja"] for k in ("baja cair", "baja canai")}
@@ -357,6 +361,17 @@ def rasio(p: Paket, t: dict, hasil: str) -> tuple | None:
     return None
 
 
+def per_produk(t) -> str:
+    """Rupa satuan produk yang dipakai angka hemat LCT ini: "volume" bila per kL atau m3, selain itu "massa"."""
+    for x in t["angka"]:
+        if x["jenis"] == "hemat" and x["satuan"].strip() != "%":
+            try:
+                return units.parse(x["satuan"])[0][-1].dim
+            except units.UnitError:
+                break
+    return "massa"
+
+
 def sasaran(b: Book, p: Paket, t: dict) -> list:
     """Teknologi di proyek yang bisa dipasangi LCT ini, yang paling cocok lebih dulu."""
     tempat = t.get("tempat") or t.get("dasar", "")
@@ -364,7 +379,8 @@ def sasaran(b: Book, p: Paket, t: dict) -> list:
     out = []
     for x in b.techs:
         dim = _dimensi(b, x.output)
-        if t["pasang"] == "retrofit" and (dim != "massa" or x.capacity_unit and units.dimension(x.capacity_unit) != "massa"):
+        mau = per_produk(t)
+        if t["pasang"] == "retrofit" and (dim != mau or x.capacity_unit and units.dimension(x.capacity_unit) != mau):
             continue
         ada = any(a[:3] == (TECH, x.name, "kapasitas awal") for a in b.cells[BASE])
         co2 = 0.0
@@ -375,7 +391,11 @@ def sasaran(b: Book, p: Paket, t: dict) -> list:
             co2 = g[0]
         nilai = (4 if tempat and (cocok(tempat, x.output) or lewat_nama and cocok(tempat, x.name)) else 0) + (1 if t.get("dasar") and cocok(t["dasar"], x.output) else 0) + (2 if ada else 0) + (1 if co2 > 0.1 else 0) - (3 if any(r["teknologi"] == x.name for r in b.lct) else 0)
         nilai += 3 if t["pasang"] == "penangkap" and any(cocok(i, x.output) or i == "semen" and cocok("klinker", x.output) for i in t["industri"]) else 0
-        if t["pasang"] == "retrofit":
+        gas = [a.get("peran", "N2O") for a in t["angka"] if a["jenis"] == "kurangi gas"]
+        if t["pasang"] == "retrofit" and gas:
+            if not set(gas) & set(View(b, BASE).items(TECH, x.name, "gas proses")):
+                continue
+        elif t["pasang"] == "retrofit":
             bakar, setrum = masukan(b, x.name)
             bisa = [bool(setrum if a.get("peran") == "listrik" else bakar) for a in t["angka"] if a["jenis"] == "hemat"]
             if not any(ok for ok, a in zip(bisa, (a for a in t["angka"] if a["jenis"] == "hemat")) if a["nilai"] > 0):
@@ -589,7 +609,7 @@ class Penerap:
             self.catat(apa, x, addr, asal=asal)
 
     def catat(self, apa, x, addr, lama=None, asal=None):
-        n = pakai(x, self.o.taraf, x["jenis"] == "hemat")
+        n = pakai(x, self.o.taraf, x["jenis"] in ("hemat", "kurangi gas"))
         self.h.baris.append(dict(apa=apa, nilai=n if asal is None else asal, satuan=x["satuan"], rendah=x.get("rendah"), tinggi=x.get("tinggi"), sumber=x.get("sumber", ""), hal=x.get("hal", ""), turunan=x.get("turunan", ""),
                                  addr=addr and Addr(*addr), lama=lama))
 
@@ -651,7 +671,7 @@ class Penerap:
         x = deepcopy(b.techs[i])
         x.name, x.note = nama, self.kata(T("Dibuat dari LCT '{0}'", self.p.nama(self.t)))
         b.techs.insert(i + 1, x)
-        buang = {*PLANS, "kapasitas awal", "biaya retrofit", "subsidi retrofit", "umur cicilan retrofit", "boleh dibangun", "tahun tersedia", "TRL"}
+        buang = {*PLANS, "kapasitas awal", "biaya retrofit", "subsidi retrofit", "umur cicilan retrofit", "boleh dibangun", "tahun tersedia", "TRL", "porsi valuta asing"}
         for cells in b.cells.values():
             for a, v in list(cells.items()):
                 if a.kind == TECH and a.name == asal and a.var not in buang:
@@ -785,6 +805,19 @@ class Penerap:
                 kurangi(b, addr, n, x["satuan"].strip(), self.asal(x))
             self.catat(apa, x, addr, lama=lama)
             kena += not tambah
+        for x in t["angka"]:
+            if x["jenis"] != "kurangi gas":
+                continue
+            gas = x.get("peran", "N2O")
+            addr = Addr(TECH, nama, "gas proses", gas)
+            if not any(addr in c for c in b.cells.values()):
+                raise LctError(T("{0} belum punya gas proses {1}. Isi dulu gas prosesnya di Data.", asal, gas))
+            lama = _di(View(b, BASE), addr, b.base_year)
+            kurangi(b, addr, pakai(x, o.taraf, True), "%", self.asal(x))
+            self.catat(T("Gas proses {0}", gas), x, addr, lama=lama)
+            if not b.co2e():
+                self.h.pesan.append(T("Cakupan gas proyek masih CO2, jadi pengurangan {0} belum terlihat di hasil. Ubah cakupan gas proyek ke CO2e.", gas))
+            kena += 1
         if not kena:
             raise LctError(T("{0} tidak memakai energi yang bisa dihemat LCT ini. Pilih teknologi lain.", asal))
         x = angka(t, "operasi")
@@ -1074,6 +1107,8 @@ class Penerap:
             asal = {"retrofit": self.retrofit, "penangkap": self.penangkap}.get(t["pasang"], self.alat_baru)()
         except (units.UnitError, SeriesError) as e:
             raise LctError(e.args[0]) from None
+        if self.o.harga is None and self.p.milik == "divo" and t.get("wilayah") != "Indonesia":
+            b.set((TECH, self.h.teknologi, "porsi valuta asing"), 100, "%", self.kata(T("Harga dari paket LCT, sumbernya di luar Indonesia")))
         trl = angka(t, "TRL")
         if trl:
             b.set((TECH, self.h.teknologi, "TRL"), int(trl["nilai"]), source=self.asal(trl))
@@ -1095,7 +1130,7 @@ def satuan_harga(t) -> str:
     x = angka(t, "investasi")
     if x:
         return x["satuan"]
-    return f"{t['uang']}/(t CO2/jam)" if t["pasang"] == "penangkap" else f"{t['uang']}/kW" if t.get("hasil") in ("panas", "listrik", "hidrogen") else f"{t['uang']}/(t/tahun)"
+    return f"{t['uang']}/(t CO2/jam)" if t["pasang"] == "penangkap" else f"{t['uang']}/kW" if t.get("hasil") in ("panas", "listrik", "hidrogen") else f"{t['uang']}/(kL/tahun)" if per_produk(t) == "volume" else f"{t['uang']}/(t/tahun)"
 
 
 def hasil_cocok(b, t) -> list:

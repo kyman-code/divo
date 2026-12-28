@@ -25,6 +25,7 @@ from .bahasa import Formula, J, Num, T, Unit, canon, code, english, formula, lis
 from .book import BASE, MODES, OPTIMIZE, WRONG, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, UserVar, View
 from .expression import FUNCTIONS, compile_formula
 from .fuels import Fuel
+from .gases import CO2, CO2E, SCOPES
 from .model import BASES, PURCHASE, REST, DataError
 from .schema import FLOW, FLOW_KINDS, KINDS, LIMIT, LIMIT_TYPES, SPEC, SUPPLIER, SUPPLIER_TYPES, TECH, VARS, Addr
 from .series import WAYS, SeriesError, Value, parse_number
@@ -54,15 +55,16 @@ TABLES = {
     "Pemasok": ("suppliers", SupplierInfo, [("Nama", "name", str), ("Aliran", "flow", str), ("Jenis", "kind", str), ("Keterangan", "note", str)]),
     "Batas": ("limits", LimitInfo, [("Nama", "name", str), ("Jenis", "type", str), ("Teknologi", "techs", list), ("Aliran", "flow", str),
                                     ("Campuran", "mix", str), ("Proses", "processes", list), ("Termasuk Scope 2", "scope2", bool),
-                                    ("Keterangan", "note", str), ("Basis Scope 2", "basis", str)]),
+                                    ("Keterangan", "note", str), ("Basis Scope 2", "basis", str), ("Gas", "gas", str)]),
     "Skenario": ("scenarios", Scenario, [("Nama", "name", str), ("Induk", "parent", str), ("Gabungan dari", "sources", list),
                                          ("Mode", "mode", str), ("Keterangan", "note", str)]),
     "Bahan bakar": ("fuels", Fuel, [("Nama", "name", str), ("Nilai kalor (GJ/t)", "heat", float), ("CO2 fosil (t CO2/GJ)", "ef_fossil", float),
-                                    ("CO2 biogenik (t CO2/GJ)", "ef_bio", float), ("Sumber", "source", str), ("Keterangan", "note", str)]),
+                                    ("CO2 biogenik (t CO2/GJ)", "ef_bio", float), ("Sumber", "source", str), ("Keterangan", "note", str),
+                                    ("CH4 (kg/TJ)", "ef_ch4", float), ("N2O (kg/TJ)", "ef_n2o", float), ("Sumber CH4 dan N2O", "ghg_source", str)]),
     "Mata uang": ("currencies", Currency, [("Kode", "code", str), ("Nilai dalam mata uang utama", "rate", float), ("Sumber", "source", str)]),
     "Variabel sendiri": ("variables", UserVar, [("Nama", "name", str), ("Rumus", "formula", str), ("Satuan", "unit", str), ("Keterangan", "note", str)]),
 }
-NEW = ("Di modul Pasokan", "Basis Scope 2")          # kolom sesudah v1.0: boleh tidak ada di berkas lama
+NEW = ("Di modul Pasokan", "Basis Scope 2", "Gas", "CH4 (kg/TJ)", "N2O (kg/TJ)", "Sumber CH4 dan N2O")     # kolom sesudah v1.0: boleh tidak ada di berkas lama
 KIND_NAMES = {v[0]: k for k, v in SUPPLIER_TYPES.items()}       # jenis pemasok ditulis dengan namanya, bukan kodenya
 DATA_COLS = ["Skenario", "Objek", "Nama", "Variabel", "Rincian", "Rincian 2", "Cara", "Nilai", "Satuan", "Sumber", "Keterangan"]
 DETAIL = "Rincian salinan"
@@ -308,6 +310,10 @@ def _grid(ws, wf, sheet, heads, rejected):
     return out, first
 
 
+def _scope(code) -> str:
+    return next((name for name, c in SCOPES.items() if c == code), code)
+
+
 def _convert(x, form, decimal=None):
     t = _text(x)
     if form is list:
@@ -385,6 +391,9 @@ def read_workbook(path) -> Import:
                     x["kind"] = KIND_NAMES.get(canon(x["kind"], tuple(KIND_NAMES)), x["kind"].lower() or "beli")
                 if cls is LimitInfo:
                     x["basis"] = canon(x["basis"].lower(), BASES) or "lokasi"
+                    x["gas"] = x["gas"].strip().lower() or CO2
+                    if x["gas"] not in (CO2, CO2E):
+                        raise SeriesError(T("'{0}' bukan pilihan. Pilihannya: {1}.", x["gas"], ", ".join(SCOPES)))
                 for k in {"unit", "capacity_unit"} & x.keys():
                     x[k] = unit(x[k], "id")
                 if "source" in x:
@@ -591,7 +600,7 @@ def write_workbook(b: Book, path, problems=(), lang="id") -> None:
     for name in ("Bahan bakar", "Mata uang", "Variabel sendiri"):
         sheets[name] = sheet(wb, name)
     own = {x.name for x in b.variables}
-    shown = dict(unit=Unit, capacity_unit=Unit, source=source, kind=_kind, type=T, mode=T, basis=T, formula=lambda x: Formula(x, own))
+    shown = dict(unit=Unit, capacity_unit=Unit, source=source, kind=_kind, type=T, mode=T, basis=T, gas=_scope, formula=lambda x: Formula(x, own))
     for name, (attr, _, cols) in TABLES.items():
         ws = sheets[name]
         head(ws, [c for c, _, _ in cols], [wide.get(c, 18) for c, _, _ in cols])
@@ -624,7 +633,7 @@ def write_workbook(b: Book, path, problems=(), lang="id") -> None:
     _reference(ref)
     lists = sheet(wb, "Pilihan")
     lists.sheet_state = "hidden"
-    for c, xs in enumerate((KINDS, list(dict.fromkeys(v.name for v in VARS)), WAYS, FLOW_KINDS, LIMIT_TYPES, MODES, (YES, NO), KIND_NAMES, BASES), 1):
+    for c, xs in enumerate((KINDS, list(dict.fromkeys(v.name for v in VARS)), WAYS, FLOW_KINDS, LIMIT_TYPES, MODES, (YES, NO), KIND_NAMES, BASES, tuple(SCOPES)), 1):
         for r, x in enumerate(xs, 1):
             lists.cell(r, c, say(T(x), lang))
     at = lambda name, col, last: f"'{say(T(name), lang)}'!${col}$2:${col}${last}"
@@ -641,6 +650,7 @@ def write_workbook(b: Book, path, problems=(), lang="id") -> None:
     choose(sheets["Batas"], "D", "Divo_aliran", at("Aliran", "A", 500), 500)
     choose(sheets["Batas"], "G", "Divo_ya_tidak", pick("G", 2), 500)
     choose(sheets["Batas"], "I", "Divo_basis", pick("I", len(BASES)), 500)
+    choose(sheets["Batas"], "J", "Divo_gas", pick("J", len(SCOPES)), 500)
     choose(sheets["Teknologi"], "F", "Divo_ya_tidak", pick("G", 2), 500)
     choose(sheets["Pemasok"], "B", "Divo_aliran", at("Aliran", "A", 500), 500)
     choose(sheets["Pemasok"], "C", "Divo_jenis_pemasok", pick("H", len(KIND_NAMES)), 500)
@@ -846,7 +856,8 @@ def _reference(ws):
     words = {"uang": "USD", "/co2": "/t CO2", "/aliran": "/satuan aliran", "aliran": "satuan aliran", "kalor": "GJ/t atau kcal/kg",
              "co2": "t CO2", "aliran:item": "satuan Rincian", "/utama": "/satuan produk utama", "campuran": "GJ", "aliran:sub": "satuan Rincian 2",
              "/campuran": "/satuan campuran, atau %", "daya": "MW", "/daya": "/MW", "luas": "m2", "/kapasitas": "/satuan kapasitas", "kapasitas": "satuan kapasitas", "utama": "%",
-             "tahun": "tahun", "polos": "tanpa satuan", "batas": "sesuai jenis batas", "bebas": "bebas"}
+             "tahun": "tahun", "polos": "tanpa satuan", "batas": "sesuai jenis batas", "bebas": "bebas",
+             "ch4": "kg CH4", "n2o": "kg N2O", "gas": "kg gas", "/aliran:item": "/satuan aliran"}
     r = 1
     for v in VARS:
         r += 1
@@ -984,9 +995,9 @@ def changes(old: Book, new: Book) -> list:
     compare("Proyek", *({label[k]: str(v) for k, v in d["info"].items() if k in label} for d in (a, b)))
     for sheet, (attr, cls, cols) in TABLES.items():
         names = {f.name: c for c, f_, _ in cols for f in fields(cls) if f.name == f_}
-        own = dict(kind=_kind, type=T, mode=T, basis=T, unit=Unit, capacity_unit=Unit, source=source)
+        own = dict(kind=_kind, type=T, mode=T, basis=T, gas=_scope, unit=Unit, capacity_unit=Unit, source=source)
         show = lambda x: J("; ", [T("{0}: {1}", T(names[k]), ", ".join(v) if isinstance(v, list) else T(YES) if v is True else own.get(k, lambda x: x)(v)) for k, v in x.items()
-                                  if k in names and v not in ("", [], None, False) and (k, v) != ("basis", "lokasi")])
+                                  if k in names and v not in ("", [], None, False) and (k, v) not in (("basis", "lokasi"), ("gas", CO2))])
         compare(sheet, {x[cols[0][1]]: show(x) for x in a[attr]}, {x[cols[0][1]]: show(x) for x in b[attr]})
     compare("Data", {_key(s, k): describe(v) for s, c in old.cells.items() for k, v in c.items()},
             {_key(s, k): describe(v) for s, c in new.cells.items() for k, v in c.items()})

@@ -1,5 +1,24 @@
 # Perubahan
 
+## v1.2.0 (Desember 2026)
+
+Rilis ini menggantikan v1.1.0. Proyek v1.1 memberi hasil yang sama selama fitur barunya belum dipakai.
+
+- Proyek baru memakai set bahan bakar Indonesia (ESDM). Proyek lama dan contoh tetap IPCC 2006, dan hasilnya tidak berubah.
+- Pindah set bahan bakar di layar Bahan bakar acuan.
+- Campuran biodiesel (B35, B40, atau persen lain) dengan CO2 fosil dan biogenik terpisah.
+- Cangkang sawit, sekam padi, serbuk gergaji, RDF, ban bekas, dan lumpur di daftar bahan bakar.
+- Gas rumah kaca selain CO2: CH4 dan N2O dari pembakaran, serta CH4, N2O, PFC, HFC, dan SF6 dari proses, dalam CO2e dengan GWP AR4, AR5, atau AR6. Faktor CH4 dan N2O pembakaran belum terisi bawaan.
+- Batas emisi dan harga karbon bisa memilih CO2 atau CO2e.
+- Empat industri baru di LCT: pulp dan kertas, amonia dan pupuk, tekstil, serta makanan dan minuman. Masing-masing dengan teknologi bersumber sampai halaman dan satu proyek contoh.
+- Paket LCT versi 1.1.0: 186 teknologi; 117 siap diterapkan. Sisanya perlu harga atau umur yang Anda isi, karena sumbernya tidak memberikannya.
+- Penghematan per kiloliter untuk produk bersatuan volume, dan retrofit yang mengurangi N2O dari proses.
+- Porsi valuta asing per teknologi, dipakai uji kurs.
+- Uji sensitivitas di layar Hasil: grafik tornado dan tabel dua arah untuk biaya total, emisi kumulatif, dan biaya per ton. Yang bisa diuji: harga energi dan bahan, investasi, pemakaian energi, produksi, harga karbon, kurs, dan tingkat diskonto. Uji yang mengubah pilihan teknologi ditandai, bisa dihentikan, dan tidak mengubah isi proyek. Hasilnya bisa diekspor ke Excel atau CSV.
+- Mode Keuangan: paket investasi, kredit, leasing, ESCO bagi hasil dan jaminan hemat, PPA, hibah, dan campurannya. NPV, IRR, balik modal, dan DSCR setiap pihak, sembilan risiko dengan penanggungnya, perbandingan skema, ekspor Excel berumus, dan tombol menyalin biaya modal ke tingkat diskonto. Hasil teknis tidak berubah oleh pendanaan.
+- Perbaikan: membuka pemilih rumus tepat sesudah teknologi atau pemasok dihapus, atau ringkasan persoalan untuk skenario yang sudah tidak ada, tidak lagi memunculkan galat program. Mengklik layar lama tepat saat layar Stok sedang dibuka juga tidak lagi memunculkan galat.
+- Format berkas proyek naik ke 6. Salinan asli disimpan sebelum berkas lama ditimpa, dan v1.1.0 tidak bisa membuka berkas format baru.
+
 ## v1.1.0 (Desember 2026)
 
 Rilis ini menggantikan v1.0.0. Proyek v1.0 memberi hasil yang sama selama fitur barunya belum diisi.

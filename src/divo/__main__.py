@@ -11,6 +11,7 @@ from pathlib import Path
 from .bahasa import J, T, say
 from . import __version__
 from .book import ACCOUNT, BASE, WRONG, Book
+from .fuels import esdm_fuels
 from .model import DataError
 from .review import write_review
 from .sheet import SheetError, changes, merge, read_csv, read_workbook, unexplained, write_csv, write_fixes, write_workbook
@@ -108,6 +109,10 @@ def baru(a) -> int:
         b = example("baja" if a.contoh_baja else "pasokan" if a.contoh_pasokan else "semen", LANG)
     else:
         b = Book()
+        b.fuels = esdm_fuels()                           # proyek baru: faktor nasional Indonesia
+        if LANG == "en":
+            from .examples import english_fuels
+            english_fuels(b)
         b.add_scenario(say(T("Acuan"), LANG))
     write_workbook(b, path, lang=LANG)
     _print(T("Dibuat: {0}", path.name))

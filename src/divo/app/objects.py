@@ -12,7 +12,8 @@ from ..bahasa import J, T, Unit, canon, cap, listed
 from ..book import BASE, DEMAND_SIDE, MODES, OPTIMIZE, SUPPLY_SIDE, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, assumptions_used, users
 from ..fuels import Fuel
 from ..model import BASES, PURCHASE
-from ..schema import ASSUMPTION, FLOW, FLOW_KINDS, LIMIT, LIMIT_TYPES, SPEC, SUPPLIER, SUPPLIER_TYPES, TECH, Addr
+from ..gases import CO2E, SCOPES
+from ..schema import ASSUMPTION, FLOW, FLOW_KINDS, LIMIT, LIMIT_TYPES, PROJECT, SPEC, SUPPLIER, SUPPLIER_TYPES, TECH, Addr
 from ..series import Value
 from .. import references, units, variables
 
@@ -515,9 +516,11 @@ def rename(b: Book, k: str, new: str) -> str:
             x["teknologi"], x["asal"] = change(x["teknologi"]), change(x["asal"])
     if f"{a}/{old}" in b.placed:
         b.placed[f"{a}/{new}"] = b.placed.pop(f"{a}/{old}")
+    from . import keuangan
     variables.renamed(b, a, old, new)
     board.renamed(b, a, old, new)
     gambar.renamed(b, a, old, new)
+    keuangan.renamed(b, a, old, new)
     return key(a, new)
 
 
@@ -714,6 +717,8 @@ def properties(b: Book, k: str) -> list:
         out.append(pick("scope2", T("Termasuk Scope 2"), "ya" if x.scope2 else "tidak", [["ya", T("ya")], ["tidak", T("tidak")]]))
         if x.scope2:
             out.append(pick("basis", T("Basis Scope 2"), x.basis, [[k_, cap(T(k_))] for k_ in BASES], T("Lokasi memakai faktor emisi jaringan. Pasar memakai faktor emisi kontrak, dan hanya di sini REC berpengaruh.")))
+        if x.gas == CO2E or b.co2e():
+            out.append(pick("gas", T("Gas yang dibatasi"), x.gas, [[c, name] for name, c in SCOPES.items()], T("CO2e menambahkan CH4, N2O, dan gas proses ke CO2 yang dibatasi.")))
     return out + [note]
 
 
@@ -753,6 +758,8 @@ def set_property(b: Book, k: str, prop: str, value) -> str:
     if prop == "scope2":
         value = value in (True, "ya")
     value = value.strip() if isinstance(value, str) else value
+    if prop == "gas" and value not in SCOPES.values():
+        raise EditError(T("'{0}' bukan pilihan. Pilihannya: {1}.", value, ", ".join(SCOPES)))
     if a == TECH and prop == "supply":
         return switch(b, k, value)
     if a == SUPPLIER and prop in ("flow", "kind"):
@@ -879,6 +886,8 @@ def scenario(b: Book, do: str, name: str = "", /, **p) -> str:
             x.parent = new if x.parent == name else x.parent
             x.sources = [new if n == name else n for n in x.sources]
         board.renamed(b, board.SCENARIO, name, new)
+        from . import keuangan
+        keuangan.renamed(b, keuangan.SCENARIO, name, new)
         return new
     if do == "hapus":
         if _refs(b, name):

@@ -55,11 +55,16 @@ Perangkat lunaknya: [HiGHS](https://highs.dev), lisensi MIT.
 
 | Yang diambil | Sumber |
 |---|---|
-| Nilai kalor dan faktor emisi fosil semua bahan bakar | [Peraturan (EU) 2018/2066](https://eur-lex.europa.eu/eli/reg_impl/2018/2066/2024-07-01/eng/pdf), Lampiran VI Tabel 1, yang mengutip Pedoman IPCC 2006 |
-| CO2 biogenik kayu, 112 t CO2/TJ | [Brack, D. (2017), *Woody Biomass for Power and Heat*](https://www.chathamhouse.org/2017/02/woody-biomass-power-and-heat), Chatham House |
+| Nilai kalor dan faktor emisi fosil pada set IPCC 2006, dan jenis lain di set Indonesia | [Peraturan (EU) 2018/2066](https://eur-lex.europa.eu/eli/reg_impl/2018/2066/2024-07-01/eng/pdf), Lampiran VI Tabel 1, yang mengutip Pedoman IPCC 2006 |
+| Faktor emisi CO2 dan nilai kalor BBM, gas, dan batu bara nasional | [ESDM, faktor emisi bahan bakar minyak dan batubara](https://www.esdm.go.id/assets/media/content/content-faktor-emisi-bahan-bakar-minyak-bbm-dan-batubara.pdf) |
+| CO2 biogenik dan nilai kalor biomassa, biodiesel, dan biogas pada set Indonesia; massa jenis solar 837,5 kg/m3 | [ESDM, Pedoman Penghitungan dan Inventarisasi GRK Sub Bidang Ketenagalistrikan (revisi 2019)](https://apple-gatrik.esdm.go.id/public/pdf/Pedoman_Penghitungan_dan_Inventarisasi_GRK_Sub_Bidang_Ketenagalistrikan%20_Revisi_Jan_2019.pdf), lampiran 3 dan 5 |
+| Massa jenis biodiesel, rentang SNI 04-7182-2006 | [Jurnal Lemigas](https://journal.lemigas.esdm.go.id/index.php/LPMGB/article/view/148/136) |
+| Energi per liter biodiesel dibanding solar | [US DOE AFDC, Fuel Properties Comparison](https://afdc.energy.gov/fuels/properties) |
+| CO2 biogenik kayu pada set IPCC, 112 t CO2/TJ | [Brack, D. (2017), *Woody Biomass for Power and Heat*](https://www.chathamhouse.org/2017/02/woody-biomass-power-and-heat), Chatham House |
+| Nilai pemanasan global (GWP) 100 tahun AR4, AR5, dan AR6 | [GHG Protocol, IPCC Global Warming Potential Values](https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf), versi 2.0 (Agustus 2024) |
 | Scope 2 berbasis lokasi dan berbasis pasar | [GHG Protocol Scope 2 Guidance](https://ghgprotocol.org/sites/default/files/2023-03/Scope%202%20Guidance.pdf), WRI dan WBCSD |
 
-Faktor biogenik untuk biomassa selain kayu sengaja dibiarkan kosong, karena sumber di atas tidak memuatnya.
+Di set IPCC 2006, faktor biogenik selain kayu dibiarkan kosong karena sumbernya tidak memuatnya.
 
 ## Data teknologi dan alat
 
@@ -92,14 +97,14 @@ Rumus berikut tidak ada di manual itu. Sebagian adalah rumus ekonomi teknik yang
 
 Bila Divo dipakai untuk laporan atau makalah, tulis versinya, dan kutip juga Hanaoka dkk. (2015) sebagai asal rumusnya:
 
-> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, versi 1.1.0. https://github.com/kyman-code/divo
+> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, versi 1.2.0. https://github.com/kyman-code/divo
 
 ```bibtex
 @software{divo2026,
   title   = {Divo: Industrial Decarbonization Modeling Platform},
   author  = {Firmansyah, Vicky},
   year    = {2026},
-  version = {1.1.0},
+  version = {1.2.0},
   license = {Apache-2.0},
   url     = {https://github.com/kyman-code/divo}
 }

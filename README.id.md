@@ -13,7 +13,7 @@
   <a href="README.md">English</a>
 </p>
 
-Divo adalah aplikasi desktop gratis untuk menghitung bagaimana sebuah industri menurunkan emisi CO2-nya, dan berapa biayanya. Divo mencari jalur teknologi termurah tahun demi tahun, atau menunjukkan akibat dari rencana yang Anda tentukan sendiri.
+Divo adalah aplikasi desktop gratis untuk menghitung bagaimana sebuah industri menurunkan emisi gas rumah kacanya, dan berapa biayanya. Divo mencari jalur teknologi termurah tahun demi tahun, atau menunjukkan akibat dari rencana yang Anda tentukan sendiri.
 
 ![Halaman awal Divo: pabrik semen kecil dan jalur emisinya sampai 2050](situs/gambar/awal-id.webp)
 
@@ -22,7 +22,10 @@ Divo adalah aplikasi desktop gratis untuk menghitung bagaimana sebuah industri m
 - **Memodelkan pabrik atau sektor**: produk, alat, energi, bahan, dan umur setiap aset.
 - **Optimasi atau accounting**: solver mencari kombinasi termurah, atau Anda mengisi pangsanya sendiri. Rumus keduanya sama.
 - **Merencanakan pasokan dan permintaan bersama**: PLN, PLTS atap, PPA, REC, dan kogenerasi di samping teknologi pabrik, dengan Scope 2 berbasis lokasi dan berbasis pasar.
-- **Menerapkan teknologi rendah karbon** dari daftar bawaan berisi 101 teknologi untuk semen, baja, dan utilitas umum. Setiap angkanya menyebut sumber dan halamannya.
+- **Menerapkan teknologi rendah karbon** dari daftar bawaan berisi 186 teknologi untuk semen, baja, pulp dan kertas, amonia dan pupuk, tekstil, makanan dan minuman, serta utilitas umum. Setiap angkanya menyebut sumber dan halamannya.
+- **Menghitung lebih dari CO2**: CH4, N2O, HFC, PFC, dan SF6 dalam CO2e, dengan faktor bahan bakar Indonesia (ESDM) dan campuran biodiesel.
+- **Menguji yang paling menentukan**: sensitivitas tornado dan dua arah atas harga, investasi, pemakaian energi, produksi, harga karbon, kurs, dan tingkat diskonto.
+- **Menghitung pendanaannya**: kredit, leasing, ESCO, PPA, dan hibah; arus kas, NPV, IRR, dan kemampuan bayar utang setiap pihak, risiko beserta penanggungnya, dan ekspor Excel berumus.
 - **Menggambar pabriknya**: diagram proses dengan 61 alat serta neraca massa dan energi otomatis.
 - **Menjelaskan hasilnya**: grafik, neraca, Sankey, kurva abatement, biaya-manfaat, dan alasan setiap teknologi dipilih.
 - **Memakai bahasa Indonesia atau Inggris**, bisa diganti kapan saja.
@@ -31,8 +34,8 @@ Divo adalah aplikasi desktop gratis untuk menghitung bagaimana sebuah industri m
 
 | Cara | Yang dibutuhkan |
 |---|---|
-| [Installer](https://github.com/kyman-code/divo/releases/download/v1.1.0/Divo-1.1.0-pasang.exe) | Windows 10 atau 11, 64-bit. Tanpa Python, hak administrator, atau internet |
-| [Versi tanpa pemasangan](https://github.com/kyman-code/divo/releases/download/v1.1.0/Divo-1.1.0-tanpa-pasang.zip) | Sama, untuk komputer yang tidak boleh dipasangi program |
+| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.0/Divo-1.2.0-pasang.exe) | Windows 10 atau 11, 64-bit. Tanpa Python, hak administrator, atau internet |
+| [Versi tanpa pemasangan](https://github.com/kyman-code/divo/releases/download/v1.2.0/Divo-1.2.0-tanpa-pasang.zip) | Sama, untuk komputer yang tidak boleh dipasangi program |
 | [Demo di browser](https://kyman-code.github.io/divo/demo/?bahasa=id) | Browser. Demo berjalan di komputer Anda sendiri; isian Anda tidak dikirim ke mana pun |
 | Dari kode sumber | Python 3.11 ke atas: `python -m pip install -e ".[test,excel]"`, lalu `divo` |
 
@@ -66,11 +69,13 @@ print(hasil.series("emisi_total", "scope1"))       # CO2 Scope 1 bersih per tahu
 
 Selengkapnya di [Python dan perintah terminal](docs/id/python.md).
 
-## Batasan v1.1
+## Batasan v1.2
 
 - Optimasi berjalan tahun demi tahun dan tidak melihat tahun berikutnya.
 - Energi dihitung per tahun: belum ada listrik per jam dan baterai.
-- Hanya CO2, satu wilayah, dan tanpa keputusan bilangan bulat.
+- Satu wilayah, dan tanpa keputusan bilangan bulat.
+- Faktor CH4 dan N2O pembakaran belum terisi bawaan; isi sendiri.
+- Tidak ada bunga atau tarif pasar bawaan, dan angka keuangannya bukan nasihat investasi.
 - Harga teknologi berasal dari Amerika Serikat dan Eropa, sebagian dari tahun 2008 dan 2009. Isi faktor lokasi sebelum memakainya untuk keputusan.
 - Angka di contoh bawaan adalah ilustrasi.
 - Hanya diuji di Windows.

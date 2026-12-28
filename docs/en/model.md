@@ -56,6 +56,21 @@ $$Q_{s,t} = (1 - d_l)\left( f^{0}_{l} + \sum_k f_k \, g_{s,k,t} \right) X_{s} - 
 
 Biogenic CO2 is not counted as an emission. When it is captured and stored, it reduces net emissions, so the result can be negative.
 
+## Greenhouse gases other than CO2
+
+Counted only when the project's gas coverage is **CO2e**.
+
+$$E_{s,t} = Q_{s,t} + \sum_g \text{GWP}_g \left( \sum_k \phi_{g,k} \, g_{s,k,t} + \theta_{g,l} \right) X_{s}$$
+
+*Divo formula. 100-year GWP values from the GHG Protocol table (AR4, AR5, or AR6; AR5 by default). Code: `physics.other_gases`*
+
+| Symbol | Meaning |
+|---|---|
+| $\phi_{g,k}$ | mass of gas $g$ (CH4 or N2O) per unit of fuel $k$ burned; a figure per technology replaces the fuel's figure |
+| $\theta_{g,l}$ | mass of process gas $g$ per unit of product |
+
+These gases are not captured, and are counted for biomass too. Emission limits and the carbon price can apply to CO2 only or to CO2e.
+
 ## Emission limit
 
 $$\sum_{s} Q_{s,t} + \text{Scope 2}_t \le \hat{Q}_t$$
@@ -166,7 +181,7 @@ $$\min \; C^{\text{build}} + C^{\text{operate}} + C^{\text{buy}} + C^{\text{carb
 
 | Equations | Contents | Reason |
 |---|---|---|
-| 14, 15 | Shares between regions | Divo v1.1 calculates one region |
+| 14, 15 | Shares between regions | Divo calculates one region |
 | 29–31 | Average performance of all vintages | Replaced by calculation per vintage |
 | 35, 36, 38 | Extra cost and energy of removal equipment | Entered directly as data of that technology |
 | 40, 41 | Base-year calibration | Found in [Result analysis](analysis.md#calibration) |

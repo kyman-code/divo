@@ -1,8 +1,8 @@
 {
  "paket": "divo-lct",
  "nama": "Paket LCT Divo",
- "versi": "1.0.0",
- "tanggal": "2026-12-27",
+ "versi": "1.1.0",
+ "tanggal": "2026-12-28",
  "format": 1,
  "sumber": {
   "epa-semen": {
@@ -93,6 +93,36 @@
    "lisensi": "Hak cipta World Bank; satu angka dikutip",
    "wilayah": "Indonesia",
    "dibuka": "2026-12-27"
+  },
+  "lbnl-kertas": {
+   "judul": "Lawrence Berkeley National Laboratory, LBNL-6107E (2013), Analysis of Energy-Efficiency Opportunities for the Pulp and Paper Industry in China",
+   "tautan": "https://www.osti.gov/servlets/purl/1172119",
+   "lisensi": "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu",
+   "wilayah": "Tiongkok"
+  },
+  "lbnl-amonia": {
+   "judul": "Lawrence Berkeley National Laboratory, LBNL-183064 (2015), potensi efisiensi energi dan pengurangan CO2 industri amonia Tiongkok",
+   "tautan": "https://eta-publications.lbl.gov/sites/default/files/lbnl-183064.pdf",
+   "lisensi": "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu",
+   "wilayah": "Tiongkok"
+  },
+  "epa-nitrat": {
+   "judul": "US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Nitric Acid Production Industry",
+   "tautan": "https://19january2021snapshot.epa.gov/sites/static/files/2015-12/documents/nitricacid.pdf",
+   "lisensi": "Dokumen pemerintah Amerika Serikat",
+   "wilayah": "Amerika Serikat"
+  },
+  "lbnl-tekstil": {
+   "judul": "Lawrence Berkeley National Laboratory, LBNL-3970E (2010), Energy-Efficiency Improvement Opportunities for the Textile Industry",
+   "tautan": "https://www.osti.gov/servlets/purl/991751-BePVH5/",
+   "lisensi": "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu",
+   "wilayah": "Dunia"
+  },
+  "lbnl-bir": {
+   "judul": "Lawrence Berkeley National Laboratory, LBNL-50934 (2003), Energy Efficiency Improvement and Cost Saving Opportunities for Breweries",
+   "tautan": "https://www.energystar.gov/sites/default/files/buildings/tools/LBNL-50934.pdf",
+   "lisensi": "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu",
+   "wilayah": "Amerika Serikat"
   }
  },
  "indeks": {
@@ -170,6 +200,13 @@
    "tahun": 2025,
    "judul": "Eurostat ert_bil_eur_a, rata-rata 2025",
    "tautan": "https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a"
+  },
+  "CNY": {
+   "terhadap": "USD",
+   "nilai": 0.158479,
+   "tahun": 2012,
+   "judul": "Kurs yang dipakai LBNL-183064: 6,31 RMB per USD",
+   "tautan": "https://eta-publications.lbl.gov/sites/default/files/lbnl-183064.pdf"
   }
  },
  "rasio": [
@@ -184,6 +221,7 @@
  ],
  "inggris": {
   "Amerika Serikat": "United States",
+  "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri.": "Figures from breweries: primary energy savings of thermal measures per volume of product. The source gives only payback periods, so you enter the price yourself.",
   "Angkanya dikutip satu per satu": "Figures quoted one by one",
   "Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan.": "Excludes CO2 transport and storage; enter that cost when applying.",
   "Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan. Panasnya berasal dari pembakaran gas alam.": "Excludes CO2 transport and storage; enter that cost when applying. The heat comes from burning natural gas.",
@@ -197,18 +235,28 @@
   "European Commission JRC, JRC-EU-TIMES (2019), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "European Commission JRC, JRC-EU-TIMES (2019), via the PyPSA technology-data collection (file costs_2025.csv)",
   "Eurostat ert_bil_eur_a, rata-rata 2025": "Eurostat ert_bil_eur_a, 2025 average",
   "Hak cipta World Bank; satu angka dikutip": "Copyright World Bank; one figure quoted",
+  "Hanya untuk ketel batu bara.": "Coal boilers only.",
   "Harga aslinya 125 EUR per ton kapasitas per tahun; Divo memakai 8.760 jam untuk membaliknya. Kebutuhan bahan baku diambil dari US EPA.": "The original price is 125 EUR per tonne of yearly capacity; Divo converts it back with 8,760 hours. Raw material use is from US EPA.",
   "IEA (2019), biaya produksi hidrogen per sumber energi, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "IEA (2019), hydrogen production cost by energy source, via the PyPSA technology-data collection (file costs_2025.csv)",
   "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 3 bab 2, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 3 chapter 2, via the PyPSA technology-data collection (file costs_2025.csv)",
   "Indeks harga konsumen Amerika Serikat (CPI-U), Federal Reserve Bank of Minneapolis": "United States consumer price index (CPI-U), Federal Reserve Bank of Minneapolis",
   "Indeks harga konsumen kawasan euro (HICP), Eurostat prc_hicp_aind": "Euro area consumer price index (HICP), Eurostat prc_hicp_aind",
+  "Investasinya disebut per ton kain yang diproses; Divo membacanya sebagai per ton kapasitas per tahun.": "The investment is given per tonne of fabric processed; Divo reads it as per tonne of annual capacity.",
   "Investasinya tidak dimasukkan karena sumbernya komunikasi pribadi. Isi harga dari penawaran atau studi Anda sebelum menerapkannya.": "The investment is left out because its source is private communication. Enter a price from your own quote or study before applying.",
+  "Kurs yang dipakai LBNL-183064: 6,31 RMB per USD": "Exchange rate used in LBNL-183064: 6.31 RMB per USD",
   "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu": "United States government research report; figures quoted one by one",
+  "Lawrence Berkeley National Laboratory, LBNL-183064 (2015), potensi efisiensi energi dan pengurangan CO2 industri amonia Tiongkok": "Lawrence Berkeley National Laboratory, LBNL-183064 (2015), energy efficiency and CO2 reduction potential of the ammonia industry in China",
   "Lawrence Berkeley National Laboratory, LBNL-4314E (2010), kurva biaya hemat energi industri baja Amerika Serikat": "Lawrence Berkeley National Laboratory, LBNL-4314E (2010), energy saving cost curves for the United States steel industry",
   "Lawrence Berkeley National Laboratory, LBNL-4395E (2010), kurva biaya hemat energi industri semen Amerika Serikat": "Lawrence Berkeley National Laboratory, LBNL-4395E (2010), energy saving cost curves for the United States cement industry",
   "National Petroleum Council (2019), Meeting the Dual Challenge, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "National Petroleum Council (2019), Meeting the Dual Challenge, via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Per ton kain yang dicelup.": "Per tonne of dyed fabric.",
   "Sudah termasuk elektroliser, tungku poros, dan busur listrik. Harganya 2015 sampai 2018. Elektroliser di sumbernya berumur 10 tahun; penggantiannya belum dihitung. Kapur 50 kg per ton baja belum dihitung biayanya.": "Includes the electrolyser, shaft furnace, and electric arc furnace. Prices are from 2015 to 2018. The source gives the electrolyser a 10-year life; its replacement is not counted. The cost of 50 kg of lime per tonne of steel is not counted.",
+  "Sumbernya memberi 5 sampai 884 MJ per ton; rentangnya sangat lebar.": "The source gives 5 to 884 MJ per tonne; the range is very wide.",
+  "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri.": "The source gives costs per tonne of CO2e, not per capacity, so you enter the price and lifetime yourself.",
+  "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri. Sumbernya menulis lebih dari 80%; Divo memakai 80%.": "The source gives costs per tonne of CO2e, not per capacity, so you enter the price and lifetime yourself. The source says more than 80%; Divo uses 80%.",
+  "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri.": "The source gives no equipment lifetime, so you enter it yourself.",
   "Tartière dan Astolfi (2017) serta Aghahosseini dan Breyer (2020), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "Tartière and Astolfi (2017); Aghahosseini and Breyer (2020), via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Tiongkok": "China",
   "Umur diambil dari baris kendali proses untuk kiln basah, satu-satunya yang ada di sumber.": "The lifetime is taken from the process control row for wet kilns, the only one in the source.",
   "Umur diambil dari baris motor efisiensi tinggi.": "The lifetime is taken from the high-efficiency motor row.",
   "Umur diambil dari baris pengurangan panas hilang lewat selubung kiln.": "The lifetime is taken from the kiln shell heat loss row.",
@@ -219,6 +267,9 @@
   "ada dampak lingkungan lain": "has other environmental effects",
   "air panas, di bawah 100 °C": "hot water, below 100 °C",
   "aliran gas buang": "flue gas",
+  "amonia": "ammonia",
+  "amonia dan pupuk": "ammonia and fertilizer",
+  "asam nitrat": "nitric acid",
   "bahan bakar": "fuel",
   "bahan bakar rendah karbon": "low-carbon fuel",
   "bahan baku": "raw material",
@@ -226,6 +277,7 @@
   "baja cair": "liquid steel",
   "baja canai": "rolled steel",
   "belum matang": "not yet mature",
+  "benang": "yarn",
   "besi cair": "hot metal",
   "bijih besi": "iron ore",
   "biomassa": "biomass",
@@ -233,17 +285,24 @@
   "di atas 10 MW": "above 10 MW",
   "dihitung PyPSA dari efisiensi listrik dan rasio tekanan balik": "calculated by PyPSA from electric efficiency and back-pressure ratio",
   "dihitung dari nilai 2025 dan 2050": "calculated from the 2025 and 2050 values",
+  "dikonversi dari kBtu per barel": "converted from kBtu per barrel",
   "efisiensi energi": "energy efficiency",
   "elektrifikasi": "electrification",
   "energi terbarukan di lokasi": "on-site renewable energy",
   "gabungan dua baris oleh PyPSA": "combination of two rows by PyPSA",
+  "gasifikasi dan reforming": "gasification and reforming",
   "hanya untuk unit baru": "new units only",
   "hasilnya bergantung lokasi": "results depend on the site",
   "hidrogen": "hydrogen",
   "hidrogen di lokasi": "on-site hydrogen",
+  "kain": "fabric",
+  "kertas": "paper",
   "kokas": "coke",
+  "konversi geser": "shift conversion",
   "limbah": "waste",
   "listrik": "electricity",
+  "makanan dan minuman": "food and beverages",
+  "minuman": "beverage",
   "motor dan pompa": "motors and pumps",
   "paduan 11 kg x 1.777 EUR/t, elektrode 8 EUR, dan tenaga kerja 53,2 EUR per ton baja": "alloys 11 kg x 1,777 EUR/t, electrodes 8 EUR, and labour 53.2 EUR per tonne of steel",
   "panas": "heat",
@@ -251,21 +310,33 @@
   "pemanfaatan panas buang": "waste heat recovery",
   "pembanding": "reference technology",
   "pembangkit di lokasi": "on-site power",
+  "pembuatan kertas": "papermaking",
+  "pembuatan pulp": "pulping",
+  "pemintalan": "spinning",
+  "pemulihan bahan kimia": "chemical recovery",
+  "pemurnian gas": "gas purification",
   "penangkapan ditambah kompresi": "capture plus compression",
+  "pencelupan dan penyelesaian": "dyeing and finishing",
   "pendingin": "cooling",
   "pengering": "drying",
   "pengerolan": "rolling",
   "penggilingan": "grinding",
   "pengolahan bahan baku": "raw material preparation",
+  "pengolahan minuman": "beverage processing",
+  "pengurangan gas proses": "process gas abatement",
   "produk atau keadaan tertentu": "specific products or conditions",
+  "pulp dan kertas": "pulp and paper",
   "sampai 125 °C": "up to 125 °C",
   "sampai 150 °C": "up to 150 °C",
   "seluruh pabrik": "whole plant",
   "semen": "cement",
   "sinter dan kokas": "sintering and coke",
+  "sintesis amonia": "ammonia synthesis",
   "sudah banyak dipakai": "already widely used",
+  "tekstil": "textiles",
   "titik tengah rentang": "midpoint of the range",
   "tungku": "furnaces",
+  "udara tekan": "compressed air",
   "utilitas umum": "general utilities"
  },
  "teknologi": [
@@ -294,7 +365,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 17",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -303,7 +374,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 17",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -311,7 +382,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -341,7 +412,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 17",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -350,7 +421,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 17",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -358,7 +429,7 @@
      "satuan": "USD/ston",
      "sumber": "epa-semen",
      "hal": "hal. 17",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -366,7 +437,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -396,7 +467,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 18",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -408,7 +479,7 @@
      "tinggi": 3.5,
      "peran": "listrik",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -416,7 +487,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -446,7 +517,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 18",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -455,7 +526,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 18",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -464,7 +535,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 18",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -472,7 +543,7 @@
      "satuan": "USD/ston",
      "sumber": "epa-semen",
      "hal": "hal. 18",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -480,7 +551,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -510,7 +581,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 18",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -522,7 +593,7 @@
      "tinggi": 11,
      "peran": "listrik",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -530,7 +601,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -560,7 +631,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 18",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -569,7 +640,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 18",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -577,7 +648,7 @@
      "satuan": "USD/ston",
      "sumber": "epa-semen",
      "hal": "hal. 18",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -585,7 +656,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -615,7 +686,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 19",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -627,7 +698,7 @@
      "tinggi": 5.2,
      "peran": "listrik",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -635,7 +706,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -665,7 +736,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 19",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -677,7 +748,7 @@
      "tinggi": 5,
      "peran": "bahan bakar",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -685,7 +756,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 36",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -716,7 +787,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 20",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -728,7 +799,7 @@
      "tinggi": 10,
      "peran": "bahan bakar",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -736,7 +807,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -766,7 +837,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 21",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -778,7 +849,7 @@
      "tinggi": 0.31,
      "peran": "bahan bakar",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -786,7 +857,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -816,7 +887,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 21",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -825,7 +896,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 21",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -833,7 +904,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -864,7 +935,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 22",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -873,7 +944,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 22",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -882,7 +953,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 22",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -890,7 +961,7 @@
      "satuan": "USD/ston",
      "sumber": "epa-semen",
      "hal": "hal. 22",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -898,7 +969,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -931,7 +1002,7 @@
      "rendah": 2,
      "tinggi": 4,
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -943,7 +1014,7 @@
      "tinggi": 20,
      "peran": "listrik",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -952,7 +1023,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 22",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -960,7 +1031,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -991,7 +1062,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 23",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1000,7 +1071,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 23",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1008,7 +1079,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1038,7 +1109,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 23",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1047,7 +1118,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 23",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1055,7 +1126,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1085,7 +1156,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 24",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1094,7 +1165,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 24",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1103,7 +1174,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 24",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1111,7 +1182,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -1142,7 +1213,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 24",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1151,7 +1222,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 24",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -1159,7 +1230,7 @@
      "satuan": "USD/ston",
      "sumber": "epa-semen",
      "hal": "hal. 25",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1167,7 +1238,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1197,7 +1268,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 25",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1206,7 +1277,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 25",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -1214,7 +1285,7 @@
      "satuan": "USD/ston",
      "sumber": "epa-semen",
      "hal": "hal. 25",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1222,7 +1293,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1255,7 +1326,7 @@
      "rendah": 2.3,
      "tinggi": 7.3,
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1267,7 +1338,7 @@
      "tinggi": 22,
      "peran": "listrik",
      "turunan": "titik tengah rentang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1275,7 +1346,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1305,7 +1376,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 27",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1314,7 +1385,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 27",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -1322,7 +1393,7 @@
      "satuan": "USD/ston",
      "sumber": "epa-semen",
      "hal": "hal. 27",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1330,7 +1401,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1360,7 +1431,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 28",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1371,7 +1442,7 @@
      "rendah": 1.7,
      "tinggi": 6,
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -1379,7 +1450,7 @@
      "satuan": "USD/ston",
      "sumber": "epa-semen",
      "hal": "hal. 28",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1387,7 +1458,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1417,7 +1488,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 28",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1426,7 +1497,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 28",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1434,7 +1505,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1464,7 +1535,7 @@
      "satuan": "USD/(ston/tahun)",
      "sumber": "epa-semen",
      "hal": "hal. 29",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1473,7 +1544,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 29",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1481,7 +1552,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-semen",
      "hal": "Lampiran A, hal. 35",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -1512,7 +1583,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1521,7 +1592,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1529,7 +1600,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -1561,7 +1632,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1570,7 +1641,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1578,7 +1649,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -1611,7 +1682,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1620,7 +1691,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1628,7 +1699,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -1661,7 +1732,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1670,7 +1741,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1678,7 +1749,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -1711,7 +1782,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1720,7 +1791,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1728,7 +1799,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -1761,7 +1832,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1770,7 +1841,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1778,7 +1849,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -1811,7 +1882,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1820,7 +1891,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -1828,7 +1899,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1836,7 +1907,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -1868,7 +1939,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1877,7 +1948,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -1885,7 +1956,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1893,7 +1964,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -1923,7 +1994,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1932,7 +2003,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -1940,7 +2011,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -1948,7 +2019,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -1981,7 +2052,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -1990,7 +2061,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -1998,7 +2069,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2006,7 +2077,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2039,7 +2110,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2048,7 +2119,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2056,7 +2127,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2089,7 +2160,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2098,7 +2169,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2106,7 +2177,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2139,7 +2210,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2148,7 +2219,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2156,7 +2227,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2188,7 +2259,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2197,7 +2268,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-2",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2205,7 +2276,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2237,7 +2308,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2246,7 +2317,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2254,7 +2325,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2286,7 +2357,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2295,7 +2366,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2303,7 +2374,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2335,7 +2406,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2344,7 +2415,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2352,7 +2423,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2385,7 +2456,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2394,7 +2465,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2402,7 +2473,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2435,7 +2506,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2444,7 +2515,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2453,7 +2524,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -2461,7 +2532,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2469,7 +2540,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2502,7 +2573,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2511,7 +2582,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2519,7 +2590,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2551,7 +2622,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2560,7 +2631,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -2568,7 +2639,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2576,7 +2647,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2610,7 +2681,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2619,7 +2690,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2627,7 +2698,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2659,7 +2730,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2668,7 +2739,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2676,7 +2747,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2709,7 +2780,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2718,7 +2789,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2726,7 +2797,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2759,7 +2830,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2768,7 +2839,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2776,7 +2847,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2808,7 +2879,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2817,7 +2888,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -2825,7 +2896,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2833,7 +2904,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2866,7 +2937,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2875,7 +2946,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2884,7 +2955,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2892,7 +2963,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2925,7 +2996,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2934,7 +3005,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2942,7 +3013,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -2975,7 +3046,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-3",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -2984,7 +3055,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -2992,7 +3063,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3025,7 +3096,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-4",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3034,7 +3105,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-4",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3043,7 +3114,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-4",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3051,7 +3122,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-4",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3059,7 +3130,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3091,7 +3162,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-4",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3100,7 +3171,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-4",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3109,7 +3180,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-4",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3117,7 +3188,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3149,7 +3220,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3158,7 +3229,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3166,7 +3237,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3174,7 +3245,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3206,7 +3277,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3215,7 +3286,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3223,7 +3294,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3256,7 +3327,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3265,7 +3336,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3273,7 +3344,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3281,7 +3352,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3314,7 +3385,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3323,7 +3394,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3331,7 +3402,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3339,7 +3410,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3372,7 +3443,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3381,7 +3452,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3389,7 +3460,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3397,7 +3468,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3430,7 +3501,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3439,7 +3510,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3447,7 +3518,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3455,7 +3526,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3489,7 +3560,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3498,7 +3569,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3507,7 +3578,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3515,7 +3586,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3523,7 +3594,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3558,7 +3629,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3567,7 +3638,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3575,7 +3646,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3608,7 +3679,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3617,7 +3688,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3625,7 +3696,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3659,7 +3730,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3668,7 +3739,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3676,7 +3747,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3684,7 +3755,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3718,7 +3789,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-6",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3727,7 +3798,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-6",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3736,7 +3807,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-6",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "operasi",
@@ -3744,7 +3815,7 @@
      "satuan": "USD/t",
      "sumber": "epa-baja",
      "hal": "hal. C-6",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3752,7 +3823,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3784,7 +3855,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-6",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3793,7 +3864,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-6",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3802,7 +3873,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-6",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -3810,7 +3881,7 @@
      "satuan": "tahun",
      "sumber": "lbnl-baja",
      "hal": "Lampiran A, hal. 34",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3842,7 +3913,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-4",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3851,7 +3922,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-4",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3860,7 +3931,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-4",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3894,7 +3965,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-4",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3903,7 +3974,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-4",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3936,7 +4007,7 @@
      "satuan": "USD/(t/tahun)",
      "sumber": "epa-baja",
      "hal": "hal. C-5",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hemat",
@@ -3945,7 +4016,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -3978,7 +4049,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -4011,7 +4082,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -4046,7 +4117,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-5",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -4077,7 +4148,7 @@
      "sumber": "epa-baja",
      "hal": "hal. C-3",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [
@@ -4108,7 +4179,7 @@
      "satuan": "EUR/(t CO2/jam)",
      "sumber": "dea",
      "hal": "baris 'cement capture', investment; lembar asal 401.c Post comb - Cement kiln",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4116,7 +4187,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'cement capture', investment; lembar asal 401.c Post comb - Cement kiln; dari 3520536.883 (2025) ke 2263202.282 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -4125,7 +4196,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'cement capture', FOM; lembar asal 401.c Post comb - Cement kiln",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4133,7 +4204,7 @@
      "satuan": "EUR/t CO2",
      "sumber": "dea",
      "hal": "baris 'cement capture', VOM; lembar asal 401.c Post comb - Cement kiln",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4141,7 +4212,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'cement capture', lifetime; lembar asal 401.c Post comb - Cement kiln",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tangkap",
@@ -4149,7 +4220,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'cement capture', capture_rate; lembar asal 401.c Post comb - Cement kiln",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4158,7 +4229,7 @@
      "sumber": "dea",
      "hal": "baris 'cement capture', heat-input; lembar asal 401.c Post comb - Cement kiln",
      "peran": "panas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4167,7 +4238,7 @@
      "sumber": "dea",
      "hal": "baris 'cement capture', electricity-input; lembar asal 401.c Post comb - Cement kiln 0.025 ditambah compression-electricity-input 0.1",
      "peran": "listrik",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "penangkapan ditambah kompresi"
     }
    ],
@@ -4198,7 +4269,7 @@
      "satuan": "USD/(t CO2/jam)",
      "sumber": "npc",
      "hal": "baris 'cement carbon capture retrofit', investment",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -4206,7 +4277,7 @@
      "satuan": "%",
      "sumber": "npc",
      "hal": "baris 'cement carbon capture retrofit', FOM",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4214,7 +4285,7 @@
      "satuan": "tahun",
      "sumber": "npc",
      "hal": "baris 'cement carbon capture retrofit', lifetime",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tangkap",
@@ -4222,7 +4293,7 @@
      "satuan": "%",
      "sumber": "npc",
      "hal": "baris 'cement carbon capture retrofit', capture_rate",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4231,7 +4302,7 @@
      "sumber": "npc",
      "hal": "baris 'cement carbon capture retrofit', gas-input",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4240,7 +4311,7 @@
      "sumber": "npc",
      "hal": "baris 'cement carbon capture retrofit', electricity-input",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -4270,7 +4341,7 @@
      "satuan": "EUR/(t CO2/jam)",
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', investment; lembar asal 401.b Post comb - Large biomass",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4278,7 +4349,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', investment; lembar asal 401.b Post comb - Large biomass; dari 3143336.503 (2025) ke 2011735.362 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -4287,7 +4358,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', FOM; lembar asal 401.b Post comb - Large biomass",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4295,7 +4366,7 @@
      "satuan": "EUR/t CO2",
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', VOM; lembar asal 401.b Post comb - Large biomass",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4303,7 +4374,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', lifetime; lembar asal 401.b Post comb - Large biomass",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tangkap",
@@ -4311,7 +4382,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', capture_rate; lembar asal 401.b Post comb - Large biomass",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4320,7 +4391,7 @@
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', heat-input; lembar asal 401.b Post comb - Large biomass",
      "peran": "panas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4329,8 +4400,71 @@
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', electricity-input; lembar asal 401.b Post comb - Large biomass 0.03 ditambah compression-electricity-input 0.1",
      "peran": "listrik",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "penangkapan ditambah kompresi"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan."
+  },
+  {
+   "id": "ccs-amonia-npc",
+   "nama": {
+    "id": "Penangkapan CO2 pabrik amonia",
+    "en": "Ammonia plant CO2 capture"
+   },
+   "kategori": "CCS/CCUS",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "penangkap",
+   "dasar": "CO2",
+   "uang": "USD",
+   "tahun_harga": 2025,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1169010.6551,
+     "satuan": "USD/(t CO2/jam)",
+     "sumber": "npc",
+     "hal": "baris 'ammonia carbon capture retrofit', investment",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 5.0,
+     "satuan": "%",
+     "sumber": "npc",
+     "hal": "baris 'ammonia carbon capture retrofit', FOM",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20.0,
+     "satuan": "tahun",
+     "sumber": "npc",
+     "hal": "baris 'ammonia carbon capture retrofit', lifetime",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "tangkap",
+     "nilai": 99.0,
+     "satuan": "%",
+     "sumber": "npc",
+     "hal": "baris 'ammonia carbon capture retrofit', capture_rate",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.1,
+     "satuan": "MWh/t CO2",
+     "sumber": "npc",
+     "hal": "baris 'ammonia carbon capture retrofit', electricity-input",
+     "peran": "listrik",
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -4361,7 +4495,7 @@
      "satuan": "EUR/(t/jam)",
      "sumber": "jrc",
      "hal": "baris 'cement dry clinker', investment",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -4369,7 +4503,7 @@
      "satuan": "%",
      "sumber": "jrc",
      "hal": "baris 'cement dry clinker', FOM",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4377,7 +4511,7 @@
      "satuan": "EUR/t",
      "sumber": "jrc",
      "hal": "baris 'cement dry clinker', VOM",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4385,7 +4519,7 @@
      "satuan": "tahun",
      "sumber": "jrc",
      "hal": "baris 'cement dry clinker', lifetime",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4394,7 +4528,7 @@
      "sumber": "jrc",
      "hal": "baris 'cement dry clinker', heat-input",
      "peran": "bahan bakar",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4403,7 +4537,7 @@
      "sumber": "jrc",
      "hal": "baris 'cement dry clinker', electricity-input",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "CO2 proses",
@@ -4411,7 +4545,7 @@
      "satuan": "t CO2/t",
      "sumber": "ipcc",
      "hal": "baris 'cement dry clinker', carbondioxide-output",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4420,7 +4554,7 @@
      "sumber": "epa-semen",
      "hal": "hal. 7",
      "peran": "bahan baku",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "catatan": "Harga aslinya 125 EUR per ton kapasitas per tahun; Divo memakai 8.760 jam untuk membaliknya. Kebutuhan bahan baku diambil dari US EPA."
@@ -4450,7 +4584,7 @@
      "satuan": "EUR/(t/tahun)",
      "sumber": "vogl",
      "hal": "hal. 741",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -4458,7 +4592,7 @@
      "satuan": "%",
      "sumber": "vogl",
      "hal": "hal. 739",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4467,7 +4601,7 @@
      "sumber": "vogl",
      "hal": "hal. 739",
      "turunan": "paduan 11 kg x 1.777 EUR/t, elektrode 8 EUR, dan tenaga kerja 53,2 EUR per ton baja",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4475,7 +4609,7 @@
      "satuan": "tahun",
      "sumber": "vogl",
      "hal": "hal. 739",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4484,7 +4618,7 @@
      "sumber": "vogl",
      "hal": "hal. 739",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "pakai",
@@ -4493,7 +4627,7 @@
      "sumber": "vogl",
      "hal": "hal. 739",
      "peran": "bijih besi",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "CO2 proses",
@@ -4501,7 +4635,7 @@
      "satuan": "t CO2/t",
      "sumber": "vogl",
      "hal": "hal. 741",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "catatan": "Sudah termasuk elektroliser, tungku poros, dan busur listrik. Harganya 2015 sampai 2018. Elektroliser di sumbernya berumur 10 tahun; penggantiannya belum dihitung. Kapur 50 kg per ton baja belum dihitung biayanya."
@@ -4530,7 +4664,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'gas boiler steam', investment; lembar asal 311.1c Steam boiler Gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4538,7 +4672,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'gas boiler steam', investment; lembar asal 311.1c Steam boiler Gas; dari 63.3068 (2025) ke 57.5516 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -4547,7 +4681,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'gas boiler steam', FOM; lembar asal 311.1c Steam boiler Gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4555,7 +4689,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'gas boiler steam', VOM; lembar asal 311.1c Steam boiler Gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4563,7 +4697,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'gas boiler steam', lifetime; lembar asal 311.1c Steam boiler Gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -4572,7 +4706,7 @@
      "sumber": "dea",
      "hal": "baris 'gas boiler steam', efficiency; lembar asal 311.1c Steam boiler Gas",
      "peran": "gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -4601,7 +4735,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'electric boiler steam', investment; lembar asal 310.1 Electric boiler steam",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4609,7 +4743,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'electric boiler steam', investment; lembar asal 310.1 Electric boiler steam; dari 94.9602 (2025) ke 88.6295 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -4618,7 +4752,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'electric boiler steam', FOM; lembar asal 310.1 Electric boiler steam",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4626,7 +4760,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'electric boiler steam', VOM; lembar asal 310.1 Electric boiler steam",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4634,7 +4768,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'electric boiler steam', lifetime; lembar asal 310.1 Electric boiler steam",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -4643,7 +4777,7 @@
      "sumber": "dea",
      "hal": "baris 'electric boiler steam', efficiency; lembar asal 310.1 Electric boiler steam",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -4672,7 +4806,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam', investment; lembar asal 311.1e Steam boiler Wood",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4680,7 +4814,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam', investment; lembar asal 311.1e Steam boiler Wood; dari 765.4367 (2025) ke 679.1093 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -4689,7 +4823,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam', FOM; lembar asal 311.1e Steam boiler Wood",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4697,7 +4831,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam', VOM; lembar asal 311.1e Steam boiler Wood",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4705,7 +4839,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam', lifetime; lembar asal 311.1e Steam boiler Wood",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -4714,7 +4848,7 @@
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam', efficiency; lembar asal 311.1e Steam boiler Wood",
      "peran": "biomassa",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -4744,7 +4878,7 @@
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam CC', investment",
      "turunan": "gabungan dua baris oleh PyPSA",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4753,7 +4887,7 @@
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam CC', investment; dari 1290.8073 (2025) ke 1044.3192 (2050)",
      "turunan": "dihitung dari nilai 2025 dan 2050",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -4761,7 +4895,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam CC', FOM; lembar asal 311.1e Steam boiler Wood",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4770,7 +4904,7 @@
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam CC', VOM",
      "turunan": "gabungan dua baris oleh PyPSA",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4778,7 +4912,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'solid biomass boiler steam CC', lifetime; lembar asal 311.1e Steam boiler Wood",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -4788,7 +4922,7 @@
      "hal": "baris 'solid biomass boiler steam CC', efficiency",
      "peran": "biomassa",
      "turunan": "gabungan dua baris oleh PyPSA",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tangkap",
@@ -4796,7 +4930,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'biomass boiler capture', capture_rate; lembar asal 401.b Post comb - Large biomass",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -4825,7 +4959,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump medium temperature', investment; lembar asal 302.a High temp. hp Up to 125 C",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4833,7 +4967,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump medium temperature', investment; lembar asal 302.a High temp. hp Up to 125 C; dari 1044.5622 (2025) ke 886.2952 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -4842,7 +4976,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump medium temperature', FOM; lembar asal 302.a High temp. hp Up to 125 C",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4850,7 +4984,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump medium temperature', VOM; lembar asal 302.a High temp. hp Up to 125 C",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4858,7 +4992,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump medium temperature', lifetime; lembar asal 302.a High temp. hp Up to 125 C",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -4867,7 +5001,7 @@
      "sumber": "dea",
      "hal": "baris 'industrial heat pump medium temperature', efficiency; lembar asal 302.a High temp. hp Up to 125 C",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -4897,7 +5031,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump high temperature', investment; lembar asal 302.b High temp. hp Up to 150",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4905,7 +5039,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump high temperature', investment; lembar asal 302.b High temp. hp Up to 150; dari 1253.4746 (2025) ke 1063.5542 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -4914,7 +5048,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump high temperature', FOM; lembar asal 302.b High temp. hp Up to 150",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4922,7 +5056,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump high temperature', VOM; lembar asal 302.b High temp. hp Up to 150",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -4930,7 +5064,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'industrial heat pump high temperature', lifetime; lembar asal 302.b High temp. hp Up to 150",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -4939,7 +5073,7 @@
      "sumber": "dea",
      "hal": "baris 'industrial heat pump high temperature', efficiency; lembar asal 302.b High temp. hp Up to 150",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -4969,7 +5103,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'central excess-heat-sourced heat pump', investment; lembar asal 40 Comp. hp, excess heat 10 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -4977,7 +5111,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central excess-heat-sourced heat pump', investment; lembar asal 40 Comp. hp, excess heat 10 MW; dari 889.6044 (2025) ke 762.518 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -4986,7 +5120,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central excess-heat-sourced heat pump', FOM; lembar asal 40 Comp. hp, excess heat 10 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -4994,7 +5128,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'central excess-heat-sourced heat pump', VOM; lembar asal 40 Comp. hp, excess heat 10 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5002,7 +5136,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'central excess-heat-sourced heat pump', lifetime; lembar asal 40 Comp. hp, excess heat 10 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5011,7 +5145,7 @@
      "sumber": "dea",
      "hal": "baris 'central excess-heat-sourced heat pump', efficiency; lembar asal 40 Comp. hp, excess heat 10 MW",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5042,7 +5176,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'central air-sourced heat pump', investment; lembar asal 40 Comp. hp, airsource 3 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5050,7 +5184,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central air-sourced heat pump', investment; lembar asal 40 Comp. hp, airsource 3 MW; dari 1270.8634 (2025) ke 1143.7771 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5059,7 +5193,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central air-sourced heat pump', FOM; lembar asal 40 Comp. hp, airsource 3 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -5067,7 +5201,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'central air-sourced heat pump', VOM; lembar asal 40 Comp. hp, airsource 3 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5075,7 +5209,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'central air-sourced heat pump', lifetime; lembar asal 40 Comp. hp, airsource 3 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5084,7 +5218,7 @@
      "sumber": "dea",
      "hal": "baris 'central air-sourced heat pump', efficiency; lembar asal 40 Comp. hp, airsource 3 MW",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5115,7 +5249,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'central gas boiler', investment; lembar asal 44 Natural Gas DH Only",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5123,7 +5257,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central gas boiler', investment; lembar asal 44 Natural Gas DH Only; dari 73.4692 (2025) ke 66.7902 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5132,7 +5266,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central gas boiler', FOM; lembar asal 44 Natural Gas DH Only",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -5140,7 +5274,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'central gas boiler', VOM; lembar asal 44 Natural Gas DH Only",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5148,7 +5282,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'central gas boiler', lifetime; lembar asal 44 Natural Gas DH Only",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5157,7 +5291,7 @@
      "sumber": "dea",
      "hal": "baris 'central gas boiler', efficiency; lembar asal 44 Natural Gas DH Only",
      "peran": "gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5187,7 +5321,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'central resistive heater', investment; lembar asal 41 Electric Boilers",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5195,7 +5329,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central resistive heater', investment; lembar asal 41 Electric Boilers; dari 86.8272 (2025) ke 80.1482 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5204,7 +5338,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central resistive heater', FOM; lembar asal 41 Electric Boilers",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -5212,7 +5346,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'central resistive heater', VOM; lembar asal 41 Electric Boilers",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5220,7 +5354,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'central resistive heater', lifetime; lembar asal 41 Electric Boilers",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5229,7 +5363,7 @@
      "sumber": "dea",
      "hal": "baris 'central resistive heater', efficiency; lembar asal 41 Electric Boilers",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5260,7 +5394,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'direct firing gas', investment; lembar asal 312.a Direct firing Natural Gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -5268,7 +5402,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'direct firing gas', FOM; lembar asal 312.a Direct firing Natural Gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -5276,7 +5410,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'direct firing gas', VOM; lembar asal 312.a Direct firing Natural Gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5284,7 +5418,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'direct firing gas', lifetime; lembar asal 312.a Direct firing Natural Gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5293,7 +5427,7 @@
      "sumber": "dea",
      "hal": "baris 'direct firing gas', efficiency; lembar asal 312.a Direct firing Natural Gas",
      "peran": "gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -5322,7 +5456,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'direct firing solid fuels', investment; lembar asal 312.b Direct firing Sold Fuels",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -5330,7 +5464,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'direct firing solid fuels', FOM; lembar asal 312.b Direct firing Sold Fuels",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -5338,7 +5472,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'direct firing solid fuels', VOM; lembar asal 312.b Direct firing Sold Fuels",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5346,7 +5480,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'direct firing solid fuels', lifetime; lembar asal 312.b Direct firing Sold Fuels",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5355,7 +5489,7 @@
      "sumber": "dea",
      "hal": "baris 'direct firing solid fuels', efficiency; lembar asal 312.b Direct firing Sold Fuels",
      "peran": "biomassa",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -5384,7 +5518,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'central gas CHP', investment; lembar asal 04 Gas turb. simple cycle, L",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5392,7 +5526,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central gas CHP', investment; lembar asal 04 Gas turb. simple cycle, L; dari 768.0868 (2025) ke 694.6176 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5401,7 +5535,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central gas CHP', FOM; lembar asal 04 Gas turb. simple cycle, L",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -5409,7 +5543,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'central gas CHP', VOM; lembar asal 04 Gas turb. simple cycle, L",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5417,7 +5551,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'central gas CHP', lifetime; lembar asal 04 Gas turb. simple cycle, L",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5426,7 +5560,7 @@
      "sumber": "dea",
      "hal": "baris 'central gas CHP', efficiency; lembar asal 04 Gas turb. simple cycle, L",
      "peran": "gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hasil samping",
@@ -5436,7 +5570,7 @@
      "hal": "baris 'central gas CHP', efficiency-heat",
      "peran": "panas",
      "turunan": "dihitung PyPSA dari efisiensi listrik dan rasio tekanan balik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -5465,7 +5599,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'central solid biomass CHP', investment; lembar asal 09a Wood Chips, Large 50 degree",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5473,7 +5607,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central solid biomass CHP', investment; lembar asal 09a Wood Chips, Large 50 degree; dari 4597.9244 (2025) ke 4215.7285 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5482,7 +5616,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central solid biomass CHP', FOM; lembar asal 09a Wood Chips, Large 50 degree",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -5490,7 +5624,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'central solid biomass CHP', VOM; lembar asal 09a Wood Chips, Large 50 degree",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5498,7 +5632,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'central solid biomass CHP', lifetime; lembar asal 09a Wood Chips, Large 50 degree",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5507,7 +5641,7 @@
      "sumber": "dea",
      "hal": "baris 'central solid biomass CHP', efficiency; lembar asal 09a Wood Chips, Large 50 degree",
      "peran": "biomassa",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hasil samping",
@@ -5516,7 +5650,7 @@
      "sumber": "dea",
      "hal": "baris 'central solid biomass CHP', efficiency-heat; lembar asal 09a Wood Chips, Large 50 degree",
      "peran": "panas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -5545,7 +5679,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'waste CHP', investment; lembar asal 08 WtE CHP, Large, 50 degree",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5553,7 +5687,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'waste CHP', investment; lembar asal 08 WtE CHP, Large, 50 degree; dari 11146.0038 (2025) ke 9442.6408 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5562,7 +5696,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'waste CHP', FOM; lembar asal 08 WtE CHP, Large, 50 degree",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "variabel",
@@ -5570,7 +5704,7 @@
      "satuan": "EUR/MWh",
      "sumber": "dea",
      "hal": "baris 'waste CHP', VOM; lembar asal 08 WtE CHP, Large, 50 degree",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5578,7 +5712,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'waste CHP', lifetime; lembar asal 08 WtE CHP, Large, 50 degree",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5587,7 +5721,7 @@
      "sumber": "dea",
      "hal": "baris 'waste CHP', efficiency; lembar asal 08 WtE CHP, Large, 50 degree",
      "peran": "limbah",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "hasil samping",
@@ -5596,7 +5730,7 @@
      "sumber": "dea",
      "hal": "baris 'waste CHP', efficiency-heat; lembar asal 08 WtE CHP, Large, 50 degree",
      "peran": "panas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -5625,7 +5759,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'central hydrogen CHP', investment; lembar asal 12 LT-PEMFC CHP",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5633,7 +5767,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central hydrogen CHP', investment; lembar asal 12 LT-PEMFC CHP; dari 1602.9637 (2025) ke 1068.6425 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5642,7 +5776,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'central hydrogen CHP', FOM; lembar asal 12 LT-PEMFC CHP",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5650,7 +5784,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'central hydrogen CHP', lifetime; lembar asal 12 LT-PEMFC CHP",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5659,7 +5793,7 @@
      "sumber": "dea",
      "hal": "baris 'central hydrogen CHP', efficiency; lembar asal 12 LT-PEMFC CHP",
      "peran": "hidrogen",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -5690,7 +5824,7 @@
      "satuan": "EUR/kW",
      "sumber": "orc",
      "hal": "baris 'organic rankine cycle', investment",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -5698,7 +5832,7 @@
      "satuan": "%",
      "sumber": "orc",
      "hal": "baris 'organic rankine cycle', FOM",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5706,7 +5840,7 @@
      "satuan": "tahun",
      "sumber": "orc",
      "hal": "baris 'organic rankine cycle', lifetime",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5715,7 +5849,7 @@
      "sumber": "orc",
      "hal": "baris 'organic rankine cycle', electricity-input",
      "peran": "panas buang",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5747,7 +5881,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'solar-rooftop commercial', investment; lembar asal 22 Rooftop PV commercial",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5755,7 +5889,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'solar-rooftop commercial', investment; lembar asal 22 Rooftop PV commercial; dari 904.0982 (2025) ke 520.4131 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5764,7 +5898,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'solar-rooftop commercial', FOM; lembar asal 22 Rooftop PV commercial",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5772,7 +5906,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'solar-rooftop commercial', lifetime; lembar asal 22 Rooftop PV commercial",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "sinar matahari",
@@ -5780,7 +5914,7 @@
      "satuan": "kWh/kWp per hari",
      "sumber": "bankdunia",
      "hal": "bagian 3.2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5812,7 +5946,7 @@
      "satuan": "EUR/kW",
      "sumber": "dea",
      "hal": "baris 'solar-utility', investment; lembar asal 22 Utility-scale PV",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5820,7 +5954,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'solar-utility', investment; lembar asal 22 Utility-scale PV; dari 594.8646 (2025) ke 367.8671 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5829,7 +5963,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'solar-utility', FOM; lembar asal 22 Utility-scale PV",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5837,7 +5971,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'solar-utility', lifetime; lembar asal 22 Utility-scale PV",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "sinar matahari",
@@ -5845,7 +5979,7 @@
      "satuan": "kWh/kWp per hari",
      "sumber": "bankdunia",
      "hal": "bagian 3.2",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5876,7 +6010,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'electrolysis', FOM; lembar asal 86 AEC 100 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5884,7 +6018,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'electrolysis', lifetime; lembar asal 86 AEC 100 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5893,7 +6027,7 @@
      "sumber": "dea",
      "hal": "baris 'electrolysis', efficiency; lembar asal 86 AEC 100 MW",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5926,7 +6060,7 @@
      "sumber": "dea",
      "hal": "baris 'electrolysis small', investment; lembar asal 86 AEC 10 MW",
      "per": "masukan",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "penurunan",
@@ -5934,7 +6068,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'electrolysis small', investment; lembar asal 86 AEC 10 MW; dari 1760.2684 (2025) ke 597.2339 (2050)",
-     "cek": "2026-12-27",
+     "cek": "2026-12-28",
      "turunan": "dihitung dari nilai 2025 dan 2050"
     },
     {
@@ -5943,7 +6077,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'electrolysis small', FOM; lembar asal 86 AEC 10 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -5951,7 +6085,7 @@
      "satuan": "tahun",
      "sumber": "dea",
      "hal": "baris 'electrolysis small', lifetime; lembar asal 86 AEC 10 MW",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -5960,7 +6094,7 @@
      "sumber": "dea",
      "hal": "baris 'electrolysis small', efficiency; lembar asal 86 AEC 10 MW",
      "peran": "listrik",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": [],
@@ -5992,7 +6126,7 @@
      "sumber": "dea",
      "hal": "baris 'SMR', investment",
      "per": "masukan",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -6000,7 +6134,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'SMR', FOM",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -6008,7 +6142,7 @@
      "satuan": "tahun",
      "sumber": "iea",
      "hal": "baris 'SMR', lifetime",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -6017,7 +6151,7 @@
      "sumber": "iea",
      "hal": "baris 'SMR', efficiency",
      "peran": "gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
@@ -6048,7 +6182,7 @@
      "sumber": "dea",
      "hal": "baris 'SMR CC', investment",
      "per": "masukan",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tetap",
@@ -6056,7 +6190,7 @@
      "satuan": "%",
      "sumber": "dea",
      "hal": "baris 'SMR CC', FOM",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "umur",
@@ -6064,7 +6198,7 @@
      "satuan": "tahun",
      "sumber": "iea",
      "hal": "baris 'SMR CC', lifetime",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "efisiensi",
@@ -6073,7 +6207,7 @@
      "sumber": "iea",
      "hal": "baris 'SMR CC', efficiency",
      "peran": "gas",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     },
     {
      "jenis": "tangkap",
@@ -6081,10 +6215,3509 @@
      "satuan": "%",
      "sumber": "iea",
      "hal": "baris 'SMR CC', capture_rate",
-     "cek": "2026-12-27"
+     "cek": "2026-12-28"
     }
    ],
    "ciri": []
+  },
+  {
+   "id": "kertas-digester-batch",
+   "nama": {
+    "id": "Perbaikan digester batch",
+    "en": "Batch digester modifications"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pembuatan pulp",
+   "pasang": "retrofit",
+   "dasar": "pulp",
+   "tempat": "pulp",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 6.6,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 3.2,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.49,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-digester-kontinu",
+   "nama": {
+    "id": "Perbaikan digester kontinu",
+    "en": "Continuous digester modifications"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pembuatan pulp",
+   "pasang": "retrofit",
+   "dasar": "pulp",
+   "tempat": "pulp",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.25,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.97,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.16,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-evaporator-film",
+   "nama": {
+    "id": "Evaporator lindi hitam film jatuh",
+    "en": "Falling film black liquor evaporation"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pemulihan bahan kimia",
+   "pasang": "retrofit",
+   "dasar": "pulp",
+   "tempat": "pulp",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 90.0,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.8,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-lindi-pekat",
+   "nama": {
+    "id": "Pemekatan lindi hitam",
+    "en": "Black liquor concentration"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pemulihan bahan kimia",
+   "pasang": "retrofit",
+   "dasar": "pulp",
+   "tempat": "pulp",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 31.76,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.76,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-kiln-kapur",
+   "nama": {
+    "id": "Perbaikan tanur kapur",
+    "en": "Lime kiln modifications"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pemulihan bahan kimia",
+   "pasang": "retrofit",
+   "dasar": "pulp",
+   "tempat": "pulp",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2.5,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.46,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-refiner-ubah",
+   "nama": {
+    "id": "Perbaikan refiner pulp mekanis",
+    "en": "Refiner improvements"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pembuatan pulp",
+   "pasang": "retrofit",
+   "dasar": "pulp",
+   "tempat": "pulp",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 7.7,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 305,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 2.6,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-panas-tmp",
+   "nama": {
+    "id": "Pemanfaatan panas pabrik pulp termomekanis",
+    "en": "Heat recovery in TMP mill"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pembuatan pulp",
+   "pasang": "retrofit",
+   "dasar": "pulp",
+   "tempat": "pulp",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 21.0,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 3.2,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": -149,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 18.0,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-klorin-panas",
+   "nama": {
+    "id": "Pemanasan awal klorin dioksida",
+    "en": "Chlorine dioxide preheating"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pembuatan pulp",
+   "pasang": "retrofit",
+   "dasar": "pulp",
+   "tempat": "pulp",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2.06,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.59,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-refiner-cakram",
+   "nama": {
+    "id": "Refiner cakram ganda efisien",
+    "en": "High-efficiency double-disc refiners"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pembuatan kertas",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.89,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 17,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-shoe-press",
+   "nama": {
+    "id": "Pengepres sepatu (shoe press)",
+    "en": "Shoe press"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pembuatan kertas",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 30.24,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.56,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": -17.63,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.75,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-sifon",
+   "nama": {
+    "id": "Sifon diam di silinder pengering",
+    "en": "Stationary siphons"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pengering",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.05,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.89,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-turbulator",
+   "nama": {
+    "id": "Batang turbulator di silinder pengering",
+    "en": "Turbulent bars"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pengering",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.5,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.59,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-tudung",
+   "nama": {
+    "id": "Tudung tertutup mesin kertas",
+    "en": "Enclosed paper machine hood"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pengering",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 7.93,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.56,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 7.44,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-udara",
+   "nama": {
+    "id": "Optimasi sistem udara pengering",
+    "en": "Air system optimization"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pengering",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.68,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.2,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.07,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-panas-buang",
+   "nama": {
+    "id": "Pemanfaatan panas buang mesin kertas",
+    "en": "Paper machine waste heat recovery"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pengering",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 17.6,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.5,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 1.6,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-anaerobik",
+   "nama": {
+    "id": "Pengolahan air limbah anaerobik dengan pemanfaatan metana",
+    "en": "Anaerobic wastewater treatment and methane utilization"
+   },
+   "kategori": "bahan bakar rendah karbon",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "seluruh pabrik",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3.72,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.21,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": -2.52,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.22,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-lumpur",
+   "nama": {
+    "id": "Pemanfaatan lumpur sebagai bahan bakar",
+    "en": "Sludge recovery and utilization"
+   },
+   "kategori": "bahan bakar rendah karbon",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "seluruh pabrik",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.26,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.28,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.65,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-vakum",
+   "nama": {
+    "id": "Optimasi sistem vakum",
+    "en": "Vacuum system optimization"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "pembuatan kertas",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 5.56,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-vsd",
+   "nama": {
+    "id": "Penggerak kecepatan variabel pabrik kertas",
+    "en": "Adjustable-speed drives, paper mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "motor dan pompa",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.95,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 10.5,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-lampu",
+   "nama": {
+    "id": "Penerangan hemat energi pabrik kertas",
+    "en": "Energy-efficient lighting, paper mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "seluruh pabrik",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.2,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 14,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.01,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-steam-trap",
+   "nama": {
+    "id": "Perawatan steam trap pabrik kertas",
+    "en": "Steam trap maintenance, paper mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.24,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.79,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.06,
+     "satuan": "USD/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-kondensat",
+   "nama": {
+    "id": "Pengembalian kondensat pabrik kertas",
+    "en": "Condensate return, paper mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.18,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.21,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "kertas-ems",
+   "nama": {
+    "id": "Manajemen energi waktu nyata pabrik kertas",
+    "en": "Real-time energy management system, paper mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "pulp dan kertas"
+   ],
+   "proses": "seluruh pabrik",
+   "pasang": "retrofit",
+   "dasar": "kertas",
+   "tempat": "kertas",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 4.41,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.4,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-kertas",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "amonia-katalis",
+   "nama": {
+    "id": "Katalis sintesis amonia baru",
+    "en": "New ammonia synthesis catalyst"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "sintesis amonia",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 280.5,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.38,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-menara",
+   "nama": {
+    "id": "Menara sintesis aksial dan radial skala besar",
+    "en": "Large axial and radial synthesis tower"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "sintesis amonia",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 225.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 3.22,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 20.0,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-internal-jr",
+   "nama": {
+    "id": "Internal menara sintesis tipe JR",
+    "en": "JR type synthesis tower internals"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "sintesis amonia",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 165.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 73.3,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-tanpa-daya",
+   "nama": {
+    "id": "Pemulihan amonia tanpa daya",
+    "en": "Unpowered ammonia recovery"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "sintesis amonia",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 8.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.94,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-pengering-sintesis",
+   "nama": {
+    "id": "Pengering saringan molekul gas sintesis",
+    "en": "Synthesis gas molecular sieve dryer"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "sintesis amonia",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 57.6,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.67,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-kendali-suhu",
+   "nama": {
+    "id": "Kendali otomatis suhu reaktor sintesis",
+    "en": "Automatic synthesis reactor temperature control"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "sintesis amonia",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 5.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.51,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 40.0,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-tungku-limbah",
+   "nama": {
+    "id": "Tungku pembakaran unggun fluida tiga limbah",
+    "en": "Three-waste fluidized-bed combustion furnace"
+   },
+   "kategori": "bahan bakar rendah karbon",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 65.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 2.32,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-panas-reformer",
+   "nama": {
+    "id": "Pemanfaatan panas gas buang reformer",
+    "en": "Reformer flue gas heat recovery"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3.5,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.17,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-reforming-rendah",
+   "nama": {
+    "id": "Teknologi reforming gas alam hemat energi",
+    "en": "Low-energy natural gas reforming"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1100.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 3.31,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": -250.0,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-pre-reformer",
+   "nama": {
+    "id": "Pre-reformer adiabatik",
+    "en": "Adiabatic pre-reformer"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 67.7,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 58.1,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-gasifikasi-tekanan",
+   "nama": {
+    "id": "Gasifikasi batu bara bertekanan tinggi",
+    "en": "High-pressure coal gasification"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 60.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 27.8,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 16",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-gasifikasi-nozel",
+   "nama": {
+    "id": "Gasifikasi bubur batu bara multi-nozel",
+    "en": "Multi-nozzle coal-water slurry gasification"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 925.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 6.44,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-gasifikasi-serbuk",
+   "nama": {
+    "id": "Gasifikasi serbuk batu bara bertekanan",
+    "en": "Pulverized coal pressure gasification"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 900.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 6.44,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-gasifikasi-slag",
+   "nama": {
+    "id": "Gasifikasi bubur batu bara slag dan non-slag",
+    "en": "Slag and non-slag coal-water slurry gasification"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 800.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 6.44,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-panas-gas-reformer",
+   "nama": {
+    "id": "Pemanfaatan panas buang gas reformer untuk listrik",
+    "en": "Waste heat recovery from reformer flue gas"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "gasifikasi dan reforming",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 8.5,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.05,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 13.9,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-mdea",
+   "nama": {
+    "id": "Penghilangan CO2 dengan larutan MDEA",
+    "en": "CO2 removal with MDEA solution"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "pemurnian gas",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 28.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 3.52,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-psa",
+   "nama": {
+    "id": "Penghilangan CO2 dengan PSA dua tahap",
+    "en": "Two-stage PSA CO2 removal"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "pemurnian gas",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 200.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.86,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 65,
+     "satuan": "CNY/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-nhd",
+   "nama": {
+    "id": "Penghilangan CO2 hemat energi (NHD)",
+    "en": "Low-energy CO2 removal (NHD)"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "pemurnian gas",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 310.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 5.8,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 140,
+     "satuan": "CNY/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-rectisol",
+   "nama": {
+    "id": "Absorpsi metanol suhu rendah (Rectisol)",
+    "en": "Low-temperature methanol absorption (Rectisol)"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "pemurnian gas",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 370.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.57,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 120,
+     "satuan": "CNY/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-metanolisasi-autotermik",
+   "nama": {
+    "id": "Metanolisasi dan metanasi autotermik",
+    "en": "Autothermal methanolizing and methanation"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "pemurnian gas",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 250.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.13,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-metanolisasi-pemurnian",
+   "nama": {
+    "id": "Pemurnian metanolisasi-hidrokarbilasi",
+    "en": "Methanolization-hydrocarbylation purification"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "pemurnian gas",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 140.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.88,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 50.0,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-geser-rendah",
+   "nama": {
+    "id": "Konversi geser suhu rendah penuh",
+    "en": "All low-temperature shift conversion"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "konversi geser",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 100.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.45,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-geser-menengah",
+   "nama": {
+    "id": "Konversi geser suhu menengah dan rendah",
+    "en": "Medium-low-low temperature shift conversion"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "konversi geser",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 60.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.5,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 17",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-siklus-gabungan",
+   "nama": {
+    "id": "Siklus gabungan pabrik amonia",
+    "en": "Combined cycle, ammonia plant"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "pembangkit di lokasi",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 250.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 2.32,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 18",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-kondensor",
+   "nama": {
+    "id": "Kondensor evaporatif",
+    "en": "Evaporative condenser cooling"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "pendingin",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 15.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 25.0,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "amonia-rotor",
+   "nama": {
+    "id": "Rotor efisiensi tinggi",
+    "en": "High-efficiency rotor"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "motor dan pompa",
+   "pasang": "retrofit",
+   "dasar": "amonia",
+   "tempat": "amonia",
+   "uang": "CNY",
+   "tahun_harga": 2012,
+   "wilayah": "Tiongkok",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2.0,
+     "satuan": "CNY/(t/tahun)",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 18",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.22,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-amonia",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri."
+  },
+  {
+   "id": "nitrat-primer",
+   "nama": {
+    "id": "Pengurangan N2O primer (katalis oksidasi amonia)",
+    "en": "Primary N2O control (ammonia oxidation catalyst)"
+   },
+   "kategori": "pengurangan gas proses",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "asam nitrat",
+   "pasang": "retrofit",
+   "dasar": "asam nitrat",
+   "tempat": "asam nitrat",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "kurangi gas",
+     "nilai": 57.5,
+     "satuan": "%",
+     "sumber": "epa-nitrat",
+     "hal": "hal. 9",
+     "rendah": 30,
+     "tinggi": 85,
+     "peran": "N2O",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri."
+  },
+  {
+   "id": "nitrat-sekunder",
+   "nama": {
+    "id": "Katalis dekomposisi N2O sekunder",
+    "en": "Secondary N2O decomposition catalyst"
+   },
+   "kategori": "pengurangan gas proses",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "asam nitrat",
+   "pasang": "retrofit",
+   "dasar": "asam nitrat",
+   "tempat": "asam nitrat",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "kurangi gas",
+     "nilai": 80,
+     "satuan": "%",
+     "sumber": "epa-nitrat",
+     "hal": "hal. 9",
+     "rendah": 70,
+     "tinggi": 90,
+     "peran": "N2O",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri."
+  },
+  {
+   "id": "nitrat-tersier",
+   "nama": {
+    "id": "Reaktor katalitik N2O tersier",
+    "en": "Tertiary catalytic N2O reactor"
+   },
+   "kategori": "pengurangan gas proses",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "asam nitrat",
+   "pasang": "retrofit",
+   "dasar": "asam nitrat",
+   "tempat": "asam nitrat",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "kurangi gas",
+     "nilai": 80,
+     "satuan": "%",
+     "sumber": "epa-nitrat",
+     "hal": "hal. 9",
+     "peran": "N2O",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri. Sumbernya menulis lebih dari 80%; Divo memakai 80%."
+  },
+  {
+   "id": "nitrat-nscr",
+   "nama": {
+    "id": "Reduksi katalitik non-selektif (NSCR)",
+    "en": "Non-selective catalytic reduction (NSCR)"
+   },
+   "kategori": "pengurangan gas proses",
+   "industri": [
+    "amonia dan pupuk"
+   ],
+   "proses": "asam nitrat",
+   "pasang": "retrofit",
+   "dasar": "asam nitrat",
+   "tempat": "asam nitrat",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "kurangi gas",
+     "nilai": 80,
+     "satuan": "%",
+     "sumber": "epa-nitrat",
+     "hal": "hal. 9",
+     "peran": "N2O",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri. Sumbernya menulis lebih dari 80%; Divo memakai 80%."
+  },
+  {
+   "id": "tekstil-pita-spindel",
+   "nama": {
+    "id": "Pita spindel sandwich sintetis",
+    "en": "Synthetic sandwich spindle tapes"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pemintalan",
+   "pasang": "retrofit",
+   "dasar": "benang",
+   "tempat": "benang",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 92.5,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 20",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-panas-cuci",
+   "nama": {
+    "id": "Pemanfaatan panas mesin cuci kontinu",
+    "en": "Heat recovery on continuous washing machines"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pencelupan dan penyelesaian",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 5,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 31",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-air-pendingin",
+   "nama": {
+    "id": "Pemanfaatan air pendingin mesin celup batch",
+    "en": "Cooling water recovery in batch dyeing machines"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pencelupan dan penyelesaian",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 1.85,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 31",
+     "rendah": 1.6,
+     "tinggi": 2.1,
+     "peran": "bahan bakar",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-pad-batch",
+   "nama": {
+    "id": "Pencelupan cold-pad-batch",
+    "en": "Cold-pad-batch dyeing"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pencelupan dan penyelesaian",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 16.3,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 31",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Per ton kain yang dicelup."
+  },
+  {
+   "id": "tekstil-air-bilas",
+   "nama": {
+    "id": "Pemanfaatan panas air bilas",
+    "en": "Heat recovery from hot rinse water"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pencelupan dan penyelesaian",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 4.45,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 32",
+     "rendah": 1.4,
+     "tinggi": 7.5,
+     "peran": "bahan bakar",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-gelombang-mikro",
+   "nama": {
+    "id": "Pengering bobin gelombang mikro tekanan rendah",
+    "en": "Low-pressure microwave bobbin dryer"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pengering",
+   "pasang": "retrofit",
+   "dasar": "benang",
+   "tempat": "benang",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 107,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 32",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-frekuensi-tinggi",
+   "nama": {
+    "id": "Pengering bobin frekuensi tinggi tekanan rendah",
+    "en": "High-frequency reduced-pressure bobbin dryer"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pengering",
+   "pasang": "retrofit",
+   "dasar": "benang",
+   "tempat": "benang",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 200,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 32",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-kondensat",
+   "nama": {
+    "id": "Pengembalian kondensat di pencelupan",
+    "en": "Condensate recovery in wet processing"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 1.65,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 33",
+     "rendah": 1.3,
+     "tinggi": 2,
+     "peran": "bahan bakar",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-penukar-limbah",
+   "nama": {
+    "id": "Penukar panas air limbah proses basah",
+    "en": "Wastewater heat exchangers in wet processing"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pencelupan dan penyelesaian",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 1.25,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 33",
+     "rendah": 1.1,
+     "tinggi": 1.4,
+     "peran": "bahan bakar",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-isolasi",
+   "nama": {
+    "id": "Penguatan isolasi mesin dan sistem uap",
+    "en": "Reinforced insulation of machines and steam systems"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "pencelupan dan penyelesaian",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 4,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 41",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 6.3,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 41",
+     "peran": "listrik",
+     "cek": "2026-12-28"
+    },
+    {
+     "jenis": "investasi",
+     "nilai": 5.2,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 41",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Investasinya disebut per ton kain yang diproses; Divo membacanya sebagai per ton kapasitas per tahun."
+  },
+  {
+   "id": "tekstil-bocor-udara",
+   "nama": {
+    "id": "Perbaikan kebocoran udara tekan",
+    "en": "Compressed air leak repair"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "udara tekan",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 30.7,
+     "satuan": "kWh/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 93",
+     "rendah": 2.3,
+     "tinggi": 59.1,
+     "peran": "listrik",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-saringan-batu-bara",
+   "nama": {
+    "id": "Saringan batu bara spiral untuk ketel",
+    "en": "Spiral coal screen for boilers"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 1.8,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 105",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Hanya untuk ketel batu bara."
+  },
+  {
+   "id": "tekstil-ekonomiser",
+   "nama": {
+    "id": "Ekonomiser gas buang ketel tekstil",
+    "en": "Stack gas economizer, textile boiler"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 1.5,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 106",
+     "peran": "bahan bakar",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "tekstil-pipa-uap",
+   "nama": {
+    "id": "Isolasi pipa, katup, dan flensa uap",
+    "en": "Insulation of steam pipes, valves, and flanges"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "tekstil"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "kain",
+   "tempat": "kain",
+   "uang": "USD",
+   "tahun_harga": 2010,
+   "wilayah": "Dunia",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.4445,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-tekstil",
+     "hal": "hal. 107",
+     "rendah": 0.005,
+     "tinggi": 0.884,
+     "peran": "bahan bakar",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Sumbernya memberi 5 sampai 884 MJ per ton; rentangnya sangat lebar."
+  },
+  {
+   "id": "bir-kondensor-uap",
+   "nama": {
+    "id": "Kondensor uap ketel wort",
+    "en": "Wort kettle vapor condensers"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.1035,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "rendah": 0.009,
+     "tinggi": 0.198,
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-kompresi-termal",
+   "nama": {
+    "id": "Kompresi ulang uap secara termal",
+    "en": "Thermal vapor recompression"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.153,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "rendah": 0.144,
+     "tinggi": 0.162,
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-merlin",
+   "nama": {
+    "id": "Pendidihan wort sistem Merlin",
+    "en": "Merlin wort boiling system"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.279,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-tekanan-rendah",
+   "nama": {
+    "id": "Pendidihan wort bertekanan rendah",
+    "en": "Low-pressure wort boiling"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.324,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "rendah": 0.288,
+     "tinggi": 0.36,
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-stripping",
+   "nama": {
+    "id": "Pelucutan wort (wort stripping)",
+    "en": "Wort stripping"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.279,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "rendah": 0.18,
+     "tinggi": 0.378,
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-pendingin-wort",
+   "nama": {
+    "id": "Pendinginan wort hemat energi",
+    "en": "Energy-efficient wort cooling"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.153,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-panas-pasteurisasi",
+   "nama": {
+    "id": "Pemanfaatan panas pasteurisasi",
+    "en": "Heat recovery at pasteurization"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.009,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-pasteurisasi-kilat",
+   "nama": {
+    "id": "Pasteurisasi kilat",
+    "en": "Flash pasteurization"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.09,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "rendah": 0.054,
+     "tinggi": 0.126,
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-panas-cuci",
+   "nama": {
+    "id": "Pemanfaatan panas pencucian kemasan",
+    "en": "Heat recovery on packaging washing"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "pengolahan minuman",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.054,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 45",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-rawat-ketel",
+   "nama": {
+    "id": "Perawatan ketel pabrik minuman",
+    "en": "Boiler maintenance, brewery"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.036,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 46",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-kendali-ketel",
+   "nama": {
+    "id": "Kendali proses ketel pabrik minuman",
+    "en": "Boiler process control, brewery"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.027,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 46",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-gas-buang",
+   "nama": {
+    "id": "Pemanfaatan panas gas buang ketel",
+    "en": "Flue gas heat recovery, brewery boiler"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.018,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 46",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-blowdown",
+   "nama": {
+    "id": "Pemanfaatan uap blowdown ketel",
+    "en": "Blowdown steam recovery, brewery"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.0225,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 46",
+     "rendah": 0.018,
+     "tinggi": 0.027,
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-steam-trap",
+   "nama": {
+    "id": "Perawatan steam trap pabrik minuman",
+    "en": "Steam trap maintenance, brewery"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.0306,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 46",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-kebocoran",
+   "nama": {
+    "id": "Perbaikan kebocoran uap",
+    "en": "Steam leak repair, brewery"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.054,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 46",
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-kondensat",
+   "nama": {
+    "id": "Pengembalian kondensat pabrik minuman",
+    "en": "Condensate return, brewery"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.18,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 46",
+     "rendah": 0.171,
+     "tinggi": 0.189,
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
+  },
+  {
+   "id": "bir-isolasi-pipa",
+   "nama": {
+    "id": "Isolasi pipa uap pabrik minuman",
+    "en": "Steam pipe insulation, brewery"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "makanan dan minuman"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "minuman",
+   "tempat": "minuman",
+   "uang": "USD",
+   "tahun_harga": 2003,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.153,
+     "satuan": "GJ/kL",
+     "sumber": "lbnl-bir",
+     "hal": "hal. 46",
+     "rendah": 0.054,
+     "tinggi": 0.252,
+     "peran": "bahan bakar",
+     "turunan": "dikonversi dari kBtu per barel",
+     "cek": "2026-12-28"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri."
   }
  ]
 }

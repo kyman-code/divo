@@ -15,13 +15,13 @@ from .. import links, store
 from ..alat import AlatError
 from ..lct import LctError
 from ..model import DataError
-from . import worker
+from . import sensi, worker
 from .objects import EditError
 from .server import ALLOWED, LIGHT, Api
 from .session import SETTINGS, Session, Settings
 
 BLOCKED = {"open", "save", "files", "dialog", "recover", "discard", "forget", "export", "apply_import", "import", "save_view", "save_image",
-           "save_extract", "report", "report_page", "report_images", "open_file", "lct_upload", "lct_excel", "lct_pasang", "excel_refresh", "alat_upload", "alat_ekspor", "alat_pasang"}
+           "save_extract", "sens_save", "report", "report_page", "report_images", "open_file", "lct_upload", "lct_excel", "lct_pasang", "excel_refresh", "alat_upload", "alat_ekspor", "alat_pasang", "keu_ekspor"}
 SAYS = T("Demo web tidak membuka atau menyimpan berkas. Pasang aplikasi Divo untuk itu.")
 
 
@@ -44,6 +44,7 @@ class DemoSession(Session):
     def __init__(self):
         self.lock = threading.RLock()
         self.settings, self.job, self.notice, self.rev, self.made, self._pustaka, self._gudang = DemoSettings(), None, "", 0, set(), None, None
+        self.sens = None
         self._drop()
 
     def links_here(self):
@@ -79,6 +80,17 @@ class DemoSession(Session):
                         skenario=[dict(nama=s, mode=b.mode(s), status="menunggu", tahun=None) for s in todo])
         self.rev += 1
         return dict(jumlah=len(todo), kerja=(b, todo))
+
+    def sens_start(self, **how):
+        job, steps = self._sens_prepare(**how)
+        return dict(dari=job["dari"], kerja=(job, steps))
+
+    async def sens_work(self, job, steps):
+        """Satu hitungan setiap kali, supaya layar bisa bertanya dan tombol Hentikan didengar di antaranya."""
+        while True:
+            await asyncio.sleep(0.01)
+            if not sensi.step(job, steps):
+                return
 
     async def work(self, book, todo):
         """Satu skenario setiap kali, supaya layar bisa bertanya dan tombol Hentikan didengar di antaranya."""
@@ -118,8 +130,9 @@ class Demo:
             return 404, dict(error=T("Perintah tidak dikenal."))
         try:
             got = getattr(self.api, name)(**json.loads(body or "{}")) or {}
-            if name == "run" and "kerja" in got:
-                task = asyncio.ensure_future(self.session.work(*got.pop("kerja")))
+            if "kerja" in got:
+                work = self.session.sens_work if name == "sens_start" else self.session.work
+                task = asyncio.ensure_future(work(*got.pop("kerja")))
                 self.tasks.add(task)
                 task.add_done_callback(self.tasks.discard)
             return 200, got if name in LIGHT else got | dict(state=self.session.state())

@@ -63,7 +63,7 @@ def lewat_layar(api, kunci, **isi):
 def test_target_isi_paket():
     assert sum(lct.lengkap(t) for t in TEKNO) >= 80
     assert len({t["id"] for t in TEKNO}) == len(TEKNO) and P.versi and re.fullmatch(r"\d{4}-\d\d-\d\d", P.tanggal)
-    assert {i for t in TEKNO for i in t["industri"]} == {"semen", "baja", "utilitas umum"}
+    assert {i for t in TEKNO for i in t["industri"]} == {"semen", "baja", "utilitas umum", "pulp dan kertas", "amonia dan pupuk", "tekstil", "makanan dan minuman"}
 
 
 @pytest.mark.parametrize("t", TEKNO, ids=lambda t: t["id"])
@@ -235,10 +235,10 @@ def test_t33_paket_baru_hanya_memberi_tahu(api, tmp_path):
     sebelum = nilai(api.s.book, n, "biaya retrofit", "Kiln lama")
     assert api.s.state()["lct"] == dict(jumlah=1, baru=0)
     d = copy.deepcopy(P.data)
-    d["versi"] = "1.0.1"
+    d["versi"] = "1.1.1"
     next(x for x in next(t for t in d["teknologi"] if t["id"] == "semen-pendingin")["angka"] if x["jenis"] == "investasi")["nilai"] = 9.5
     got = api._lct_berkas(json.dumps(d).encode(), "baru.json")
-    assert got["versi"] == "1.0.1" and len(got["ubah"]) == 1 and not got["tambah"] and not got["hilang"] and not got["salah"]
+    assert got["versi"] == "1.1.1" and len(got["ubah"]) == 1 and not got["tambah"] and not got["hilang"] and not got["salah"]
     assert api.s.pustaka.paket.versi == P.versi, "belum disetujui, jadi belum boleh berlaku"
     api.lct_pasang()
     assert api.s.state()["lct"] == dict(jumlah=1, baru=1) and nilai(api.s.book, n, "biaya retrofit", "Kiln lama") == sebelum
@@ -247,7 +247,7 @@ def test_t33_paket_baru_hanya_memberi_tahu(api, tmp_path):
     with pytest.raises(EditError):                               # versi yang sama atau lebih lama ditolak
         api._lct_berkas(json.dumps(d).encode(), "baru.json")
     lain = Session()                                             # tetap terpasang setelah aplikasi dibuka lagi
-    assert lain.pustaka.paket.versi == "1.0.1"
+    assert lain.pustaka.paket.versi == "1.1.1"
     lain.stopped.set()
     api.lct_lepas()
     assert api.s.pustaka.paket.versi == P.versi and (tmp_path / "data" / "lct" / "paket-dilepas.json").exists()

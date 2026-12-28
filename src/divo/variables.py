@@ -15,6 +15,7 @@ WORDS = {FLOW: ("Pemakaian", "Pembelian", "Produksi", "Permintaan"), TECH: ("Akt
 _SUPPLY = {"Emisi Scope 2 berbasis pasar": "scope2_pasar", "Biaya beban": "beban_daya", "Biaya REC": "rec"}      # setelah modul Pasokan dipakai
 _EMISSION = {"Emisi Scope 1": "scope1", "Emisi Scope 2": "scope2", "CO2 proses": "co2_proses", "CO2 pembakaran": "co2_energi",
              "CO2 biogenik": "co2_biogenik", "CO2 ditangkap": "ditangkap"}
+_WIDE = "Emisi Scope 1 CO2e"      # hanya bila cakupan gas proyek CO2e
 _COST = {"Biaya sistem": "biaya_sistem", "Investasi": "investasi", "Cicilan investasi": "cicilan_semua", "Biaya operasi": "operasi",
          "Biaya energi dan bahan": "energi_bahan", "Harga karbon dibayar": "pajak_karbon", "Pajak energi": "pajak_energi",
          "Subsidi investasi": "subsidi_investasi", "Subsidi operasi": "subsidi_operasi", "Biaya operasi tetap": "operasi_tetap",
@@ -24,6 +25,8 @@ _COST = {"Biaya sistem": "biaya_sistem", "Investasi": "investasi", "Cicilan inve
 def names(b: Book) -> dict:
     """{nama: satuan} semua angka yang boleh disebut di rumus, menurut data sekarang."""
     out = {**{n: b.emission_unit for n in _EMISSION}, **{n: b.money for n in _COST}}
+    if b.co2e():
+        out[_WIDE] = b.emission_unit
     out |= {f"{w} {f.name}": f.unit for f in b.flows for w in WORDS[FLOW]}
     unit = {f.name: f.unit for f in b.flows}
     if b.supply_used():
@@ -72,6 +75,8 @@ class Reader:
 
     def _read(self, name):
         t, out = self.m.tables, dict.fromkeys(self.m.years, 0.0)
+        if name == _WIDE:                                # hasil tanpa gas lain: sama dengan CO2-nya
+            return out | {r["tahun"]: r.get("scope1_co2e", r["scope1"]) for r in t["emisi_total"]}
         for cols, table in ((_EMISSION, "emisi_total"), (_COST, "biaya")):
             if name in cols:
                 return out | {r["tahun"]: r.get(cols[name], 0.0) for r in t[table]}

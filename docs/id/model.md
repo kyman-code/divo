@@ -56,6 +56,21 @@ $$Q_{s,t} = (1 - d_l)\left( f^{0}_{l} + \sum_k f_k \, g_{s,k,t} \right) X_{s} - 
 
 CO2 biogenik tidak dihitung sebagai emisi. Bila ditangkap dan disimpan, jumlahnya mengurangi emisi bersih, sehingga hasilnya bisa negatif.
 
+## Gas rumah kaca selain CO2
+
+Hanya dihitung bila cakupan gas proyek **CO2e**.
+
+$$E_{s,t} = Q_{s,t} + \sum_g \text{GWP}_g \left( \sum_k \phi_{g,k} \, g_{s,k,t} + \theta_{g,l} \right) X_{s}$$
+
+*Rumus Divo. Nilai GWP 100 tahun dari tabel GHG Protocol (AR4, AR5, atau AR6; bawaan AR5). Kode: `physics.other_gases`*
+
+| Lambang | Arti |
+|---|---|
+| $\phi_{g,k}$ | massa gas $g$ (CH4 atau N2O) per satuan bahan bakar $k$ yang dibakar; angka per teknologi menggantikan angka bahan bakar |
+| $\theta_{g,l}$ | massa gas $g$ dari proses per satuan produk |
+
+Gas ini tidak ikut ditangkap, dan tetap dihitung untuk biomassa. Batas emisi dan harga karbon bisa memilih mengenai CO2 saja atau CO2e.
+
 ## Batas emisi
 
 $$\sum_{s} Q_{s,t} + \text{Scope 2}_t \le \hat{Q}_t$$
@@ -166,7 +181,7 @@ $$\min \; C^{\text{bangun}} + C^{\text{operasi}} + C^{\text{beli}} + C^{\text{ka
 
 | Persamaan | Isi | Alasannya |
 |---|---|---|
-| 14, 15 | Pangsa antarwilayah | Divo v1.1 menghitung satu wilayah |
+| 14, 15 | Pangsa antarwilayah | Divo menghitung satu wilayah |
 | 29–31 | Kinerja rata-rata semua angkatan | Diganti perhitungan per angkatan |
 | 35, 36, 38 | Tambahan biaya dan energi alat penangkap | Diisi langsung sebagai data teknologinya |
 | 40, 41 | Kalibrasi tahun awal | Ada di [Analisis hasil](analysis.md#kalibrasi) |

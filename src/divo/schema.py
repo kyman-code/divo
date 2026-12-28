@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from .bahasa import J, T
+from .gases import DEFAULT_GWP, GWP, SCOPES
 from .model import BASES
 from .series import Value
 
@@ -70,6 +71,12 @@ VARS = [
     Var(PROJECT, "basis Scope 2 untuk harga karbon", (), T("lokasi = memakai faktor emisi jaringan; pasar = memakai faktor emisi kontrak, sehingga REC ikut mengurangi biayanya."), _c("lokasi"),
         form="pilihan", choices=BASES),
     Var(PROJECT, "diskonto sosial", (), T("Tingkat diskonto untuk melaporkan biaya program."), _n(5, "%"), form="angka"),
+    Var(PROJECT, "cakupan gas", (), T("Gas rumah kaca yang dihitung. CO2e menambahkan CH4, N2O, dan gas proses, lalu menyetarakannya dengan CO2."), _c("CO2"),
+        form="pilihan", choices=tuple(SCOPES), base_only=True),
+    Var(PROJECT, "edisi GWP", (), T("Edisi IPCC untuk nilai pemanasan global. AR5 sama dengan inventarisasi GRK Indonesia."), _c(DEFAULT_GWP),
+        form="pilihan", choices=tuple(GWP), base_only=True),
+    Var(PROJECT, "gas untuk harga karbon", (), T("CO2: harga karbon hanya mengenai CO2. CO2e: gas lain ikut dikenai."), _c("CO2"), form="pilihan",
+        choices=tuple(SCOPES)),
     Var(PROJECT, "statistik emisi Scope 1", ("co2",), T("Emisi tahun dasar menurut catatan resmi, untuk kalibrasi. Tidak ikut dihitung."), form="angka", base_only=True),
     Var(PROJECT, "statistik emisi Scope 2", ("co2",), T("Emisi listrik tahun dasar menurut catatan resmi, untuk kalibrasi. Tidak ikut dihitung."), form="angka",
         base_only=True),
@@ -83,6 +90,8 @@ VARS = [
     Var(FLOW, "faktor emisi biogenik", ("co2", "/aliran"), T("CO2 biogenik per satuan yang dibakar."), _n(0, "*")),
     Var(FLOW, "faktor emisi Scope 2", ("co2", "/aliran"), T("CO2 per satuan yang dibeli, untuk listrik jaringan."), _n(0, "*")),
     Var(FLOW, "faktor emisi Scope 2 pasar", ("co2", "/aliran"), T("CO2 per satuan yang dibeli menurut kontraknya (berbasis pasar). Kosong berarti sama dengan faktor emisi Scope 2.")),
+    Var(FLOW, "faktor emisi CH4", ("ch4", "/aliran"), T("CH4 per satuan yang dibakar. Dipakai hanya bila cakupan gas CO2e."), _n(0, "*")),
+    Var(FLOW, "faktor emisi N2O", ("n2o", "/aliran"), T("N2O per satuan yang dibakar. Dipakai hanya bila cakupan gas CO2e."), _n(0, "*")),
     *_power(FLOW),
     Var(FLOW, "tingkat pasokan", (), T("Bagian produksi yang sampai ke pemakai."), _n(100, "%"), lo=1e-9),
     Var(FLOW, "pangsa", (), T("Accounting: pangsa setiap pemasok. Jumlahnya 100%; satu pemasok boleh 'sisanya'."), hi=1.0,
@@ -104,6 +113,11 @@ VARS = [
         sub="aliran", decision=True),
     Var(TECH, "CO2 proses", ("co2", "/utama"), T("CO2 bukan dari pembakaran, misalnya kalsinasi."), _n(0, "*")),
     Var(TECH, "tingkat penangkapan", (), T("Bagian CO2 yang ditangkap."), _n(0, "%"), hi=1.0),
+    Var(TECH, "faktor CH4 pembakaran", ("ch4", "/aliran:item"), T("Menggantikan faktor CH4 bahan bakar itu khusus di teknologi ini, misalnya karena jenis tungkunya."),
+        item="aliran"),
+    Var(TECH, "faktor N2O pembakaran", ("n2o", "/aliran:item"), T("Menggantikan faktor N2O bahan bakar itu khusus di teknologi ini."), item="aliran"),
+    Var(TECH, "gas proses", ("gas", "/utama"), T("Gas rumah kaca dari proses, bukan pembakaran, misalnya N2O asam nitrat atau PFC peleburan aluminium. Tidak ikut ditangkap."),
+        item="gas"),
     Var(TECH, "investasi", ("uang", "/kapasitas"), T("Investasi per satuan kapasitas tahunan. Bila pemasangan dan infrastruktur diisi terpisah, di sini cukup alatnya."), _n(0, "*"), advise=True),
     Var(TECH, "investasi pemasangan", ("uang", "/kapasitas"), T("Biaya pemasangan, ditambahkan ke investasi."), _n(0, "*")),
     Var(TECH, "investasi infrastruktur", ("uang", "/kapasitas"), T("Biaya infrastruktur pendukung, misalnya gardu atau pipa. Ditambahkan ke investasi."), _n(0, "*")),
@@ -111,6 +125,8 @@ VARS = [
         hi=1.0, form="angka"),
     Var(TECH, "masa bangun", ("tahun",), T("Lama pembangunan. Menambah bunga selama pembangunan; tidak menunda tahun mulai beroperasi."), _n(0, "tahun"), form="bulat"),
     Var(TECH, "subsidi investasi", (), T("Bagian investasi yang ditanggung subsidi."), _n(0, "%"), hi=1.0),
+    Var(TECH, "porsi valuta asing", (), T("Bagian biaya investasi yang dibayar menurut harga luar negeri. Diisi 100% saat harga dari paket LCT dipakai. Dipakai uji kurs di layar Sensitivitas."), _n(0, "%"),
+        hi=1.0, form="angka"),
     Var(TECH, "biaya operasi", ("uang", "/utama"), T("Biaya operasi variabel di luar energi dan bahan. Dibayar sesuai produksi."), _n(0, "*"), advise=True),
     Var(TECH, "biaya operasi tetap", ("uang", "/kapasitas"), T("Dibayar setiap tahun selama alatnya berdiri, dipakai atau tidak. Bisa menjadi alasan pensiun dini."), _n(0, "*")),
     Var(TECH, "biaya operasi tetap dari investasi", (), T("Seperti biaya operasi tetap, tetapi diisi sebagai persen dari investasi per tahun. Bila keduanya diisi, keduanya dijumlahkan."),

@@ -3,8 +3,8 @@
 Baris di sini diketik satu per satu dari dokumen, bukan disalin sebagai tabel utuh. `bangun.py` mengubahnya menjadi
 lct.json yang dibaca Divo, dan `cocokkan.py` mencocokkan setiap angka dengan halaman aslinya.
 """
-TANGGAL = "2026-12-27"
-VERSI = "1.0.0"
+TANGGAL = "2026-12-28"
+VERSI = "1.1.0"
 
 SUMBER = {
     "epa-semen": dict(judul="US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Portland Cement Industry",
@@ -31,6 +31,16 @@ SUMBER = {
                  tautan="https://doi.org/10.1016/j.jclepro.2018.08.279", lisensi="CC BY 4.0", wilayah="Eropa", berkas="vogl.pdf"),
     "bankdunia": dict(judul="World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, bagian 3.2", tautan="https://documents1.worldbank.org/curated/en/466331592817725242/pdf/Global-Photovoltaic-Power-Potential-by-Country.pdf",
                       lisensi="Hak cipta World Bank; satu angka dikutip", wilayah="Indonesia", berkas="wb_pv.txt"),
+    "lbnl-kertas": dict(judul="Lawrence Berkeley National Laboratory, LBNL-6107E (2013), Analysis of Energy-Efficiency Opportunities for the Pulp and Paper Industry in China",
+                        tautan="https://www.osti.gov/servlets/purl/1172119", lisensi="Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu", wilayah="Tiongkok", berkas="lbnl_kertas.pdf"),
+    "lbnl-amonia": dict(judul="Lawrence Berkeley National Laboratory, LBNL-183064 (2015), potensi efisiensi energi dan pengurangan CO2 industri amonia Tiongkok",
+                        tautan="https://eta-publications.lbl.gov/sites/default/files/lbnl-183064.pdf", lisensi="Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu", wilayah="Tiongkok", berkas="lbnl_amonia.pdf"),
+    "epa-nitrat": dict(judul="US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Nitric Acid Production Industry",
+                       tautan="https://19january2021snapshot.epa.gov/sites/static/files/2015-12/documents/nitricacid.pdf", lisensi="Dokumen pemerintah Amerika Serikat", wilayah="Amerika Serikat", berkas="epa_nitrat.pdf"),
+    "lbnl-tekstil": dict(judul="Lawrence Berkeley National Laboratory, LBNL-3970E (2010), Energy-Efficiency Improvement Opportunities for the Textile Industry",
+                         tautan="https://www.osti.gov/servlets/purl/991751-BePVH5/", lisensi="Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu", wilayah="Dunia", berkas="lbnl_tekstil.pdf"),
+    "lbnl-bir": dict(judul="Lawrence Berkeley National Laboratory, LBNL-50934 (2003), Energy Efficiency Improvement and Cost Saving Opportunities for Breweries",
+                     tautan="https://www.energystar.gov/sites/default/files/buildings/tools/LBNL-50934.pdf", lisensi="Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu", wilayah="Amerika Serikat", berkas="lbnl_bir.pdf"),
 }
 INDEKS = {
     "USD": dict(judul="Indeks harga konsumen Amerika Serikat (CPI-U), Federal Reserve Bank of Minneapolis", tautan="https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
@@ -41,7 +51,8 @@ INDEKS = {
                 nilai={2005: 84.79, 2006: 86.64, 2007: 88.49, 2008: 91.38, 2009: 91.65, 2010: 93.14, 2011: 95.66, 2012: 98.05, 2013: 99.38, 2014: 99.81, 2015: 100.0, 2016: 100.23, 2017: 101.78, 2018: 103.56, 2019: 104.8,
                        2020: 105.06, 2021: 107.78, 2022: 116.82, 2023: 123.15, 2024: 126.07, 2025: 128.75}),
 }
-KURS = {"EUR": dict(terhadap="USD", nilai=1.13, tahun=2025, judul="Eurostat ert_bil_eur_a, rata-rata 2025", tautan="https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a")}
+KURS = {"EUR": dict(terhadap="USD", nilai=1.13, tahun=2025, judul="Eurostat ert_bil_eur_a, rata-rata 2025", tautan="https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a"),
+        "CNY": dict(terhadap="USD", nilai=0.158479, tahun=2012, judul="Kurs yang dipakai LBNL-183064: 6,31 RMB per USD", tautan="https://eta-publications.lbl.gov/sites/default/files/lbnl-183064.pdf")}
 
 # ---- Baja: US EPA Tabel C-1 dan C-2 (USD 2008 per ton metrik produk prosesnya), umur dari LBNL-4314E Lampiran A (hal. 34)
 # (id, nama id, nama en, proses, dasar, halaman EPA, awal baris EPA, hemat bahan bakar GJ/t, hemat listrik GJ/t, biaya operasi, investasi, kode EPA, awal baris LBNL, umur, kategori)
@@ -168,12 +179,53 @@ TANGKAP = [
     ("ccs-semen-dea", "Penangkapan CO2 pascabakar kiln semen", "Post-combustion CO2 capture on a cement kiln", "cement capture", "dea", ["semen"], "aliran gas buang"),
     ("ccs-semen-npc", "Penangkapan CO2 kiln semen, data Amerika Serikat", "Cement kiln CO2 capture, United States data", "cement carbon capture retrofit", "npc", ["semen"], "aliran gas buang"),
     ("ccs-boiler", "Penangkapan CO2 pascabakar ketel besar", "Post-combustion CO2 capture on a large boiler", "biomass boiler capture", "dea", ["utilitas umum"], "aliran gas buang"),
+    ("ccs-amonia-npc", "Penangkapan CO2 pabrik amonia", "Ammonia plant CO2 capture", "ammonia carbon capture retrofit", "npc", ["amonia dan pupuk"], "aliran gas buang"),
 ]
 # Jalur baja hidrogen: Vogl dkk. (2018), per ton baja cair. Halaman = halaman jurnal
 VOGL = dict(inv=574, listrik=3.48, pelet=1504, kapur=50, paduan=(11, 1777), elektrode=(2, 4), kerja=53.2, tetap=3, umur=20, co2=53)
 
 # Padanan Inggris semua teks di dalam paket
 INGGRIS = {
+    "Angkanya dari pabrik bir: hemat energi primer tindakan panas per volume produk. Sumbernya hanya memberi lama balik modal, jadi harganya Anda isi sendiri.": "Figures from breweries: primary energy savings of thermal measures per volume of product. The source gives only payback periods, so you enter the price yourself.",
+    "Hanya untuk ketel batu bara.": "Coal boilers only.",
+    "Investasinya disebut per ton kain yang diproses; Divo membacanya sebagai per ton kapasitas per tahun.": "The investment is given per tonne of fabric processed; Divo reads it as per tonne of annual capacity.",
+    "Kurs yang dipakai LBNL-183064: 6,31 RMB per USD": "Exchange rate used in LBNL-183064: 6.31 RMB per USD",
+    "Lawrence Berkeley National Laboratory, LBNL-183064 (2015), potensi efisiensi energi dan pengurangan CO2 industri amonia Tiongkok": "Lawrence Berkeley National Laboratory, LBNL-183064 (2015), energy efficiency and CO2 reduction potential of the ammonia industry in China",
+    "Lawrence Berkeley National Laboratory, LBNL-3970E (2010), Energy-Efficiency Improvement Opportunities for the Textile Industry": "Lawrence Berkeley National Laboratory, LBNL-3970E (2010), Energy-Efficiency Improvement Opportunities for the Textile Industry",
+    "Lawrence Berkeley National Laboratory, LBNL-50934 (2003), Energy Efficiency Improvement and Cost Saving Opportunities for Breweries": "Lawrence Berkeley National Laboratory, LBNL-50934 (2003), Energy Efficiency Improvement and Cost Saving Opportunities for Breweries",
+    "Lawrence Berkeley National Laboratory, LBNL-6107E (2013), Analysis of Energy-Efficiency Opportunities for the Pulp and Paper Industry in China": "Lawrence Berkeley National Laboratory, LBNL-6107E (2013), Analysis of Energy-Efficiency Opportunities for the Pulp and Paper Industry in China",
+    "US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Nitric Acid Production Industry": "US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Nitric Acid Production Industry",
+    "N2O": "N2O",
+    "Per ton kain yang dicelup.": "Per tonne of dyed fabric.",
+    "Sumbernya memberi 5 sampai 884 MJ per ton; rentangnya sangat lebar.": "The source gives 5 to 884 MJ per tonne; the range is very wide.",
+    "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri.": "The source gives costs per tonne of CO2e, not per capacity, so you enter the price and lifetime yourself.",
+    "Sumbernya memberi biaya per ton CO2e, bukan per kapasitas, jadi harga dan umurnya Anda isi sendiri. Sumbernya menulis lebih dari 80%; Divo memakai 80%.": "The source gives costs per tonne of CO2e, not per capacity, so you enter the price and lifetime yourself. The source says more than 80%; Divo uses 80%.",
+    "Sumbernya tidak memberi umur alat, jadi umurnya Anda isi sendiri.": "The source gives no equipment lifetime, so you enter it yourself.",
+    "Tiongkok": "China",
+    "amonia": "ammonia",
+    "amonia dan pupuk": "ammonia and fertilizer",
+    "asam nitrat": "nitric acid",
+    "benang": "yarn",
+    "dikonversi dari kBtu per barel": "converted from kBtu per barrel",
+    "gasifikasi dan reforming": "gasification and reforming",
+    "kain": "fabric",
+    "kertas": "paper",
+    "konversi geser": "shift conversion",
+    "makanan dan minuman": "food and beverages",
+    "minuman": "beverage",
+    "pembuatan kertas": "papermaking",
+    "pembuatan pulp": "pulping",
+    "pemintalan": "spinning",
+    "pemulihan bahan kimia": "chemical recovery",
+    "pemurnian gas": "gas purification",
+    "pencelupan dan penyelesaian": "dyeing and finishing",
+    "pengolahan minuman": "beverage processing",
+    "pengurangan gas proses": "process gas abatement",
+    "pulp": "pulp",
+    "pulp dan kertas": "pulp and paper",
+    "sintesis amonia": "ammonia synthesis",
+    "tekstil": "textiles",
+    "udara tekan": "compressed air",
     **{SUMBER[k]["judul"]: SUMBER[k]["judul"] for k in ("epa-semen", "epa-baja")},
     "10 MW": "10 MW",
     "100 MW": "100 MW",

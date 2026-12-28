@@ -12,12 +12,19 @@ from fractions import Fraction as Fr
 from .bahasa import J, T, Unit, listed, low
 from . import links, references, units
 from .fuels import Fuel, ipcc_fuels
+from .gases import CO2, CO2E, DEFAULT_GWP, GASES, SCOPES
 from .model import (BASES, PURCHASE, REST, BuildLimit, DataError, EmissionLimit, Flow, Mix, MixLimit, Project, Retrofit,
-                    RetrofitLimit, ShareLimit, State, StockLimit, Supplier, SupplyLimit, Technology, validate)
+                    RetrofitLimit, ShareLimit, State, StockLimit, Supplier, SupplyLimit, Technology, at, validate)
 from .run import Plan, Result, account, copy_to_plan, optimize
 from .schema import (ASSUMPTION, FLOW, FLOW_KINDS, KINDS, LIMIT, LIMIT_TYPES, OPEN, PLANS, PROJECT, SPEC, SUPPLIER, SUPPLIER_TYPES, TECH, Addr, Var)
 from .expression import CycleError, FormulaError, PlaceError, Scope, evaluate
 from .series import fits, SeriesError, Value, compile_formula, expand, formula_names
+
+def choice(text, choices) -> str | None:
+    """Pilihan yang dimaksud `text`, tanpa membedakan huruf besar."""
+    t = str(text).strip().casefold()
+    return next((c for c in choices if c.casefold() == t), None)
+
 
 BASE = "Data dasar"
 FUELS = T("Daftar bahan bakar")        # asal nilai yang diambil dari daftar bahan bakar
@@ -69,6 +76,7 @@ class LimitInfo:
     scope2: bool = False
     note: str = ""
     basis: str = "lokasi"           # Scope 2 yang dihitung: lokasi | pasar
+    gas: str = CO2                  # batas emisi: co2 | co2e
 
 
     @property
@@ -138,6 +146,7 @@ class Book:
     layouts: dict = field(default_factory=dict)     # letak kotak yang digeser: {tampilan: {kotak: [x, y]}}
     pfd: list = field(default_factory=list)         # lembar gambar pabrik, lihat pfd.py
     alat: dict = field(default_factory=dict)        # salinan alat yang dipakai di gambar, supaya proyek terbuka utuh di komputer lain
+    keuangan: dict = field(default_factory=dict)    # pengaturan mode Keuangan, lihat finance.py
     currencies: list = field(default_factory=lambda: [Currency("USD", 1.0, T("Mata uang utama"))])
     fuels: list = field(default_factory=ipcc_fuels)
     flows: list = field(default_factory=list)
@@ -232,6 +241,11 @@ class Book:
             kind, name = FLOW, getattr(self.supplier(name), "flow", "")
         return self.side(kind, name) == (DEMAND_SIDE if mode == FREE_SUPPLY else SUPPLY_SIDE)
 
+    def co2e(self) -> bool:
+        """Cakupan gas proyek: apakah CH4, N2O, dan gas proses dihitung."""
+        v = self.cells.get(BASE, {}).get(Addr(PROJECT, "", "cakupan gas"))
+        return v is not None and str(v.text).casefold() == CO2E
+
     def supply_used(self) -> bool:
         """Modul Pasokan baru muncul di hasil setelah ada isinya (P-5)."""
         extra = ("faktor emisi Scope 2 pasar", "biaya beban", "daya tersambung", "batas daya")
@@ -274,9 +288,11 @@ class Book:
             f = self.flow(addr.name)
             fuel = next((x for x in self.fuels if f and x.name == f.fuel), None)
             pick = fuel and {"nilai kalor": (fuel.heat, "GJ/t"), "faktor emisi fosil": (fuel.ef_fossil, "t CO2/GJ"),
-                             "faktor emisi biogenik": (fuel.ef_bio, "t CO2/GJ")}.get(addr.var)
+                             "faktor emisi biogenik": (fuel.ef_bio, "t CO2/GJ"),
+                             "faktor emisi CH4": (fuel.ef_ch4, "kg CH4/TJ"), "faktor emisi N2O": (fuel.ef_n2o, "kg N2O/TJ")}.get(addr.var)
             if pick and pick[0] is not None:
-                return Value("tetap", pick[0], unit=pick[1], source=fuel.source, note=fuel.name), FUELS
+                source = fuel.ghg_source if addr.var in ("faktor emisi CH4", "faktor emisi N2O") and fuel.ghg_source else fuel.source
+                return Value("tetap", pick[0], unit=pick[1], source=source, note=fuel.name), FUELS
         t = self.tech(addr.name) if addr.kind == TECH else None
         if t and addr.var == "hasil" and addr.item == t.output:
             return Value("tetap", 100.0, unit="%"), DEFAULT
@@ -366,6 +382,8 @@ class Book:
                 out.append(units.Slot(self.emission_unit.replace("CO2", "").strip(), power, "co2"))
             elif code == "aliran":
                 out.append(self._flow_slot(self.supplier(addr.name).flow if addr.kind == SUPPLIER else addr.name, power))
+            elif code in ("ch4", "n2o", "gas"):
+                out.append(units.Slot("kg", power, addr.item.casefold() if code == "gas" else code))
             elif code == "daya":
                 out.append(units.Slot("MW", power))
             elif code == "luas":
@@ -485,14 +503,18 @@ class Book:
                     out.append(p)
         return out
 
-    def run(self, scenario, tick=None) -> Result:
-        """Memeriksa lalu menghitung satu skenario dengan mode yang dipilih (S-03)."""
+    def run(self, scenario, tick=None, change=None) -> Result:
+        """Memeriksa lalu menghitung satu skenario dengan mode yang dipilih (S-03).
+
+        `change(project)` mengubah model yang sudah disusun sebelum dihitung; dipakai uji sensitivitas. Proyek tidak disentuh."""
         p, plan, problems = View(self, scenario).build()
         wrong = [x for x in problems if x.level == WRONG]
         if wrong:
             e = DataError(map(str, wrong))
             e.details = wrong
             raise e
+        if change:
+            change(p)
         mode = self.mode(scenario)
         if mode in (OPTIMIZE, ACCOUNT):
             return optimize(p, scenario, tick) if mode == OPTIMIZE else account(p, plan, scenario, tick)
@@ -749,8 +771,8 @@ class View:
         if not self._usable(addr, v, origin, spec):
             return None
         if spec.form == "pilihan":
-            text = v.text.strip().lower()
-            if text not in spec.choices:
+            text = choice(v.text, spec.choices)
+            if text is None:
                 self.report(WRONG, T("'{0}' bukan pilihan. Pilihannya: {1}.", T(v.text), listed(spec.choices)), addr, origin)
                 return spec.default.text
             return text
@@ -937,7 +959,9 @@ class View:
         p = Project(b.name, b.base_year, b.end_year, flows, techs, limits, self._get((PROJECT, "", "harga karbon"), 0.0),
                     self.scalar((PROJECT, "", "harga karbon untuk Scope 2")) == "ya",
                     self.scalar((PROJECT, "", "diskonto sosial")) or 0.0, b.money, b.emission_unit, b.note,
-                    [x for x in suppliers if x.flow in kept], self.scalar((PROJECT, "", "basis Scope 2 untuk harga karbon")) or "lokasi")
+                    [x for x in suppliers if x.flow in kept], self.scalar((PROJECT, "", "basis Scope 2 untuk harga karbon")) or "lokasi",
+                    self._scope("cakupan gas"), self.scalar((PROJECT, "", "edisi GWP")) or DEFAULT_GWP, self._scope("gas untuk harga karbon"))
+        self._gas_notes(p)
         if not any(x.level == WRONG for x in self.problems):
             try:
                 validate(p)
@@ -947,6 +971,33 @@ class View:
         plan = self._plan(p) if b.planned(self.scenario) else None
         wrong = any(x.level == WRONG for x in self.problems)
         return None if wrong else p, None if wrong else plan, self.problems
+
+    def _scope(self, var) -> str:
+        return SCOPES.get(self.scalar((PROJECT, "", var)), CO2)
+
+    def _gas_notes(self, p):
+        """Isian gas yang tidak akan dihitung, dan bahan bakar yang CH4 atau N2O-nya kosong."""
+        here = lambda text, addr: self.report(LOOK, text, addr, BASE)
+        burned = {}                                  # {aliran: teknologi yang membakarnya}
+        for t in p.techs:
+            for k in (*t.inputs, *(k for m in t.mixes for k in m.options)):
+                burned.setdefault(k, []).append(t)
+        if p.ghg == CO2E:
+            for k, techs in burned.items():
+                if not (getattr(self.book.flow(k), "fuel", "") or any(at(x, y) for x in (p.flow[k].ef_fossil, p.flow[k].ef_bio) for y in p.years)):
+                    continue                         # listrik, uap, dan bahan yang tidak dibakar
+                missing = [gas for gas, own in (("CH4", "ch4"), ("N2O", "n2o"))
+                           if self.book.find(self.scenario, (FLOW, k, f"faktor emisi {gas}"))[1] == DEFAULT and not all(k in getattr(t, own) for t in techs)]
+                if missing:
+                    here(T("Faktor {0} belum diisi, jadi dihitung nol.", J(", ", missing)), Addr(FLOW, k, f"faktor emisi {missing[0]}"))
+            return
+        if any(t.gases or t.ch4 or t.n2o for t in p.techs):
+            here(T("Faktor CH4, N2O, atau gas proses sudah diisi, tetapi cakupan gas masih CO2, jadi belum dihitung."), Addr(PROJECT, "", "cakupan gas"))
+        if p.carbon_gas == CO2E:
+            here(T("Harga karbon memilih CO2e, tetapi cakupan gas masih CO2, jadi hanya CO2 yang dikenai."), Addr(PROJECT, "", "gas untuk harga karbon"))
+        for x in self.book.limits:
+            if x.type == "emisi" and x.gas == CO2E:
+                here(T("Batas {0} memilih CO2e, tetapi cakupan gas masih CO2, jadi hanya CO2 yang dibatasi.", x.name), Addr(PROJECT, "", "cakupan gas"))
 
     def _get(self, addr, default=None):
         s = self.series(addr)
@@ -1075,6 +1126,8 @@ class View:
                 return T("Aliran '{0}' belum ada di daftar Aliran.", x)
             if what == "teknologi" and (b.tech(x) is None or x == a.name):
                 return T("Teknologi asal '{0}' tidak sah.", x)
+            if what == "gas" and x not in GASES:
+                return T("Gas '{0}' tidak dikenal. Pilihannya: {1}.", x, ", ".join(GASES))
             if what == "tahun" and not x.isdigit():
                 return T("Kolom Rincian harus berisi tahun pasang.")
             if what == "tahun" and int(x) > b.base_year:
@@ -1155,7 +1208,8 @@ class View:
                             at_("faktor emisi biogenik"), BASE)
         g = lambda var, d=0.0: self._get(at_(var), d)
         return Flow(f.name, f.unit, f.kind, price, g("pajak energi"), g("faktor emisi fosil"), g("faktor emisi biogenik"),
-                    g("faktor emisi Scope 2"), demand, g("tingkat pasokan", 1.0), g("faktor emisi Scope 2 pasar", None), **self._power(FLOW, f.name, f.unit))
+                    g("faktor emisi Scope 2"), demand, g("tingkat pasokan", 1.0), g("faktor emisi Scope 2 pasar", None), ef_ch4=g("faktor emisi CH4"),
+                    ef_n2o=g("faktor emisi N2O"), **self._power(FLOW, f.name, f.unit))
 
     def _tech(self, t):
         b, n = self.book, t.name
@@ -1212,7 +1266,9 @@ class View:
         vals = {k: _flat(v) for k, v in vals.items()}
         self.scalar(A("TRL"))                            # dibaca hanya supaya isian yang salah ketahuan
         stock = {y: c for y, c in stock.items() if c is not None}
-        return Technology(n, t.process, t.output, outputs, inputs, feed, mixes, existing=stock, retrofits=retro, **vals)
+        other = lambda var: {k: _flat(s) for k in self.items(TECH, n, var) if (s := self._get(A(var, k))) is not None}
+        return Technology(n, t.process, t.output, outputs, inputs, feed, mixes, existing=stock, retrofits=retro,
+                          ch4=other("faktor CH4 pembakaran"), n2o=other("faktor N2O pembakaran"), gases=other("gas proses"), **vals)
 
     def _calibrated(self, flow, use):
         """H-06: pemakaian dikalikan faktor kalibrasi alirannya."""
@@ -1240,7 +1296,7 @@ class View:
         if x.type == "pasokan":
             return SupplyLimit(x.name, x.flow, lo, hi)
         if x.type == "emisi":
-            return EmissionLimit(x.name, hi, list(x.processes) or None, x.scope2, x.basis)
+            return EmissionLimit(x.name, hi, list(x.processes) or None, x.scope2, x.basis, x.gas)
         return RetrofitLimit(x.name, x.techs[0], x.techs[1], hi)
 
     # ---- Accounting -------------------------------------------------------

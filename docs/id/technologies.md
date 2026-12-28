@@ -14,9 +14,11 @@ $$I^{\text{model}} = I^{\text{sumber}} \cdot \frac{\text{IHK}_{t_0}}{\text{IHK}_
 |---|---|---|
 | $\text{IHK}$ | Indeks harga konsumen negara asal mata uangnya, di tahun dasar proyek dan di tahun harga sumbernya | CPI-U (USD) atau HICP (EUR) |
 | $L$ | Faktor lokasi: harga di tempat Anda dibanding di negara sumbernya | 1 |
-| $x$ | Kurs ke mata uang proyek | 1 EUR = 1,13 USD, rata-rata 2025 |
+| $x$ | Kurs ke mata uang proyek | 1 EUR = 1,13 USD, rata-rata 2025; 1 USD = 6,31 CNY, kurs di sumber yuan |
 
 Ketiganya ditulis sebagai rumus di sel, bukan hasil jadi. Anda selalu bisa melihat angka asli sumbernya dan mengganti penyesuaiannya. Harga per kapasitas per jam diubah memakai jam operasi, bawaannya 8.000 jam per tahun. Kebutuhan panas diubah menjadi bahan bakar dengan efisiensi ketel gas 93%.
+
+Harga dalam yuan (2012) tidak disesuaikan inflasinya, karena paket tidak punya indeks harga yuan.
 
 Indeksnya: [CPI-U, Federal Reserve Bank of Minneapolis](https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-), [HICP, Eurostat](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind), dan kurs [Eurostat](https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a).
 
@@ -35,7 +37,7 @@ Teknologi bertanda "belum" tidak punya angka yang cukup di sumbernya. Divo menam
 
 <!-- tabel:lct -->
 
-Paket versi 1.0.0 berisi 101 teknologi; 93 di antaranya siap diterapkan.
+Paket versi 1.1.0 berisi 186 teknologi; 117 di antaranya siap diterapkan.
 
 ### Efisiensi energi
 
@@ -101,6 +103,70 @@ Paket versi 1.0.0 berisi 101 teknologi; 93 di antaranya siap diterapkan.
 | Sistem pelumasan pabrik rol | baja | retrofit | – | 2008 | belum | [epa-baja](#epa-baja) |
 | Kiln kering baru dengan pemanas awal dan prakalsiner | semen | pengganti | 1.462.704 EUR/(t/jam) | 2025 | ya | [jrc](#jrc), [ipcc](#ipcc), [epa-semen](#epa-semen) |
 | Kogenerasi turbin gas | utilitas umum | pengganti | 768,087 EUR/kW | 2025 | ya | [dea](#dea) |
+| Perbaikan digester batch | pulp dan kertas | retrofit | 6,6 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Perbaikan digester kontinu | pulp dan kertas | retrofit | 1,25 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Evaporator lindi hitam film jatuh | pulp dan kertas | retrofit | 90 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Pemekatan lindi hitam | pulp dan kertas | retrofit | 31,76 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Perbaikan tanur kapur | pulp dan kertas | retrofit | 2,5 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Perbaikan refiner pulp mekanis | pulp dan kertas | retrofit | 7,7 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Pemanasan awal klorin dioksida | pulp dan kertas | retrofit | 2,06 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Refiner cakram ganda efisien | pulp dan kertas | retrofit | 0,89 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Pengepres sepatu (shoe press) | pulp dan kertas | retrofit | 30,24 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Sifon diam di silinder pengering | pulp dan kertas | retrofit | 0,05 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Batang turbulator di silinder pengering | pulp dan kertas | retrofit | 0,5 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Tudung tertutup mesin kertas | pulp dan kertas | retrofit | 7,93 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Optimasi sistem udara pengering | pulp dan kertas | retrofit | 1,68 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Optimasi sistem vakum | pulp dan kertas | retrofit | 0 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Penggerak kecepatan variabel pabrik kertas | pulp dan kertas | retrofit | 0,95 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Penerangan hemat energi pabrik kertas | pulp dan kertas | retrofit | 1,2 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Perawatan steam trap pabrik kertas | pulp dan kertas | retrofit | 1,24 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Pengembalian kondensat pabrik kertas | pulp dan kertas | retrofit | 1,18 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Manajemen energi waktu nyata pabrik kertas | pulp dan kertas | retrofit | 4,41 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Katalis sintesis amonia baru | amonia dan pupuk | retrofit | 280,5 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Menara sintesis aksial dan radial skala besar | amonia dan pupuk | retrofit | 225 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Internal menara sintesis tipe JR | amonia dan pupuk | retrofit | 165 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Pemulihan amonia tanpa daya | amonia dan pupuk | retrofit | 8 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Pengering saringan molekul gas sintesis | amonia dan pupuk | retrofit | 57,6 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Kendali otomatis suhu reaktor sintesis | amonia dan pupuk | retrofit | 5 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Teknologi reforming gas alam hemat energi | amonia dan pupuk | retrofit | 1.100 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Pre-reformer adiabatik | amonia dan pupuk | retrofit | 67,7 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Gasifikasi batu bara bertekanan tinggi | amonia dan pupuk | retrofit | 60 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Gasifikasi bubur batu bara multi-nozel | amonia dan pupuk | retrofit | 925 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Gasifikasi serbuk batu bara bertekanan | amonia dan pupuk | retrofit | 900 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Gasifikasi bubur batu bara slag dan non-slag | amonia dan pupuk | retrofit | 800 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Penghilangan CO2 dengan larutan MDEA | amonia dan pupuk | retrofit | 28 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Penghilangan CO2 dengan PSA dua tahap | amonia dan pupuk | retrofit | 200 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Penghilangan CO2 hemat energi (NHD) | amonia dan pupuk | retrofit | 310 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Absorpsi metanol suhu rendah (Rectisol) | amonia dan pupuk | retrofit | 370 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Metanolisasi dan metanasi autotermik | amonia dan pupuk | retrofit | 250 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Pemurnian metanolisasi-hidrokarbilasi | amonia dan pupuk | retrofit | 140 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Konversi geser suhu rendah penuh | amonia dan pupuk | retrofit | 100 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Konversi geser suhu menengah dan rendah | amonia dan pupuk | retrofit | 60 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Siklus gabungan pabrik amonia | amonia dan pupuk | retrofit | 250 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Kondensor evaporatif | amonia dan pupuk | retrofit | 15 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Rotor efisiensi tinggi | amonia dan pupuk | retrofit | 2 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Pita spindel sandwich sintetis | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Pencelupan cold-pad-batch | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Pengering bobin gelombang mikro tekanan rendah | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Pengering bobin frekuensi tinggi tekanan rendah | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Pengembalian kondensat di pencelupan | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Penguatan isolasi mesin dan sistem uap | tekstil | retrofit | 5,2 USD/(t/tahun) | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Perbaikan kebocoran udara tekan | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Saringan batu bara spiral untuk ketel | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Isolasi pipa, katup, dan flensa uap | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Kondensor uap ketel wort | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Kompresi ulang uap secara termal | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pendidihan wort sistem Merlin | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pendidihan wort bertekanan rendah | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pelucutan wort (wort stripping) | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pendinginan wort hemat energi | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pasteurisasi kilat | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Perawatan ketel pabrik minuman | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Kendali proses ketel pabrik minuman | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Perawatan steam trap pabrik minuman | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Perbaikan kebocoran uap | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pengembalian kondensat pabrik minuman | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Isolasi pipa uap pabrik minuman | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
 
 ### Pemanfaatan panas buang
 
@@ -122,6 +188,19 @@ Paket versi 1.0.0 berisi 101 teknologi; 93 di antaranya siap diterapkan.
 | Tungku DC kembar dengan pemanasan skrap | baja | retrofit | 9,4 USD/(t/tahun) | 2008 | ya | [epa-baja](#epa-baja), [lbnl-baja](#lbnl-baja) |
 | Pompa panas dari panas buang, 10 MW | utilitas umum | pengganti | 889,604 EUR/kW | 2025 | ya | [dea](#dea) |
 | Pembangkit ORC dari panas buang | semen, baja, utilitas umum | tambahan | 1.730,09 EUR/kW | 2025 | ya | [orc](#orc) |
+| Pemanfaatan panas pabrik pulp termomekanis | pulp dan kertas | retrofit | 21 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Pemanfaatan panas buang mesin kertas | pulp dan kertas | retrofit | 17,6 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Pemanfaatan panas gas buang reformer | amonia dan pupuk | retrofit | 3,5 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Pemanfaatan panas buang gas reformer untuk listrik | amonia dan pupuk | retrofit | 8,5 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
+| Pemanfaatan panas mesin cuci kontinu | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Pemanfaatan air pendingin mesin celup batch | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Pemanfaatan panas air bilas | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Penukar panas air limbah proses basah | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Ekonomiser gas buang ketel tekstil | tekstil | retrofit | – | 2010 | belum | [lbnl-tekstil](#lbnl-tekstil) |
+| Pemanfaatan panas pasteurisasi | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pemanfaatan panas pencucian kemasan | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pemanfaatan panas gas buang ketel | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
+| Pemanfaatan uap blowdown ketel | makanan dan minuman | retrofit | – | 2003 | belum | [lbnl-bir](#lbnl-bir) |
 
 ### Bahan bakar rendah karbon
 
@@ -132,6 +211,9 @@ Paket versi 1.0.0 berisi 101 teknologi; 93 di antaranya siap diterapkan.
 | Pembakaran langsung biomassa padat | utilitas umum | pengganti | 278,55 EUR/kW | 2025 | ya | [dea](#dea) |
 | Kogenerasi biomassa | utilitas umum | pengganti | 4.597,92 EUR/kW | 2025 | ya | [dea](#dea) |
 | Kogenerasi limbah | utilitas umum | pengganti | 11.146 EUR/kW | 2025 | ya | [dea](#dea) |
+| Pengolahan air limbah anaerobik dengan pemanfaatan metana | pulp dan kertas | retrofit | 3,72 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Pemanfaatan lumpur sebagai bahan bakar | pulp dan kertas | retrofit | 1,26 USD/(t/tahun) | 2010 | ya | [lbnl-kertas](#lbnl-kertas) |
+| Tungku pembakaran unggun fluida tiga limbah | amonia dan pupuk | retrofit | 65 CNY/(t/tahun) | 2012 | belum | [lbnl-amonia](#lbnl-amonia) |
 
 ### CCS/CCUS
 
@@ -140,6 +222,7 @@ Paket versi 1.0.0 berisi 101 teknologi; 93 di antaranya siap diterapkan.
 | Penangkapan CO2 pascabakar kiln semen | semen | penangkap | 3.520.537 EUR/(t CO2/jam) | 2025 | ya | [dea](#dea) |
 | Penangkapan CO2 kiln semen, data Amerika Serikat | semen | penangkap | 3.253.639 USD/(t CO2/jam) | 2025 | ya | [npc](#npc) |
 | Penangkapan CO2 pascabakar ketel besar | utilitas umum | penangkap | 3.143.337 EUR/(t CO2/jam) | 2025 | ya | [dea](#dea) |
+| Penangkapan CO2 pabrik amonia | amonia dan pupuk | penangkap | 1.169.011 USD/(t CO2/jam) | 2025 | ya | [npc](#npc) |
 | Ketel uap biomassa dengan penangkapan CO2 | utilitas umum | pengganti | 1.290,81 EUR/kW | 2025 | ya | [dea](#dea) |
 | SMR dengan penangkapan CO2 | baja, utilitas umum | tambahan | 764,648 EUR/kW | 2025 | ya | [dea](#dea), [iea](#iea) |
 
@@ -177,6 +260,15 @@ Paket versi 1.0.0 berisi 101 teknologi; 93 di antaranya siap diterapkan.
 |---|---|---|---|---|---|---|
 | PLTS atap industri | semen, baja, utilitas umum | tambahan | 904,098 EUR/kW | 2025 | ya | [dea](#dea), [bankdunia](#bankdunia) |
 | PLTS di lahan pabrik | semen, baja, utilitas umum | tambahan | 594,865 EUR/kW | 2025 | ya | [dea](#dea), [bankdunia](#bankdunia) |
+
+### Pengurangan gas proses
+
+| Teknologi | Industri | Pemasangan | Investasi | Harga tahun | Siap | Sumber |
+|---|---|---|---|---|---|---|
+| Pengurangan N2O primer (katalis oksidasi amonia) | amonia dan pupuk | retrofit | – | 2010 | belum | [epa-nitrat](#epa-nitrat) |
+| Katalis dekomposisi N2O sekunder | amonia dan pupuk | retrofit | – | 2010 | belum | [epa-nitrat](#epa-nitrat) |
+| Reaktor katalitik N2O tersier | amonia dan pupuk | retrofit | – | 2010 | belum | [epa-nitrat](#epa-nitrat) |
+| Reduksi katalitik non-selektif (NSCR) | amonia dan pupuk | retrofit | – | 2010 | belum | [epa-nitrat](#epa-nitrat) |
 
 <!-- akhir -->
 
@@ -324,5 +416,10 @@ Paket versi 1.0.0 berisi 61 alat.
 | <a id="ipcc"></a>`ipcc` | [IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 3 bab 2, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)](https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html) ([data](https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv)) | Dunia | Angkanya dikutip satu per satu |
 | <a id="vogl"></a>`vogl` | [Vogl, Åhman, dan Nilsson (2018), Assessment of hydrogen direct reduction for fossil-free steelmaking, Journal of Cleaner Production 203](https://doi.org/10.1016/j.jclepro.2018.08.279) | Eropa | CC BY 4.0 |
 | <a id="bankdunia"></a>`bankdunia` | [World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, bagian 3.2](https://documents1.worldbank.org/curated/en/466331592817725242/pdf/Global-Photovoltaic-Power-Potential-by-Country.pdf) | Indonesia | Hak cipta World Bank; satu angka dikutip |
+| <a id="lbnl-kertas"></a>`lbnl-kertas` | [Lawrence Berkeley National Laboratory, LBNL-6107E (2013), Analysis of Energy-Efficiency Opportunities for the Pulp and Paper Industry in China](https://www.osti.gov/servlets/purl/1172119) | Tiongkok | Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu |
+| <a id="lbnl-amonia"></a>`lbnl-amonia` | [Lawrence Berkeley National Laboratory, LBNL-183064 (2015), potensi efisiensi energi dan pengurangan CO2 industri amonia Tiongkok](https://eta-publications.lbl.gov/sites/default/files/lbnl-183064.pdf) | Tiongkok | Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu |
+| <a id="epa-nitrat"></a>`epa-nitrat` | [US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Nitric Acid Production Industry](https://19january2021snapshot.epa.gov/sites/static/files/2015-12/documents/nitricacid.pdf) | Amerika Serikat | Dokumen pemerintah Amerika Serikat |
+| <a id="lbnl-tekstil"></a>`lbnl-tekstil` | [Lawrence Berkeley National Laboratory, LBNL-3970E (2010), Energy-Efficiency Improvement Opportunities for the Textile Industry](https://www.osti.gov/servlets/purl/991751-BePVH5/) | Dunia | Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu |
+| <a id="lbnl-bir"></a>`lbnl-bir` | [Lawrence Berkeley National Laboratory, LBNL-50934 (2003), Energy Efficiency Improvement and Cost Saving Opportunities for Breweries](https://www.energystar.gov/sites/default/files/buildings/tools/LBNL-50934.pdf) | Amerika Serikat | Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu |
 
 <!-- akhir -->

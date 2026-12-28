@@ -63,7 +63,7 @@ The model has two sides. **Demand** holds the plant: products, processes, and te
 - **Location-based Scope 2**: CO2 from purchased electricity, using the emission factor of the grid.
 - **Market-based Scope 2**: CO2 from purchased electricity according to its contracts. Only this basis falls because of RECs.
 
-This split and the two Scope 2 bases follow the [GHG Protocol](sources.md#standards-and-emission-factors). Divo v1.1 calculates CO2 only, not other greenhouse gases.
+This split and the two Scope 2 bases follow the [GHG Protocol](sources.md#standards-and-emission-factors). By default only CO2 is counted. When the project's gas coverage is set to CO2e, CH4, N2O, HFC, PFC, and SF6 are counted too; see [Greenhouse gases other than CO2](model.md#greenhouse-gases-other-than-co2).
 
 ## Where this approach comes from
 

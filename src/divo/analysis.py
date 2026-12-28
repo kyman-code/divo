@@ -16,8 +16,9 @@ from .bahasa import J, Num, T, rowname
 from .bahasa import Unit as UnitName      # `Unit` di bawah adalah biaya per satuan, bukan nama satuan
 from . import units
 from .book import ACCOUNT, BASE, View
+from .gases import CO2E, co2e_unit
 from .model import PURCHASE, DataError, EmissionLimit, MixLimit, ShareLimit, State, StockLimit, at
-from .physics import buys, coef, crf, fixed_cost, net_co2, pay_factor, unit_invest
+from .physics import added, buys, coef, crf, fixed_cost, net_co2, other_gases, pay_factor, unit_invest
 from .schema import FLOW, PROJECT, SUPPLIER, TECH
 from .store import Run, from_dict
 
@@ -46,6 +47,21 @@ def _model(key):
 
 def model(run: Run) -> T("Model"):
     return _model(_Key(run))
+
+
+def _money(book) -> tuple:
+    (m,), _ = units.parse(book.money, book.rates())
+    return m.text, m.factor / next((r for c, r in book.rates().items() if c.casefold() == m.text.casefold()), 1)
+
+
+def _co2(book):
+    (e,), _ = units.parse(book.emission_unit)
+    return e.factor / 1000
+
+
+def per_ton_factor(book) -> float:
+    """Pengali dari (uang proyek per satuan emisi proyek) ke uang per ton."""
+    return float(_money(book)[1] / _co2(book))
 
 
 class Model:
@@ -118,12 +134,10 @@ class Model:
     # ---- Satuan yang enak dibaca: USD/t, t CO2/t, USD/t CO2
 
     def _money(self) -> tuple:
-        (m,), _ = units.parse(self.book.money, self.book.rates())
-        return m.text, m.factor / next((r for c, r in self.book.rates().items() if c.casefold() == m.text.casefold()), 1)
+        return _money(self.book)
 
     def _co2(self):
-        (e,), _ = units.parse(self.book.emission_unit)
-        return e.factor / 1000
+        return _co2(self.book)
 
     def _nice(self, flow) -> tuple:
         """(satuan kecil, pengali dari satuan model)."""
@@ -131,10 +145,16 @@ class Model:
         nice = {"massa": "t", "volume": "m3", "jumlah": "unit", "daya": "MW"}.get(f.dim) or ("MWh" if f.text.endswith("Wh") else "GJ")
         return nice, f.factor / units.UNITS[nice][1]
 
+    def gas_word(self) -> str:
+        return "CO2e" if self.p.ghg == CO2E else "CO2"
+
+    def emission_unit(self) -> str:
+        return co2e_unit(self.book.emission_unit) if self.p.ghg == CO2E else self.book.emission_unit
+
     def per_ton(self) -> tuple:
         """(pengali, satuan) untuk biaya per ton CO2."""
         text, m = self._money()
-        return float(m / self._co2()), f"{text}/t CO2"
+        return float(m / self._co2()), f"{text}/t {self.gas_word()}"
 
     def per_unit(self, flow) -> tuple:
         """(pengali, satuan) untuk biaya per satuan produk."""
@@ -143,7 +163,7 @@ class Model:
 
     def co2_per_unit(self, flow) -> tuple:
         nice, f = self._nice(flow)
-        return float(self._co2() / f), f"t CO2/{nice}"
+        return float(self._co2() / f), f"t {self.gas_word()}/{nice}"
 
 
 # ---- R-03: neraca -----------------------------------------------------------
@@ -350,7 +370,7 @@ class Costs:
         self.supplied = {k: self.balance[k]["produksi"] + self.balance[k]["beli"] for k in p.flow}
         self.known = {k for k in p.flow if self.supplied[k] > m.trace(k)}
         self._average()
-        self.marginal, self.caps = False, defaultdict(float)
+        self.marginal, self.caps, self.caps_e = False, defaultdict(float), defaultdict(float)     # batas CO2 dan batas CO2e
         if marginal and not m.accounting:
             price = {r["aliran"]: r["harga"] for r in m.run.result.get("prices", []) if r["tahun"] == year}
             if price:
@@ -382,7 +402,12 @@ class Costs:
             if isinstance(x, EmissionLimit) and worth.get(x.name):
                 for t in self.p.techs:
                     if x.processes is None or t.process in x.processes:
-                        self.caps[t.name] += worth[x.name]
+                        (self.caps_e if x.gas == CO2E and self.p.ghg == CO2E else self.caps)[t.name] += worth[x.name]
+
+    def _burden(self, tech, net, total) -> tuple:
+        """(harga karbon, nilai batas) atas CO2 bersih `net`; `total` sudah ditambah CO2e gas lain."""
+        taxed = total if self.p.carbon_gas == CO2E else net
+        return self.tau * taxed, self.caps[tech] * net + self.caps_e[tech] * total
 
     def _average(self):
         """Biaya rata-rata pasokan; rantai yang berputar diselesaikan sebagai sistem persamaan."""
@@ -403,8 +428,9 @@ class Costs:
         for r in self.m.rows("emisi", self.year):
             i = pos.get(p.tech[r["teknologi"]].output)
             if i is not None:
-                cost[i] += self.tau * r["bersih"]
-                co2[i] += r["bersih"]
+                total = r.get("co2e", r["bersih"])
+                cost[i] += self.tau * (total if p.carbon_gas == CO2E else r["bersih"])
+                co2[i] += total
         for k, i in pos.items():
             if self.balance[k]["beli"]:
                 cost[i] += self.balance[k]["beli"] * self.buy[k]
@@ -451,7 +477,9 @@ class Costs:
         limit = lambda k, side: next((v for x in self.p.limits if isinstance(x, MixLimit) and (x.tech, x.mix, x.flow) == (s.tech, name, k)
                                       and getattr(x, side) is not None and (v := at(getattr(x, side), self.year)) is not None), None)
         out = {k: limit(k, "min") or 0.0 for k in opts}
-        rank = lambda k: opts[k].qty * self.cost.get(k, float("inf")) + (self.tau + self.caps[s.tech]) * net_co2(c.capture, opts[k].fossil, opts[k].bio)
+        def rank(k):
+            net = net_co2(c.capture, opts[k].fossil, opts[k].bio)
+            return opts[k].qty * self.cost.get(k, float("inf")) + sum(self._burden(s.tech, net, net + other_gases(self.p, added(opts[k]))))
         for k in sorted(opts, key=rank):
             top = limit(k, "max")
             out[k] += max(0.0, min(1.0 - sum(out.values()), (1.0 if top is None else top) - out[k]))
@@ -472,6 +500,7 @@ class Costs:
             out += x * c.out[t.output] * self.psi[t.output]
             u.opex += x * c.opex * (1 - (c.opex_subsidy if self.firm else 0.0))
             fossil, bio, uses = c.process_co2, 0.0, [(k, z, 1.0) for k, z in c.inputs.items()]
+            other = other_gases(p, c.gases)
             for n, (need, opts) in c.mixes.items():
                 share = (swap or {}).get(n) or self.mix(s, c, n)
                 uses += [(k, z, need * share.get(k, 0.0)) for k, z in opts.items()]
@@ -481,10 +510,12 @@ class Costs:
                     u.upstream += x * level * z.qty * self.co2.get(k, 0.0)
                     fossil += level * z.fossil
                     bio += level * z.bio
+                    other += level * other_gases(p, added(z))
             net = net_co2(c.capture, fossil, bio)
-            u.direct += x * net
-            u.carbon += x * self.tau * net
-            u.cap += x * self.caps[tech] * net
+            carbon, cap_value = self._burden(tech, net, net + other)
+            u.direct += x * (net + other)
+            u.carbon += x * carbon
+            u.cap += x * cap_value
             if self.marginal:
                 u.credit += x * sum(q * self.psi[k] * self.cost.get(k, 0.0) for k, q in c.out.items() if k != t.output)
         for f in ("opex", "inputs", "carbon", "cap", "credit", "direct", "upstream"):
@@ -688,7 +719,7 @@ def macc(m: Model, year: int, refs: dict | None = None, rate: float | None = Non
         for x in t0.mixes:
             _fuels(c, t0, x, product, ref, made, run, add)
     steps.sort(key=lambda s: (s["biaya"] is None, s["biaya"] if s["biaya"] is not None else 0.0, s["langkah"]))
-    return dict(tahun=year, satuan=unit, satuan_potensi=m.book.emission_unit, langkah=steps, acuan=used, diskonto=c.rate,
+    return dict(tahun=year, satuan=unit, satuan_potensi=m.emission_unit(), langkah=steps, acuan=used, diskonto=c.rate,
                 pilihan={k: [t.name for t in p.techs if t.output == k] + ([PURCHASE] if c.buy[k] is not None else []) for k in used})
 
 
@@ -731,6 +762,24 @@ def _fuels(c, t, mix, product, ref, made, run, add):
 PARTS = ("investasi", "operasi", "energi_bahan")
 
 
+def sums(m, rate: float) -> dict:
+    """Nilai kini semua biaya satu hasil, dan emisi kumulatifnya. Dipakai biaya-manfaat dan uji sensitivitas."""
+    pay, now = annuities(m, rate), lambda y: (1 + rate) ** (m.years[0] - y)
+    t = dict.fromkeys((*PARTS, "karbon", "pajak_energi", "subsidi"), 0.0)
+    for r in m.tables["biaya"]:
+        y = r["tahun"]
+        t["investasi"] += now(y) * sum(pay[y].values())
+        t["operasi"] += now(y) * (r["operasi"] + r.get("operasi_tetap", 0.0) + r.get("pembongkaran", 0.0) - r.get("nilai_sisa", 0.0))
+        t["energi_bahan"] += now(y) * r["energi_bahan"]
+        t["karbon"] += now(y) * r["pajak_karbon"]
+        t["pajak_energi"] += now(y) * r["pajak_energi"]
+        t["subsidi"] += now(y) * (r["subsidi_investasi"] + r["subsidi_operasi"])
+    t["scope1"] = sum(r.get("scope1_co2e", r["scope1"]) for r in m.tables["emisi_total"])
+    t["scope2"] = sum(r["scope2"] for r in m.tables["emisi_total"])
+    t["scope2_pasar"] = sum(r.get("scope2_pasar", r["scope2"]) for r in m.tables["emisi_total"])
+    return t
+
+
 def cost_benefit(models: list, ref: str, rate: float | None = None) -> dict:
     """Selisih setiap skenario terhadap `ref`: nilai kini biaya dan emisi kumulatif.
 
@@ -746,27 +795,14 @@ def cost_benefit(models: list, ref: str, rate: float | None = None) -> dict:
         if (m.years, m.book.money, m.book.emission_unit) != (base.years, base.book.money, base.book.emission_unit):
             skipped.append(m.scenario)
             continue
-        pay, now = annuities(m, rate), lambda y: (1 + rate) ** (m.years[0] - y)
-        t = dict.fromkeys((*PARTS, "karbon", "pajak_energi", "subsidi"), 0.0)
-        for r in m.tables["biaya"]:
-            y = r["tahun"]
-            t["investasi"] += now(y) * sum(pay[y].values())
-            t["operasi"] += now(y) * (r["operasi"] + r.get("operasi_tetap", 0.0) + r.get("pembongkaran", 0.0) - r.get("nilai_sisa", 0.0))
-            t["energi_bahan"] += now(y) * r["energi_bahan"]
-            t["karbon"] += now(y) * r["pajak_karbon"]
-            t["pajak_energi"] += now(y) * r["pajak_energi"]
-            t["subsidi"] += now(y) * (r["subsidi_investasi"] + r["subsidi_operasi"])
-        t["scope1"] = sum(r["scope1"] for r in m.tables["emisi_total"])
-        t["scope2"] = sum(r["scope2"] for r in m.tables["emisi_total"])
-        t["scope2_pasar"] = sum(r.get("scope2_pasar", r["scope2"]) for r in m.tables["emisi_total"])
-        totals[m.scenario] = t
+        t = totals[m.scenario] = sums(m, rate)
         zero = totals[ref]
         d = {k: t[k] - zero[k] for k in t}
         extra, avoided = sum(d[k] for k in PARTS), -(d["scope1"] + d["scope2"])
         floor = 1e-9 * (abs(zero["scope1"]) + abs(zero["scope2"]) + abs(t["scope1"]) + abs(t["scope2"]))
         rows.append(dict(skenario=m.scenario, acuan=m is base, jumlah=t, selisih=d, tambahan=extra, bersih=-extra, dihindari=avoided,
                          per_ton=per * extra / avoided if avoided > floor else None, melanggar=bool(m.run.result["violations"])))
-    return dict(acuan=ref, diskonto=rate, sosial=base.p.social_discount, uang=base.book.money, emisi=base.book.emission_unit, satuan=text, tahun=base.years, baris=rows,
+    return dict(acuan=ref, diskonto=rate, sosial=base.p.social_discount, uang=base.book.money, emisi=base.emission_unit(), satuan=text, tahun=base.years, baris=rows,
                 dilewati=skipped)
 
 

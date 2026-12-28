@@ -7,7 +7,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import NamedTuple, Union
+from . import units
 from .bahasa import T
+from .gases import CO2, DEFAULT_GWP, GASES
 
 PURCHASE = "(beli)"   # pasokan dari luar batas model
 REST = "sisanya"      # pangsa pengisi sampai 100%
@@ -63,6 +65,8 @@ class Flow:
     connected: Series = 0.0           # daya tersambung yang tetap dibayar, MW
     power_max: Series | None = None   # daya tersambung paling besar, MW
     load: Series | None = None        # jumlah aliran per MW per tahun; None = tidak memakai daya
+    ef_ch4: Series = 0.0              # kg CH4 per satuan yang dibakar (v1.2); hanya dihitung bila cakupan CO2e
+    ef_n2o: Series = 0.0              # kg N2O per satuan yang dibakar
 
 
 @dataclass
@@ -145,6 +149,10 @@ class Technology:
     replace: str = "alami"            # alami | dini | perpanjang
     extend_cost: Series = 0.0         # biaya perpanjangan umur per satuan kapasitas
     extend_years: int = 10
+    # GRK selain CO2 (v1.2), dalam kg. Hanya dihitung bila cakupan proyek CO2e
+    ch4: dict = field(default_factory=dict)         # {aliran: kg CH4 per satuan dibakar}, menggantikan angka aliran
+    n2o: dict = field(default_factory=dict)
+    gases: dict = field(default_factory=dict)       # {gas: kg gas proses per aktivitas}
 
     def can_build(self, year: int) -> bool:
         return self.buildable and self.open(year)
@@ -214,6 +222,7 @@ class EmissionLimit:
     processes: list | None = None
     scope2: bool = False
     basis: str = "lokasi"             # Scope 2 yang dihitung: lokasi | pasar
+    gas: str = CO2                    # co2 | co2e; co2e hanya berlaku bila cakupan proyek co2e
 
 
 @dataclass
@@ -240,6 +249,9 @@ class Project:
     note: str = ""
     suppliers: list = field(default_factory=list)
     basis: str = "lokasi"             # Scope 2 yang dikenai harga karbon: lokasi | pasar
+    ghg: str = CO2                    # co2 | co2e: apakah gas selain CO2 dihitung (v1.2)
+    gwp: str = DEFAULT_GWP            # edisi IPCC untuk CO2e
+    carbon_gas: str = CO2             # yang dikenai harga karbon: co2 | co2e
 
     def __post_init__(self):
         self.index()
@@ -248,6 +260,8 @@ class Project:
         self.flow = {f.name: f for f in self.flows}
         self.tech = {t.name: t for t in self.techs}
         self.supplier = {s.name: s for s in self.suppliers}
+        mass = self.emission_unit.replace("CO2", "").strip() or "t"
+        self.per_kg = float(units.factor("kg", [units.Slot(mass, 1)]))        # satuan emisi per kg gas
 
     def sellers(self, flow: str) -> list:
         """Nama semua pemasok utama satu aliran: teknologinya, "Beli", lalu pemasok tambahan. REC tidak memasok aliran."""

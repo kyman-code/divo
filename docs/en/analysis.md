@@ -83,3 +83,35 @@ $w$ is the normal loss. An item is flagged when the percentage exceeds the toler
 ## Your own variables
 
 You can write indicators based on results, such as emissions per tonne of cement. They are calculated from each year's results and never enter the calculation.
+
+## Sensitivity
+
+Each tested number is changed in a copy of the project and the scenario is calculated again in full; there is no linear approximation. In an optimization scenario the technology choice may change; in accounting the plan stays. What can be tested and how to read it are in the [Screen guide](guide.md#sensitivity).
+
+## Finance
+
+Finance mode takes the difference between two calculated scenarios and shares it among the parties according to the financing scheme. The technical results do not change.
+
+Savings in year $t$, in money of the year:
+
+$$H_t = \left( C^{\text{ref}}_t - C^{\text{scen}}_t \right) (1 + \pi)^{t - t_0}$$
+
+Level installment after the grace period:
+
+$$A = \frac{P \, r}{1 - (1 + r)^{-n}}$$
+
+Indicators for each party and debt service cover:
+
+$$\text{NPV} = \sum_t \frac{F_t}{(1 + d)^{t - t_0}} \qquad \text{DSCR}_t = \frac{S_t}{B_t}$$
+
+*General finance formulas, not from the reference manual. Code: `finance.evaluate`, `finance.npv`*
+
+| Symbol | Meaning |
+|---|---|
+| $C$ | cost of energy, materials, carbon price, energy tax, operation, and dismantling |
+| $\pi$ | inflation |
+| $P$, $r$, $n$ | loan principal, interest rate, and tenor less the grace period |
+| $F_t$, $d$ | a party's cash flow and its required return |
+| $S_t$, $B_t$ | the package's savings and its debt service in that year |
+
+The rules of each scheme, the nine risks, and the Excel export are in the [Screen guide](guide.md#finance). The figures are not investment advice.

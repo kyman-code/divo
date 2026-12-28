@@ -10,7 +10,7 @@ Tekan F1 di aplikasi untuk membuka bagian yang sesuai dengan layar yang sedang d
 
 Mulai dari **Proyek baru**, **Buka proyek**, atau **Mulai dari Excel**, yang membaca template yang sudah diisi. Template kosong dibuat dengan mengekspor proyek baru.
 
-**Jelajahi contoh** menampilkan hasil hitung Divo untuk ketiga proyek contoh: semen, baja, serta pasokan dan permintaan. Pilih skenario, lalu geser tahunnya atau tekan **Putar**; pabrik dan grafiknya ikut berubah. **Buka contoh ini** membuka proyeknya dengan skenario itu terpilih. Mengubah contoh tidak merusaknya: setiap kali dibuka, contoh kembali ke isi awal.
+**Jelajahi contoh** menampilkan hasil hitung Divo untuk setiap proyek contoh: semen, baja, pasokan dan permintaan, pulp dan kertas, amonia dan pupuk, tekstil, serta makanan dan minuman. Pilih skenario, lalu geser tahunnya atau tekan **Putar**; pabrik dan grafiknya ikut berubah. **Buka contoh ini** membuka proyeknya dengan skenario itu terpilih. Mengubah contoh tidak merusaknya: setiap kali dibuka, contoh kembali ke isi awal.
 
 **Pekerjaan yang belum disimpan** muncul bila aplikasi tertutup sebelum Anda menyimpan. Tekan **Pulihkan** untuk melanjutkannya.
 
@@ -234,6 +234,41 @@ Mengapa setiap teknologi dipakai atau tidak pada satu tahun: biaya per satuan pr
 
 Membandingkan hasil tahun dasar dengan statistik. Isi kolom statistik, lalu tekan **Terapkan** untuk menyimpan faktor pengalinya di Data dasar. **Lepas semua faktor** mengembalikannya ke 100%.
 
+### Sensitivitas
+
+Menunjukkan angka mana yang paling menentukan hasil. Tab ini tidak perlu **Hitung** lebih dulu, dan isi proyek tidak berubah karenanya.
+
+1. Pilih **Skenario** yang diuji, **Skenario acuan**, dan **Jenis uji**: **Tornado** atau **Dua arah**.
+2. Untuk **Tornado**, buka daftar angka yang diuji, centang yang perlu, lalu atur **Batas bawah** dan **Batas atas**. Untuk **Dua arah**, pilih dua angka dan jumlah langkahnya.
+3. Tekan **Jalankan uji**. **Hentikan** membatalkannya kapan saja. Hasilnya bisa diekspor lewat **Ekspor…**.
+
+Yang bisa diuji:
+
+| Angka | Yang diubah | Batas bawaan |
+| --- | --- | --- |
+| Harga energi dan bahan | Harga dan biaya beban aliran itu, dari semua pemasoknya | ±20% |
+| Investasi per teknologi | Investasi, pemasangan, infrastruktur, dan retrofit | ±20% |
+| Pemakaian energi per teknologi | Semua pemakaian energinya | ±10% |
+| Produksi per produk | Permintaannya | ±10% |
+| Harga karbon | Harga karbon skenario | ±20% |
+| Kurs | Investasi, sebesar porsi valuta asingnya | ±20% |
+| Tingkat diskonto | Diskonto semua teknologi dan diskonto sosial | ±2 poin |
+
+- Persen berarti perubahan dari angka di proyek. Batas bawaan hanyalah titik awal pengujian, bukan data dan bukan perkiraan peluang.
+- **Kurs** muncul bila ada teknologi yang diisi porsi valuta asingnya. Porsi itu terisi 100% saat harga dari paket LCT dipakai.
+- Untuk LCT yang dipasang sebagai retrofit, rentang penghematan, pengurangan gas, atau investasinya diambil dari sumbernya bila ada (tertulis **dari sumber**).
+- Mengubah tingkat diskonto juga mengubah cara biaya dijumlahkan, sehingga batangnya sering paling panjang.
+
+Ada tiga ukuran, semuanya dihitung untuk seluruh masa simulasi:
+
+- **Biaya total**: nilai kini, pada tingkat diskonto sosial, dari cicilan investasi, operasi, energi dan bahan, harga karbon, dan pajak energi, dikurangi subsidi.
+- **Emisi kumulatif**: jumlah Scope 1 dan 2.
+- **Biaya per ton**: sama seperti di Biaya-manfaat, terhadap skenario acuan.
+
+Di skenario optimasi setiap uji dioptimasi ulang; di skenario accounting rencananya tetap. Tanda ◆ berarti pilihannya berubah: porsi teknologi, bahan bakar campuran, atau pemasok bergeser lebih dari 1 poin persentase di salah satu tahun. Tanda ✕ berarti ada batas yang dilanggar.
+
+Untuk memeriksa satu baris sendiri: ubah angka itu di Data dengan persentase yang sama, hitung, lalu bandingkan biaya per tonnya dengan yang di Biaya-manfaat; keduanya harus sama. Rumus lain yang merujuk angka itu tidak ikut berubah di dalam uji.
+
 ## Dasbor
 
 Kumpulan tampilan dari layar Hasil. Tambahkan dengan tombol **Ke dasbor**.
@@ -245,7 +280,7 @@ Susunannya tersimpan di berkas proyek, dan bisa ikut di [laporan](#laporan).
 
 ## LCT
 
-Kumpulan teknologi rendah karbon (LCT) untuk semen, baja, dan utilitas umum, lengkap dengan biaya, kinerja, dan sumber setiap angkanya. Belum ada yang masuk ke proyek sampai Anda menerapkannya.
+Kumpulan teknologi rendah karbon (LCT) untuk semen, baja, pulp dan kertas, amonia dan pupuk, tekstil, makanan dan minuman, serta utilitas umum, lengkap dengan biaya, kinerja, dan sumber setiap angkanya. Belum ada yang masuk ke proyek sampai Anda menerapkannya.
 
 - **Daftar**: saring menurut industri, proses, atau kategori, lalu pilih satu teknologi. Panel kanan memuat angka, halaman sumber, dan tautannya.
 - **Bandingkan**: centang dua sampai enam teknologi untuk melihatnya dalam satu tabel, dengan harga di tahun yang sama.
@@ -258,8 +293,13 @@ Yang mengubah harga selalu terlihat di kelompok **LCT** di Asumsi kunci: indeks 
 
 Yang perlu diperiksa sebelum dipakai untuk keputusan:
 
-- Harga di paket berasal dari Amerika Serikat dan Eropa, dan sebagian sudah lama. Faktor lokasi mulai dari 1, jadi isi sendiri bila Anda tahu bedanya.
-- Yang bertulisan **tanpa harga** baru bisa diterapkan setelah Anda mengisi harganya.
+- Harga di paket berasal dari Amerika Serikat, Eropa, Tiongkok, dan kumpulan studi kasus dunia, bukan dari Indonesia, dan sebagian sudah lama. Faktor lokasi mulai dari 1, jadi isi sendiri bila Anda tahu bedanya.
+- Yang bertulisan **tanpa harga** baru bisa diterapkan setelah Anda mengisi harganya. Ini termasuk hampir semua teknologi tekstil, minuman, dan asam nitrat.
+- Harga dari sumber Tiongkok dalam yuan (2012) diubah dengan kurs di sumbernya dan tidak disesuaikan inflasinya, karena paket tidak punya indeks harga yuan.
+- Sumber data amonia tidak memberi umur alat. Divo tidak menebaknya: cicilan retrofitnya mengikuti umur alat tempat dipasang.
+- Data minuman berasal dari pabrik bir, per kiloliter produk. Pakai untuk produk lain hanya bila prosesnya mirip.
+- Pengurangan N2O di pabrik asam nitrat memerlukan **Gas proses** N2O di teknologinya, dan baru terlihat di hasil bila cakupan gas proyek CO2e.
+- Saat harga dari paket dipakai, **Porsi valuta asing** teknologi itu diisi 100%. Belum memengaruhi hasil; ubah bila sebagian dibeli di dalam negeri.
 - Biaya angkut dan simpan CO2 dihitung nol sampai Anda mengisinya.
 - Alat yang umurnya lebih pendek dari teknologi tempatnya dipasang tidak dihitung biaya penggantiannya.
 - Beberapa penghematan di teknologi yang sama tidak selalu bisa dijumlahkan.
@@ -269,6 +309,72 @@ Yang perlu diperiksa sebelum dipakai untuk keputusan:
 **Tambah LCT sendiri…** meminta sumber untuk setiap angka. Untuk banyak sekaligus, buat contoh isian Excel, isi, lalu impor. **Ekspor untuk diusulkan…** menulis tambahan Anda ke Excel supaya bisa dikirim ke pengelola paket.
 
 Memasang paket baru tidak pernah mengubah angka di proyek. Divo hanya memberi tanda di ikon LCT bila ada angka yang berbeda.
+
+## Keuangan
+
+Menjawab siapa membayar, siapa mendapat apa, dan siapa menanggung risiko. Hitung dulu dua skenario, lalu buka **Keuangan** (Ctrl+9).
+
+1. Pilih **Skenario** yang ingin didanai dan **Skenario acuan**. Semua angka adalah selisih keduanya, jadi pilih acuan yang harga karbon dan harga energinya sama, hanya tanpa investasinya.
+2. Tekan **Tambah paket**, beri nama, misalnya PLTS atap, lalu centang teknologinya. Daftarnya hanya berisi teknologi yang investasinya bertambah dibanding acuan.
+3. Centang **Skema pembiayaan** dan isi syaratnya. Satu paket boleh memakai campuran; sisanya modal sendiri.
+4. Baca hasilnya di tab **Arus kas**, **Risiko**, dan **Perbandingan**.
+
+Pengaturannya tersimpan di berkas proyek dan bisa diurungkan. Hasil teknisnya tidak berubah, dan Divo tidak memberi nasihat investasi.
+
+### Skema
+
+| Skema | Membayar di depan | Yang Anda isi | Penanggung risiko kinerja bawaan |
+|---|---|---|---|
+| Modal sendiri | Pabrik | Imbal hasil yang diminta | Pabrik |
+| Kredit bank atau kredit hijau | Bank dan pabrik | Porsi, bunga, tenor, masa tenggang | Pabrik |
+| Leasing | Perusahaan leasing | Porsi, cicilan, lama leasing, opsi beli | Pabrik |
+| ESCO bagi hasil | ESCO | Porsi, bagi hasil, lama kontrak | ESCO |
+| ESCO jaminan hemat | Pabrik atau bank | Penghematan yang dijamin, biaya jasa, lama kontrak | ESCO sebatas jaminan |
+| PPA (kontrak beli energi) | Pengembang | Tarif, kenaikan tarif, lama kontrak, investasi pengembang | Pengembang |
+| Hibah atau insentif | Pemberi hibah, sebagian | Porsi | Pabrik |
+
+**ESCO jaminan hemat** bukan cara membayar, melainkan kontrak tambahan di atas pendanaan yang dipilih.
+
+### Cara arus kas dihitung
+
+Untuk setiap tahun:
+
+- **Penghematan** = biaya skenario acuan dikurangi biaya skenario: energi, bahan, harga karbon, pajak energi, operasi, serta pembongkaran dan nilai sisa. Angkanya bisa negatif, misalnya CCS yang menambah pemakaian listrik.
+- **Investasi tambahan** = investasi skenario dikurangi acuan, sesudah subsidi investasi. Paket mendanai bagian yang bertambah; sisanya dibayar pabrik.
+- Semua angka dikalikan inflasi sejak tahun pertama, lalu cicilan dan bunga dihitung.
+- Sesudah tahun akhir model, penghematan tahun terakhir diteruskan sebanding dengan investasi yang masih berumur, sampai umurnya habis.
+- Penghematan paket = porsi paket kali penghematan seluruh proyek. Porsi bawaannya sebanding dengan investasinya; ubah bila paketnya jelas menghemat lebih atau kurang.
+
+| Skema | Aturan |
+|---|---|
+| Kredit | Cair di tahun investasi. Selama masa tenggang hanya bunga, lalu cicilan tetap sampai tenor habis. Tenor sudah termasuk masa tenggang |
+| Leasing | Cicilan = persen nilai aset, mulai tahun sesudahnya. Opsi beli dibayar di akhir masa leasing |
+| ESCO bagi hasil | ESCO membayar porsinya dan menerima persen dari penghematan paket yang positif selama kontrak, sejak tahun investasi |
+| PPA | Pabrik membayar tarif kali energi teknologi paket, sejak tahun investasi selama kontrak. Sesudah itu aset menjadi milik pabrik. Pembayaran ke pemasok kontrak yang dicentang diganti tarif ini. Investasi pengembang bawaan hanya biaya teknologi paket, jadi isi sendiri bila pembangkit untuk kontrak itu ikut dibangun pengembang |
+| ESCO jaminan hemat | ESCO membayar kekurangan bila penghematan di bawah persen yang dijamin. Pabrik membayar biaya jasa tiap tahun kontrak |
+| Hibah | Menutup porsinya di tahun investasi |
+
+Komitmen bank, leasing, dan hibah sebesar rencana; bila investasi membengkak, pabrik yang menutup selisihnya. ESCO dan pengembang membayar biaya sebenarnya.
+
+Pajak penghasilan dimatikan secara bawaan. Bila dicentang, satu tarif berlaku untuk semua pihak kecuali pemberi hibah, penyusutan garis lurus seumur aset, dan rugi mengurangi pajak atas laba lain.
+
+### Indikator
+
+- NPV: nilai kini arus kas pihak itu pada tahun pertama, dengan imbal hasil yang diminta pihak itu. Kosong berarti tingkat diskonto sosial proyek.
+- IRR dan **Balik modal (tahun)**: kosong bila arus kasnya tidak pernah negatif, atau modalnya tidak kembali.
+- DSCR: penghematan paket dibagi cicilan tahun itu. Di bawah 1 berarti penghematan tidak cukup untuk membayar cicilan.
+
+### Risiko
+
+Setiap risiko diguncang sendiri, lalu ditampilkan perubahan NPV setiap pihak. Angka bawaannya hanya pilihan untuk menguji, bukan data; ubah sesuai keyakinan Anda. **Keterlambatan** menggeser penghematan, sementara investasinya tetap dibayar sesuai jadwal. **Kurs** hanya berpengaruh pada teknologi yang porsi valuta asingnya diisi. Gagal bayar pihak lawan hanya berupa catatan.
+
+Di **Siapa menanggung**, pilih satu pihak bila kontrak memindahkan risiko itu kepadanya; **Sesuai kontrak** berarti mengikuti cara kerja skema.
+
+### Ekspor dan biaya modal
+
+**Ekspor ke Excel…** menghasilkan lembar berumus: ubah angka biru di lembar Asumsi, atau isi sel guncangan untuk menguji beberapa risiko sekaligus. Lembar Risiko dan Perbandingan berisi angka, bukan rumus.
+
+**Salin biaya modal ke tingkat diskonto…**, di tab **Perbandingan**, menulis biaya modal campuran tiap paket (tanpa inflasi) ke tingkat diskonto teknologinya di skenario itu. Hitung ulang sesudahnya; pilihan teknologinya bisa berbeda. Langkah ini bisa diurungkan.
 
 ## Mengisi angka
 
@@ -332,6 +438,27 @@ Tambahkan lewat **Model**, **Tambah batas…**, lalu isi minimum atau maksimumny
 | Retrofit | Kiln yang diubah paling banyak 200 kt per tahun |
 
 Batas yang mustahil dipenuhi tidak menggagalkan perhitungan. Divo melaporkan batas mana yang bertentangan dan berapa kurangnya.
+
+## Gas rumah kaca selain CO2
+
+Proyek menghitung CO2 saja, kecuali Anda memilih lain. Di cabang proyek, bagian **Umum**:
+
+| Isian | Pilihan |
+|---|---|
+| cakupan gas | **CO2** (bawaan), atau **CO2e**: CH4, N2O, dan gas proses ikut dihitung |
+| edisi GWP | **AR5** (bawaan, sama dengan inventarisasi GRK Indonesia), AR4, atau AR6 |
+| gas untuk harga karbon | **CO2**, atau **CO2e** bila gas lain ikut dikenai harga karbon |
+
+Selama cakupan gas CO2, layar dan hasilnya sama seperti sebelumnya. Sesudah memilih CO2e:
+
+- **Pembakaran.** Isi faktor CH4 dan N2O di daftar **Bahan bakar acuan** (kg/TJ) atau langsung di cabang aliran. Satu teknologi bisa memakai faktornya sendiri lewat **Tambah baris**, misalnya karena jenis tungkunya.
+- **Proses.** Tambahkan CH4, N2O, PFC, HFC, atau SF6 di teknologinya lewat **Tambah baris**, **Gas proses**. Satuannya massa gas per satuan produk.
+- **Batas.** Di **Properti** batas emisi, **Gas yang dibatasi** memilih CO2 atau CO2e.
+- **Hasil.** Grafik emisi, laporan, biaya-manfaat, dan kurva abatement memakai CO2e, dengan rincian per gas. **Massa gas selain CO2** menampilkan massanya dalam ton.
+
+Divo belum mengisi faktor CH4 dan N2O bawaan. Faktor yang kosong dihitung nol, dan daftar **Masalah** menyebut bahan bakarnya.
+
+CH4 dan N2O dari biomassa tetap dihitung walaupun CO2 biogeniknya dipisahkan. Penangkapan karbon hanya menangkap CO2. CH4 memakai satu nilai GWP, yaitu CH4 non-fosil (AR5: 28), untuk pembakaran dan proses. Faktor emisi Scope 2 dipakai sebagaimana Anda isi.
 
 ## Biaya dan teknologi
 
@@ -402,6 +529,21 @@ Divo tidak mengirim data ke mana pun dan tidak membutuhkan internet. Melepas apl
 
 Demo web berbeda: proyeknya hanya ada di tab itu dan hilang saat tab ditutup. Pakai demo hanya untuk data contoh.
 
+## Pindah dari v1.1
+
+Pemasang v1.2 menggantikan v1.1 di folder yang sama. Proyek dan pengaturan Anda tetap ada.
+
+- **Hasilnya sama.** Proyek v1.1 memberi angka yang sama di v1.2 selama fitur barunya belum dipakai.
+- **Berkas aslinya disalin.** Saat proyek v1.1 pertama kali disimpan di v1.2, salinan aslinya dibuat di folder yang sama. Berkas yang sudah disimpan di v1.2 tidak bisa dibuka lagi di v1.1.
+- **Proyek baru memakai set bahan bakar Indonesia (ESDM).** Proyek lama tetap memakai set yang sudah ada.
+
+| Yang baru | Tempatnya |
+|---|---|
+| Gas rumah kaca selain CO2 | [Gas rumah kaca selain CO2](#gas-rumah-kaca-selain-co2) |
+| Empat industri baru dan teknologinya | [LCT](#lct) |
+| Uji sensitivitas | [Sensitivitas](#sensitivitas) |
+| Mode Keuangan | [Keuangan](#keuangan) |
+
 ## Pindah dari v1.0
 
 Pemasang v1.1 menggantikan v1.0 di folder yang sama. Proyek dan pengaturan Anda tetap ada.
@@ -457,7 +599,7 @@ python\python.exe -m divo hitung data.xlsx
 | Ctrl+Z, Ctrl+Y | Urungkan, ulangi |
 | Ctrl+H | Cari dan ganti |
 | Ctrl+F | Cari cabang di pohon |
-| Ctrl+1 sampai 8 | Data, Diagram, Skenario, Stok, Perhitungan, Hasil, Dasbor, LCT |
+| Ctrl+1 sampai 9 | Data, Diagram, Skenario, Stok, Perhitungan, Hasil, Dasbor, LCT, Keuangan |
 | Panah, Shift+panah | Di Diagram: geser kotak yang dipilih, sedikit atau banyak |
 | Ctrl+A, Esc | Di Diagram: pilih semua, batalkan pilihan |
 | F2, Delete | Ubah, kosongkan atau hapus |

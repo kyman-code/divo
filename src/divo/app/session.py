@@ -17,13 +17,14 @@ from datetime import datetime
 from pathlib import Path
 
 from ..bahasa import LANGUAGES, Formula, J, T, revive, say, walk
-from .. import APP, TRIAL, links, store
+from .. import APP, TRIAL, finance, links, store
 from ..book import ACCOUNT, BASE, WRONG, Book
 from ..examples import EXAMPLES, english_fuels, example
+from ..fuels import esdm_fuels
 from ..model import DataError
 from ..sheet import SheetError, changes, describe, merge, read_csv, read_workbook, unexplained, write_csv, write_fixes, write_workbook
 from ..store import FileError, Run
-from . import alat, board, extract, lct, objects, report, results, table, views
+from . import alat, board, extract, keuangan, keuangan_xlsx, lct, objects, report, results, sensi, table, views
 from .objects import EditError
 from .outcome import Outcome
 
@@ -153,7 +154,7 @@ class Session:
         self.settings = settings or Settings()
         self.recovery = home() / "pemulihan"
         self.recovery.mkdir(exist_ok=True)
-        self.job = None
+        self.job = self.sens = None
         self.notice = ""                                 # ditampilkan sekali saat layar terbuka
         self.rev = 0                                     # naik setiap ada yang berubah; layar memakainya untuk menyegarkan
         self.stopped = threading.Event()
@@ -188,6 +189,8 @@ class Session:
         self._disk = None                                # sidik berkas saat terakhir dibaca atau ditulis di sini
         self._import = None
         self._cache, self.autosaved, self._outcome = {}, "", None
+        self.sens_stop()                                # uji sensitivitas dan hasilnya milik proyek yang ditutup
+        self.sens = None
 
     # ---- Berkas -----------------------------------------------------------
 
@@ -200,6 +203,7 @@ class Session:
     def new(self, name="Proyek baru", base_year=2025, end_year=2050, first_year=None, money="ribu USD", scenario=""):
         with self.lock:
             b = Book()
+            b.fuels = esdm_fuels()                       # proyek baru di aplikasi: faktor nasional Indonesia
             if self.settings.lang == "en":
                 english_fuels(b)
             try:
@@ -613,6 +617,84 @@ class Session:
         end = time.monotonic() + seconds
         while self.job and self.job["aktif"] and time.monotonic() < end:
             time.sleep(0.02)
+
+    # ---- Uji sensitivitas (D4) --------------------------------------------
+
+    def sens_items(self, scenario=None, reference=None) -> dict:
+        with self.lock:
+            self._need()
+            book = store.clone(self.book)
+        return sensi.options(book, scenario, reference)
+
+    def sens_start(self, **how) -> dict:
+        """Menyiapkan uji di salinan proyek, lalu menjalankannya di utas sendiri (D4-5)."""
+        job, steps = self._sens_prepare(**how)
+        threading.Thread(target=self._sens_run, args=(job, steps), daemon=True).start()
+        return dict(dari=job["dari"])
+
+    def _sens_prepare(self, **how):
+        with self.lock:
+            self._need()
+            if self.sens and self.sens["aktif"]:
+                raise EditError(T("Uji masih berjalan."))
+            book = store.clone(self.book)
+            job, steps = sensi.start(book, **how)
+            self.sens = job
+        return job, steps
+
+    def _sens_run(self, job, steps):
+        while sensi.step(job, steps):
+            pass
+
+    def sens_stop(self) -> bool:
+        job = getattr(self, "sens", None)
+        if not job or not job["aktif"] or job["batal"]:
+            return False
+        job["batal"] = True
+        return True
+
+    def sens_state(self) -> dict:
+        with self.lock:
+            self._need()
+            j = self.sens
+            if not j:
+                return dict(aktif=False, batal=False, ke=0, dari=0, detik=0.0, galat="", hasil=None, usang=False)
+            now = self.fingerprints()
+            stale = bool(j["hasil"]) and any(now.get(n) != mark for n, mark in j["sidik"].items())
+            return {k: j[k] for k in ("aktif", "batal", "ke", "dari", "detik", "galat", "hasil")} | dict(usang=stale)
+
+    def sens_save(self, path, overwrite=False, lang="") -> str:
+        with self.lock:
+            self._need()
+            h = self.sens and self.sens["hasil"]
+            if not h:
+                raise EditError(T("Belum ada hasil uji untuk diekspor."))
+            info = extract.info_rows(self.book, T("{0}, acuan {1}", h["skenario"], h["acuan"]))
+        return self._write_table(path, overwrite, T("Uji sensitivitas"), sensi.tables(h), info, sensi.notes(h), lang=lang)
+
+    # ---- Mode Keuangan (D5) ------------------------------------------------
+
+    def keuangan(self, skenario=None, acuan=None) -> dict:
+        return keuangan.view(self, skenario, acuan)
+
+    def keu_simpan(self, isi) -> None:
+        def put(b):
+            b.keuangan = keuangan.tidy(isi)
+        self.change(T("Ubah pendanaan"), put, dict(keuangan=True), looks=True)
+
+    def keu_biaya_modal(self) -> dict:
+        return keuangan.capital(self)
+
+    def keu_ekspor(self, path, overwrite=False, lang="") -> str:
+        try:
+            isi, s, r, d = keuangan.gather(self)
+            cfg = finance.config(d, keuangan.raw_config(isi))
+        except finance.FinError as e:
+            raise EditError(e.args[0]) from None
+        with self.lock:
+            target, lang = self._target(path, overwrite, ".xlsx"), self.settings.file_lang(lang)
+            info = extract.info_rows(self.book, T("{0}, acuan {1}", s, r), d.runs)
+        return self._put(target, lambda: keuangan_xlsx.write(target, d, cfg, info, lang, self.settings.dec))
 
     def copy_result(self, scenario, name):
         """S-04: menyalin hasil optimasi menjadi skenario accounting yang bisa diubah."""

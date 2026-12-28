@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 from ..analysis import model
+from ..gases import CO2E
 from ..model import PURCHASE, State
 from ..physics import coef
 from ..schema import LIMIT, Addr
@@ -96,6 +97,7 @@ class Outcome:
         if x.type == "pasokan":
             return self._sum("neraca", "beli", lambda r: r["aliran"] == x.flow)
         if x.type == "emisi":
-            out = self._sum("emisi", "bersih", lambda r: not x.processes or r["proses"] in x.processes)
+            col = "co2e" if x.gas == CO2E and any("co2e" in r for r in self.t["emisi"]) else "bersih"
+            out = self._sum("emisi", col, lambda r: not x.processes or r["proses"] in x.processes)
             return {y: v + s for (y, v), s in zip(out.items(), self._sum("emisi_total", "scope2_pasar" if x.basis == "pasar" else "scope2", lambda r: True).values())} if x.scope2 else out
         return None
