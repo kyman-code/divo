@@ -1,0 +1,2205 @@
+{
+ "paket": "divo-alat",
+ "nama": "Paket alat Divo",
+ "versi": "1.0.0",
+ "tanggal": "2026-12-27",
+ "format": 1,
+ "sumber": {
+  "bankdunia": {
+   "judul": "World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, bagian 3.2",
+   "tautan": "https://documents1.worldbank.org/curated/en/466331592817725242/pdf/Global-Photovoltaic-Power-Potential-by-Country.pdf",
+   "lisensi": "Hak cipta World Bank; satu angka dikutip",
+   "wilayah": "Indonesia",
+   "dibuka": "2026-12-27"
+  },
+  "dea": {
+   "judul": "Danish Energy Agency, Technology Data, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://ens.dk/technologydata",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "CC BY 4.0",
+   "wilayah": "Denmark",
+   "dibuka": "2026-12-27"
+  },
+  "epa-semen": {
+   "judul": "US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Portland Cement Industry",
+   "tautan": "https://www.epa.gov/sites/default/files/2015-12/documents/cement.pdf",
+   "lisensi": "Dokumen pemerintah Amerika Serikat",
+   "wilayah": "Amerika Serikat",
+   "dibuka": "2026-12-27"
+  },
+  "jrc": {
+   "judul": "European Commission JRC, JRC-EU-TIMES (2019), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://zenodo.org/records/3544900",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "CC BY 4.0",
+   "wilayah": "Uni Eropa",
+   "dibuka": "2026-12-27"
+  },
+  "lbnl-baja": {
+   "judul": "Lawrence Berkeley National Laboratory, LBNL-4314E (2010), kurva biaya hemat energi industri baja Amerika Serikat",
+   "tautan": "https://www.osti.gov/biblio/1008330",
+   "lisensi": "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu",
+   "wilayah": "Amerika Serikat",
+   "dibuka": "2026-12-27"
+  },
+  "orc": {
+   "judul": "Tartière dan Astolfi (2017) serta Aghahosseini dan Breyer (2020), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://doi.org/10.1016/j.egypro.2017.09.159",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "Angkanya dikutip satu per satu",
+   "wilayah": "Dunia",
+   "dibuka": "2026-12-27"
+  }
+ },
+ "ikon": {
+  "sumber": "<circle class=\"h\" cx=\"15\" cy=\"24\" r=\"10\"/><path class=\"o\" d=\"M25 24h18M36 17l7 7-7 7\"/>",
+  "tujuan": "<path class=\"o\" d=\"M5 24h17M15 17l7 7-7 7\"/><circle class=\"h\" cx=\"33\" cy=\"24\" r=\"10\"/>",
+  "simpul": "<path class=\"o\" d=\"M4 24h12M32 24h12M24 4v12M24 32v12\"/><circle class=\"h\" cx=\"24\" cy=\"24\" r=\"8\"/>",
+  "unit": "<path d=\"M7 9h34v30H7z\"/><path class=\"h\" d=\"M7 9h34v7H7z\"/><path class=\"o\" d=\"M15 28h18M27 22l6 6-6 6\"/>",
+  "silo": "<path d=\"M13 10v20l8 9v5h6v-5l8-9V10z\"/><path class=\"d\" d=\"M13 21h22v9l-8 9h-6l-8-9z\"/><path d=\"M13 10c0-3 5-5 11-5s11 2 11 5-5 4-11 4-11-1-11-4z\"/>",
+  "timbunan": "<path class=\"d\" d=\"M4 40l14-24 8 12 6-8 12 20z\"/><path class=\"o\" d=\"M2 40h44M14 23l4 4 4-4\"/><path class=\"o\" d=\"M30 6v6M27 10l3 3 3-3\"/>",
+  "konveyor": "<path d=\"M9 36a4.500 4.500 0 0 1-2-9l30-14a4.500 4.500 0 0 1 4 8z\"/><circle class=\"h\" cx=\"9\" cy=\"31.500\" r=\"2.200\"/><circle class=\"h\" cx=\"39\" cy=\"17\" r=\"2.200\"/><path class=\"d\" d=\"M14 21l3-5 5 1 1 3zM25 16l3-6 5 2v1z\"/><path class=\"o\" d=\"M16 33v9M30 26.500V42M11 42h24\"/>",
+  "tangki": "<path d=\"M9 12v26c0 3 7 5 15 5s15-2 15-5V12z\"/><path class=\"b\" d=\"M9 23v15c0 3 7 5 15 5s15-2 15-5V23c0 3-7 5-15 5S9 26 9 23z\"/><ellipse cx=\"24\" cy=\"12\" rx=\"15\" ry=\"5\"/>",
+  "penghancur": "<path d=\"M7 5h34l-9 14H16z\"/><path class=\"d\" d=\"M13 5l4-1 3 4 5-3 5 4 3-4 2 0-6 9H19z\"/><circle cx=\"16\" cy=\"28\" r=\"7.500\"/><circle cx=\"32\" cy=\"28\" r=\"7.500\"/><circle class=\"h\" cx=\"16\" cy=\"28\" r=\"2\"/><circle class=\"h\" cx=\"32\" cy=\"28\" r=\"2\"/><path class=\"d\" d=\"M18 42l2-3 3 1 0 3zM26 43l1-4 3 0 1 4z\"/>",
+  "ayakan": "<path d=\"M5 14l32 8v6L5 20z\"/><path class=\"o\" d=\"M9 18v-3M15 19.500v-3M21 21v-3M27 22.500v-3M33 24v-3\"/><circle class=\"d\" cx=\"13\" cy=\"8\" r=\"3\"/><circle class=\"d\" cx=\"22\" cy=\"10\" r=\"3.500\"/><circle class=\"d\" cx=\"12\" cy=\"31\" r=\"1.500\"/><circle class=\"d\" cx=\"19\" cy=\"35\" r=\"1.500\"/><circle class=\"d\" cx=\"25\" cy=\"32\" r=\"1.500\"/><circle class=\"d\" cx=\"41\" cy=\"33\" r=\"3\"/><path class=\"o\" d=\"M7 42h34\"/>",
+  "boiler": "<path d=\"M30 14V5h6v11\"/><path d=\"M7 14h27a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z\"/><path class=\"p\" transform=\"translate(14 28) scale(0.95)\" d=\"M0-9c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 1 1 2 2 2 3 1-2 1-4 1-7z\"/><path class=\"b\" d=\"M25 24h11v8H25z\"/><path class=\"o\" d=\"M10 38v5M35 38v5\"/>",
+  "pompa-panas": "<path d=\"M5 11h38v28H5z\"/><circle class=\"b\" cx=\"17\" cy=\"25\" r=\"8\"/><path class=\"o\" d=\"M17 25l0-7M17 25l6 3.500M17 25l-6 3.500\"/><path class=\"p\" d=\"M34 17l5 6h-3v9h-4v-9h-3z\"/>",
+  "penukar-panas": "<circle cx=\"24\" cy=\"24\" r=\"15\"/><path class=\"o\" d=\"M2 24h12l4-8 7 16 5-8h16\"/><path class=\"p\" d=\"M21 3h6l-3 5z\"/><path class=\"b\" d=\"M21 45h6l-3-5z\"/>",
+  "pengering": "<path d=\"M8 13l32 6v15L8 28z\"/><ellipse class=\"d\" cx=\"8\" cy=\"20.500\" rx=\"3\" ry=\"7.500\"/><path class=\"h\" d=\"M17 14.700l4 .8v15l-4-.8zM30 17.200l4 .8v15l-4-.8z\"/><path class=\"b\" d=\"M14 6c2-2 3 1 5 0M24 8c2-2 3 1 5 0\"/><path class=\"o\" d=\"M17 36v6M33 38v4M12 42h27\"/>",
+  "tungku": "<path d=\"M20 10V4h8v6\"/><path d=\"M8 42V18l8-8h16l8 8v24z\"/><path class=\"d\" d=\"M13 23h22v14H13z\"/><path class=\"p\" transform=\"translate(24 32) scale(0.85)\" d=\"M0-9c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 1 1 2 2 2 3 1-2 1-4 1-7z\"/><path class=\"o\" d=\"M4 42h40\"/>",
+  "pompa": "<path d=\"M22 13h20v8H34\"/><circle cx=\"22\" cy=\"26\" r=\"13\"/><path class=\"b\" d=\"M15 18l15 8-15 8z\"/><path class=\"o\" d=\"M14 37l-4 6h24l-4-6\"/>",
+  "motor": "<path d=\"M36 21h8v6h-8z\"/><path d=\"M8 13h28v22H8z\"/><path class=\"o\" d=\"M13 13v5M18 13v5M26 13v5M31 13v5M13 30v5M18 30v5M26 30v5M31 30v5\"/><path class=\"d\" d=\"M12 35h20v6H12z\"/><path class=\"h\" transform=\"translate(22 24) scale(0.7)\" d=\"M2-9L-6 2h5l-2 8L6-2H1z\"/>",
+  "kipas": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><path class=\"b\" d=\"M24 24c-6-4-6-12 1-14 4 4 3 9-1 14zM24 24c7-2 13 3 11 10-5 1-9-3-11-10zM24 24c0 7-7 11-12 6 1-5 6-7 12-6z\"/><circle class=\"h\" cx=\"24\" cy=\"24\" r=\"2.800\"/>",
+  "kompresor": "<path d=\"M9 7l26 9v16L9 41z\"/><path class=\"b\" d=\"M9 7l9 3v28l-9 3z\"/><path class=\"o\" d=\"M35 24h9M4 24h5\"/><path class=\"o\" d=\"M23 20l5 4-5 4\"/>",
+  "menara-pendingin": "<path d=\"M9 43c6-11 7-19 4-33h22c-3 14-2 22 4 33z\"/><path class=\"b\" d=\"M9 43c2-4 4-7 5-11h20c1 4 3 7 5 11z\"/><path class=\"o\" d=\"M17 6c2-3 4 1 6-2M27 6c2-3 4 1 6-2M13 10h22\"/>",
+  "chiller": "<path d=\"M5 12h38v26H5z\"/><path class=\"b\" d=\"M5 12h38v7H5z\"/><path class=\"o\" d=\"M24 21v14M18 24.500l12 7M30 24.500l-12 7\"/><path class=\"o\" d=\"M11 38v4M37 38v4\"/>",
+  "turbin-uap": "<path d=\"M10 17l27-10v34L10 31z\"/><path class=\"b\" d=\"M28 10.300l9-3.300v34l-9-3.300z\"/><path class=\"o\" d=\"M37 24h8M3 24h7M14 17v-9h-5M16 21v6M22 18v12\"/>",
+  "turbin-gas": "<path d=\"M4 9l16 8v14L4 39z\"/><path d=\"M44 9L28 17v14l16 8z\"/><path class=\"d\" d=\"M20 20h8v8h-8z\"/><path class=\"p\" transform=\"translate(24 13) scale(0.75)\" d=\"M0-9c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 1 1 2 2 2 3 1-2 1-4 1-7z\"/><path class=\"b\" d=\"M4 9l6 3v24l-6 3z\"/>",
+  "generator": "<circle cx=\"24\" cy=\"24\" r=\"17\"/><path class=\"o\" d=\"M12 24c4-10 8-10 12 0s8 10 12 0\"/><path class=\"o\" d=\"M41 24h5M2 24h5\"/><circle class=\"h\" cx=\"24\" cy=\"24\" r=\"2.500\"/>",
+  "trafo": "<circle cx=\"24\" cy=\"17\" r=\"11\"/><circle class=\"h\" cx=\"24\" cy=\"31\" r=\"11\"/><circle class=\"o\" cx=\"24\" cy=\"17\" r=\"11\"/><path class=\"o\" d=\"M24 6V2M24 42v4\"/>",
+  "plts": "<circle class=\"h\" cx=\"38\" cy=\"10\" r=\"5\"/><path class=\"b\" d=\"M12 16h26l-7 20H4z\"/><path class=\"o\" d=\"M20.700 16l-7.700 20M29.300 16L22 36M9.300 22.700h26.400M6.700 29.300h26.400M18 36v6M11 42h14\"/>",
+  "filter-kain": "<path d=\"M7 8h34v19l-12 11v6h-10v-6L7 27z\"/><path class=\"h\" d=\"M12 12h4v12h-4zM19 12h4v12h-4zM26 12h4v12h-4zM33 12h4v12h-4z\"/><path class=\"d\" d=\"M15 34h18l-4 4v6h-10v-6z\"/>",
+  "esp": "<path d=\"M7 8h34v19l-12 11v6h-10v-6L7 27z\"/><path class=\"o\" d=\"M13 12v13M35 12v13M19 12v13M29 12v13\"/><path class=\"h\" transform=\"translate(24 18) scale(0.75)\" d=\"M2-9L-6 2h5l-2 8L6-2H1z\"/><path class=\"d\" d=\"M15 34h18l-4 4v6h-10v-6z\"/>",
+  "cerobong": "<path d=\"M19 43l2-29h6l2 29z\"/><path class=\"h\" d=\"M20.700 18h6.600l.3 5h-7.200z\"/><path class=\"b\" d=\"M24 11c-3-1-2-5 1-5 1-4 7-4 8-1 4-1 6 4 2 6z\"/><path class=\"o\" d=\"M11 43h26\"/>",
+  "penyerap": "<path d=\"M15 12a9 7 0 0 1 18 0v26a9 6 0 0 1-18 0z\"/><path class=\"h\" d=\"M15 18h18v12H15z\"/><path class=\"o\" d=\"M15 18l18 12M33 18L15 30M21 18l12 8M15 22l12 8\"/><path class=\"o\" d=\"M24 5V2M5 36h10M33 12h10M39 8l4 4-4 4\"/>",
+  "reaktor": "<path d=\"M11 14c0-5 26-5 26 0v20c0 10-26 10-26 0z\"/><path class=\"b\" d=\"M11 24h26v10c0 10-26 10-26 0z\"/><path class=\"o\" d=\"M24 4v28M17 32h14M17 29v6M31 29v6\"/><path class=\"h\" d=\"M20 3h8v5h-8z\"/>",
+  "kolom": "<path d=\"M16 11a8 7 0 0 1 16 0v27a8 6 0 0 1-16 0z\"/><path class=\"o\" d=\"M16 16h12M32 21H20M16 26h12M32 31H20\"/><path class=\"b\" d=\"M16 35h16v3a8 6 0 0 1-16 0z\"/><path class=\"o\" d=\"M24 4h14v7M32 38h10M4 24h12\"/>",
+  "pencampur": "<path d=\"M6 14h36v14c0 8-8 13-18 13S6 36 6 28z\"/><path class=\"d\" d=\"M6 25h36v3c0 8-8 13-18 13S6 36 6 28z\"/><path class=\"o\" d=\"M10 20h28M16 15l-4 10M25 15l-4 10M34 15l-4 10\"/><path class=\"h\" d=\"M20 5h8v9h-8z\"/>",
+  "ipal": "<path d=\"M4 16v18c0 4 40 4 40 0V16\"/><path class=\"b\" d=\"M4 23c4-3 6 3 10 0s6 3 10 0 6 3 10 0 6 3 10 0v11c0 4-40 4-40 0z\"/><circle cx=\"15\" cy=\"31\" r=\"2\"/><circle cx=\"24\" cy=\"29\" r=\"2\"/><circle cx=\"33\" cy=\"31\" r=\"2\"/><path class=\"o\" d=\"M10 7h10v9M34 34v8h8\"/>",
+  "elektroliser": "<path d=\"M7 14h34v28H7z\"/><path class=\"b\" d=\"M7 23h34v19H7z\"/><path class=\"o\" d=\"M24 14v28\"/><path class=\"h\" d=\"M14 7h4v28h-4zM30 7h4v28h-4z\"/><circle cx=\"21\" cy=\"30\" r=\"1.400\"/><circle cx=\"21\" cy=\"36\" r=\"1.400\"/><circle cx=\"37\" cy=\"28\" r=\"1.400\"/><circle cx=\"37\" cy=\"34\" r=\"1.400\"/>",
+  "boiler-panas-buang": "<path d=\"M4 18l9-8h27v28H13l-9-8z\"/><path class=\"p\" d=\"M4 18l9-8v28l-9-8z\"/><path class=\"b\" d=\"M19 14h4v20h-4zM27 14h4v20h-4z\"/><path class=\"o\" d=\"M21 14V6h8v8M40 24h5\"/>",
+  "kompresor-torak": "<path d=\"M5 24a13 9 0 0 1 13-7h16a9 9 0 0 1 0 18H18A13 9 0 0 1 5 24z\"/><path class=\"b\" d=\"M24 17h10a9 9 0 0 1 0 18H24z\"/><path d=\"M12 8h14v9H12z\"/><path class=\"o\" d=\"M16 8V4M22 8V4M13 35v6M34 35v6\"/>",
+  "vrm": "<path d=\"M14 5h20l6 14v18H8V19z\"/><path class=\"d\" d=\"M12 31h24v5H12z\"/><path class=\"h\" d=\"M12 21l8 3-2 7-8-3zM36 21l-8 3 2 7 8-3z\"/><path class=\"o\" d=\"M24 5v8M20 37v6M28 37v6M12 43h24\"/>",
+  "ball-mill": "<path d=\"M9 13h30v20H9z\"/><path class=\"d\" d=\"M9 25h30v8H9z\"/><circle class=\"h\" cx=\"15\" cy=\"28\" r=\"2.600\"/><circle class=\"h\" cx=\"21.500\" cy=\"29.500\" r=\"2.600\"/><circle class=\"h\" cx=\"28\" cy=\"28\" r=\"2.600\"/><circle class=\"h\" cx=\"34\" cy=\"29.500\" r=\"2.600\"/><path d=\"M3 20h6v6H3zM39 20h6v6h-6z\"/><path class=\"o\" d=\"M14 33v8M34 33v8M9 41h30M19 13v9M29 13v9\"/>",
+  "roller-press": "<path class=\"d\" d=\"M17 4h14l-5 11h-4z\"/><circle cx=\"13.500\" cy=\"26\" r=\"10\"/><circle cx=\"34.500\" cy=\"26\" r=\"10\"/><circle class=\"h\" cx=\"13.500\" cy=\"26\" r=\"3\"/><circle class=\"h\" cx=\"34.500\" cy=\"26\" r=\"3\"/><path class=\"d\" d=\"M22 38h4v6h-4z\"/>",
+  "pemisah": "<path d=\"M12 10h24v12L27 38v6h-6v-6L12 22z\"/><path class=\"d\" d=\"M17 31h14l-4 7v6h-6v-6z\"/><path class=\"o\" d=\"M24 10V4M36 14h8M40 10l4 4-4 4M4 14h8\"/><path class=\"h\" d=\"M18 15h12v5H18z\"/>",
+  "pemanas-awal": "<path class=\"o\" d=\"M6 44V5h36v39M6 18h36M6 31h36\"/><path d=\"M11 7h9v4l-3 5h-3l-3-5zM28 20h9v4l-3 5h-3l-3-5zM11 33h9v4l-3 5h-3l-3-5z\"/><path class=\"p\" d=\"M28 33h9v4l-3 5h-3l-3-5z\"/><path class=\"d\" d=\"M28 7h9v4l-3 5h-3l-3-5zM11 20h9v4l-3 5h-3l-3-5z\"/>",
+  "kalsinator": "<path d=\"M15 12c0-6 18-6 18 0v20l-6 7v5h-6v-5l-6-7z\"/><path class=\"p\" transform=\"translate(24 25) scale(1)\" d=\"M0-9c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 1 1 2 2 2 3 1-2 1-4 1-7z\"/><path class=\"o\" d=\"M33 13h10v8M5 30h10\"/>",
+  "kiln": "<path d=\"M5 14l38 8v12L5 26z\"/><path class=\"h\" d=\"M13 13.700l5 1v15l-5-1zM30 17.300l5 1v15l-5-1z\"/><path class=\"d\" d=\"M3 11h5v18H3z\"/><path class=\"p\" d=\"M43 24c-5-2-8 0-10 3 3 3 7 4 10 3z\"/><path class=\"o\" d=\"M13 33h6v7h-6zM30 36h6v5h-6zM7 41h34\"/>",
+  "pendingin-klinker": "<path d=\"M6 10h12v7h24v13H6z\"/><path class=\"d\" d=\"M9 22l31 0v4H9z\"/><path class=\"b\" d=\"M12 42v-5h-3l5-5 5 5h-3v5zM24 42v-5h-3l5-5 5 5h-3v5zM36 42v-5h-3l5-5 5 5h-3v5z\"/><path class=\"p\" d=\"M9 10h6v7H9z\"/>",
+  "penggiling-batu-bara": "<path d=\"M14 5h20l6 14v18H8V19z\"/><path class=\"k\" d=\"M12 30h24v6H12z\"/><path class=\"d\" d=\"M12 20l8 3-2 7-8-3zM36 20l-8 3 2 7 8-3z\"/><path class=\"o\" d=\"M20 37v6M28 37v6M12 43h24\"/><path class=\"k\" d=\"M20 11l3-2 4 1 1 4-4 2-4-1z\"/>",
+  "pengemasan": "<path d=\"M12 12l4-7h16l4 7v29H12z\"/><path class=\"h\" d=\"M12 21h24v11H12z\"/><path class=\"o\" d=\"M12 12h24M18 26.500h12\"/>",
+  "sinter": "<path d=\"M4 25h40v6H4z\"/><path class=\"d\" d=\"M6 19l4 2 4-3 5 3 4-3 5 3 5-3 5 3 4-2v6H6z\"/><path class=\"p\" transform=\"translate(13 11) scale(0.8)\" d=\"M0-9c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 1 1 2 2 2 3 1-2 1-4 1-7z\"/><circle class=\"h\" cx=\"9\" cy=\"36\" r=\"4\"/><circle class=\"h\" cx=\"39\" cy=\"36\" r=\"4\"/><path class=\"o\" d=\"M9 40h30M18 31v5M24 31v5M30 31v5\"/>",
+  "oven-kokas": "<path d=\"M4 14h40v24H4z\"/><path class=\"p\" d=\"M9 18h4v16H9zM17 18h4v16h-4zM25 18h4v16h-4zM33 18h4v16h-4z\"/><path class=\"d\" d=\"M4 9h40v5H4z\"/><path class=\"o\" d=\"M2 42h44M38 9V4M4 38v4M44 38v4\"/>",
+  "tanur-tinggi": "<path d=\"M19 6h10l1 6 6 16-3 6v8H15v-8l-3-6 6-16z\"/><path class=\"d\" d=\"M18 12h12l3 8H15z\"/><path class=\"p\" d=\"M12.500 28h23l-3 6v8h-17v-8z\"/><path class=\"o\" d=\"M4 30h9M44 30h-9M20 6l4-4 4 4M9 42h30\"/>",
+  "tungku-udara": "<path d=\"M8 17a6.500 7 0 0 1 13 0v24H8zM27 17a6.500 7 0 0 1 13 0v24H27z\"/><path class=\"p\" d=\"M8 25h13v16H8z\"/><path class=\"b\" d=\"M27 25h13v16H27z\"/><path class=\"o\" d=\"M14.500 10V5h19v5M4 41h40\"/>",
+  "konverter": "<path d=\"M17 12h14l7 10v10a14 11 0 0 1-28 0V22z\"/><path class=\"p\" d=\"M10 27h28v5a14 11 0 0 1-28 0z\"/><path class=\"h\" d=\"M22.500 2h3v20h-3z\"/><path class=\"o\" d=\"M4 25h6M38 25h6\"/>",
+  "busur-listrik": "<path d=\"M6 22h36v6c0 9-8 14-18 14S6 37 6 28z\"/><path class=\"p\" d=\"M7 30h34c-1 8-8 12-17 12S8 38 7 30z\"/><path d=\"M8 22c2-7 9-9 16-9s14 2 16 9z\"/><path class=\"d\" d=\"M14 4h4v22h-4zM22 4h4v22h-4zM30 4h4v22h-4z\"/>",
+  "tungku-ladle": "<path d=\"M9 18h30l-3 24H12z\"/><path class=\"p\" d=\"M10 26h28l-2 16H12z\"/><path class=\"d\" d=\"M17 5h3v24h-3zM22.500 5h3v24h-3zM28 5h3v24h-3z\"/><path class=\"o\" d=\"M4 22h6M38 22h6M7 18h34\"/>",
+  "tanur-reduksi": "<path d=\"M18 5h12v6l5 6v14l-8 9v4h-6v-4l-8-9V17l5-6z\"/><path class=\"d\" d=\"M13 19h22v7H13z\"/><path class=\"b\" d=\"M13 26h22v5l-8 9v4h-6v-4l-8-9z\"/><path class=\"o\" d=\"M3 28h10M9 24l4 4-4 4M35 16h9\"/>",
+  "cor-kontinu": "<path d=\"M9 5h16l-2 9H11z\"/><path class=\"p\" d=\"M10 9h14l-1 5H11z\"/><path class=\"d\" d=\"M14 14h6c0 14 6 19 24 19v6C21 39 14 30 14 14z\"/><circle class=\"h\" cx=\"24\" cy=\"21\" r=\"3\"/><circle class=\"h\" cx=\"33\" cy=\"26.500\" r=\"3\"/><circle class=\"h\" cx=\"14\" cy=\"34\" r=\"3\"/><circle class=\"h\" cx=\"25\" cy=\"42\" r=\"3\"/>",
+  "tungku-ulang": "<path d=\"M5 12h38v22H5z\"/><path class=\"d\" d=\"M2 24h44v5H2z\"/><path class=\"p\" transform=\"translate(14 18) scale(0.6)\" d=\"M0-9c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 1 1 2 2 2 3 1-2 1-4 1-7z\"/><path class=\"p\" transform=\"translate(24 18) scale(0.6)\" d=\"M0-9c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 1 1 2 2 2 3 1-2 1-4 1-7z\"/><path class=\"p\" transform=\"translate(34 18) scale(0.6)\" d=\"M0-9c4 4 6 7 6 10a6 6 0 0 1-12 0c0-2 1-4 3-6 1 1 2 2 2 3 1-2 1-4 1-7z\"/><path class=\"o\" d=\"M9 34v7M39 34v7M4 41h40M33 12V5h5v7\"/>",
+  "rol-panas": "<path d=\"M12 4h24v40H12z\"/><circle class=\"h\" cx=\"24\" cy=\"16\" r=\"6\"/><circle class=\"h\" cx=\"24\" cy=\"32\" r=\"6\"/><path class=\"p\" d=\"M2 20h22v7H2zM24 22.500h22v2.500H24z\"/>",
+  "rol-dingin": "<path d=\"M12 4h24v40H12z\"/><circle class=\"b\" cx=\"24\" cy=\"16\" r=\"6\"/><circle class=\"b\" cx=\"24\" cy=\"32\" r=\"6\"/><path class=\"d\" d=\"M2 21h22v5H2zM24 22.800h22v1.800H24z\"/>",
+  "penampung-gas": "<path d=\"M7 18h34v24H7z\"/><path class=\"h\" d=\"M10 18c0-10 28-10 28 0v10H10z\"/><path class=\"o\" d=\"M7 12v30M41 12v30M4 42h40M7 28h34\"/>"
+ },
+ "inggris": {
+  "CO2": "CO2",
+  "CO2 bertekanan": "compressed CO2",
+  "Efisiensi elektroliser alkali 100 MW": "Efficiency, 100 MW alkaline electrolyzer",
+  "Efisiensi ketel uap gas": "Efficiency, gas steam boiler",
+  "Efisiensi listrik ORC dari panas buang": "Electrical efficiency, ORC on waste heat",
+  "Efisiensi listrik kogenerasi turbin gas": "Electrical efficiency, gas turbine cogeneration",
+  "Energi primer, rata-rata Amerika Serikat 1994": "Primary energy, United States average 1994",
+  "Hasil listrik rata-rata Indonesia": "Average electricity yield in Indonesia",
+  "Listrik sampai klinker": "Electricity up to clinker",
+  "Listrik, penggiling rol": "Electricity, roller mill",
+  "Listrik, penggiling tabung": "Electricity, tube mill",
+  "Panas yang dihasilkan per listrik, sampai 125 °C": "Heat delivered per electricity used, up to 125 °C",
+  "Panas, kiln kering dengan pemanas awal dan prakalsiner": "Heat, dry kiln with preheater and precalciner",
+  "air": "water",
+  "air bersih": "clean water",
+  "air dingin": "chilled water",
+  "air hangat": "warm water",
+  "air limbah": "wastewater",
+  "air umpan": "feedwater",
+  "aliran apa pun": "any stream",
+  "aliran dingin": "cold stream",
+  "aliran panas": "hot stream",
+  "bahan": "material",
+  "bahan atau energi": "material or energy",
+  "bahan bakar": "fuel",
+  "bahan basah": "wet material",
+  "bahan curah": "bulk material",
+  "bahan kering": "dry material",
+  "bahan padat": "solid material",
+  "bahan panas": "hot material",
+  "bahan remuk": "crushed material",
+  "baja cair": "liquid steel",
+  "baja canai dingin": "cold rolled steel",
+  "baja canai panas": "hot rolled steel",
+  "batu": "rock",
+  "batu bara": "coal",
+  "batu bara kokas": "coking coal",
+  "batu pecah": "crushed rock",
+  "besi cair": "hot metal",
+  "besi spons": "sponge iron",
+  "bijih besi": "iron ore",
+  "bijih halus": "fine ore",
+  "billet": "billet",
+  "cairan": "liquid",
+  "campuran": "mixture",
+  "debu": "dust",
+  "energi": "energy",
+  "gas": "gas",
+  "gas berdebu": "dusty gas",
+  "gas bersih": "clean gas",
+  "gas buang": "flue gas",
+  "gas buang panas": "hot exhaust gas",
+  "gas kiln": "kiln gas",
+  "gas oven kokas": "coke oven gas",
+  "gas panas": "hot gas",
+  "gas pereduksi": "reducing gas",
+  "gas proses": "process gas",
+  "gas tanur": "blast furnace gas",
+  "gas tanur bertekanan": "pressurized blast furnace gas",
+  "halus": "fine",
+  "hasil": "output",
+  "hasil atas": "top product",
+  "hasil bawah": "bottom product",
+  "hasil reaksi": "reaction product",
+  "hidrogen": "hydrogen",
+  "kasar": "coarse",
+  "klinker": "clinker",
+  "klinker panas": "hot clinker",
+  "kokas": "coke",
+  "kokas halus": "coke breeze",
+  "listrik": "electricity",
+  "lumpur": "sludge",
+  "oksigen": "oxygen",
+  "panas": "heat",
+  "panas suhu rendah": "low-temperature heat",
+  "semen": "cement",
+  "semen kemasan": "packed cement",
+  "sinar matahari": "sunlight",
+  "sinter": "sinter",
+  "skrap": "scrap",
+  "slab": "slab",
+  "slab panas": "hot slab",
+  "tenaga putar": "shaft power",
+  "tepung": "powder",
+  "tepung baku": "raw meal",
+  "tepung batu bara": "pulverized coal",
+  "tepung panas": "hot meal",
+  "tepung terkalsinasi": "calcined meal",
+  "terak": "slag",
+  "uap": "steam",
+  "uap air": "water vapor",
+  "uap bekas": "exhaust steam",
+  "udara": "air",
+  "udara panas": "hot air",
+  "udara tekan": "compressed air",
+  "udara tersier": "tertiary air",
+  "World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, bagian 3.2": "World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, section 3.2",
+  "Hak cipta World Bank; satu angka dikutip": "Copyright World Bank; one figure quoted",
+  "Danish Energy Agency, Technology Data, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "Danish Energy Agency, Technology Data, via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Dokumen pemerintah Amerika Serikat": "United States government document",
+  "European Commission JRC, JRC-EU-TIMES (2019), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "European Commission JRC, JRC-EU-TIMES (2019), via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Lawrence Berkeley National Laboratory, LBNL-4314E (2010), kurva biaya hemat energi industri baja Amerika Serikat": "Lawrence Berkeley National Laboratory, LBNL-4314E (2010), energy saving cost curves for the United States steel industry",
+  "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu": "United States government research report; figures quoted one by one",
+  "Tartière dan Astolfi (2017) serta Aghahosseini dan Breyer (2020), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "Tartière and Astolfi (2017); Aghahosseini and Breyer (2020), via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Angkanya dikutip satu per satu": "Figures quoted one by one"
+ },
+ "alat": [
+  {
+   "id": "sumber",
+   "nama": {
+    "id": "Sumber",
+    "en": "Source"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "batas pabrik",
+   "fungsi": {
+    "id": "Tempat bahan atau energi masuk ke gambar. Neracanya tidak diperiksa.",
+    "en": "Where material or energy enters the drawing. Its balance is not checked."
+   },
+   "ikon": "sumber",
+   "jenis": "batas",
+   "masuk": [],
+   "keluar": [
+    "bahan atau energi"
+   ],
+   "satuan": "",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "tujuan",
+   "nama": {
+    "id": "Tujuan",
+    "en": "Destination"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "batas pabrik",
+   "fungsi": {
+    "id": "Tempat produk, limbah, atau energi keluar dari gambar. Neracanya tidak diperiksa.",
+    "en": "Where product, waste or energy leaves the drawing. Its balance is not checked."
+   },
+   "ikon": "tujuan",
+   "jenis": "batas",
+   "masuk": [
+    "bahan atau energi"
+   ],
+   "keluar": [],
+   "satuan": "",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "cerobong",
+   "nama": {
+    "id": "Cerobong",
+    "en": "Stack"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "batas pabrik",
+   "fungsi": {
+    "id": "Melepas gas buang ke udara. Neracanya tidak diperiksa.",
+    "en": "Releases flue gas to the air. Its balance is not checked."
+   },
+   "ikon": "cerobong",
+   "jenis": "batas",
+   "masuk": [
+    "gas buang"
+   ],
+   "keluar": [],
+   "satuan": "",
+   "lct": [
+    "ccs-boiler"
+   ],
+   "energi": []
+  },
+  {
+   "id": "simpul",
+   "nama": {
+    "id": "Pertemuan aliran",
+    "en": "Junction"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "batas pabrik",
+   "fungsi": {
+    "id": "Menggabung atau membagi aliran.",
+    "en": "Joins or splits streams."
+   },
+   "ikon": "simpul",
+   "jenis": "alat",
+   "masuk": [
+    "aliran apa pun"
+   ],
+   "keluar": [
+    "aliran apa pun"
+   ],
+   "satuan": "",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "unit",
+   "nama": {
+    "id": "Unit proses",
+    "en": "Process unit"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "batas pabrik",
+   "fungsi": {
+    "id": "Alat atau kelompok alat yang tidak ada di daftar.",
+    "en": "Equipment, or a group of it, that is not in the list."
+   },
+   "ikon": "unit",
+   "jenis": "alat",
+   "masuk": [
+    "bahan",
+    "energi"
+   ],
+   "keluar": [
+    "hasil"
+   ],
+   "satuan": "t/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "silo",
+   "nama": {
+    "id": "Silo",
+    "en": "Silo"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "penanganan bahan",
+   "fungsi": {
+    "id": "Menyimpan bahan curah.",
+    "en": "Stores bulk material."
+   },
+   "ikon": "silo",
+   "jenis": "alat",
+   "masuk": [
+    "bahan curah"
+   ],
+   "keluar": [
+    "bahan curah"
+   ],
+   "satuan": "t",
+   "lct": [
+    "semen-silo"
+   ],
+   "energi": []
+  },
+  {
+   "id": "timbunan",
+   "nama": {
+    "id": "Timbunan bahan",
+    "en": "Stockpile"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "penanganan bahan",
+   "fungsi": {
+    "id": "Menyimpan dan meratakan mutu bahan di lapangan.",
+    "en": "Stores material in the yard and evens out its quality."
+   },
+   "ikon": "timbunan",
+   "jenis": "alat",
+   "masuk": [
+    "bahan curah"
+   ],
+   "keluar": [
+    "bahan curah"
+   ],
+   "satuan": "t",
+   "lct": [
+    "semen-campur"
+   ],
+   "energi": []
+  },
+  {
+   "id": "konveyor",
+   "nama": {
+    "id": "Konveyor",
+    "en": "Conveyor"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "penanganan bahan",
+   "fungsi": {
+    "id": "Memindahkan bahan padat.",
+    "en": "Moves solid material."
+   },
+   "ikon": "konveyor",
+   "jenis": "alat",
+   "masuk": [
+    "bahan padat",
+    "listrik"
+   ],
+   "keluar": [
+    "bahan padat"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "semen-konveyor",
+    "semen-elevator"
+   ],
+   "energi": []
+  },
+  {
+   "id": "penghancur",
+   "nama": {
+    "id": "Penghancur",
+    "en": "Crusher"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "penggilingan",
+   "fungsi": {
+    "id": "Memecah batu menjadi ukuran umpan penggiling.",
+    "en": "Breaks rock to the size a mill can take."
+   },
+   "ikon": "penghancur",
+   "jenis": "alat",
+   "masuk": [
+    "batu",
+    "listrik"
+   ],
+   "keluar": [
+    "batu pecah"
+   ],
+   "satuan": "t/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "ayakan",
+   "nama": {
+    "id": "Ayakan",
+    "en": "Screen"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "penggilingan",
+   "fungsi": {
+    "id": "Memisahkan bahan menurut ukuran.",
+    "en": "Separates material by size."
+   },
+   "ikon": "ayakan",
+   "jenis": "alat",
+   "masuk": [
+    "bahan padat"
+   ],
+   "keluar": [
+    "halus",
+    "kasar"
+   ],
+   "satuan": "t/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "pencampur",
+   "nama": {
+    "id": "Pencampur",
+    "en": "Mixer"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "reaksi dan pemisahan",
+   "fungsi": {
+    "id": "Mencampur beberapa bahan.",
+    "en": "Mixes several materials."
+   },
+   "ikon": "pencampur",
+   "jenis": "alat",
+   "masuk": [
+    "bahan",
+    "listrik"
+   ],
+   "keluar": [
+    "campuran"
+   ],
+   "satuan": "t/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "tangki",
+   "nama": {
+    "id": "Tangki",
+    "en": "Tank"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "cairan",
+   "fungsi": {
+    "id": "Menyimpan cairan.",
+    "en": "Stores liquid."
+   },
+   "ikon": "tangki",
+   "jenis": "alat",
+   "masuk": [
+    "cairan"
+   ],
+   "keluar": [
+    "cairan"
+   ],
+   "satuan": "m3",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "boiler",
+   "nama": {
+    "id": "Boiler",
+    "en": "Boiler"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "uap dan panas",
+   "fungsi": {
+    "id": "Membuat uap atau air panas dari bahan bakar.",
+    "en": "Makes steam or hot water from fuel."
+   },
+   "ikon": "boiler",
+   "jenis": "alat",
+   "masuk": [
+    "bahan bakar",
+    "air umpan",
+    "udara"
+   ],
+   "keluar": [
+    "uap",
+    "gas buang"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "uap-*",
+    "pompa-panas-*",
+    "air-panas-listrik",
+    "chp-*",
+    "ccs-boiler"
+   ],
+   "energi": [
+    {
+     "nama": "Efisiensi ketel uap gas",
+     "nilai": 92.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'gas boiler steam', efficiency; lembar asal 311.1c Steam boiler Gas",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "boiler-panas-buang",
+   "nama": {
+    "id": "Boiler panas buang",
+    "en": "Waste heat boiler"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "uap dan panas",
+   "fungsi": {
+    "id": "Membuat uap dari gas buang yang masih panas.",
+    "en": "Makes steam from flue gas that is still hot."
+   },
+   "ikon": "boiler-panas-buang",
+   "jenis": "alat",
+   "masuk": [
+    "gas panas",
+    "air umpan"
+   ],
+   "keluar": [
+    "uap",
+    "gas buang"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "semen-whr",
+    "baja-sinter-panas",
+    "baja-bof-gas",
+    "orc"
+   ],
+   "energi": []
+  },
+  {
+   "id": "pompa-panas",
+   "nama": {
+    "id": "Pompa panas",
+    "en": "Heat pump"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "uap dan panas",
+   "fungsi": {
+    "id": "Menaikkan suhu panas bersuhu rendah dengan listrik.",
+    "en": "Raises low-temperature heat to a useful temperature with electricity."
+   },
+   "ikon": "pompa-panas",
+   "jenis": "alat",
+   "masuk": [
+    "listrik",
+    "panas suhu rendah"
+   ],
+   "keluar": [
+    "panas"
+   ],
+   "satuan": "kW",
+   "lct": [
+    "pompa-panas-*"
+   ],
+   "energi": [
+    {
+     "nama": "Panas yang dihasilkan per listrik, sampai 125 °C",
+     "nilai": 262.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump medium temperature', efficiency; lembar asal 302.a High temp. hp Up to 125 C",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "penukar-panas",
+   "nama": {
+    "id": "Penukar panas",
+    "en": "Heat exchanger"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "uap dan panas",
+   "fungsi": {
+    "id": "Memindahkan panas antara dua aliran tanpa mencampurnya.",
+    "en": "Moves heat between two streams without mixing them."
+   },
+   "ikon": "penukar-panas",
+   "jenis": "alat",
+   "masuk": [
+    "aliran panas",
+    "aliran dingin"
+   ],
+   "keluar": [
+    "aliran panas",
+    "aliran dingin"
+   ],
+   "satuan": "kW",
+   "lct": [
+    "baja-rol-air",
+    "baja-stove-rekuperator",
+    "orc"
+   ],
+   "energi": []
+  },
+  {
+   "id": "pengering",
+   "nama": {
+    "id": "Pengering",
+    "en": "Dryer"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "uap dan panas",
+   "fungsi": {
+    "id": "Menguapkan air dari bahan.",
+    "en": "Evaporates water from material."
+   },
+   "ikon": "pengering",
+   "jenis": "alat",
+   "masuk": [
+    "bahan basah",
+    "panas"
+   ],
+   "keluar": [
+    "bahan kering",
+    "uap air"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "bakar-padat",
+    "pompa-panas-*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "tungku",
+   "nama": {
+    "id": "Tungku",
+    "en": "Furnace"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Memanaskan atau melelehkan bahan.",
+    "en": "Heats or melts material."
+   },
+   "ikon": "tungku",
+   "jenis": "alat",
+   "masuk": [
+    "bahan",
+    "bahan bakar",
+    "udara"
+   ],
+   "keluar": [
+    "bahan panas",
+    "gas buang"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "bakar-padat",
+    "ccs-boiler"
+   ],
+   "energi": []
+  },
+  {
+   "id": "pompa",
+   "nama": {
+    "id": "Pompa",
+    "en": "Pump"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "cairan",
+   "fungsi": {
+    "id": "Memindahkan cairan.",
+    "en": "Moves liquid."
+   },
+   "ikon": "pompa",
+   "jenis": "alat",
+   "masuk": [
+    "cairan",
+    "listrik"
+   ],
+   "keluar": [
+    "cairan"
+   ],
+   "satuan": "m3/jam",
+   "lct": [
+    "baja-kipas-pompa"
+   ],
+   "energi": []
+  },
+  {
+   "id": "motor",
+   "nama": {
+    "id": "Motor listrik",
+    "en": "Electric motor"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "listrik dan pembangkit",
+   "fungsi": {
+    "id": "Memutar mesin lain dengan listrik.",
+    "en": "Drives another machine with electricity."
+   },
+   "ikon": "motor",
+   "jenis": "alat",
+   "masuk": [
+    "listrik"
+   ],
+   "keluar": [
+    "tenaga putar"
+   ],
+   "satuan": "kW",
+   "lct": [
+    "semen-motor",
+    "baja-rol-penggerak",
+    "eaf-kecepatan"
+   ],
+   "energi": []
+  },
+  {
+   "id": "kipas",
+   "nama": {
+    "id": "Kipas",
+    "en": "Fan"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "udara dan gas buang",
+   "fungsi": {
+    "id": "Mengalirkan udara atau gas buang.",
+    "en": "Moves air or flue gas."
+   },
+   "ikon": "kipas",
+   "jenis": "alat",
+   "masuk": [
+    "gas",
+    "listrik"
+   ],
+   "keluar": [
+    "gas"
+   ],
+   "satuan": "m3/jam",
+   "lct": [
+    "semen-kipas",
+    "baja-bof-kipas",
+    "baja-kipas-pompa"
+   ],
+   "energi": []
+  },
+  {
+   "id": "kompresor",
+   "nama": {
+    "id": "Kompresor udara",
+    "en": "Air compressor"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "udara dan gas buang",
+   "fungsi": {
+    "id": "Membuat udara bertekanan.",
+    "en": "Makes compressed air."
+   },
+   "ikon": "kompresor",
+   "jenis": "alat",
+   "masuk": [
+    "udara",
+    "listrik"
+   ],
+   "keluar": [
+    "udara tekan"
+   ],
+   "satuan": "m3/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "menara-pendingin",
+   "nama": {
+    "id": "Menara pendingin",
+    "en": "Cooling tower"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "pendinginan",
+   "fungsi": {
+    "id": "Mendinginkan air dengan penguapan.",
+    "en": "Cools water by evaporation."
+   },
+   "ikon": "menara-pendingin",
+   "jenis": "alat",
+   "masuk": [
+    "air hangat",
+    "udara"
+   ],
+   "keluar": [
+    "air dingin",
+    "uap air"
+   ],
+   "satuan": "m3/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "chiller",
+   "nama": {
+    "id": "Chiller",
+    "en": "Chiller"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "pendinginan",
+   "fungsi": {
+    "id": "Membuat air dingin untuk proses atau ruangan.",
+    "en": "Makes chilled water for process or buildings."
+   },
+   "ikon": "chiller",
+   "jenis": "alat",
+   "masuk": [
+    "air",
+    "listrik"
+   ],
+   "keluar": [
+    "air dingin"
+   ],
+   "satuan": "kW",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "turbin-uap",
+   "nama": {
+    "id": "Turbin uap",
+    "en": "Steam turbine"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "listrik dan pembangkit",
+   "fungsi": {
+    "id": "Mengubah tekanan uap menjadi tenaga putar.",
+    "en": "Turns steam pressure into shaft power."
+   },
+   "ikon": "turbin-uap",
+   "jenis": "alat",
+   "masuk": [
+    "uap"
+   ],
+   "keluar": [
+    "tenaga putar",
+    "uap bekas"
+   ],
+   "satuan": "MW",
+   "lct": [
+    "chp-biomassa",
+    "chp-limbah",
+    "orc"
+   ],
+   "energi": [
+    {
+     "nama": "Efisiensi listrik ORC dari panas buang",
+     "nilai": 12.0,
+     "satuan": "%",
+     "sumber": "orc",
+     "hal": "baris 'organic rankine cycle', electricity-input",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "turbin-gas",
+   "nama": {
+    "id": "Turbin gas",
+    "en": "Gas turbine"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "listrik dan pembangkit",
+   "fungsi": {
+    "id": "Membakar gas untuk tenaga putar; gas buangnya masih panas.",
+    "en": "Burns gas for shaft power; its exhaust is still hot."
+   },
+   "ikon": "turbin-gas",
+   "jenis": "alat",
+   "masuk": [
+    "gas",
+    "udara"
+   ],
+   "keluar": [
+    "listrik",
+    "gas buang panas"
+   ],
+   "satuan": "MW",
+   "lct": [
+    "chp-gas",
+    "fuel-cell"
+   ],
+   "energi": [
+    {
+     "nama": "Efisiensi listrik kogenerasi turbin gas",
+     "nilai": 40.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central gas CHP', efficiency; lembar asal 04 Gas turb. simple cycle, L",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "generator",
+   "nama": {
+    "id": "Generator",
+    "en": "Generator"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "listrik dan pembangkit",
+   "fungsi": {
+    "id": "Mengubah tenaga putar menjadi listrik.",
+    "en": "Turns shaft power into electricity."
+   },
+   "ikon": "generator",
+   "jenis": "alat",
+   "masuk": [
+    "tenaga putar"
+   ],
+   "keluar": [
+    "listrik"
+   ],
+   "satuan": "MW",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "trafo",
+   "nama": {
+    "id": "Trafo dan panel listrik",
+    "en": "Transformer and switchboard"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "listrik dan pembangkit",
+   "fungsi": {
+    "id": "Membagi listrik ke seluruh pabrik.",
+    "en": "Distributes electricity to the plant."
+   },
+   "ikon": "trafo",
+   "jenis": "alat",
+   "masuk": [
+    "listrik"
+   ],
+   "keluar": [
+    "listrik"
+   ],
+   "satuan": "MVA",
+   "lct": [
+    "eaf-trafo"
+   ],
+   "energi": []
+  },
+  {
+   "id": "plts",
+   "nama": {
+    "id": "PLTS",
+    "en": "Solar PV"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "listrik dan pembangkit",
+   "fungsi": {
+    "id": "Membuat listrik dari sinar matahari.",
+    "en": "Makes electricity from sunlight."
+   },
+   "ikon": "plts",
+   "jenis": "alat",
+   "masuk": [
+    "sinar matahari"
+   ],
+   "keluar": [
+    "listrik"
+   ],
+   "satuan": "kWp",
+   "lct": [
+    "plts-*"
+   ],
+   "energi": [
+    {
+     "nama": "Hasil listrik rata-rata Indonesia",
+     "nilai": 3.77,
+     "satuan": "kWh/kWp per hari",
+     "sumber": "bankdunia",
+     "hal": "bagian 3.2",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "filter-kain",
+   "nama": {
+    "id": "Filter kain",
+    "en": "Bag filter"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "udara dan gas buang",
+   "fungsi": {
+    "id": "Menyaring debu dari gas buang dengan kantong kain.",
+    "en": "Filters dust from flue gas with fabric bags."
+   },
+   "ikon": "filter-kain",
+   "jenis": "alat",
+   "masuk": [
+    "gas berdebu"
+   ],
+   "keluar": [
+    "gas bersih",
+    "debu"
+   ],
+   "satuan": "m3/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "esp",
+   "nama": {
+    "id": "Penangkap debu elektrostatik",
+    "en": "Electrostatic precipitator"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "udara dan gas buang",
+   "fungsi": {
+    "id": "Menangkap debu dari gas buang dengan medan listrik.",
+    "en": "Catches dust from flue gas with an electric field."
+   },
+   "ikon": "esp",
+   "jenis": "alat",
+   "masuk": [
+    "gas berdebu",
+    "listrik"
+   ],
+   "keluar": [
+    "gas bersih",
+    "debu"
+   ],
+   "satuan": "m3/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "penyerap",
+   "nama": {
+    "id": "Penangkap CO2",
+    "en": "CO2 capture unit"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "udara dan gas buang",
+   "fungsi": {
+    "id": "Menyerap CO2 dari gas buang dengan pelarut.",
+    "en": "Absorbs CO2 from flue gas with a solvent."
+   },
+   "ikon": "penyerap",
+   "jenis": "alat",
+   "masuk": [
+    "gas buang",
+    "uap",
+    "listrik"
+   ],
+   "keluar": [
+    "CO2",
+    "gas bersih"
+   ],
+   "satuan": "t CO2/jam",
+   "lct": [
+    "ccs-*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "kompresor-co2",
+   "nama": {
+    "id": "Kompresor CO2",
+    "en": "CO2 compressor"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "udara dan gas buang",
+   "fungsi": {
+    "id": "Menaikkan tekanan CO2 untuk dikirim atau disimpan.",
+    "en": "Raises CO2 pressure for transport or storage."
+   },
+   "ikon": "kompresor-torak",
+   "jenis": "alat",
+   "masuk": [
+    "CO2",
+    "listrik"
+   ],
+   "keluar": [
+    "CO2 bertekanan"
+   ],
+   "satuan": "t CO2/jam",
+   "lct": [
+    "ccs-*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "reaktor",
+   "nama": {
+    "id": "Reaktor",
+    "en": "Reactor"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "reaksi dan pemisahan",
+   "fungsi": {
+    "id": "Tempat reaksi kimia.",
+    "en": "Where a chemical reaction takes place."
+   },
+   "ikon": "reaktor",
+   "jenis": "alat",
+   "masuk": [
+    "bahan",
+    "panas"
+   ],
+   "keluar": [
+    "hasil reaksi"
+   ],
+   "satuan": "m3",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "kolom",
+   "nama": {
+    "id": "Kolom distilasi",
+    "en": "Distillation column"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "reaksi dan pemisahan",
+   "fungsi": {
+    "id": "Memisahkan campuran menurut titik didih.",
+    "en": "Separates a mixture by boiling point."
+   },
+   "ikon": "kolom",
+   "jenis": "alat",
+   "masuk": [
+    "campuran",
+    "uap"
+   ],
+   "keluar": [
+    "hasil atas",
+    "hasil bawah"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "pompa-panas-*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "elektroliser",
+   "nama": {
+    "id": "Elektroliser",
+    "en": "Electrolyzer"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "reaksi dan pemisahan",
+   "fungsi": {
+    "id": "Membuat hidrogen dari air dan listrik.",
+    "en": "Makes hydrogen from water and electricity."
+   },
+   "ikon": "elektroliser",
+   "jenis": "alat",
+   "masuk": [
+    "listrik",
+    "air"
+   ],
+   "keluar": [
+    "hidrogen",
+    "oksigen"
+   ],
+   "satuan": "MW",
+   "lct": [
+    "elektrolisis-*"
+   ],
+   "energi": [
+    {
+     "nama": "Efisiensi elektroliser alkali 100 MW",
+     "nilai": 58.74,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis', efficiency; lembar asal 86 AEC 100 MW",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "ipal",
+   "nama": {
+    "id": "Pengolahan air limbah",
+    "en": "Wastewater treatment"
+   },
+   "industri": [
+    "umum"
+   ],
+   "kelompok": "cairan",
+   "fungsi": {
+    "id": "Membersihkan air limbah sebelum dibuang atau dipakai lagi.",
+    "en": "Cleans wastewater before discharge or reuse."
+   },
+   "ikon": "ipal",
+   "jenis": "alat",
+   "masuk": [
+    "air limbah",
+    "listrik"
+   ],
+   "keluar": [
+    "air bersih",
+    "lumpur"
+   ],
+   "satuan": "m3/hari",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "vrm",
+   "nama": {
+    "id": "Penggiling rol vertikal",
+    "en": "Vertical roller mill"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "penggilingan",
+   "fungsi": {
+    "id": "Menggiling sekaligus mengeringkan bahan baku atau semen.",
+    "en": "Grinds and dries raw material or cement in one machine."
+   },
+   "ikon": "vrm",
+   "jenis": "alat",
+   "masuk": [
+    "bahan",
+    "gas panas",
+    "listrik"
+   ],
+   "keluar": [
+    "tepung",
+    "gas"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "semen-giling-baku-vrm",
+    "semen-vrm",
+    "semen-pemisah-baku"
+   ],
+   "energi": []
+  },
+  {
+   "id": "ball-mill",
+   "nama": {
+    "id": "Penggiling bola",
+    "en": "Ball mill"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "penggilingan",
+   "fungsi": {
+    "id": "Menggiling dengan bola baja di tabung berputar.",
+    "en": "Grinds with steel balls in a rotating tube."
+   },
+   "ikon": "ball-mill",
+   "jenis": "alat",
+   "masuk": [
+    "bahan",
+    "listrik"
+   ],
+   "keluar": [
+    "tepung"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "semen-vrm",
+    "semen-roller-press",
+    "semen-giling-baku-*",
+    "semen-pemisah"
+   ],
+   "energi": []
+  },
+  {
+   "id": "roller-press",
+   "nama": {
+    "id": "Roller press",
+    "en": "Roller press"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "penggilingan",
+   "fungsi": {
+    "id": "Menekan bahan di antara dua rol sebelum digiling halus.",
+    "en": "Presses material between two rolls before fine grinding."
+   },
+   "ikon": "roller-press",
+   "jenis": "alat",
+   "masuk": [
+    "bahan",
+    "listrik"
+   ],
+   "keluar": [
+    "bahan remuk"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "semen-roller-press",
+    "semen-giling-baku-rol"
+   ],
+   "energi": []
+  },
+  {
+   "id": "pemisah",
+   "nama": {
+    "id": "Pemisah",
+    "en": "Separator"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "penggilingan",
+   "fungsi": {
+    "id": "Memisahkan tepung halus dari yang harus digiling lagi.",
+    "en": "Separates fine powder from what must be ground again."
+   },
+   "ikon": "pemisah",
+   "jenis": "alat",
+   "masuk": [
+    "tepung",
+    "udara"
+   ],
+   "keluar": [
+    "halus",
+    "kasar"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "semen-pemisah*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "penggiling-batu-bara",
+   "nama": {
+    "id": "Penggiling batu bara",
+    "en": "Coal mill"
+   },
+   "industri": [
+    "semen",
+    "baja"
+   ],
+   "kelompok": "penggilingan",
+   "fungsi": {
+    "id": "Menggiling dan mengeringkan batu bara untuk pembakar.",
+    "en": "Grinds and dries coal for the burners."
+   },
+   "ikon": "penggiling-batu-bara",
+   "jenis": "alat",
+   "masuk": [
+    "batu bara",
+    "gas panas",
+    "listrik"
+   ],
+   "keluar": [
+    "tepung batu bara"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "semen-pemisah-baku"
+   ],
+   "energi": [
+    {
+     "nama": "Listrik, penggiling rol",
+     "rendah": 16,
+     "tinggi": 18,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 19",
+     "cek": "2026-12-27"
+    },
+    {
+     "nama": "Listrik, penggiling tabung",
+     "rendah": 25,
+     "tinggi": 26,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 19",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "pemanas-awal",
+   "nama": {
+    "id": "Menara pemanas awal",
+    "en": "Preheater tower"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Memanaskan tepung baku dengan gas kiln lewat beberapa siklon.",
+    "en": "Heats raw meal with kiln gas through several cyclones."
+   },
+   "ikon": "pemanas-awal",
+   "jenis": "alat",
+   "masuk": [
+    "tepung baku",
+    "gas kiln"
+   ],
+   "keluar": [
+    "tepung panas",
+    "gas buang"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "semen-siklon",
+    "semen-pemanas-bertingkat",
+    "semen-tambah-tingkat",
+    "semen-ph",
+    "semen-phpc",
+    "semen-refraktori",
+    "ccs-semen-*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "kalsinator",
+   "nama": {
+    "id": "Kalsinator",
+    "en": "Calciner"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Mengurai sebagian besar batu kapur sebelum masuk kiln.",
+    "en": "Decomposes most of the limestone before the kiln."
+   },
+   "ikon": "kalsinator",
+   "jenis": "alat",
+   "masuk": [
+    "tepung panas",
+    "bahan bakar",
+    "udara tersier"
+   ],
+   "keluar": [
+    "tepung terkalsinasi",
+    "gas"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "semen-phpc",
+    "semen-gyrotherm",
+    "ccs-semen-*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "kiln",
+   "nama": {
+    "id": "Kiln putar",
+    "en": "Rotary kiln"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Membakar tepung baku menjadi klinker.",
+    "en": "Burns raw meal into clinker."
+   },
+   "ikon": "kiln",
+   "jenis": "alat",
+   "masuk": [
+    "tepung panas",
+    "bahan bakar",
+    "udara"
+   ],
+   "keluar": [
+    "klinker panas",
+    "gas kiln"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "semen-kiln-kendali",
+    "semen-gyrotherm",
+    "semen-isolasi",
+    "semen-refraktori",
+    "semen-ph*",
+    "klinker-kering",
+    "ccs-semen-*"
+   ],
+   "energi": [
+    {
+     "nama": "Panas, kiln kering dengan pemanas awal dan prakalsiner",
+     "nilai": 3.3998,
+     "satuan": "GJ/t",
+     "sumber": "jrc",
+     "hal": "baris 'cement dry clinker', heat-input",
+     "cek": "2026-12-27"
+    },
+    {
+     "nama": "Listrik sampai klinker",
+     "nilai": 69.4,
+     "satuan": "kWh/t",
+     "sumber": "jrc",
+     "hal": "baris 'cement dry clinker', electricity-input",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "pendingin-klinker",
+   "nama": {
+    "id": "Pendingin klinker",
+    "en": "Clinker cooler"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "pendinginan",
+   "fungsi": {
+    "id": "Mendinginkan klinker dan mengembalikan udara panas ke kiln.",
+    "en": "Cools clinker and returns hot air to the kiln."
+   },
+   "ikon": "pendingin-klinker",
+   "jenis": "alat",
+   "masuk": [
+    "klinker panas",
+    "udara"
+   ],
+   "keluar": [
+    "klinker",
+    "udara panas"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "semen-pendingin",
+    "semen-whr"
+   ],
+   "energi": []
+  },
+  {
+   "id": "pengemasan",
+   "nama": {
+    "id": "Pengemasan",
+    "en": "Packing plant"
+   },
+   "industri": [
+    "semen"
+   ],
+   "kelompok": "penanganan bahan",
+   "fungsi": {
+    "id": "Mengisi semen ke kantong atau truk curah.",
+    "en": "Fills cement into bags or bulk trucks."
+   },
+   "ikon": "pengemasan",
+   "jenis": "alat",
+   "masuk": [
+    "semen",
+    "listrik"
+   ],
+   "keluar": [
+    "semen kemasan"
+   ],
+   "satuan": "t/jam",
+   "lct": [],
+   "energi": []
+  },
+  {
+   "id": "sinter",
+   "nama": {
+    "id": "Pabrik sinter",
+    "en": "Sinter plant"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Menggumpalkan bijih halus menjadi umpan tanur.",
+    "en": "Fuses fine ore into furnace feed."
+   },
+   "ikon": "sinter",
+   "jenis": "alat",
+   "masuk": [
+    "bijih halus",
+    "kokas halus",
+    "gas"
+   ],
+   "keluar": [
+    "sinter",
+    "gas buang"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "baja-sinter-*"
+   ],
+   "energi": [
+    {
+     "nama": "Energi primer, rata-rata Amerika Serikat 1994",
+     "nilai": 2.6,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-baja",
+     "hal": "hal. 38",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "oven-kokas",
+   "nama": {
+    "id": "Oven kokas",
+    "en": "Coke oven"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Memanaskan batu bara tanpa udara menjadi kokas.",
+    "en": "Heats coal without air into coke."
+   },
+   "ikon": "oven-kokas",
+   "jenis": "alat",
+   "masuk": [
+    "batu bara kokas",
+    "gas"
+   ],
+   "keluar": [
+    "kokas",
+    "gas oven kokas"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "baja-kokas-*"
+   ],
+   "energi": [
+    {
+     "nama": "Energi primer, rata-rata Amerika Serikat 1994",
+     "nilai": 4.9,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-baja",
+     "hal": "hal. 39",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "tanur-tinggi",
+   "nama": {
+    "id": "Tanur tinggi",
+    "en": "Blast furnace"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Mereduksi bijih besi menjadi besi cair.",
+    "en": "Reduces iron ore to hot metal."
+   },
+   "ikon": "tanur-tinggi",
+   "jenis": "alat",
+   "masuk": [
+    "sinter",
+    "kokas",
+    "udara panas"
+   ],
+   "keluar": [
+    "besi cair",
+    "terak",
+    "gas tanur"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "baja-pci-*",
+    "baja-ngi-*",
+    "baja-tanur-kendali",
+    "baja-trt",
+    "baja-bfg",
+    "hdri-eaf"
+   ],
+   "energi": [
+    {
+     "nama": "Energi primer, rata-rata Amerika Serikat 1994",
+     "nilai": 13.9,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-baja",
+     "hal": "hal. 40",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "tungku-udara",
+   "nama": {
+    "id": "Tungku udara panas",
+    "en": "Hot blast stove"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Memanaskan udara tiup untuk tanur tinggi.",
+    "en": "Heats the blast for the blast furnace."
+   },
+   "ikon": "tungku-udara",
+   "jenis": "alat",
+   "masuk": [
+    "udara",
+    "gas tanur"
+   ],
+   "keluar": [
+    "udara panas",
+    "gas buang"
+   ],
+   "satuan": "m3/jam",
+   "lct": [
+    "baja-stove-*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "trt",
+   "nama": {
+    "id": "Turbin gas puncak tanur",
+    "en": "Top gas recovery turbine"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "listrik dan pembangkit",
+   "fungsi": {
+    "id": "Membuat listrik dari tekanan gas tanur tinggi.",
+    "en": "Makes electricity from blast furnace gas pressure."
+   },
+   "ikon": "turbin-uap",
+   "jenis": "alat",
+   "masuk": [
+    "gas tanur bertekanan"
+   ],
+   "keluar": [
+    "listrik",
+    "gas tanur"
+   ],
+   "satuan": "MW",
+   "lct": [
+    "baja-trt"
+   ],
+   "energi": []
+  },
+  {
+   "id": "penampung-gas",
+   "nama": {
+    "id": "Penampung gas",
+    "en": "Gas holder"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "udara dan gas buang",
+   "fungsi": {
+    "id": "Menampung gas proses sebelum dipakai lagi.",
+    "en": "Holds process gas before it is used again."
+   },
+   "ikon": "penampung-gas",
+   "jenis": "alat",
+   "masuk": [
+    "gas proses"
+   ],
+   "keluar": [
+    "gas proses"
+   ],
+   "satuan": "m3",
+   "lct": [
+    "baja-bfg",
+    "baja-bof-gas",
+    "baja-chp"
+   ],
+   "energi": []
+  },
+  {
+   "id": "konverter",
+   "nama": {
+    "id": "Konverter oksigen",
+    "en": "Basic oxygen furnace"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Meniup oksigen ke besi cair menjadi baja.",
+    "en": "Blows oxygen into hot metal to make steel."
+   },
+   "ikon": "konverter",
+   "jenis": "alat",
+   "masuk": [
+    "besi cair",
+    "skrap",
+    "oksigen"
+   ],
+   "keluar": [
+    "baja cair",
+    "terak",
+    "gas"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "baja-bof-*",
+    "hdri-eaf"
+   ],
+   "energi": [
+    {
+     "nama": "Energi primer, rata-rata Amerika Serikat 1994",
+     "nilai": 0.7,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-baja",
+     "hal": "hal. 44",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "busur-listrik",
+   "nama": {
+    "id": "Tungku busur listrik",
+    "en": "Electric arc furnace"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Melelehkan skrap atau besi spons dengan listrik.",
+    "en": "Melts scrap or sponge iron with electricity."
+   },
+   "ikon": "busur-listrik",
+   "jenis": "alat",
+   "masuk": [
+    "skrap",
+    "besi spons",
+    "listrik"
+   ],
+   "keluar": [
+    "baja cair",
+    "terak",
+    "gas buang"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "eaf-*"
+   ],
+   "energi": [
+    {
+     "nama": "Energi primer, rata-rata Amerika Serikat 1994",
+     "nilai": 5.5,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-baja",
+     "hal": "hal. 44",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "tungku-ladle",
+   "nama": {
+    "id": "Tungku ladle",
+    "en": "Ladle furnace"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Mengatur suhu dan susunan baja cair.",
+    "en": "Adjusts the temperature and chemistry of liquid steel."
+   },
+   "ikon": "tungku-ladle",
+   "jenis": "alat",
+   "masuk": [
+    "baja cair",
+    "listrik"
+   ],
+   "keluar": [
+    "baja cair"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "baja-ladle"
+   ],
+   "energi": []
+  },
+  {
+   "id": "tanur-reduksi",
+   "nama": {
+    "id": "Tanur reduksi langsung",
+    "en": "Direct reduction furnace"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Mereduksi bijih besi padat dengan gas alam atau hidrogen.",
+    "en": "Reduces solid iron ore with natural gas or hydrogen."
+   },
+   "ikon": "tanur-reduksi",
+   "jenis": "alat",
+   "masuk": [
+    "bijih besi",
+    "gas pereduksi"
+   ],
+   "keluar": [
+    "besi spons",
+    "gas buang"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "hdri-eaf",
+    "elektrolisis-*"
+   ],
+   "energi": []
+  },
+  {
+   "id": "cor-kontinu",
+   "nama": {
+    "id": "Mesin cor kontinu",
+    "en": "Continuous caster"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembentukan",
+   "fungsi": {
+    "id": "Membekukan baja cair menjadi slab atau billet.",
+    "en": "Solidifies liquid steel into slabs or billets."
+   },
+   "ikon": "cor-kontinu",
+   "jenis": "alat",
+   "masuk": [
+    "baja cair",
+    "air"
+   ],
+   "keluar": [
+    "slab",
+    "billet"
+   ],
+   "satuan": "t/hari",
+   "lct": [
+    "baja-slab-tipis",
+    "baja-ladle"
+   ],
+   "energi": [
+    {
+     "nama": "Energi primer, rata-rata Amerika Serikat 1994",
+     "nilai": 0.7,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-baja",
+     "hal": "hal. 49",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "tungku-ulang",
+   "nama": {
+    "id": "Tungku pemanas ulang",
+    "en": "Reheating furnace"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembakaran dan tungku",
+   "fungsi": {
+    "id": "Memanaskan slab sebelum dirol.",
+    "en": "Heats slabs before rolling."
+   },
+   "ikon": "tungku-ulang",
+   "jenis": "alat",
+   "masuk": [
+    "slab",
+    "gas",
+    "udara"
+   ],
+   "keluar": [
+    "slab panas",
+    "gas buang"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "baja-rol-panas-langsung",
+    "baja-rol-pembakar",
+    "baja-rol-isolasi",
+    "baja-rol-oksigen"
+   ],
+   "energi": []
+  },
+  {
+   "id": "rol-panas",
+   "nama": {
+    "id": "Pabrik rol panas",
+    "en": "Hot rolling mill"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembentukan",
+   "fungsi": {
+    "id": "Menipiskan slab panas menjadi lembaran atau batang.",
+    "en": "Thins hot slabs into sheet or bar."
+   },
+   "ikon": "rol-panas",
+   "jenis": "alat",
+   "masuk": [
+    "slab panas",
+    "listrik"
+   ],
+   "keluar": [
+    "baja canai panas"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "baja-rol-kendali",
+    "baja-rol-penggerak",
+    "baja-rol-air",
+    "baja-pelumas"
+   ],
+   "energi": [
+    {
+     "nama": "Energi primer, rata-rata Amerika Serikat 1994",
+     "nilai": 5.4,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-baja",
+     "hal": "hal. 50",
+     "cek": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "rol-dingin",
+   "nama": {
+    "id": "Pabrik rol dingin",
+    "en": "Cold rolling mill"
+   },
+   "industri": [
+    "baja"
+   ],
+   "kelompok": "pembentukan",
+   "fungsi": {
+    "id": "Menipiskan lembaran pada suhu ruang.",
+    "en": "Thins sheet at room temperature."
+   },
+   "ikon": "rol-dingin",
+   "jenis": "alat",
+   "masuk": [
+    "baja canai panas",
+    "listrik"
+   ],
+   "keluar": [
+    "baja canai dingin"
+   ],
+   "satuan": "t/jam",
+   "lct": [
+    "baja-anil-panas",
+    "baja-pikel-uap",
+    "baja-rol-penggerak"
+   ],
+   "energi": [
+    {
+     "nama": "Energi primer, rata-rata Amerika Serikat 1994",
+     "nilai": 2.8,
+     "satuan": "GJ/t",
+     "sumber": "lbnl-baja",
+     "hal": "hal. 52",
+     "cek": "2026-12-27"
+    }
+   ]
+  }
+ ]
+}

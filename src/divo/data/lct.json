@@ -1,0 +1,6090 @@
+{
+ "paket": "divo-lct",
+ "nama": "Paket LCT Divo",
+ "versi": "1.0.0",
+ "tanggal": "2026-12-27",
+ "format": 1,
+ "sumber": {
+  "epa-semen": {
+   "judul": "US EPA (2010), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Portland Cement Industry",
+   "tautan": "https://www.epa.gov/sites/default/files/2015-12/documents/cement.pdf",
+   "lisensi": "Dokumen pemerintah Amerika Serikat",
+   "wilayah": "Amerika Serikat",
+   "dibuka": "2026-12-27"
+  },
+  "epa-baja": {
+   "judul": "US EPA (2012), Available and Emerging Technologies for Reducing Greenhouse Gas Emissions from the Iron and Steel Industry",
+   "tautan": "https://www.epa.gov/sites/default/files/2015-12/documents/ironsteel.pdf",
+   "lisensi": "Dokumen pemerintah Amerika Serikat",
+   "wilayah": "Amerika Serikat",
+   "dibuka": "2026-12-27"
+  },
+  "lbnl-baja": {
+   "judul": "Lawrence Berkeley National Laboratory, LBNL-4314E (2010), kurva biaya hemat energi industri baja Amerika Serikat",
+   "tautan": "https://www.osti.gov/biblio/1008330",
+   "lisensi": "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu",
+   "wilayah": "Amerika Serikat",
+   "dibuka": "2026-12-27"
+  },
+  "lbnl-semen": {
+   "judul": "Lawrence Berkeley National Laboratory, LBNL-4395E (2010), kurva biaya hemat energi industri semen Amerika Serikat",
+   "tautan": "https://www.osti.gov/biblio/1011103",
+   "lisensi": "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu",
+   "wilayah": "Amerika Serikat",
+   "dibuka": "2026-12-27"
+  },
+  "dea": {
+   "judul": "Danish Energy Agency, Technology Data, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://ens.dk/technologydata",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "CC BY 4.0",
+   "wilayah": "Denmark",
+   "dibuka": "2026-12-27"
+  },
+  "jrc": {
+   "judul": "European Commission JRC, JRC-EU-TIMES (2019), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://zenodo.org/records/3544900",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "CC BY 4.0",
+   "wilayah": "Uni Eropa",
+   "dibuka": "2026-12-27"
+  },
+  "npc": {
+   "judul": "National Petroleum Council (2019), Meeting the Dual Challenge, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://dualchallenge.npc.org/files/CCUS-Chap_2-030521.pdf",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "Angkanya dikutip satu per satu",
+   "wilayah": "Amerika Serikat",
+   "dibuka": "2026-12-27"
+  },
+  "orc": {
+   "judul": "Tartière dan Astolfi (2017) serta Aghahosseini dan Breyer (2020), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://doi.org/10.1016/j.egypro.2017.09.159",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "Angkanya dikutip satu per satu",
+   "wilayah": "Dunia",
+   "dibuka": "2026-12-27"
+  },
+  "iea": {
+   "judul": "IEA (2019), biaya produksi hidrogen per sumber energi, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://www.iea.org/data-and-statistics/charts/global-average-levelised-cost-of-hydrogen-production-by-energy-source-and-technology-2019-and-2050",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "Angkanya dikutip satu per satu",
+   "wilayah": "Dunia",
+   "dibuka": "2026-12-27"
+  },
+  "ipcc": {
+   "judul": "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 3 bab 2, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)",
+   "tautan": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol3.html",
+   "tautan2": "https://raw.githubusercontent.com/PyPSA/technology-data/master/outputs/costs_2025.csv",
+   "lisensi": "Angkanya dikutip satu per satu",
+   "wilayah": "Dunia"
+  },
+  "vogl": {
+   "judul": "Vogl, Åhman, dan Nilsson (2018), Assessment of hydrogen direct reduction for fossil-free steelmaking, Journal of Cleaner Production 203",
+   "tautan": "https://doi.org/10.1016/j.jclepro.2018.08.279",
+   "lisensi": "CC BY 4.0",
+   "wilayah": "Eropa",
+   "dibuka": "2026-12-27"
+  },
+  "bankdunia": {
+   "judul": "World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, bagian 3.2",
+   "tautan": "https://documents1.worldbank.org/curated/en/466331592817725242/pdf/Global-Photovoltaic-Power-Potential-by-Country.pdf",
+   "lisensi": "Hak cipta World Bank; satu angka dikutip",
+   "wilayah": "Indonesia",
+   "dibuka": "2026-12-27"
+  }
+ },
+ "indeks": {
+  "USD": {
+   "judul": "Indeks harga konsumen Amerika Serikat (CPI-U), Federal Reserve Bank of Minneapolis",
+   "tautan": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
+   "nilai": {
+    "1993": 144.5,
+    "1994": 148.2,
+    "1995": 152.4,
+    "1996": 156.9,
+    "1997": 160.5,
+    "1998": 163.0,
+    "1999": 166.6,
+    "2000": 172.2,
+    "2001": 177.1,
+    "2002": 179.9,
+    "2003": 184.0,
+    "2004": 188.9,
+    "2005": 195.3,
+    "2006": 201.6,
+    "2007": 207.3,
+    "2008": 215.3,
+    "2009": 214.5,
+    "2010": 218.1,
+    "2011": 224.9,
+    "2012": 229.6,
+    "2013": 233.0,
+    "2014": 236.7,
+    "2015": 237.0,
+    "2016": 240.0,
+    "2017": 245.1,
+    "2018": 251.1,
+    "2019": 255.7,
+    "2020": 258.8,
+    "2021": 271.0,
+    "2022": 292.7,
+    "2023": 304.7,
+    "2024": 313.7,
+    "2025": 321.9
+   }
+  },
+  "EUR": {
+   "judul": "Indeks harga konsumen kawasan euro (HICP), Eurostat prc_hicp_aind",
+   "tautan": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_aind",
+   "nilai": {
+    "2005": 84.79,
+    "2006": 86.64,
+    "2007": 88.49,
+    "2008": 91.38,
+    "2009": 91.65,
+    "2010": 93.14,
+    "2011": 95.66,
+    "2012": 98.05,
+    "2013": 99.38,
+    "2014": 99.81,
+    "2015": 100.0,
+    "2016": 100.23,
+    "2017": 101.78,
+    "2018": 103.56,
+    "2019": 104.8,
+    "2020": 105.06,
+    "2021": 107.78,
+    "2022": 116.82,
+    "2023": 123.15,
+    "2024": 126.07,
+    "2025": 128.75
+   }
+  }
+ },
+ "kurs": {
+  "EUR": {
+   "terhadap": "USD",
+   "nilai": 1.13,
+   "tahun": 2025,
+   "judul": "Eurostat ert_bil_eur_a, rata-rata 2025",
+   "tautan": "https://ec.europa.eu/eurostat/databrowser/view/ert_bil_eur_a"
+  }
+ },
+ "rasio": [
+  {
+   "dari": "semen",
+   "ke": "klinker",
+   "nilai": 1.086957,
+   "sumber": "epa-semen",
+   "hal": "hal. 7",
+   "teks": "0,92 t klinker per t semen"
+  }
+ ],
+ "inggris": {
+  "Amerika Serikat": "United States",
+  "Angkanya dikutip satu per satu": "Figures quoted one by one",
+  "Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan.": "Excludes CO2 transport and storage; enter that cost when applying.",
+  "Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan. Panasnya berasal dari pembakaran gas alam.": "Excludes CO2 transport and storage; enter that cost when applying. The heat comes from burning natural gas.",
+  "Danish Energy Agency, Technology Data, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "Danish Energy Agency, Technology Data, via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Dihitung per tahun, jadi pergantian siang dan malam belum diperhitungkan.": "Calculated per year, so day and night are not modelled.",
+  "Dihitung sebagai pengurang listrik yang dibeli.": "Counted as a reduction in purchased electricity.",
+  "Dokumen pemerintah Amerika Serikat": "United States government document",
+  "Dunia": "World",
+  "Efisiensi 12% adalah perkiraan kasar di sumbernya; bergantung pada suhu panas buang.": "The 12% efficiency is a rough estimate in the source; it depends on the waste heat temperature.",
+  "Eropa": "Europe",
+  "European Commission JRC, JRC-EU-TIMES (2019), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "European Commission JRC, JRC-EU-TIMES (2019), via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Eurostat ert_bil_eur_a, rata-rata 2025": "Eurostat ert_bil_eur_a, 2025 average",
+  "Hak cipta World Bank; satu angka dikutip": "Copyright World Bank; one figure quoted",
+  "Harga aslinya 125 EUR per ton kapasitas per tahun; Divo memakai 8.760 jam untuk membaliknya. Kebutuhan bahan baku diambil dari US EPA.": "The original price is 125 EUR per tonne of yearly capacity; Divo converts it back with 8,760 hours. Raw material use is from US EPA.",
+  "IEA (2019), biaya produksi hidrogen per sumber energi, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "IEA (2019), hydrogen production cost by energy source, via the PyPSA technology-data collection (file costs_2025.csv)",
+  "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 3 bab 2, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 3 chapter 2, via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Indeks harga konsumen Amerika Serikat (CPI-U), Federal Reserve Bank of Minneapolis": "United States consumer price index (CPI-U), Federal Reserve Bank of Minneapolis",
+  "Indeks harga konsumen kawasan euro (HICP), Eurostat prc_hicp_aind": "Euro area consumer price index (HICP), Eurostat prc_hicp_aind",
+  "Investasinya tidak dimasukkan karena sumbernya komunikasi pribadi. Isi harga dari penawaran atau studi Anda sebelum menerapkannya.": "The investment is left out because its source is private communication. Enter a price from your own quote or study before applying.",
+  "Laporan lembaga riset pemerintah Amerika Serikat; angkanya dikutip satu per satu": "United States government research report; figures quoted one by one",
+  "Lawrence Berkeley National Laboratory, LBNL-4314E (2010), kurva biaya hemat energi industri baja Amerika Serikat": "Lawrence Berkeley National Laboratory, LBNL-4314E (2010), energy saving cost curves for the United States steel industry",
+  "Lawrence Berkeley National Laboratory, LBNL-4395E (2010), kurva biaya hemat energi industri semen Amerika Serikat": "Lawrence Berkeley National Laboratory, LBNL-4395E (2010), energy saving cost curves for the United States cement industry",
+  "National Petroleum Council (2019), Meeting the Dual Challenge, lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "National Petroleum Council (2019), Meeting the Dual Challenge, via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Sudah termasuk elektroliser, tungku poros, dan busur listrik. Harganya 2015 sampai 2018. Elektroliser di sumbernya berumur 10 tahun; penggantiannya belum dihitung. Kapur 50 kg per ton baja belum dihitung biayanya.": "Includes the electrolyser, shaft furnace, and electric arc furnace. Prices are from 2015 to 2018. The source gives the electrolyser a 10-year life; its replacement is not counted. The cost of 50 kg of lime per tonne of steel is not counted.",
+  "Tartière dan Astolfi (2017) serta Aghahosseini dan Breyer (2020), lewat kumpulan PyPSA technology-data (berkas costs_2025.csv)": "Tartière and Astolfi (2017); Aghahosseini and Breyer (2020), via the PyPSA technology-data collection (file costs_2025.csv)",
+  "Umur diambil dari baris kendali proses untuk kiln basah, satu-satunya yang ada di sumber.": "The lifetime is taken from the process control row for wet kilns, the only one in the source.",
+  "Umur diambil dari baris motor efisiensi tinggi.": "The lifetime is taken from the high-efficiency motor row.",
+  "Umur diambil dari baris pengurangan panas hilang lewat selubung kiln.": "The lifetime is taken from the kiln shell heat loss row.",
+  "Umur diambil dari baris perubahan ke pemanas awal bertingkat.": "The lifetime is taken from the multistage preheater conversion row.",
+  "Uni Eropa": "European Union",
+  "Vogl, Åhman, dan Nilsson (2018), Assessment of hydrogen direct reduction for fossil-free steelmaking, Journal of Cleaner Production 203": "Vogl, Åhman, and Nilsson (2018), Assessment of hydrogen direct reduction for fossil-free steelmaking, Journal of Cleaner Production 203",
+  "World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, bagian 3.2": "World Bank/ESMAP (2020), Global Photovoltaic Power Potential by Country, section 3.2",
+  "ada dampak lingkungan lain": "has other environmental effects",
+  "air panas, di bawah 100 °C": "hot water, below 100 °C",
+  "aliran gas buang": "flue gas",
+  "bahan bakar": "fuel",
+  "bahan bakar rendah karbon": "low-carbon fuel",
+  "bahan baku": "raw material",
+  "baja": "steel",
+  "baja cair": "liquid steel",
+  "baja canai": "rolled steel",
+  "belum matang": "not yet mature",
+  "besi cair": "hot metal",
+  "bijih besi": "iron ore",
+  "biomassa": "biomass",
+  "boiler dan uap": "boilers and steam",
+  "di atas 10 MW": "above 10 MW",
+  "dihitung PyPSA dari efisiensi listrik dan rasio tekanan balik": "calculated by PyPSA from electric efficiency and back-pressure ratio",
+  "dihitung dari nilai 2025 dan 2050": "calculated from the 2025 and 2050 values",
+  "efisiensi energi": "energy efficiency",
+  "elektrifikasi": "electrification",
+  "energi terbarukan di lokasi": "on-site renewable energy",
+  "gabungan dua baris oleh PyPSA": "combination of two rows by PyPSA",
+  "hanya untuk unit baru": "new units only",
+  "hasilnya bergantung lokasi": "results depend on the site",
+  "hidrogen": "hydrogen",
+  "hidrogen di lokasi": "on-site hydrogen",
+  "kokas": "coke",
+  "limbah": "waste",
+  "listrik": "electricity",
+  "motor dan pompa": "motors and pumps",
+  "paduan 11 kg x 1.777 EUR/t, elektrode 8 EUR, dan tenaga kerja 53,2 EUR per ton baja": "alloys 11 kg x 1,777 EUR/t, electrodes 8 EUR, and labour 53.2 EUR per tonne of steel",
+  "panas": "heat",
+  "panas buang": "waste heat",
+  "pemanfaatan panas buang": "waste heat recovery",
+  "pembanding": "reference technology",
+  "pembangkit di lokasi": "on-site power",
+  "penangkapan ditambah kompresi": "capture plus compression",
+  "pendingin": "cooling",
+  "pengering": "drying",
+  "pengerolan": "rolling",
+  "penggilingan": "grinding",
+  "pengolahan bahan baku": "raw material preparation",
+  "produk atau keadaan tertentu": "specific products or conditions",
+  "sampai 125 °C": "up to 125 °C",
+  "sampai 150 °C": "up to 150 °C",
+  "seluruh pabrik": "whole plant",
+  "semen": "cement",
+  "sinter dan kokas": "sintering and coke",
+  "sudah banyak dipakai": "already widely used",
+  "titik tengah rentang": "midpoint of the range",
+  "tungku": "furnaces",
+  "utilitas umum": "general utilities"
+ },
+ "teknologi": [
+  {
+   "id": "semen-konveyor",
+   "nama": {
+    "id": "Konveyor mekanis tepung baku",
+    "en": "Mechanical raw meal conveyor"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "pengolahan bahan baku",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 4.1,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 17",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 2.9,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-elevator",
+   "nama": {
+    "id": "Sabuk dan elevator timba",
+    "en": "Belt conveyors and bucket elevators"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "pengolahan bahan baku",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3.43,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 17",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 2.5,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 17",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -0.17,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 17",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-silo",
+   "nama": {
+    "id": "Silo pencampur gravitasi",
+    "en": "Gravity-type blending silos"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "pengolahan bahan baku",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 5.0,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 2.45,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "rendah": 1.4,
+     "tinggi": 3.5,
+     "peran": "listrik",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-campur",
+   "nama": {
+    "id": "Pencampuran bahan baku lebih merata",
+    "en": "Improved raw meal blending"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "pengolahan bahan baku",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2.5,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 16700,
+     "satuan": "BTU/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.0,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.02,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-giling-baku-rol",
+   "nama": {
+    "id": "Penggiling rol efisien untuk bahan baku",
+    "en": "High-efficiency raw roller mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "penggilingan",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 7.6,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 10,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "rendah": 9,
+     "tinggi": 11,
+     "peran": "listrik",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-giling-baku-vrm",
+   "nama": {
+    "id": "Penggiling rol vertikal untuk bahan baku",
+    "en": "Vertical raw roller mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "penggilingan",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 33,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 8.3,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -0.17,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 18",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-pemisah-baku",
+   "nama": {
+    "id": "Pemisah efisien untuk bahan baku",
+    "en": "High-efficiency raw classifier"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "penggilingan",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 19",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 4.5,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 19",
+     "rendah": 3.8,
+     "tinggi": 5.2,
+     "peran": "listrik",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-kiln-kendali",
+   "nama": {
+    "id": "Kendali proses kiln",
+    "en": "Kiln process control"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.3,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 19",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 3.75,
+     "satuan": "%",
+     "sumber": "epa-semen",
+     "hal": "hal. 19",
+     "rendah": 2.5,
+     "tinggi": 5,
+     "peran": "bahan bakar",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 13,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 36",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Umur diambil dari baris kendali proses untuk kiln basah, satu-satunya yang ada di sumber."
+  },
+  {
+   "id": "semen-gyrotherm",
+   "nama": {
+    "id": "Perbaikan pembakaran kiln",
+    "en": "Kiln combustion improvement"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.8,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 20",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 6.35,
+     "satuan": "%",
+     "sumber": "epa-semen",
+     "hal": "hal. 20",
+     "rendah": 2.7,
+     "tinggi": 10,
+     "peran": "bahan bakar",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-isolasi",
+   "nama": {
+    "id": "Isolasi dalam selubung kiln",
+    "en": "Kiln shell insulation"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.21,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 21",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.205,
+     "satuan": "MMBTU/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 21",
+     "rendah": 0.1,
+     "tinggi": 0.31,
+     "peran": "bahan bakar",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-refraktori",
+   "nama": {
+    "id": "Refraktori kiln dan pemanas awal",
+    "en": "Kiln and preheater refractories"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.5,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 21",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 49800,
+     "satuan": "BTU/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 21",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Umur diambil dari baris pengurangan panas hilang lewat selubung kiln."
+  },
+  {
+   "id": "semen-pendingin",
+   "nama": {
+    "id": "Pendingin klinker tipe grate",
+    "en": "Reciprocating grate cooler"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "pendingin",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 8,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 22",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.22,
+     "satuan": "MMBTU/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 22",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": -3,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 22",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.17,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 22",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-whr",
+   "nama": {
+    "id": "Pembangkit listrik panas buang kiln",
+    "en": "Kiln waste heat power generation"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "semen"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 22",
+     "rendah": 2,
+     "tinggi": 4,
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 13.5,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 22",
+     "rendah": 7,
+     "tinggi": 20,
+     "peran": "listrik",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.25,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 22",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 35,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Dihitung sebagai pengurang listrik yang dibeli."
+  },
+  {
+   "id": "semen-siklon",
+   "nama": {
+    "id": "Siklon bertekanan rendah",
+    "en": "Low pressure drop cyclones"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2.9,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 23",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 3,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 23",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-pemanas-bertingkat",
+   "nama": {
+    "id": "Pemanas awal bertingkat",
+    "en": "Multistage preheater"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 23,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 23",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.4,
+     "satuan": "MMBTU/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 23",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 40,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-tambah-tingkat",
+   "nama": {
+    "id": "Tambahan satu tingkat pemanas awal",
+    "en": "One additional preheater stage"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 12.8,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 24",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 108200,
+     "satuan": "BTU/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 24",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": -1,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 24",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 40,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Umur diambil dari baris perubahan ke pemanas awal bertingkat."
+  },
+  {
+   "id": "semen-ph",
+   "nama": {
+    "id": "Ubah kiln kering panjang ke pemanas awal",
+    "en": "Long dry kiln to preheater kiln"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 88,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 24",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.2,
+     "satuan": "MMBTU/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 24",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -0.08,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 25",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 40,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-phpc",
+   "nama": {
+    "id": "Ubah kiln kering panjang ke pemanas awal dan prakalsiner",
+    "en": "Long dry kiln to preheater and precalciner"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "klinker",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 96,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 25",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.7,
+     "satuan": "MMBTU/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 25",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -0.08,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 25",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 40,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-roller-press",
+   "nama": {
+    "id": "Roller press untuk giling awal semen",
+    "en": "Roller press pre-grinding"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "penggilingan",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "semen",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 4.8,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 27",
+     "rendah": 2.3,
+     "tinggi": 7.3,
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 14,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 27",
+     "rendah": 6,
+     "tinggi": 22,
+     "peran": "listrik",
+     "turunan": "titik tengah rentang",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-vrm",
+   "nama": {
+    "id": "Penggiling rol vertikal untuk semen",
+    "en": "Vertical roller mill for cement"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "penggilingan",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "semen",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 35,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 27",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 9,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 27",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.17,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 27",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-pemisah",
+   "nama": {
+    "id": "Pemisah efisien untuk semen",
+    "en": "High-efficiency cement classifier"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "penggilingan",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "semen",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 28",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 2.1,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 28",
+     "rendah": 1.7,
+     "tinggi": 6,
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.04,
+     "satuan": "USD/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 28",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-motor",
+   "nama": {
+    "id": "Motor efisiensi tinggi",
+    "en": "High-efficiency motors"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "motor dan pompa",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "semen",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.67,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 28",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 4,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 28",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "semen-kipas",
+   "nama": {
+    "id": "Kipas efisiensi tinggi",
+    "en": "High-efficiency fans"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "motor dan pompa",
+   "pasang": "retrofit",
+   "dasar": "semen",
+   "tempat": "semen",
+   "uang": "USD",
+   "tahun_harga": 2009,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.46,
+     "satuan": "USD/(ston/tahun)",
+     "sumber": "epa-semen",
+     "hal": "hal. 29",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.9,
+     "satuan": "kWh/ston",
+     "sumber": "epa-semen",
+     "hal": "hal. 29",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-semen",
+     "hal": "Lampiran A, hal. 35",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Umur diambil dari baris motor efisiensi tinggi."
+  },
+  {
+   "id": "baja-sinter-panas",
+   "nama": {
+    "id": "Pemanfaatan panas pabrik sinter",
+    "en": "Sinter plant heat recovery"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "sinter dan kokas",
+   "pasang": "retrofit",
+   "dasar": "sinter",
+   "tempat": "sinter",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 4.7,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.55,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi"
+   ]
+  },
+  {
+   "id": "baja-sinter-lapisan",
+   "nama": {
+    "id": "Lapisan sinter lebih tebal",
+    "en": "Deeper sinter bed"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "sinter dan kokas",
+   "pasang": "retrofit",
+   "dasar": "sinter",
+   "tempat": "sinter",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.09,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "produk atau keadaan tertentu"
+   ]
+  },
+  {
+   "id": "baja-sinter-kendali",
+   "nama": {
+    "id": "Kendali proses sinter",
+    "en": "Sinter process control"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "sinter dan kokas",
+   "pasang": "retrofit",
+   "dasar": "sinter",
+   "tempat": "sinter",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.21,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.05,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-sinter-limbah",
+   "nama": {
+    "id": "Bahan bakar limbah untuk sinter",
+    "en": "Waste fuels in sintering"
+   },
+   "kategori": "bahan bakar rendah karbon",
+   "industri": [
+    "baja"
+   ],
+   "proses": "sinter dan kokas",
+   "pasang": "retrofit",
+   "dasar": "sinter",
+   "tempat": "sinter",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.29,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.18,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "produk atau keadaan tertentu"
+   ]
+  },
+  {
+   "id": "baja-kokas-lembap",
+   "nama": {
+    "id": "Kendali kelembapan batu bara kokas",
+    "en": "Coal moisture control"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "sinter dan kokas",
+   "pasang": "retrofit",
+   "dasar": "kokas",
+   "tempat": "kokas",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 76.6,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.3,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-kokas-terprogram",
+   "nama": {
+    "id": "Pemanasan kokas terprogram",
+    "en": "Programmed coke heating"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "sinter dan kokas",
+   "pasang": "retrofit",
+   "dasar": "kokas",
+   "tempat": "kokas",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.37,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.17,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-kokas-cdq",
+   "nama": {
+    "id": "Pendinginan kokas kering (CDQ)",
+    "en": "Coke dry quenching (CDQ)"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "sinter dan kokas",
+   "pasang": "retrofit",
+   "dasar": "kokas",
+   "tempat": "kokas",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 109.5,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 1.2,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.78,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 18,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi"
+   ]
+  },
+  {
+   "id": "baja-pci-130",
+   "nama": {
+    "id": "Injeksi serbuk batu bara 130 kg/t",
+    "en": "Pulverized coal injection, 130 kg/t"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "besi cair",
+   "tempat": "besi cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 11.0,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.77,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -3.1,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "baja-pci-225",
+   "nama": {
+    "id": "Injeksi serbuk batu bara 225 kg/t",
+    "en": "Pulverized coal injection, 225 kg/t"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "besi cair",
+   "tempat": "besi cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 8.1,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.57,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -1.6,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "hanya untuk unit baru"
+   ]
+  },
+  {
+   "id": "baja-ngi-140",
+   "nama": {
+    "id": "Injeksi gas alam 140 kg/t",
+    "en": "Natural gas injection, 140 kg/t"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "besi cair",
+   "tempat": "besi cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 7.8,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.9,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -3.1,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-trt",
+   "nama": {
+    "id": "Turbin tekanan gas puncak tanur (TRT)",
+    "en": "Top pressure recovery turbine (TRT)"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "retrofit",
+   "dasar": "besi cair",
+   "tempat": "besi cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 31.3,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.11,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "hanya untuk unit baru"
+   ]
+  },
+  {
+   "id": "baja-bfg",
+   "nama": {
+    "id": "Pemanfaatan gas tanur tinggi",
+    "en": "Blast furnace gas recovery"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "retrofit",
+   "dasar": "besi cair",
+   "tempat": "besi cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.47,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.07,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-stove-otomatis",
+   "nama": {
+    "id": "Otomatisasi tungku udara panas",
+    "en": "Hot-blast stove automation"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "besi cair",
+   "tempat": "besi cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.47,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.37,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 5,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-stove-rekuperator",
+   "nama": {
+    "id": "Rekuperator tungku udara panas",
+    "en": "Hot-blast stove recuperator"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "besi cair",
+   "tempat": "besi cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2.2,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.08,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-2",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi"
+   ]
+  },
+  {
+   "id": "baja-tanur-kendali",
+   "nama": {
+    "id": "Kendali tanur tinggi",
+    "en": "Blast furnace control system"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "besi cair",
+   "tempat": "besi cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.56,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.4,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 5,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-bof-gas",
+   "nama": {
+    "id": "Pemanfaatan gas dan panas tanur oksigen",
+    "en": "BOF gas and sensible heat recovery"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "konverter oksigen",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 34.4,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.92,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi"
+   ]
+  },
+  {
+   "id": "baja-bof-kipas",
+   "nama": {
+    "id": "Kipas ventilasi berkecepatan variabel",
+    "en": "Variable speed ventilation fans"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "motor dan pompa",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "konverter oksigen",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.31,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.003,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-ladle",
+   "nama": {
+    "id": "Pemanasan ladle dan tundish efisien",
+    "en": "Efficient ladle and tundish heating"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "konverter oksigen",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.09,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.02,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-slab-tipis",
+   "nama": {
+    "id": "Pengecoran slab tipis",
+    "en": "Thin slab casting"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "baja cair",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 234.9,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 3.5,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.64,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -54.8,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hanya untuk unit baru",
+    "produk atau keadaan tertentu"
+   ]
+  },
+  {
+   "id": "baja-rol-penggerak",
+   "nama": {
+    "id": "Penggerak pabrik rol hemat energi",
+    "en": "Energy-efficient rolling drives"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "motor dan pompa",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.3,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.01,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-rol-panas-langsung",
+   "nama": {
+    "id": "Pengisian panas ke tungku rol",
+    "en": "Hot charging"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 23.5,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.6,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -2.1,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai",
+    "hanya untuk unit baru",
+    "produk atau keadaan tertentu"
+   ]
+  },
+  {
+   "id": "baja-rol-kendali",
+   "nama": {
+    "id": "Kendali proses rol panas",
+    "en": "Hot strip mill process control"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.1,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.3,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-rol-pembakar",
+   "nama": {
+    "id": "Pembakar rekuperatif dan regeneratif",
+    "en": "Recuperative and regenerative burners"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3.9,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.7,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-rol-isolasi",
+   "nama": {
+    "id": "Isolasi tungku rol",
+    "en": "Reheat furnace insulation"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 15.6,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.16,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-rol-oksigen",
+   "nama": {
+    "id": "Kendali oksigen dan kipas pembakaran",
+    "en": "Oxygen control and combustion fan drives"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.79,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.33,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi"
+   ]
+  },
+  {
+   "id": "baja-rol-air",
+   "nama": {
+    "id": "Pemanfaatan panas air pendingin rol",
+    "en": "Cooling-water heat recovery"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pendingin",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.3,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.03,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.11,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "belum matang"
+   ]
+  },
+  {
+   "id": "baja-anil-panas",
+   "nama": {
+    "id": "Pemanfaatan panas lini anil",
+    "en": "Annealing line heat recovery"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 4.2,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.3,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.02,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-pikel-uap",
+   "nama": {
+    "id": "Penghematan uap lini pikel",
+    "en": "Pickling line steam savings"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 4.4,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.19,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-pantau-otomatis",
+   "nama": {
+    "id": "Pemantauan dan target energi otomatis",
+    "en": "Automated monitoring and targeting"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.7,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.21,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 5,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-perawatan",
+   "nama": {
+    "id": "Perawatan pencegahan pabrik terpadu",
+    "en": "Preventive maintenance, integrated mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "seluruh pabrik",
+   "pasang": "retrofit",
+   "dasar": "baja",
+   "tempat": "baja",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.02,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.43,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.02,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.03,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-ems",
+   "nama": {
+    "id": "Sistem manajemen energi pabrik terpadu",
+    "en": "Energy management system, integrated mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "seluruh pabrik",
+   "pasang": "retrofit",
+   "dasar": "baja",
+   "tempat": "baja",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.23,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.11,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.01,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 5,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-kendali",
+   "nama": {
+    "id": "Kendali proses EAF dengan jaringan saraf",
+    "en": "EAF neural network control"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1.5,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.11,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -1.6,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-trafo",
+   "nama": {
+    "id": "Transformator daya ultratinggi EAF",
+    "en": "EAF ultra-high-power transformer"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 4.3,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.06,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-terak-busa",
+   "nama": {
+    "id": "Praktik terak berbusa EAF",
+    "en": "EAF foamy slag"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 15.6,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.07,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -2.8,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-oxyfuel",
+   "nama": {
+    "id": "Pembakar oksigen-bahan bakar EAF",
+    "en": "EAF oxy-fuel burners"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 7.5,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.14,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -6.2,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-dc",
+   "nama": {
+    "id": "Tungku busur arus searah",
+    "en": "DC arc furnace"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 6.1,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.32,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -3.9,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 30,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "hanya untuk unit baru"
+   ]
+  },
+  {
+   "id": "eaf-consteel",
+   "nama": {
+    "id": "Pemanasan awal skrap, tungku terowongan (Consteel)",
+    "en": "Scrap preheating, tunnel furnace (Consteel)"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 7.8,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.22,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -3.0,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 30,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "ada dampak lingkungan lain",
+    "produk atau keadaan tertentu"
+   ]
+  },
+  {
+   "id": "eaf-fuchs",
+   "nama": {
+    "id": "Pemanasan awal skrap, tungku poros (Fuchs)",
+    "en": "Scrap preheating, shaft furnace (Fuchs)"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 9.4,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": -0.7,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.43,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -6.2,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 30,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "ada dampak lingkungan lain",
+    "hanya untuk unit baru",
+    "produk atau keadaan tertentu"
+   ]
+  },
+  {
+   "id": "eaf-gas-buang",
+   "nama": {
+    "id": "Pemantauan dan kendali gas buang EAF",
+    "en": "EAF flue gas monitoring and control"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3.1,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.05,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-ebt",
+   "nama": {
+    "id": "Pengeluaran baja dari dasar eksentrik (EBT)",
+    "en": "Eccentric bottom tapping (EBT)"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 5.0,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.05,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "hanya untuk unit baru",
+    "produk atau keadaan tertentu"
+   ]
+  },
+  {
+   "id": "eaf-twin",
+   "nama": {
+    "id": "Tungku DC kembar dengan pemanasan skrap",
+    "en": "DC twin-shell with scrap preheating"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 9.4,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.07,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": -1.7,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 30,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "ada dampak lingkungan lain",
+    "hanya untuk unit baru"
+   ]
+  },
+  {
+   "id": "eaf-perawatan",
+   "nama": {
+    "id": "Perawatan pencegahan pabrik EAF",
+    "en": "Preventive maintenance, EAF mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "seluruh pabrik",
+   "pasang": "retrofit",
+   "dasar": "baja",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.02,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-6",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.09,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-6",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.05,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-6",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "operasi",
+     "nilai": 0.03,
+     "satuan": "USD/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-6",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-ems",
+   "nama": {
+    "id": "Sistem manajemen energi pabrik EAF",
+    "en": "Energy management system, EAF mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "seluruh pabrik",
+   "pasang": "retrofit",
+   "dasar": "baja",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 0.23,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-6",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.02,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-6",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.01,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-6",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 5,
+     "satuan": "tahun",
+     "sumber": "lbnl-baja",
+     "hal": "Lampiran A, hal. 34",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "baja-chp",
+   "nama": {
+    "id": "Kogenerasi di pabrik baja",
+    "en": "Combined heat and power, steel mill"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "retrofit",
+   "dasar": "baja",
+   "tempat": "baja",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 22.7,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.03,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.35,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "ada dampak lingkungan lain",
+    "sudah banyak dipakai",
+    "hanya untuk unit baru"
+   ]
+  },
+  {
+   "id": "baja-kipas-pompa",
+   "nama": {
+    "id": "Kecepatan variabel untuk pompa dan kipas",
+    "en": "Variable speed pumps and fans"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "motor dan pompa",
+   "pasang": "retrofit",
+   "dasar": "baja",
+   "tempat": "baja",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2.0,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.02,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-4",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-kecepatan",
+   "nama": {
+    "id": "Penggerak kecepatan variabel EAF",
+    "en": "EAF adjustable speed drives"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "motor dan pompa",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 2.0,
+     "satuan": "USD/(t/tahun)",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hemat",
+     "nilai": 0.05,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "eaf-kedap",
+   "nama": {
+    "id": "Operasi EAF kedap udara",
+    "en": "Airtight EAF operation"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.36,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "belum matang"
+   ]
+  },
+  {
+   "id": "eaf-contiarc",
+   "nama": {
+    "id": "Tungku Contiarc",
+    "en": "Contiarc furnace"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.72,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "hasilnya bergantung lokasi",
+    "hanya untuk unit baru",
+    "produk atau keadaan tertentu"
+   ]
+  },
+  {
+   "id": "eaf-refraktori",
+   "nama": {
+    "id": "Refraktori rekayasa EAF",
+    "en": "EAF engineered refractories"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "retrofit",
+   "dasar": "baja cair",
+   "tempat": "busur listrik",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.036,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-5",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "baja-pelumas",
+   "nama": {
+    "id": "Sistem pelumasan pabrik rol",
+    "en": "Rolling lubrication system"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "baja"
+   ],
+   "proses": "pengerolan",
+   "pasang": "retrofit",
+   "dasar": "baja canai",
+   "tempat": "baja canai",
+   "uang": "USD",
+   "tahun_harga": 2008,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "hemat",
+     "nilai": 0.016,
+     "satuan": "GJ/t",
+     "sumber": "epa-baja",
+     "hal": "hal. C-3",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [
+    "sudah banyak dipakai"
+   ]
+  },
+  {
+   "id": "ccs-semen-dea",
+   "nama": {
+    "id": "Penangkapan CO2 pascabakar kiln semen",
+    "en": "Post-combustion CO2 capture on a cement kiln"
+   },
+   "kategori": "CCS/CCUS",
+   "industri": [
+    "semen"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "penangkap",
+   "dasar": "CO2",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Denmark",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3520536.8832,
+     "satuan": "EUR/(t CO2/jam)",
+     "sumber": "dea",
+     "hal": "baris 'cement capture', investment; lembar asal 401.c Post comb - Cement kiln",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 1.752,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'cement capture', investment; lembar asal 401.c Post comb - Cement kiln; dari 3520536.883 (2025) ke 2263202.282 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 3.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'cement capture', FOM; lembar asal 401.c Post comb - Cement kiln",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 3.1433,
+     "satuan": "EUR/t CO2",
+     "sumber": "dea",
+     "hal": "baris 'cement capture', VOM; lembar asal 401.c Post comb - Cement kiln",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'cement capture', lifetime; lembar asal 401.c Post comb - Cement kiln",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tangkap",
+     "nilai": 90.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'cement capture', capture_rate; lembar asal 401.c Post comb - Cement kiln",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.833,
+     "satuan": "MWh/t CO2",
+     "sumber": "dea",
+     "hal": "baris 'cement capture', heat-input; lembar asal 401.c Post comb - Cement kiln",
+     "peran": "panas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.125,
+     "satuan": "MWh/t CO2",
+     "sumber": "dea",
+     "hal": "baris 'cement capture', electricity-input; lembar asal 401.c Post comb - Cement kiln 0.025 ditambah compression-electricity-input 0.1",
+     "peran": "listrik",
+     "cek": "2026-12-27",
+     "turunan": "penangkapan ditambah kompresi"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan."
+  },
+  {
+   "id": "ccs-semen-npc",
+   "nama": {
+    "id": "Penangkapan CO2 kiln semen, data Amerika Serikat",
+    "en": "Cement kiln CO2 capture, United States data"
+   },
+   "kategori": "CCS/CCUS",
+   "industri": [
+    "semen"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "penangkap",
+   "dasar": "CO2",
+   "uang": "USD",
+   "tahun_harga": 2025,
+   "wilayah": "Amerika Serikat",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3253638.9129,
+     "satuan": "USD/(t CO2/jam)",
+     "sumber": "npc",
+     "hal": "baris 'cement carbon capture retrofit', investment",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 7.0,
+     "satuan": "%",
+     "sumber": "npc",
+     "hal": "baris 'cement carbon capture retrofit', FOM",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20.0,
+     "satuan": "tahun",
+     "sumber": "npc",
+     "hal": "baris 'cement carbon capture retrofit', lifetime",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tangkap",
+     "nilai": 90.0,
+     "satuan": "%",
+     "sumber": "npc",
+     "hal": "baris 'cement carbon capture retrofit', capture_rate",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.76,
+     "satuan": "MWh/t CO2",
+     "sumber": "npc",
+     "hal": "baris 'cement carbon capture retrofit', gas-input",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.16,
+     "satuan": "MWh/t CO2",
+     "sumber": "npc",
+     "hal": "baris 'cement carbon capture retrofit', electricity-input",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan. Panasnya berasal dari pembakaran gas alam."
+  },
+  {
+   "id": "ccs-boiler",
+   "nama": {
+    "id": "Penangkapan CO2 pascabakar ketel besar",
+    "en": "Post-combustion CO2 capture on a large boiler"
+   },
+   "kategori": "CCS/CCUS",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "penangkap",
+   "dasar": "CO2",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Denmark",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 3143336.5029,
+     "satuan": "EUR/(t CO2/jam)",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', investment; lembar asal 401.b Post comb - Large biomass",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 1.769,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', investment; lembar asal 401.b Post comb - Large biomass; dari 3143336.503 (2025) ke 2011735.362 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 3.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', FOM; lembar asal 401.b Post comb - Large biomass",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 3.1433,
+     "satuan": "EUR/t CO2",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', VOM; lembar asal 401.b Post comb - Large biomass",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', lifetime; lembar asal 401.b Post comb - Large biomass",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tangkap",
+     "nilai": 90.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', capture_rate; lembar asal 401.b Post comb - Large biomass",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.833,
+     "satuan": "MWh/t CO2",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', heat-input; lembar asal 401.b Post comb - Large biomass",
+     "peran": "panas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.13,
+     "satuan": "MWh/t CO2",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', electricity-input; lembar asal 401.b Post comb - Large biomass 0.03 ditambah compression-electricity-input 0.1",
+     "peran": "listrik",
+     "cek": "2026-12-27",
+     "turunan": "penangkapan ditambah kompresi"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Belum termasuk pengangkutan dan penyimpanan CO2; isi biayanya saat menerapkan."
+  },
+  {
+   "id": "klinker-kering",
+   "nama": {
+    "id": "Kiln kering baru dengan pemanas awal dan prakalsiner",
+    "en": "New dry kiln with preheater and precalciner"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "semen"
+   ],
+   "proses": "kiln",
+   "pasang": "pengganti",
+   "hasil": "klinker",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Uni Eropa",
+   "kepercayaan": "rendah",
+   "ciri": [],
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1462704.4046,
+     "satuan": "EUR/(t/jam)",
+     "sumber": "jrc",
+     "hal": "baris 'cement dry clinker', investment",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 4.0,
+     "satuan": "%",
+     "sumber": "jrc",
+     "hal": "baris 'cement dry clinker', FOM",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 6.679,
+     "satuan": "EUR/t",
+     "sumber": "jrc",
+     "hal": "baris 'cement dry clinker', VOM",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 30.0,
+     "satuan": "tahun",
+     "sumber": "jrc",
+     "hal": "baris 'cement dry clinker', lifetime",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.9444,
+     "satuan": "MWh/t",
+     "sumber": "jrc",
+     "hal": "baris 'cement dry clinker', heat-input",
+     "peran": "bahan bakar",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 0.0694,
+     "satuan": "MWh/t",
+     "sumber": "jrc",
+     "hal": "baris 'cement dry clinker', electricity-input",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "CO2 proses",
+     "nilai": 0.52,
+     "satuan": "t CO2/t",
+     "sumber": "ipcc",
+     "hal": "baris 'cement dry clinker', carbondioxide-output",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 1.65,
+     "satuan": "t/t",
+     "sumber": "epa-semen",
+     "hal": "hal. 7",
+     "peran": "bahan baku",
+     "cek": "2026-12-27"
+    }
+   ],
+   "catatan": "Harga aslinya 125 EUR per ton kapasitas per tahun; Divo memakai 8.760 jam untuk membaliknya. Kebutuhan bahan baku diambil dari US EPA."
+  },
+  {
+   "id": "hdri-eaf",
+   "nama": {
+    "id": "Baja dari besi spons hidrogen (reduksi langsung, busur listrik)",
+    "en": "Hydrogen direct reduction and electric arc steel"
+   },
+   "kategori": "hidrogen",
+   "industri": [
+    "baja"
+   ],
+   "proses": "tungku",
+   "pasang": "pengganti",
+   "hasil": "baja",
+   "uang": "EUR",
+   "tahun_harga": 2018,
+   "wilayah": "Eropa",
+   "kepercayaan": "rendah",
+   "ciri": [],
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 574,
+     "satuan": "EUR/(t/tahun)",
+     "sumber": "vogl",
+     "hal": "hal. 741",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 3,
+     "satuan": "%",
+     "sumber": "vogl",
+     "hal": "hal. 739",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 80.747,
+     "satuan": "EUR/t",
+     "sumber": "vogl",
+     "hal": "hal. 739",
+     "turunan": "paduan 11 kg x 1.777 EUR/t, elektrode 8 EUR, dan tenaga kerja 53,2 EUR per ton baja",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20,
+     "satuan": "tahun",
+     "sumber": "vogl",
+     "hal": "hal. 739",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 3.48,
+     "satuan": "MWh/t",
+     "sumber": "vogl",
+     "hal": "hal. 739",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "pakai",
+     "nilai": 1.504,
+     "satuan": "t/t",
+     "sumber": "vogl",
+     "hal": "hal. 739",
+     "peran": "bijih besi",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "CO2 proses",
+     "nilai": 0.053,
+     "satuan": "t CO2/t",
+     "sumber": "vogl",
+     "hal": "hal. 741",
+     "cek": "2026-12-27"
+    }
+   ],
+   "catatan": "Sudah termasuk elektroliser, tungku poros, dan busur listrik. Harganya 2015 sampai 2018. Elektroliser di sumbernya berumur 10 tahun; penggantiannya belum dihitung. Kapur 50 kg per ton baja belum dihitung biayanya."
+  },
+  {
+   "id": "uap-gas",
+   "nama": {
+    "id": "Ketel uap gas",
+    "en": "Gas steam boiler"
+   },
+   "kategori": "pembanding",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 63.3068,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'gas boiler steam', investment; lembar asal 311.1c Steam boiler Gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.381,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'gas boiler steam', investment; lembar asal 311.1c Steam boiler Gas; dari 63.3068 (2025) ke 57.5516 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 3.9,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'gas boiler steam', FOM; lembar asal 311.1c Steam boiler Gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 1.3294,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'gas boiler steam', VOM; lembar asal 311.1c Steam boiler Gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'gas boiler steam', lifetime; lembar asal 311.1c Steam boiler Gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 92.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'gas boiler steam', efficiency; lembar asal 311.1c Steam boiler Gas",
+     "peran": "gas",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "uap-listrik",
+   "nama": {
+    "id": "Ketel uap listrik",
+    "en": "Electric steam boiler"
+   },
+   "kategori": "elektrifikasi",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 94.9602,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'electric boiler steam', investment; lembar asal 310.1 Electric boiler steam",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.276,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electric boiler steam', investment; lembar asal 310.1 Electric boiler steam; dari 94.9602 (2025) ke 88.6295 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 1.3933,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electric boiler steam', FOM; lembar asal 310.1 Electric boiler steam",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 1.1015,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'electric boiler steam', VOM; lembar asal 310.1 Electric boiler steam",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'electric boiler steam', lifetime; lembar asal 310.1 Electric boiler steam",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 99.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electric boiler steam', efficiency; lembar asal 310.1 Electric boiler steam",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "uap-biomassa",
+   "nama": {
+    "id": "Ketel uap biomassa",
+    "en": "Biomass steam boiler"
+   },
+   "kategori": "bahan bakar rendah karbon",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 765.4367,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam', investment; lembar asal 311.1e Steam boiler Wood",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.478,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam', investment; lembar asal 311.1e Steam boiler Wood; dari 765.4367 (2025) ke 679.1093 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 5.7564,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam', FOM; lembar asal 311.1e Steam boiler Wood",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 3.5477,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam', VOM; lembar asal 311.1e Steam boiler Wood",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam', lifetime; lembar asal 311.1e Steam boiler Wood",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 89.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam', efficiency; lembar asal 311.1e Steam boiler Wood",
+     "peran": "biomassa",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "uap-biomassa-cc",
+   "nama": {
+    "id": "Ketel uap biomassa dengan penangkapan CO2",
+    "en": "Biomass steam boiler with CO2 capture"
+   },
+   "kategori": "CCS/CCUS",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1290.8073,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam CC', investment",
+     "turunan": "gabungan dua baris oleh PyPSA",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.844,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam CC', investment; dari 1290.8073 (2025) ke 1044.3192 (2050)",
+     "turunan": "dihitung dari nilai 2025 dan 2050",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 5.7564,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam CC', FOM; lembar asal 311.1e Steam boiler Wood",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 5.9827,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam CC', VOM",
+     "turunan": "gabungan dua baris oleh PyPSA",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam CC', lifetime; lembar asal 311.1e Steam boiler Wood",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 66.26,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solid biomass boiler steam CC', efficiency",
+     "peran": "biomassa",
+     "turunan": "gabungan dua baris oleh PyPSA",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tangkap",
+     "nilai": 90.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'biomass boiler capture', capture_rate; lembar asal 401.b Post comb - Large biomass",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "pompa-panas-125",
+   "nama": {
+    "id": "Pompa panas industri sampai 125 °C",
+    "en": "Industrial heat pump up to 125 °C"
+   },
+   "kategori": "elektrifikasi",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1044.5622,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump medium temperature', investment; lembar asal 302.a High temp. hp Up to 125 C",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.655,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump medium temperature', investment; lembar asal 302.a High temp. hp Up to 125 C; dari 1044.5622 (2025) ke 886.2952 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 0.1115,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump medium temperature', FOM; lembar asal 302.a High temp. hp Up to 125 C",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 4.0896,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump medium temperature', VOM; lembar asal 302.a High temp. hp Up to 125 C",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump medium temperature', lifetime; lembar asal 302.a High temp. hp Up to 125 C",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 262.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump medium temperature', efficiency; lembar asal 302.a High temp. hp Up to 125 C",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "suhu": "sampai 125 °C"
+  },
+  {
+   "id": "pompa-panas-150",
+   "nama": {
+    "id": "Pompa panas industri sampai 150 °C",
+    "en": "Industrial heat pump up to 150 °C"
+   },
+   "kategori": "elektrifikasi",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1253.4746,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump high temperature', investment; lembar asal 302.b High temp. hp Up to 150",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.655,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump high temperature', investment; lembar asal 302.b High temp. hp Up to 150; dari 1253.4746 (2025) ke 1063.5542 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 0.0929,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump high temperature', FOM; lembar asal 302.b High temp. hp Up to 150",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 4.0896,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump high temperature', VOM; lembar asal 302.b High temp. hp Up to 150",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump high temperature', lifetime; lembar asal 302.b High temp. hp Up to 150",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 300.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'industrial heat pump high temperature', efficiency; lembar asal 302.b High temp. hp Up to 150",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "suhu": "sampai 150 °C"
+  },
+  {
+   "id": "pompa-panas-buang",
+   "nama": {
+    "id": "Pompa panas dari panas buang, 10 MW",
+    "en": "Heat pump on excess heat, 10 MW"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 889.6044,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'central excess-heat-sourced heat pump', investment; lembar asal 40 Comp. hp, excess heat 10 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.615,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central excess-heat-sourced heat pump', investment; lembar asal 40 Comp. hp, excess heat 10 MW; dari 889.6044 (2025) ke 762.518 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 0.3003,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central excess-heat-sourced heat pump', FOM; lembar asal 40 Comp. hp, excess heat 10 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 2.2575,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'central excess-heat-sourced heat pump', VOM; lembar asal 40 Comp. hp, excess heat 10 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'central excess-heat-sourced heat pump', lifetime; lembar asal 40 Comp. hp, excess heat 10 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 520.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central excess-heat-sourced heat pump', efficiency; lembar asal 40 Comp. hp, excess heat 10 MW",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "suhu": "air panas, di bawah 100 °C",
+   "ukuran": "10 MW"
+  },
+  {
+   "id": "pompa-panas-udara",
+   "nama": {
+    "id": "Pompa panas udara, 3 MW",
+    "en": "Air-source heat pump, 3 MW"
+   },
+   "kategori": "elektrifikasi",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1270.8634,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'central air-sourced heat pump', investment; lembar asal 40 Comp. hp, airsource 3 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.421,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central air-sourced heat pump', investment; lembar asal 40 Comp. hp, airsource 3 MW; dari 1270.8634 (2025) ke 1143.7771 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 0.2102,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central air-sourced heat pump', FOM; lembar asal 40 Comp. hp, airsource 3 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 2.9254,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'central air-sourced heat pump', VOM; lembar asal 40 Comp. hp, airsource 3 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'central air-sourced heat pump', lifetime; lembar asal 40 Comp. hp, airsource 3 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 315.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central air-sourced heat pump', efficiency; lembar asal 40 Comp. hp, airsource 3 MW",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "suhu": "air panas, di bawah 100 °C",
+   "ukuran": "3 MW"
+  },
+  {
+   "id": "air-panas-gas",
+   "nama": {
+    "id": "Ketel air panas gas",
+    "en": "Gas hot-water boiler"
+   },
+   "kategori": "pembanding",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 73.4692,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'central gas boiler', investment; lembar asal 44 Natural Gas DH Only",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.381,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central gas boiler', investment; lembar asal 44 Natural Gas DH Only; dari 73.4692 (2025) ke 66.7902 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 3.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central gas boiler', FOM; lembar asal 44 Natural Gas DH Only",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 1.4026,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'central gas boiler', VOM; lembar asal 44 Natural Gas DH Only",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'central gas boiler', lifetime; lembar asal 44 Natural Gas DH Only",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 103.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central gas boiler', efficiency; lembar asal 44 Natural Gas DH Only",
+     "peran": "gas",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "suhu": "air panas, di bawah 100 °C"
+  },
+  {
+   "id": "air-panas-listrik",
+   "nama": {
+    "id": "Ketel air panas listrik",
+    "en": "Electric hot-water boiler"
+   },
+   "kategori": "elektrifikasi",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 86.8272,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'central resistive heater', investment; lembar asal 41 Electric Boilers",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.32,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central resistive heater', investment; lembar asal 41 Electric Boilers; dari 86.8272 (2025) ke 80.1482 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 1.6077,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central resistive heater', FOM; lembar asal 41 Electric Boilers",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 1.269,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'central resistive heater', VOM; lembar asal 41 Electric Boilers",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 20.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'central resistive heater', lifetime; lembar asal 41 Electric Boilers",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 99.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central resistive heater', efficiency; lembar asal 41 Electric Boilers",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "suhu": "air panas, di bawah 100 °C",
+   "ukuran": "di atas 10 MW"
+  },
+  {
+   "id": "bakar-gas",
+   "nama": {
+    "id": "Pembakaran langsung gas",
+    "en": "Direct gas firing"
+   },
+   "kategori": "pembanding",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "pengering",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 18.992,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'direct firing gas', investment; lembar asal 312.a Direct firing Natural Gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 1.197,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'direct firing gas', FOM; lembar asal 312.a Direct firing Natural Gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 0.3545,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'direct firing gas', VOM; lembar asal 312.a Direct firing Natural Gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'direct firing gas', lifetime; lembar asal 312.a Direct firing Natural Gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 100.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'direct firing gas', efficiency; lembar asal 312.a Direct firing Natural Gas",
+     "peran": "gas",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "bakar-padat",
+   "nama": {
+    "id": "Pembakaran langsung biomassa padat",
+    "en": "Direct firing of solid biomass"
+   },
+   "kategori": "bahan bakar rendah karbon",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "pengering",
+   "pasang": "pengganti",
+   "hasil": "panas",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 278.5499,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'direct firing solid fuels', investment; lembar asal 312.b Direct firing Sold Fuels",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 1.5227,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'direct firing solid fuels', FOM; lembar asal 312.b Direct firing Sold Fuels",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 0.415,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'direct firing solid fuels', VOM; lembar asal 312.b Direct firing Sold Fuels",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 15.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'direct firing solid fuels', lifetime; lembar asal 312.b Direct firing Sold Fuels",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 100.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'direct firing solid fuels', efficiency; lembar asal 312.b Direct firing Sold Fuels",
+     "peran": "biomassa",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "chp-gas",
+   "nama": {
+    "id": "Kogenerasi turbin gas",
+    "en": "Gas turbine CHP"
+   },
+   "kategori": "efisiensi energi",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "listrik",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 768.0868,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'central gas CHP', investment; lembar asal 04 Gas turb. simple cycle, L",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.401,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central gas CHP', investment; lembar asal 04 Gas turb. simple cycle, L; dari 768.0868 (2025) ke 694.6176 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 3.313,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central gas CHP', FOM; lembar asal 04 Gas turb. simple cycle, L",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 5.744,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'central gas CHP', VOM; lembar asal 04 Gas turb. simple cycle, L",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'central gas CHP', lifetime; lembar asal 04 Gas turb. simple cycle, L",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 40.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central gas CHP', efficiency; lembar asal 04 Gas turb. simple cycle, L",
+     "peran": "gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hasil samping",
+     "nilai": 41.33,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central gas CHP', efficiency-heat",
+     "peran": "panas",
+     "turunan": "dihitung PyPSA dari efisiensi listrik dan rasio tekanan balik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "chp-biomassa",
+   "nama": {
+    "id": "Kogenerasi biomassa",
+    "en": "Biomass CHP"
+   },
+   "kategori": "bahan bakar rendah karbon",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "listrik",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 4597.9244,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'central solid biomass CHP', investment; lembar asal 09a Wood Chips, Large 50 degree",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.347,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central solid biomass CHP', investment; lembar asal 09a Wood Chips, Large 50 degree; dari 4597.9244 (2025) ke 4215.7285 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 2.8762,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central solid biomass CHP', FOM; lembar asal 09a Wood Chips, Large 50 degree",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 6.1352,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'central solid biomass CHP', VOM; lembar asal 09a Wood Chips, Large 50 degree",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'central solid biomass CHP', lifetime; lembar asal 09a Wood Chips, Large 50 degree",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 26.94,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central solid biomass CHP', efficiency; lembar asal 09a Wood Chips, Large 50 degree",
+     "peran": "biomassa",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hasil samping",
+     "nilai": 82.5,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central solid biomass CHP', efficiency-heat; lembar asal 09a Wood Chips, Large 50 degree",
+     "peran": "panas",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "chp-limbah",
+   "nama": {
+    "id": "Kogenerasi limbah",
+    "en": "Waste-to-energy CHP"
+   },
+   "kategori": "bahan bakar rendah karbon",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "boiler dan uap",
+   "pasang": "pengganti",
+   "hasil": "listrik",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 11146.0038,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'waste CHP', investment; lembar asal 08 WtE CHP, Large, 50 degree",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 0.661,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'waste CHP', investment; lembar asal 08 WtE CHP, Large, 50 degree; dari 11146.0038 (2025) ke 9442.6408 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 2.3789,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'waste CHP', FOM; lembar asal 08 WtE CHP, Large, 50 degree",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "variabel",
+     "nilai": 35.9309,
+     "satuan": "EUR/MWh",
+     "sumber": "dea",
+     "hal": "baris 'waste CHP', VOM; lembar asal 08 WtE CHP, Large, 50 degree",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'waste CHP', lifetime; lembar asal 08 WtE CHP, Large, 50 degree",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 20.51,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'waste CHP', efficiency; lembar asal 08 WtE CHP, Large, 50 degree",
+     "peran": "limbah",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "hasil samping",
+     "nilai": 76.27,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'waste CHP', efficiency-heat; lembar asal 08 WtE CHP, Large, 50 degree",
+     "peran": "panas",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "fuel-cell",
+   "nama": {
+    "id": "Pembangkit sel bahan bakar hidrogen",
+    "en": "Hydrogen fuel cell power"
+   },
+   "kategori": "hidrogen",
+   "industri": [
+    "utilitas umum"
+   ],
+   "proses": "pembangkit di lokasi",
+   "pasang": "tambahan",
+   "hasil": "listrik",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1602.9637,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'central hydrogen CHP', investment; lembar asal 12 LT-PEMFC CHP",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 1.609,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central hydrogen CHP', investment; lembar asal 12 LT-PEMFC CHP; dari 1602.9637 (2025) ke 1068.6425 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 5.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central hydrogen CHP', FOM; lembar asal 12 LT-PEMFC CHP",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 10.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'central hydrogen CHP', lifetime; lembar asal 12 LT-PEMFC CHP",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 50.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'central hydrogen CHP', efficiency; lembar asal 12 LT-PEMFC CHP",
+     "peran": "hidrogen",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "orc",
+   "nama": {
+    "id": "Pembangkit ORC dari panas buang",
+    "en": "ORC power from waste heat"
+   },
+   "kategori": "pemanfaatan panas buang",
+   "industri": [
+    "semen",
+    "baja",
+    "utilitas umum"
+   ],
+   "proses": "aliran gas buang",
+   "pasang": "tambahan",
+   "hasil": "listrik",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1730.0924,
+     "satuan": "EUR/kW",
+     "sumber": "orc",
+     "hal": "baris 'organic rankine cycle', investment",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 2.0,
+     "satuan": "%",
+     "sumber": "orc",
+     "hal": "baris 'organic rankine cycle', FOM",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 30.0,
+     "satuan": "tahun",
+     "sumber": "orc",
+     "hal": "baris 'organic rankine cycle', lifetime",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 12.0,
+     "satuan": "%",
+     "sumber": "orc",
+     "hal": "baris 'organic rankine cycle', electricity-input",
+     "peran": "panas buang",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Efisiensi 12% adalah perkiraan kasar di sumbernya; bergantung pada suhu panas buang."
+  },
+  {
+   "id": "plts-atap",
+   "nama": {
+    "id": "PLTS atap industri",
+    "en": "Industrial rooftop solar"
+   },
+   "kategori": "energi terbarukan di lokasi",
+   "industri": [
+    "semen",
+    "baja",
+    "utilitas umum"
+   ],
+   "proses": "pembangkit di lokasi",
+   "pasang": "tambahan",
+   "hasil": "listrik",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 904.0982,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'solar-rooftop commercial', investment; lembar asal 22 Rooftop PV commercial",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 2.185,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solar-rooftop commercial', investment; lembar asal 22 Rooftop PV commercial; dari 904.0982 (2025) ke 520.4131 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 1.3559,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solar-rooftop commercial', FOM; lembar asal 22 Rooftop PV commercial",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 37.5,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'solar-rooftop commercial', lifetime; lembar asal 22 Rooftop PV commercial",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "sinar matahari",
+     "nilai": 3.77,
+     "satuan": "kWh/kWp per hari",
+     "sumber": "bankdunia",
+     "hal": "bagian 3.2",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Dihitung per tahun, jadi pergantian siang dan malam belum diperhitungkan."
+  },
+  {
+   "id": "plts-tanah",
+   "nama": {
+    "id": "PLTS di lahan pabrik",
+    "en": "Ground-mounted solar on site"
+   },
+   "kategori": "energi terbarukan di lokasi",
+   "industri": [
+    "semen",
+    "baja",
+    "utilitas umum"
+   ],
+   "proses": "pembangkit di lokasi",
+   "pasang": "tambahan",
+   "hasil": "listrik",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 594.8646,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'solar-utility', investment; lembar asal 22 Utility-scale PV",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 1.904,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solar-utility', investment; lembar asal 22 Utility-scale PV; dari 594.8646 (2025) ke 367.8671 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 2.1982,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'solar-utility', FOM; lembar asal 22 Utility-scale PV",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 37.5,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'solar-utility', lifetime; lembar asal 22 Utility-scale PV",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "sinar matahari",
+     "nilai": 3.77,
+     "satuan": "kWh/kWp per hari",
+     "sumber": "bankdunia",
+     "hal": "bagian 3.2",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "catatan": "Dihitung per tahun, jadi pergantian siang dan malam belum diperhitungkan."
+  },
+  {
+   "id": "elektrolisis-100",
+   "nama": {
+    "id": "Elektroliser alkali 100 MW",
+    "en": "Alkaline electrolyser, 100 MW"
+   },
+   "kategori": "hidrogen",
+   "industri": [
+    "baja",
+    "utilitas umum"
+   ],
+   "proses": "hidrogen di lokasi",
+   "pasang": "tambahan",
+   "hasil": "hidrogen",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "rendah",
+   "angka": [
+    {
+     "jenis": "tetap",
+     "nilai": 4.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis', FOM; lembar asal 86 AEC 100 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis', lifetime; lembar asal 86 AEC 100 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 58.74,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis', efficiency; lembar asal 86 AEC 100 MW",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "ukuran": "100 MW",
+   "catatan": "Investasinya tidak dimasukkan karena sumbernya komunikasi pribadi. Isi harga dari penawaran atau studi Anda sebelum menerapkannya."
+  },
+  {
+   "id": "elektrolisis-10",
+   "nama": {
+    "id": "Elektroliser alkali 10 MW",
+    "en": "Alkaline electrolyser, 10 MW"
+   },
+   "kategori": "hidrogen",
+   "industri": [
+    "baja",
+    "utilitas umum"
+   ],
+   "proses": "hidrogen di lokasi",
+   "pasang": "tambahan",
+   "hasil": "hidrogen",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tinggi",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 1760.2684,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis small', investment; lembar asal 86 AEC 10 MW",
+     "per": "masukan",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "penurunan",
+     "nilai": 4.232,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis small', investment; lembar asal 86 AEC 10 MW; dari 1760.2684 (2025) ke 597.2339 (2050)",
+     "cek": "2026-12-27",
+     "turunan": "dihitung dari nilai 2025 dan 2050"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 4.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis small', FOM; lembar asal 86 AEC 10 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 25.0,
+     "satuan": "tahun",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis small', lifetime; lembar asal 86 AEC 10 MW",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 58.74,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'electrolysis small', efficiency; lembar asal 86 AEC 10 MW",
+     "peran": "listrik",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": [],
+   "ukuran": "10 MW"
+  },
+  {
+   "id": "smr",
+   "nama": {
+    "id": "Reformasi gas alam (SMR)",
+    "en": "Steam methane reforming (SMR)"
+   },
+   "kategori": "pembanding",
+   "industri": [
+    "baja",
+    "utilitas umum"
+   ],
+   "proses": "hidrogen di lokasi",
+   "pasang": "tambahan",
+   "hasil": "hidrogen",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 659.179294,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'SMR', investment",
+     "per": "masukan",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 5.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'SMR', FOM",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 30.0,
+     "satuan": "tahun",
+     "sumber": "iea",
+     "hal": "baris 'SMR', lifetime",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 76.0,
+     "satuan": "%",
+     "sumber": "iea",
+     "hal": "baris 'SMR', efficiency",
+     "peran": "gas",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  },
+  {
+   "id": "smr-cc",
+   "nama": {
+    "id": "SMR dengan penangkapan CO2",
+    "en": "SMR with CO2 capture"
+   },
+   "kategori": "CCS/CCUS",
+   "industri": [
+    "baja",
+    "utilitas umum"
+   ],
+   "proses": "hidrogen di lokasi",
+   "pasang": "tambahan",
+   "hasil": "hidrogen",
+   "uang": "EUR",
+   "tahun_harga": 2025,
+   "wilayah": "Eropa",
+   "kepercayaan": "tengah",
+   "angka": [
+    {
+     "jenis": "investasi",
+     "nilai": 764.647981,
+     "satuan": "EUR/kW",
+     "sumber": "dea",
+     "hal": "baris 'SMR CC', investment",
+     "per": "masukan",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tetap",
+     "nilai": 5.0,
+     "satuan": "%",
+     "sumber": "dea",
+     "hal": "baris 'SMR CC', FOM",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "umur",
+     "nilai": 30.0,
+     "satuan": "tahun",
+     "sumber": "iea",
+     "hal": "baris 'SMR CC', lifetime",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "efisiensi",
+     "nilai": 69.0,
+     "satuan": "%",
+     "sumber": "iea",
+     "hal": "baris 'SMR CC', efficiency",
+     "peran": "gas",
+     "cek": "2026-12-27"
+    },
+    {
+     "jenis": "tangkap",
+     "nilai": 90.0,
+     "satuan": "%",
+     "sumber": "iea",
+     "hal": "baris 'SMR CC', capture_rate",
+     "cek": "2026-12-27"
+    }
+   ],
+   "ciri": []
+  }
+ ]
+}

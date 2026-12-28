@@ -1,0 +1,85 @@
+# Analisis hasil
+
+Semua analisis membaca hasil yang tersimpan beserta salinan datanya. Tidak ada yang mengubah hasil. Kecuali disebut lain, cara hitung di halaman ini **rumus Divo** atau rumus ekonomi teknik yang umum.
+
+## Neraca
+
+Untuk setiap aliran dan tahun:
+
+$$\text{produksi} + \text{pembelian} + \text{kekurangan} = \text{pemakaian} + \text{permintaan} + \text{hilang} + \text{kelebihan}$$
+
+*Kode: `analysis.balance`*
+
+Energi ditulis dalam TJ lewat nilai kalornya, sehingga bahan bakar yang satuannya berbeda bisa dijumlahkan.
+
+## Sankey
+
+Lebar garisnya diambil dari neraca. Bila energi yang masuk ke satu proses lebih besar daripada yang keluar, selisihnya digambar sebagai "terpakai dan hilang di proses". Kode: `analysis.sankey`.
+
+## Biaya per satuan produk
+
+$$c_l = c^{\text{operasi}} + \sum_k e_{l,k} \, \pi_k + \tau \, q_l + c^{\text{inv}} - \sum_k b_{l,k} \, \pi_k$$
+
+*Rumus Divo. Kode: `analysis.Costs`*
+
+$\pi_k$ adalah nilai aliran $k$, $q_l$ emisinya per satuan produk, dan $b_{l,k}$ hasil sampingnya.
+
+- Di mode **optimasi**, $\pi_k$ adalah **harga bayangan** dari solver: biaya untuk memasok satu satuan tambahan.
+- Di mode **accounting**, $\pi_k$ adalah biaya rata-rata pasokan, tanpa pengurangan hasil samping.
+- Pabrik yang sudah berdiri tidak dibebani cicilan, karena cicilannya tetap harus dibayar apa pun pilihannya.
+- Batas emisi yang mentok dihitung sebagai harga karbon tambahan sebesar harga bayangannya.
+
+Tab **Pilihan teknologi** memakai angka ini untuk menjelaskan mengapa sebuah teknologi terpilih atau tidak.
+
+## Kurva biaya abatement
+
+$$\text{biaya abatement} = \frac{c_{\text{langkah}} - c_{\text{acuan}}}{q_{\text{acuan}} - q_{\text{langkah}}}$$
+
+*Definisi umum kurva biaya abatement marginal (MACC). Pilihan biaya dan acuannya adalah rumus Divo. Kode: `analysis.macc`*
+
+- Biaya memakai tingkat diskonto sosial, tanpa pajak dan subsidi. Tingkatnya bisa diganti di layar.
+- CO2 mencakup Scope 1, listrik, dan produk antara yang dipakai.
+- Acuannya teknologi yang paling banyak berproduksi di tahun itu, dan bisa diganti.
+- Lebar batang adalah potensi, dibatasi batas pangsa dan kapasitas.
+
+Setiap langkah dibandingkan satu per satu dengan acuannya. **Potensi dua langkah yang menggantikan acuan yang sama tidak boleh dijumlahkan.**
+
+## Biaya-manfaat
+
+Selisih terhadap skenario acuan didiskonto ke tahun dasar:
+
+$$\text{NPV} = - \sum_{t} \frac{C_t - C^{\text{acuan}}_t}{(1 + r)^{t - t_0}}$$
+
+*Rumus nilai kini yang umum. Kode: `analysis.cost_benefit`*
+
+$$\text{biaya per ton} = \frac{\sum_t (C_t - C^{\text{acuan}}_t) / (1+r)^{t-t_0}}{\sum_t (Q^{\text{acuan}}_t - Q_t)}$$
+
+*Emisinya tidak didiskonto. Kode: `analysis.cost_benefit`*
+
+- Investasi dihitung sebagai cicilan selama masa simulasi. Aset yang umurnya melewati tahun akhir karena itu tidak membebani seluruh biayanya.
+- Pajak dan subsidi hanya memindahkan uang, jadi ditampilkan terpisah.
+- Manfaat kesehatan atau iklim tidak dihitung.
+
+## Kalibrasi
+
+Hasil tahun dasar dibandingkan dengan statistik. Faktor yang diusulkan untuk setiap energi:
+
+$$k^{\text{baru}} = k \cdot \frac{E^{\text{stat}} - E^{\text{model}} + E^{\text{proses}}}{E^{\text{proses}}}$$
+
+*Asal: Hanaoka dkk. (2015), persamaan 40 dan 41, disesuaikan untuk energi yang diproduksi sendiri. Kode: `analysis.calibration`*
+
+Bila energi itu seluruhnya dibeli dan hanya dipakai proses, rumusnya menjadi statistik dibagi hasil model. Pemakaian energi di semua proses dikalikan faktor ini, untuk semua tahun. Statistik emisi hanya dibandingkan, tidak diubah menjadi faktor.
+
+## Neraca alat di gambar pabrik
+
+Untuk setiap alat di PFD, bagi massa dan bagi energi:
+
+$$\Delta = m_{\text{masuk}} (1 - w) - m_{\text{keluar}} \qquad \Delta_{\%} = \frac{100 \, \Delta}{\max(m_{\text{masuk}}, m_{\text{keluar}})}$$
+
+*Rumus Divo, dari kekekalan massa dan energi. Kode: `pfd.neraca`*
+
+$w$ adalah kehilangan yang wajar. Alat ditandai bila persennya melewati toleransi lembarnya, bawaannya 2%. Garis tanpa angka membuat neracanya berstatus "kurang data", bukan nol. Tidak ada angka PFD yang dikirim ke solver.
+
+## Variabel sendiri
+
+Anda bisa menulis indikator dari hasil, misalnya emisi per ton semen. Rumusnya dihitung dari hasil setiap tahun dan tidak pernah masuk ke perhitungan.

@@ -1,0 +1,472 @@
+# Panduan Divo
+
+Tekan F1 di aplikasi untuk membuka bagian yang sesuai dengan layar yang sedang dipakai. Baru pertama kali? Mulai dari [tutorial](tutorial.md).
+
+## Halaman awal
+
+Mulai dari **Proyek baru**, **Buka proyek**, atau **Mulai dari Excel**, yang membaca template yang sudah diisi. Template kosong dibuat dengan mengekspor proyek baru.
+
+**Jelajahi contoh** menampilkan hasil hitung Divo untuk ketiga proyek contoh: semen, baja, serta pasokan dan permintaan. Pilih skenario, lalu geser tahunnya atau tekan **Putar**; pabrik dan grafiknya ikut berubah. **Buka contoh ini** membuka proyeknya dengan skenario itu terpilih. Mengubah contoh tidak merusaknya: setiap kali dibuka, contoh kembali ke isi awal.
+
+**Pekerjaan yang belum disimpan** muncul bila aplikasi tertutup sebelum Anda menyimpan. Tekan **Pulihkan** untuk melanjutkannya.
+
+Baru pertama kali memakai Divo? Ikuti [tutorial](tutorial.md), sekitar satu setengah jam.
+
+## Data
+
+Pilih cabang di pohon sebelah kiri, lalu isi datanya di tabel. Setiap baris satu data; kolomnya cara mengisi, nilai, satuan, dan tahun.
+
+| Warna | Arti |
+|---|---|
+| Biru | Diisi di skenario yang sedang dipilih |
+| Hitam | Mengikuti skenario induk |
+| Abu-abu | Dihitung dari isian lain, atau nilai bawaan |
+| Kuning | Berbeda dari induknya |
+
+- Pilih dulu **Skenario** di baris tombol. Data yang sama untuk semua skenario diisi di **Data dasar**.
+- **Tambah baris** menambah pemakaian energi, hasil samping, campuran bahan bakar, kapasitas yang sudah ada, atau retrofit.
+- **Susunan** mengatur kelompok data: tab bertumpuk, satu baris, atau daftar. **Variabel** menyembunyikan data yang tidak Anda perlukan; yang disembunyikan tetap dihitung.
+- Panel **Properti** menjelaskan sel yang dipilih dan dari mana nilainya.
+- Klik kanan di tabel atau di pohon untuk pilihan lain.
+
+Kolom **Peran** menyebut siapa yang menentukan angkanya di mode skenario yang dipilih:
+
+| Peran | Arti |
+|---|---|
+| Anda isi | Angkanya dipakai apa adanya |
+| Batas | Wajib dipenuhi solver. Pada mode accounting hanya diperiksa |
+| Dihitung optimasi | Diisi solver. Baris ini tidak bisa diketik; untuk membatasinya, tambahkan batas |
+
+Setelah dihitung, pangsa hasil optimasi tampil di baris itu dan tepat di bawah batasnya. Rencana yang tidak dipakai mode optimasi disembunyikan, tetapi nilainya tetap tersimpan.
+
+Lihat juga: [mengisi angka](#mengisi-angka), [batas](#batas), [biaya dan teknologi](#biaya-dan-teknologi), [satuan](#satuan).
+
+## Diagram
+
+Diagram punya tiga tampilan. Dua yang pertama disusun otomatis dari data:
+
+- **RES** (Reference Energy System) menggambar sistem energi: sumber, pemasok, energi final, permintaan, lalu produk. Setelah skenarionya dihitung, tebal garis mengikuti besar alirannya di tahun yang dipilih. Kotak berbingkai hijau dipilih solver; kotak putus-putus tidak dipakai di tahun itu.
+- **Proses** menggambar susunan proses, teknologi, dan semua alirannya, termasuk bahan.
+- **PFD** adalah gambar pabrik yang Anda susun sendiri dari daftar alat. Lihat [gambar pabrik](#gambar-pabrik).
+
+Di RES dan Proses:
+
+- Klik kotak teknologi atau garis aliran untuk membuka datanya.
+- Klik kanan untuk menambah bagian baru.
+- Kotak bertanda merah punya data yang salah.
+
+Bila sebuah teknologi tidak tersambung, periksa produk utama dan pemakaiannya.
+
+### Menggeser dan menyimpan gambar
+
+- Seret kotak ke mana saja; garisnya mengikuti. Garis bantu muncul saat kotak sejajar dengan kotak lain. Tahan Alt untuk mengabaikannya.
+- Pilih beberapa kotak dengan Shift+klik, atau tarik bingkai di tempat kosong, lalu seret salah satunya. Tombol panah menggeser sedikit demi sedikit.
+- Letak kotak tersimpan di berkas proyek. **Rapikan otomatis** mengembalikan susunan bawaan, dan bisa diurungkan dengan Ctrl+Z.
+- Ctrl dan roda tetikus memperbesar. Tahan Spasi lalu seret untuk menggeser kanvas.
+- Tombol gambar di kanan atas menyimpan diagram sebagai PNG atau SVG, sesuai letak kotaknya di layar.
+
+### Gambar pabrik
+
+Tampilan PFD menunjukkan alat di pabrik dan aliran di antaranya, lalu memeriksa neraca massa dan energi setiap alat. Gambar ini tidak mengubah hasil hitungan. Contoh semen sudah berisi satu gambar.
+
+1. Tekan **Buat gambar pabrik…**, lalu pilih industrinya. Isi awalnya bisa disusun dari proses di model, atau kosong.
+2. Seret alat dari daftar di kiri ke kanvas. Klik ganda juga bisa.
+3. Arahkan penunjuk ke alat, lalu seret salah satu titiknya ke alat lain untuk membuat garis aliran.
+4. Klik garisnya, lalu isi massa atau energinya di panel kanan.
+
+Angka di garis diisi dengan salah satu cara ini:
+
+- **Dari hasil hitungan** mengambil aliran di model untuk skenario dan tahun yang tampil. Atur bagiannya bila hanya sebagian yang lewat garis itu.
+- **Diketik** untuk angka dari pengukuran atau rancangan pabrik.
+- **Rasio terhadap aliran lain**, misalnya 1,55 t udara untuk setiap t klinker.
+
+Isi **Tautkan ke model** di panel kanan supaya alat menampilkan hasil proses atau teknologi itu. Alat yang tidak ditautkan tetap berguna sebagai gambar.
+
+### Neraca alat
+
+Divo menjumlahkan garis yang masuk dan yang keluar dari setiap alat. Selisihnya adalah masuk dikurangi kehilangan wajar dan keluar. Bila lebih besar daripada batas di pengaturan lembar (bawaannya 2%), alatnya merah dan selisihnya tertulis di bawah namanya.
+
+- Neraca hanya diperiksa bila kedua sisinya terisi dan semua angkanya lengkap.
+- Isi kehilangan yang wajar, misalnya panas yang hilang lewat dinding tungku.
+- Matikan pemeriksaannya untuk alat yang alirannya memang tidak digambar semua. Di contoh semen, neraca energi kiln dimatikan karena panas reaksinya tidak digambar.
+- **Neraca semua alat** menampilkan semuanya dalam satu tabel yang bisa disalin ke Excel.
+
+### Daftar alat dan ikon sendiri
+
+Daftar alat menyesuaikan industri di lembar itu. Paket pertama berisi alat untuk semen, baja, dan utilitas umum. Klik alat di gambar untuk melihat fungsinya, rentang pemakaian energinya bila ada sumbernya, dan LCT yang cocok.
+
+Menu di sebelah kolom pencarian alat berisi:
+
+- **Tambah alat sendiri…** untuk alat yang belum ada, dengan ikon dari daftar atau berkas SVG Anda.
+- **Paket alat…** untuk memasang paket baru dari berkas, atau mengekspor alat tambahan Anda ke komputer lain.
+
+Alat yang dipakai di gambar ikut tersimpan di berkas proyek, jadi gambarnya tetap utuh di komputer lain.
+
+## Pasokan energi
+
+Pohon data terbagi dua: **Permintaan** berisi proses dan teknologinya, **Pasokan energi** berisi asal listrik, uap, dan bahan bakar. Keduanya dihitung dalam satu optimasi.
+
+Setiap energi yang punya harga sudah punya satu pemasok bernama **Beli**. Proyek lama karena itu tidak perlu diubah, dan hasilnya tetap sama. Untuk menambah, pilih energinya, lalu **Tambah pemasok**:
+
+| Bentuk | Isian yang menentukan |
+|---|---|
+| Beli dari jaringan (PLN) | Harga, biaya beban, faktor beban, batas daya, faktor emisi |
+| Kontrak listrik (PPA) | Harga, volume minimum dan maksimum, tahun mulai dan selesai, faktor emisi |
+| Sertifikat (REC) | Harga per MWh dan volume maksimum |
+| Pemasok lain | Harga dan volume maksimum. Solver memilih yang termurah |
+| Pembangkit captive, boiler, pompa panas | Bahan bakar, efisiensi, investasi, umur, stok awal |
+| PLTS atap | Faktor kapasitas, investasi, kapasitas maksimum atau luas atap, pangsa pasokan maksimum |
+
+**Biaya beban** dibayar menurut daya tersambung, bukan pemakaian. Tulis tarifnya apa adanya, misalnya Rp/kVA/bulan.
+
+- Daya tersambung = pembelian setahun / (8.760 jam × faktor beban).
+- Bila **daya tersambung** diisi, sebesar itulah yang paling sedikit dibayar.
+- Bila tarifnya per kVA, kalikan faktor beban dengan faktor daya.
+
+PLTS dihitung per tahun. Kapasitasnya dibatasi **kapasitas maksimum**, atau **luas tersedia** dibagi **kebutuhan luas**. Listrik siang hari yang tidak terserap belum dihitung per jam, jadi batasi dengan **pangsa pasokan maksimum**.
+
+Scope 2 dilaporkan dua kali, mengikuti Scope 2 Guidance dari GHG Protocol:
+
+- **Scope 2 berbasis lokasi** memakai faktor emisi jaringan. Kontrak dan REC tidak mengubahnya.
+- **Scope 2 berbasis pasar** memakai faktor emisi kontrak, dan REC menguranginya. REC paling banyak sebesar listrik yang dibeli.
+
+Batas emisi yang memuat Scope 2 selalu menyebut basisnya; pilih di **Properti**. Basis untuk harga karbon dipilih di cabang proyek.
+
+Pembangkit yang dulu ditaruh di proses bisa dipindahkan: klik kanan, lalu **Pindahkan ke modul Pasokan**. Hasil hitungannya tidak berubah, dan Divo tidak pernah memindahkannya sendiri.
+
+Pembelian per pemasok, biayanya, daya tersambung, dan kedua basis Scope 2 ada di **Hasil** setelah modul ini dipakai.
+
+## Skenario
+
+Skenario menyimpan hanya data yang berbeda dari induknya. Mengubah induk ikut mengubah semua turunannya.
+
+- **Tambah skenario** membuat turunan. **Gabungkan** memakai perubahan dari beberapa skenario sekaligus; bila bertabrakan, yang teratas dipakai.
+- **Mode** menentukan cara menghitung: [optimasi atau accounting](#optimasi-dan-accounting).
+- Bagian bawah layar membandingkan data dua skenario, beserta sebab perbedaannya.
+- **Tindakan lain…** berisi salin, ganti nama, ubah induk, salin hasil menjadi accounting, dan hapus.
+
+Tahun historis hanya diisi di Data dasar, supaya semua skenario berangkat dari keadaan yang sama.
+
+## Stok
+
+Kapasitas setiap teknologi menurut tahun pasangnya. Pilih satu teknologi, atau semua teknologi untuk satu produk, lalu geser tahunnya.
+
+- Grafik menampilkan aset lama yang tersisa, tambahan baru, dan garis kapasitas yang dibutuhkan.
+- Tabel pertama menampilkan umur, sisa umur, dan tahun pensiun setiap angkatan. Tabel kedua merangkumnya per tahun.
+
+**Cara pergantian** dipilih untuk setiap teknologi:
+
+| Cara | Yang terjadi |
+|---|---|
+| Menunggu umurnya habis | Bawaan. Aset pensiun saat umurnya habis |
+| Boleh dipensiunkan lebih awal | Aset boleh berhenti sebelum umurnya habis. Sisa cicilannya tetap dibayar |
+| Umurnya boleh diperpanjang dengan biaya | Aset yang umurnya habis boleh dipakai lagi, satu kali, selama masa perpanjangan |
+
+Pada mode optimasi, solver yang memutuskan jumlahnya. Pada mode accounting, Anda mengisinya di **Rencana analis**.
+
+Optimasi berjalan tahun demi tahun. Pensiun dini karena itu dinilai dari penghematan tahun itu saja: biaya operasi tetap yang tidak perlu dibayar lagi dan biaya operasi yang lebih murah, dibanding cicilan penggantinya. Sisa umur aset tidak ikut ditimbang.
+
+## Perhitungan
+
+**Ringkasan persoalan** menampilkan apa yang diminimalkan, keputusan yang diambil solver, dan batas yang berlaku di skenario itu. Setelah dihitung, setiap batas diberi keterangan: menahan solver, tidak menahan, atau dilanggar beserta tahunnya.
+
+**Hitung yang berubah** (F9) melewati skenario yang datanya belum berubah sejak dihitung. **Hitung ulang semua** menghitung semuanya.
+
+Selama menghitung, Anda tetap bisa memakai layar lain atau menekan **Hentikan**.
+
+| Status | Arti |
+|---|---|
+| Selesai | Semua batas terpenuhi |
+| Melanggar batas | Batasnya mustahil dipenuhi. Tahun, batas, dan kekurangannya disebutkan |
+| Data salah | Belum bisa dihitung. Klik pesannya untuk membuka datanya |
+
+**Riwayat perhitungan** menampilkan semua perhitungan yang tersimpan di berkas proyek beserta pesannya.
+
+## Hasil
+
+Pilih jenis tampilan di baris tab, lalu atur skenario, tahun, dan satuannya. **Pilihan lain** berisi saringan dan bentuk tampilan.
+
+- **Ke dasbor** menyimpan tampilan beserta pengaturannya.
+- **Ekspor…** menulis tabel ke Excel atau CSV, atau gambar ke PNG atau SVG.
+- Bila ada pesan bahwa hasil tidak sesuai lagi dengan data terakhir, tekan F9.
+
+### Grafik
+
+**Tampilkan** memilih besarannya, **Pecah menurut** memilih rinciannya. Pilih **Skenario** untuk membandingkan semua skenario dalam satu grafik.
+
+Di **Pilihan lain** Anda bisa menampilkan selisih terhadap acuan, menyaring proses atau teknologi, dan membatasi tahun.
+
+Biaya dirinci dengan pembagian yang sama dengan isiannya, misalnya cicilan alat, operasi tetap, dan pembongkaran. **Kapasitas pensiun**, **Umur rata-rata aset**, dan **Sisa nilai aset yang dipensiunkan dini** menampilkan pergantian aset.
+
+**Variabel sendiri…** membuat besaran baru dari hasil, misalnya emisi per ton produk. Rumusnya tidak memengaruhi perhitungan.
+
+### Neraca
+
+Jumlah yang masuk dan keluar untuk setiap aliran dalam satu tahun. Total masuk dan total keluar selalu sama.
+
+### Sankey
+
+Aliran energi atau bahan dalam satu tahun. Lebar pita sebanding dengan jumlahnya. Energi yang tidak menjadi produk antara tampil sebagai kehilangan di proses itu.
+
+Seret kotaknya untuk mengatur letaknya; tebal pita tidak berubah. Letaknya dipakai juga di Dasbor dan Laporan. Klik kotak atau pita untuk melihat rincian yang masuk dan keluar.
+
+### Biaya-manfaat
+
+Selisih setiap skenario terhadap skenario acuan: tambahan biaya, emisi yang dihindari, dan biaya per ton. Semua dinilai kini dengan tingkat diskonto sosial. Pajak dan subsidi hanya memindahkan uang, jadi ditampilkan terpisah.
+
+### Kurva abatement
+
+Setiap langkah dibandingkan dengan teknologi acuan untuk produk yang sama. Tinggi batang adalah biaya per ton CO2, lebarnya potensi penurunan.
+
+- Biaya negatif berarti langkahnya menghemat uang.
+- Teknologi acuan bisa diganti di **Pilihan lain**, dan langkah bisa dimatikan lewat tandanya di tabel.
+- Biayanya memakai tingkat diskonto sosial tanpa pajak dan subsidi, sehingga bisa berbeda dari pilihan solver yang memakai tingkat diskonto perusahaan.
+
+### Pilihan teknologi
+
+Mengapa setiap teknologi dipakai atau tidak pada satu tahun: biaya per satuan produk, kapasitas yang tersedia, dan batas yang mentok. Produk antara dinilai menurut biaya satu satuan tambahan.
+
+### Kalibrasi
+
+Membandingkan hasil tahun dasar dengan statistik. Isi kolom statistik, lalu tekan **Terapkan** untuk menyimpan faktor pengalinya di Data dasar. **Lepas semua faktor** mengembalikannya ke 100%.
+
+## Dasbor
+
+Kumpulan tampilan dari layar Hasil. Tambahkan dengan tombol **Ke dasbor**.
+
+- Seret judul untuk memindahkan, seret sudut kanan bawah untuk mengubah ukuran.
+- Tombol **⋯** pada gambar berisi ganti judul, lebar, isi, salin, ekspor, dan hapus.
+
+Susunannya tersimpan di berkas proyek, dan bisa ikut di [laporan](#laporan).
+
+## LCT
+
+Kumpulan teknologi rendah karbon (LCT) untuk semen, baja, dan utilitas umum, lengkap dengan biaya, kinerja, dan sumber setiap angkanya. Belum ada yang masuk ke proyek sampai Anda menerapkannya.
+
+- **Daftar**: saring menurut industri, proses, atau kategori, lalu pilih satu teknologi. Panel kanan memuat angka, halaman sumber, dan tautannya.
+- **Bandingkan**: centang dua sampai enam teknologi untuk melihatnya dalam satu tabel, dengan harga di tahun yang sama.
+- **Dipakai di proyek**: LCT yang sudah diterapkan, versi datanya, dan apakah angkanya sudah berbeda dari paket sekarang.
+- **Paket data**: versi paket, daftar sumber, memasang paket dari berkas, dan LCT tambahan Anda.
+
+**Terapkan ke model…** menampilkan angka asli dan angka hasil konversinya sebelum apa pun berubah. Penghematan energi, misalnya, menjadi pilihan retrofit pada teknologi yang Anda pilih. Teknologi baru masuk ke pohon sebagai cabang sendiri. Bila hasilnya tidak sesuai, tekan Ctrl+Z.
+
+Yang mengubah harga selalu terlihat di kelompok **LCT** di Asumsi kunci: indeks harga dari tahun sumber ke tahun dasar, faktor lokasi, dan jam operasi. Kurs ada di halaman Mata uang.
+
+Yang perlu diperiksa sebelum dipakai untuk keputusan:
+
+- Harga di paket berasal dari Amerika Serikat dan Eropa, dan sebagian sudah lama. Faktor lokasi mulai dari 1, jadi isi sendiri bila Anda tahu bedanya.
+- Yang bertulisan **tanpa harga** baru bisa diterapkan setelah Anda mengisi harganya.
+- Biaya angkut dan simpan CO2 dihitung nol sampai Anda mengisinya.
+- Alat yang umurnya lebih pendek dari teknologi tempatnya dipasang tidak dihitung biaya penggantiannya.
+- Beberapa penghematan di teknologi yang sama tidak selalu bisa dijumlahkan.
+- PLTS dihitung per tahun, tanpa membedakan siang dan malam. Isi luas atau kapasitas maksimumnya, dan [pangsa pasokan maksimumnya](#pasokan-energi).
+- Optimasi berjalan tahun demi tahun. LCT murah yang dipasang lebih dulu bisa menunda CCS di alat yang sama, sehingga biaya di satu dua tahun sesudahnya naik.
+
+**Tambah LCT sendiri…** meminta sumber untuk setiap angka. Untuk banyak sekaligus, buat contoh isian Excel, isi, lalu impor. **Ekspor untuk diusulkan…** menulis tambahan Anda ke Excel supaya bisa dikirim ke pengelola paket.
+
+Memasang paket baru tidak pernah mengubah angka di proyek. Divo hanya memberi tanda di ikon LCT bila ada angka yang berbeda.
+
+## Mengisi angka
+
+| Cara | Yang diisi |
+|---|---|
+| Tetap | Satu angka di kolom Nilai untuk semua tahun |
+| Interpolasi | Beberapa kolom tahun. Di antaranya dihitung lurus; sesudah tahun terakhir nilainya tetap |
+| Pertumbuhan | Laju per tahun. Ketik `tumbuh 2%` di kolom Nilai |
+| Per tahun | Hanya tahun yang diisi yang berlaku. Untuk rencana pembangunan |
+| Rumus | Misalnya `Interp(2030, 50, 2050, 80)` atau `[Harga gas] * 1.1`. Klik tombol fx di atas tabel untuk memilih fungsi. Semuanya dijelaskan di [Expression](expression.md) |
+| Sisanya | Untuk pangsa: mengisi kekurangannya sampai 100% |
+
+Cara mengisi menyesuaikan sendiri saat Anda mengetik angka, jadi jarang perlu dipilih.
+
+- Tempel blok dari Excel dengan Ctrl+V.
+- Isi ke kanan dengan Ctrl+R, ke bawah dengan Ctrl+D.
+- Rumus bisa membaca angka dari berkas Excel. Setelah berkasnya berubah, pilih **Berkas**, lalu **Perbarui dari Excel…** Salinan angkanya tersimpan di proyek.
+- Delete mengosongkan sel. Di skenario, **Kembalikan ke induk** membuang isian skenario itu.
+
+Tanda desimal, koma atau titik, dipilih di **Tampilan**, **Warna, kepadatan, dan angka…**
+
+## Satuan
+
+Data boleh diisi dalam satuan sumbernya, misalnya USD/t, GJ/t, atau MWh/t. Divo mengubahnya ke satuan model dan menolak satuan yang tidak cocok.
+
+- Isi angkanya dulu, baru ganti satuannya. Mengganti satuan tidak mengubah angkanya.
+- Mata uang lain bisa dipakai setelah kursnya diisi di cabang **Mata uang**.
+- Bahan bakar yang dibeli dalam ton diubah ke energi memakai **Nilai kalor**.
+
+## Optimasi dan accounting
+
+**Optimasi biaya**: untuk setiap tahun, solver mencari kombinasi teknologi, bahan bakar, investasi, dan retrofit dengan biaya paling rendah yang memenuhi permintaan dan semua batas.
+
+**Accounting**: Anda menentukan pangsa setiap teknologi dan bahan bakar. Kapasitas yang kurang dibangun otomatis. Pangsa satu aliran harus berjumlah 100%; salah satunya boleh "sisanya".
+
+| Hal | Accounting | Optimasi |
+|---|---|---|
+| Permintaan, harga, data teknologi | Anda isi | Anda isi |
+| Pangsa teknologi | Anda isi | Dihitung; boleh dibatasi |
+| Pembangunan dan retrofit | Anda isi | Dihitung; boleh dibatasi |
+| Campuran bahan bakar | Anda isi | Dihitung di dalam rentang yang diizinkan |
+| Pensiun dini | Anda isi | Dihitung bila diizinkan |
+| Batas emisi | Hanya diperiksa | Wajib dipenuhi |
+
+**Optimasi pasokan saja** membiarkan solver memilih pemasok energi, sedangkan pangsa teknologi di proses mengikuti isian Anda. **Optimasi permintaan saja** sebaliknya.
+
+Semuanya memakai data dan rumus yang sama, jadi hasilnya bisa dibandingkan langsung. Tahun dihitung satu per satu: solver tidak mengetahui harga di masa depan.
+
+## Batas
+
+Tambahkan lewat **Model**, **Tambah batas…**, lalu isi minimum atau maksimumnya.
+
+| Jenis | Contoh |
+|---|---|
+| Emisi | Emisi pabrik paling tinggi 500 kt CO2 pada 2035 |
+| Pangsa teknologi | Semen klinker rendah paling banyak 60% |
+| Pangsa campuran | Biomassa paling banyak 30% dari panas kiln |
+| Pembangunan | Tanur baru paling banyak 300 kt per tahun |
+| Stok | Kapasitas CCS paling banyak 800 kt |
+| Pasokan | Skrap yang tersedia 700 kt per tahun |
+| Retrofit | Kiln yang diubah paling banyak 200 kt per tahun |
+
+Batas yang mustahil dipenuhi tidak menggagalkan perhitungan. Divo melaporkan batas mana yang bertentangan dan berapa kurangnya.
+
+## Biaya dan teknologi
+
+Isian tambahan ini terlipat di setiap cabang teknologi. Semuanya boleh dikosongkan; hasilnya lalu sama dengan tanpa isian itu.
+
+| Isian | Kegunaan |
+|---|---|
+| Investasi pemasangan, infrastruktur | Merinci investasi. Ketiganya dijumlahkan |
+| Penurunan investasi | Persen per tahun sesudah tahun dasar, untuk teknologi yang makin murah |
+| Masa bangun | Menambah bunga selama pembangunan. Tidak menunda tahun operasinya |
+| Biaya operasi tetap | Dibayar selama alatnya berdiri, dipakai atau tidak. Isi per kapasitas atau sebagai persen dari investasi |
+| Biaya operasi variabel | Dibayar sesuai produksi |
+| Biaya pembongkaran, nilai sisa | Dibayar dan diterima saat alatnya pensiun |
+| Faktor ketersediaan | Bagian tahun saat alat bisa dipakai |
+| Beban minimum | Produksi paling rendah selama alatnya berdiri |
+| Efisiensi | Pengganti pemakaian energi, untuk produk bersatuan energi seperti uap |
+| Penurunan kinerja | Tambahan pemakaian energi setiap tahun umur |
+| Tahun tersedia | Tahun pertama teknologi itu boleh dibangun |
+| TRL | Tingkat kesiapan 1 sampai 9. Hanya untuk menyaring tabel |
+
+Beban minimum bisa membuat batas lain mustahil dipenuhi. Divo menyebutnya bila itu sebabnya.
+
+## Riwayat versi
+
+Buka **Berkas**, **Riwayat versi…** Satu versi dicatat otomatis setiap proyek disimpan, bila isinya berubah. Tiga puluh versi otomatis terakhir disimpan; versi yang Anda beri nama tidak pernah dibuang otomatis.
+
+- **Bandingkan** menampilkan data yang ditambah, diubah, dan dihapus.
+- **Pulihkan** mengembalikan proyek ke versi itu. Bisa diurungkan dengan Ctrl+Z.
+
+Yang disimpan adalah data, skenario, dasbor, dan variabel sendiri. Setelah memulihkan, hitung ulang skenario yang ditandai usang.
+
+## Impor dan ekspor
+
+**Berkas**, **Ekspor ke Excel atau CSV…** menulis seluruh data proyek. Ubah di Excel, lalu **Impor dari Excel atau CSV…** untuk melihat perubahannya satu per satu sebelum diterapkan. Baris yang salah ditolak beserta sebabnya; baris lain tetap bisa diterapkan.
+
+**Hasil**, **Ekstrak data…** mengambil masukan dan hasil dari beberapa skenario sekaligus dalam satu tabel.
+
+Berkas bisa ditulis dalam bahasa Indonesia atau Inggris, lihat [bahasa](#bahasa). Divo membaca keduanya, apa pun bahasa layarnya.
+
+## Laporan
+
+**Hasil**, **Buat laporan PDF dan Word…** Pilih judul, bahasa, skenario, dan bagiannya. Laporan dibuat memakai Microsoft Edge atau Google Chrome yang sudah ada di komputer Anda, tanpa internet.
+
+Bila proyek memuat data ilustrasi, tandanya ikut tercetak.
+
+## Bahasa
+
+Pilih **ID** atau **EN** di kanan atas. Layar langsung berganti; proyek tetap terbuka dan isian Anda tidak hilang. Saat pertama kali dibuka, Divo mengikuti bahasa Windows.
+
+- Nama, keterangan, dan sumber yang Anda ketik sendiri tidak pernah diterjemahkan.
+- Berkas dan laporan bisa punya bahasa sendiri: **Tampilan**, **Warna, kepadatan, dan angka…**, **Bahasa berkas dan laporan**.
+- Tanda desimal mengikuti bahasa, kecuali Anda memilihnya sendiri di tempat yang sama.
+
+## Mengatur tampilan
+
+Menu **Tampilan** berisi tema terang dan gelap, panel, dan tiga **Gaya bilah**: pita dengan ikon besar, ikon di sisi kiri, dan tab klasik di atas layar. **Warna, kepadatan, dan angka…** mengatur warna penanda dan tinggi baris.
+
+Panel bisa dipindahkan dengan menyeret judulnya. Bila panel Model ditutup, tombol **Model** di tepi kiri membukanya lagi. **Kembalikan susunan panel** mengembalikan semuanya seperti semula.
+
+## Berkas dan data Anda
+
+| Letak | Isi |
+|---|---|
+| `Documents\Divo` | Proyek yang Anda simpan, kecuali Anda memilih folder lain |
+| `.divo` di folder pengguna | Pengaturan tampilan, salinan pemulihan, dan catatan kesalahan |
+
+Divo tidak mengirim data ke mana pun dan tidak membutuhkan internet. Melepas aplikasi tidak menghapus proyek Anda.
+
+Demo web berbeda: proyeknya hanya ada di tab itu dan hilang saat tab ditutup. Pakai demo hanya untuk data contoh.
+
+## Pindah dari v1.0
+
+Pemasang v1.1 menggantikan v1.0 di folder yang sama. Proyek dan pengaturan Anda tetap ada.
+
+- **Hasilnya sama.** Proyek v1.0 memberi angka yang sama di v1.1 selama fitur barunya belum diisi. Untuk membuktikannya pada proyek Anda, jalankan `divo-cli.cmd ulang proyek.divo` dari folder tempat Divo terpasang.
+- **Berkas aslinya disalin.** Saat proyek v1.0 pertama kali disimpan di v1.1, salinan aslinya dibuat di folder yang sama. Berkas yang sudah disimpan di v1.1 tidak bisa dibuka lagi di v1.0.
+- **Rumus lama tetap berlaku.** Misalnya `tumbuh 2%`.
+
+| Yang baru | Tempatnya |
+|---|---|
+| Teknologi rendah karbon bersumber | [LCT](#lct) |
+| PLN, PPA, REC, PLTS atap, dan pembangkit sendiri | [Pasokan energi](#pasokan-energi) |
+| Umur aset, pensiun dini, dan perpanjangan umur | [Stok](#stok) |
+| Biaya tetap, masa bangun, beban minimum, dan isian lain | [Biaya dan teknologi](#biaya-dan-teknologi) |
+| Apa yang dihitung solver | [Perhitungan](#perhitungan) |
+| 39 fungsi rumus | [Expression](expression.md) |
+| Diagram yang bisa digeser, gambar pabrik, dan neraca alat | [Diagram](#diagram) |
+| Dua bahasa | [Bahasa](#bahasa) |
+
+## Memakai dari Python
+
+Semua yang dihitung di layar bisa dihitung lewat Python, dengan hasil yang sama.
+
+```
+import divo
+
+proyek = divo.open_project(r"C:\Proyek\pabrik.divo")
+proyek.set(("Aliran", "Batu bara", "harga"), {2030: 6, 2050: 9}, "USD/GJ", scenario="Acuan")
+hasil, catatan = divo.calculate(proyek, "Acuan")
+print(hasil.series("emisi_total", "scope1"))
+divo.save_project(proyek, r"C:\Proyek\pabrik.divo", [catatan])
+```
+
+Tutup dulu proyek itu di aplikasi sebelum menulisnya dari Python, supaya yang satu tidak menimpa yang lain.
+
+Aplikasi unduhan membawa Python sendiri. Dari folder tempat Divo terpasang:
+
+```
+python\python.exe skrip-saya.py
+python\python.exe -m divo hitung data.xlsx
+```
+
+`python\python.exe -m divo --help` menampilkan semua perintah.
+
+## Pintasan
+
+| Tombol | Guna |
+|---|---|
+| F1 | Bantuan untuk layar yang terbuka. Di sel yang berisi fungsi: halaman fungsi itu |
+| Shift+F3 | Pilih fungsi untuk sel ini |
+| F9 | Hitung skenario yang datanya berubah |
+| Ctrl+S | Simpan |
+| Ctrl+Z, Ctrl+Y | Urungkan, ulangi |
+| Ctrl+H | Cari dan ganti |
+| Ctrl+F | Cari cabang di pohon |
+| Ctrl+1 sampai 8 | Data, Diagram, Skenario, Stok, Perhitungan, Hasil, Dasbor, LCT |
+| Panah, Shift+panah | Di Diagram: geser kotak yang dipilih, sedikit atau banyak |
+| Ctrl+A, Esc | Di Diagram: pilih semua, batalkan pilihan |
+| F2, Delete | Ubah, kosongkan atau hapus |
+
+## Bila ada masalah
+
+- **Tombol Hitung tidak menghasilkan apa-apa.** Buka panel Pesan. Data bertanda Salah harus diperbaiki dulu.
+- **Hasil melanggar batas.** Buka Perhitungan, lalu lihat pesannya. Longgarkan batas yang disebut, atau tambah pilihan teknologi.
+- **Teknologi tidak pernah terpilih.** Buka Hasil, Pilihan teknologi. Alasannya ditulis di sana.
+- **Aplikasi tertutup sebelum disimpan.** Buka lagi Divo. Salinannya ditawarkan di halaman awal.
+- **Berkas sudah berubah.** Berkas yang sama disimpan dari jendela lain sejak Anda membukanya. Pilih **Simpan sebagai…** untuk mempertahankan keduanya, atau **Timpa** untuk mengganti isinya dengan pekerjaan Anda.
+- **Berkas tidak bisa disimpan.** Tutup dulu berkas itu di aplikasi lain, atau simpan di folder lain.
+- **Laporan tidak bisa dibuat.** Pasang Microsoft Edge atau Google Chrome.
+- **Panel hilang.** Buka Tampilan, lalu Kembalikan susunan panel.
+
+Catatan kesalahan ada di `.divo\kesalahan.txt` di folder pengguna Anda.

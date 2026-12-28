@@ -1,0 +1,22 @@
+name: Technology data / Data teknologi
+description: Correct or add a number in the low-carbon technology list. / Memperbaiki atau menambah angka di daftar teknologi rendah karbon.
+labels: [data]
+body:
+  - type: input
+    id: tech
+    attributes:
+      label: Technology and number / Teknologi dan angkanya
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Value, unit, price year, and region / Nilai, satuan, tahun harga, dan wilayah
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source anyone can open, with page or table / Sumber yang bisa dibuka siapa saja, beserta halaman atau tabelnya
+    validations:
+      required: true

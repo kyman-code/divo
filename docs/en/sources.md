@@ -1,0 +1,108 @@
+# Sources
+
+This list contains every reference behind the formulas, data, and software used by Divo.
+
+## Reference models
+
+### Core formulas
+
+Divo's core formulas follow this manual. Equation numbers throughout the documentation refer to section I.2.1, pages 36–50.
+
+> Hanaoka, T. (ed.), Masui, T., Matsuoka, Y., Hibino, G., Fujiwara, K., Motoki, Y., Oshiro, K. (2015). *AIM Enduse Model Manual*. AIM Interim Report 2015. National Institute for Environmental Studies, Japan.
+
+Background on that model:
+
+> Kainuma, M., Matsuoka, Y., Morita, T. (eds.) (2003). *Climate Policy Assessment: Asia-Pacific Integrated Modeling*. Springer. [doi:10.1007/978-4-431-53985-8](https://doi.org/10.1007/978-4-431-53985-8)
+
+Further reading; no code was copied from it:
+
+- [AIM/Technology core](https://github.com/KUAtmos/AIMTechnology_core), Kyoto University, Apache 2.0 licence.
+- Oshiro, K., Fujimori, S. (2022). *Applied Energy* 313, 118803. [doi:10.1016/j.apenergy.2022.118803](https://doi.org/10.1016/j.apenergy.2022.118803)
+- Oshiro, K. et al. (2021). *Energy* 227, 120464. [doi:10.1016/j.energy.2021.120464](https://doi.org/10.1016/j.energy.2021.120464)
+
+### Interface
+
+Divo's interface is inspired by LEAP (Stockholm Environment Institute). Divo is an independent project, is not affiliated with its makers, and contains none of its code, text, or icons.
+
+### Which equations are used
+
+| Equation in the manual | Contents | Page |
+|---|---|---|
+| 1, 2 | Emissions of each technology | [CO2 emissions](model.md#co2-emissions) |
+| 3 | Energy use | [Energy use](model.md#energy-use) |
+| 4 | Emission limit | [Emission limit](model.md#emission-limit) |
+| 5, 6 | Energy supply limits | [Shares, stock, and supply](model.md#shares-stock-and-supply) |
+| 7 | Capacity and operating rate | [Capacity](model.md#capacity) |
+| 8, 9 | Demand and internal balance | [Balance and demand](model.md#balance-and-demand) |
+| 10–13 | Share limits | [Shares, stock, and supply](model.md#shares-stock-and-supply) |
+| 14, 15 | Shares between regions | Not used |
+| 16–19 | Construction and its growth rate | [Construction](model.md#construction) |
+| 20, 21 | Stock limits | [Shares, stock, and supply](model.md#shares-stock-and-supply) |
+| 22, 23, 26–28 | Stock balance, retirement, retrofit | [Stock and retirement](model.md#stock-and-retirement) |
+| 29–31 | Average performance of the stock | Replaced by calculation per vintage |
+| 32–34 | Annualized investment | [Annualized investment](model.md#annualized-investment) |
+| 35, 36, 38 | Removal equipment | Entered as technology data |
+| 37, 39 | Operating cost and objective | [Objective function](model.md#objective-function) |
+| 40, 41 | Calibration | [Calibration](analysis.md#calibration) |
+
+## Solver
+
+> Huangfu, Q., Hall, J.A.J. (2018). Parallelizing the dual revised simplex method. *Mathematical Programming Computation* 10(1), 119–142. [doi:10.1007/s12532-017-0130-5](https://doi.org/10.1007/s12532-017-0130-5)
+
+The software: [HiGHS](https://highs.dev), MIT licence.
+
+## Standards and emission factors
+
+| What was taken | Source |
+|---|---|
+| Calorific values and fossil emission factors of all fuels | [Regulation (EU) 2018/2066](https://eur-lex.europa.eu/eli/reg_impl/2018/2066/2024-07-01/eng/pdf), Annex VI Table 1, which cites the IPCC 2006 Guidelines |
+| Biogenic CO2 of wood, 112 t CO2/TJ | [Brack, D. (2017), *Woody Biomass for Power and Heat*](https://www.chathamhouse.org/2017/02/woody-biomass-power-and-heat), Chatham House |
+| Location-based and market-based Scope 2 | [GHG Protocol Scope 2 Guidance](https://ghgprotocol.org/sites/default/files/2023-03/Scope%202%20Guidance.pdf), WRI and WBCSD |
+
+Biogenic factors of biomass other than wood are deliberately left empty, because the sources above do not contain them.
+
+## Technology and equipment data
+
+The source of every number in the low-carbon technology list and the equipment list is given in [Low-carbon technologies](technologies.md#data-sources), with links, regions, and terms of use.
+
+## Divo's own formulas
+
+These formulas are not in that manual. Some are common engineering economics, some are Divo design choices.
+
+| Formula | Page |
+|---|---|
+| Ageing, availability factor, minimum load | [Core formulas](model.md) |
+| Captured biogenic CO2 | [CO2 emissions](model.md#co2-emissions) |
+| Interest during construction, fixed cost, dismantling, salvage | [Asset life and costs](assets.md) |
+| Early retirement and life extension | [Asset life and costs](assets.md#three-ways-to-replace) |
+| Contracts, connected power, RECs, two Scope 2 bases | [Energy supply](supply.md) |
+| The share chain in accounting mode | [Accounting mode](accounting.md) |
+| Relaxation order and the search for conflicting limits | [Solving](solver.md#when-a-target-is-impossible) |
+| Adjustment of technology prices | [Low-carbon technologies](technologies.md#how-prices-are-adjusted) |
+
+## Other software
+
+| Package | Purpose | Licence |
+|---|---|---|
+| [NumPy](https://numpy.org) | Matrix calculation | BSD-3-Clause |
+| [openpyxl](https://openpyxl.readthedocs.io) | Reading and writing Excel | MIT |
+| [Pyodide](https://pyodide.org) | Python in the browser, for the demo only | MPL-2.0 |
+
+## How to cite Divo
+
+If you use Divo for a report or paper, state the version, and also cite Hanaoka et al. (2015) as the origin of its formulas:
+
+> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, version 1.1.0. https://github.com/kyman-code/divo
+
+```bibtex
+@software{divo2026,
+  title   = {Divo: Industrial Decarbonization Modeling Platform},
+  author  = {Firmansyah, Vicky},
+  year    = {2026},
+  version = {1.1.0},
+  license = {Apache-2.0},
+  url     = {https://github.com/kyman-code/divo}
+}
+```
+
+Also name the sources of the data you entered yourself. Numbers in the built-in examples are illustrative and not meant to be cited.

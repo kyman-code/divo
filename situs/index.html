@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="[[id||en]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divo, [[pemodelan dekarbonisasi industri||industrial decarbonization modeling]]</title>
+<meta name="description" content="[[Aplikasi gratis untuk menghitung bagaimana pabrik menurunkan emisi CO2 dan berapa biayanya. Unduh untuk Windows atau coba di browser.||A free application that calculates how a plant can cut its CO2 emissions and what that costs. Download for Windows or try it in your browser.]]">
+<meta property="og:title" content="Divo, Industrial Decarbonization Modeling Platform">
+<meta property="og:description" content="[[Hitung jalur dekarbonisasi pabrik dengan biaya terendah.||Find the least-cost path to a low-carbon plant.]]">
+<meta property="og:image" content="https://kyman-code.github.io/divo/gambar/[[berbagi-id||berbagi-en]].png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#374151">
+<link rel="icon" type="image/png" href="{{akar}}divo.png">
+<link rel="alternate" hreflang="[[en||id]]" href="[[en/||../]]">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="{{akar}}situs.css">
+</head>
+<body data-akar="{{akar}}">
+<a class="lompat" href="#isi">[[Langsung ke isi||Skip to content]]</a>
+
+<header class="atas">
+  <a class="logo" href="#puncak" aria-label="Divo"><img src="{{akar}}logo-terang.svg" alt="Divo" width="113" height="31"></a>
+  <nav aria-label="[[Utama||Main]]">
+    <a href="#layar">[[Isi aplikasi||Inside the app]]</a>
+    <a href="{{docs}}intro.html">[[Dokumentasi||Documentation]]</a>
+    <a href="{{repo}}">GitHub</a>
+    <a href="#unduh">[[Unduh||Download]]</a>
+  </nav>
+  <div class="bahasa" role="group" aria-label="[[Bahasa||Language]]"><a [[href="#puncak" aria-current="true"||href="../"]] lang="id" hreflang="id">ID</a><a [[href="en/"||href="#puncak" aria-current="true"]] lang="en" hreflang="en">EN</a></div>
+</header>
+
+<main id="isi">
+<section class="pembuka" id="puncak">
+  <div class="kepala">
+    <h1>[[Hitung jalur dekarbonisasi pabrik dengan biaya terendah.||Find the least-cost path to a low-carbon plant.]]</h1>
+    <div class="ajak">
+      <p>[[Divo adalah aplikasi gratis untuk memodelkan pabrik, membandingkan teknologi rendah karbon, dan melihat emisi serta biayanya tahun demi tahun.||Divo is a free application for modeling a plant, comparing low-carbon technologies, and seeing emissions and costs year by year.]]</p>
+      <div class="tombol">
+        <a class="utama" href="{{rilis}}{{exe}}">[[Unduh untuk Windows||Download for Windows]] <span>{{mb}} MB</span></a>
+        <a class="kedua" href="{{akar}}demo/?bahasa=[[id||en]]">[[Coba di browser||Try it in your browser]]</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="jelajah" id="jelajah" data-t='[[{"awal":"emisi awal","sama":"sama dengan {0}","turun":"turun {0}% dari {1}","naik":"naik {0}% dari {1}","putar":"Putar","henti":"Berhenti","grafik":"Emisi CO2 setiap skenario, {0} sampai {1}"}||{"awal":"starting emissions","sama":"same as {0}","turun":"down {0}% from {1}","naik":"up {0}% from {1}","putar":"Play","henti":"Stop","grafik":"CO2 emissions of each scenario, {0} to {1}"}]]'>
+    <div class="kendali">
+      <div class="contoh" role="group" aria-label="[[Contoh||Example]]">
+        <button data-contoh="semen" aria-pressed="true">[[Pabrik semen||Cement plant]]</button><button data-contoh="baja" aria-pressed="false">[[Pabrik baja||Steel plant]]</button><button data-contoh="pasokan" aria-pressed="false">[[Pasokan energi||Energy supply]]</button>
+      </div>
+      <div class="skenario" role="group" aria-label="[[Skenario||Scenario]]"></div>
+    </div>
+    <div class="adegan">
+      <div class="pabrik" tabindex="0" role="group" aria-label="[[Teknologi pabrik||Plant technologies]]"></div>
+      <div class="baca"><output class="tahun" for="tahun">2040</output><p class="emisi"></p><button class="putar" type="button"></button></div>
+    </div>
+    <div class="kurva"></div>
+    <div class="sumbu"><input id="tahun" type="range" min="0" max="25" value="15" aria-label="[[Tahun||Year]]"><div class="angka" aria-hidden="true"></div></div>
+    <p class="keterangan">[[Emisi CO2 Scope 1 dan 2, hasil hitung Divo untuk proyek contoh di dalam aplikasi. Angkanya ilustrasi.||Scope 1 and 2 CO2 emissions, calculated by Divo for the example projects in the application. The numbers are illustrative.]]</p>
+    <noscript><img src="{{akar}}gambar/[[awal-id||awal-en]].webp" alt="[[Halaman awal Divo||The Divo start page]]" width="2160" height="1290"></noscript>
+  </div>
+</section>
+
+<section class="layar" id="layar">
+  <h2>[[Satu aplikasi, dari data sampai laporan||One application, from data to report]]</h2>
+  <div class="peraga">
+    <div class="tab" role="tablist" aria-label="[[Layar aplikasi||Application screens]]">
+      <button role="tab" id="t-data" aria-controls="panel" aria-selected="true" data-gambar="{{akar}}gambar/[[data-id||data-en]].webp"><b>Data</b><span>[[Isi angka per tahun, langsung atau dengan rumus. Setiap angka punya satuan dan tempat untuk mencatat sumbernya.||Enter yearly numbers directly or as formulas. Every number has a unit and a place to record its source.]]</span></button>
+      <button role="tab" id="t-pfd" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[pfd-id||pfd-en]].webp"><b>[[Gambar pabrik||Plant drawing]]</b><span>[[Susun diagram proses dari 61 alat. Neraca massa dan energinya diperiksa otomatis.||Lay out the process from 61 equipment items. Mass and energy balances are checked for you.]]</span></button>
+      <button role="tab" id="t-lct" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[lct-id||lct-en]].webp"><b>[[Teknologi rendah karbon||Low-carbon technologies]]</b><span>[[Pilih dari 101 teknologi untuk semen, baja, dan utilitas umum, lalu terapkan ke model Anda.||Choose from 101 technologies for cement, steel, and general utilities, then apply them to your model.]]</span></button>
+      <button role="tab" id="t-stok" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[stok-id||stok-en]].webp"><b>[[Stok aset||Asset stock]]</b><span>[[Lihat umur setiap aset: kapan dibangun, dipensiunkan, atau diretrofit.||See the life of every asset: when it is built, retired, or retrofitted.]]</span></button>
+      <button role="tab" id="t-hasil" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[hasil-id||hasil-en]].webp"><b>[[Hasil||Results]]</b><span>[[Bandingkan emisi, energi, biaya, dan kapasitas antarskenario dalam grafik dan tabel.||Compare emissions, energy, costs, and capacity across scenarios in charts and tables.]]</span></button>
+      <button role="tab" id="t-sankey" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[sankey-id||sankey-en]].webp"><b>[[Aliran energi||Energy flows]]</b><span>[[Ikuti energi dari pembelian sampai ke proses dengan Sankey untuk tahun mana pun.||Follow energy from purchase to process with a Sankey for any year.]]</span></button>
+    </div>
+    <div class="bingkai" id="panel" role="tabpanel" aria-labelledby="t-data"><a href="{{akar}}gambar/[[data-id||data-en]].webp" aria-label="[[Buka gambar ukuran penuh||Open the full-size image]]"><img src="{{akar}}gambar/[[data-id||data-en]].webp" alt="[[Layar Data di Divo||The Data screen in Divo]]" width="2160" height="1290" loading="lazy"></a></div>
+  </div>
+</section>
+
+<section class="mode">
+  <h2>[[Solver yang memilih, atau Anda sendiri||Let the solver choose, or choose yourself]]</h2>
+  <p class="antar">[[Rumus kedua mode sama, jadi hasilnya bisa dibandingkan langsung.||Both modes use the same formulas, so their results can be compared directly.]]</p>
+  <div class="geser" tabindex="0"><table>
+    <thead><tr><td></td><th scope="col">[[Optimasi biaya||Cost optimization]]</th><th scope="col">Accounting</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">[[Anda mengisi||You enter]]</th><td>[[Teknologi yang tersedia, harga, dan batas emisi||Available technologies, prices, and emission limits]]</td><td>[[Pangsa setiap teknologi per tahun||The share of each technology per year]]</td></tr>
+      <tr><th scope="row">[[Divo mencari||Divo finds]]</th><td>[[Kombinasi termurah yang memenuhi semuanya||The cheapest combination that meets them all]]</td><td>[[Energi, emisi, dan biaya dari rencana itu||The energy, emissions, and cost of that plan]]</td></tr>
+      <tr><th scope="row">[[Menjawab||It answers]]</th><td>[[Apa jalur termurah untuk mencapai target?||What is the cheapest way to reach the target?]]</td><td>[[Apa akibat dari rencana yang sudah ada?||What happens if we follow the plan we have?]]</td></tr>
+      <tr><th scope="row">[[Bila tidak mungkin||If it is impossible]]</th><td>[[Menunjukkan batas mana yang bertentangan||Shows which limits conflict]]</td><td>[[Menandai batas yang dilanggar||Marks the limits that are broken]]</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="asal">
+  <div class="kata">
+    <h2>[[Setiap angka menyebut asalnya||Every number says where it comes from]]</h2>
+    <p>[[Rumus intinya mengikuti manual pemodelan yang sudah terbit. Dokumentasi menuliskan nomor persamaannya, bagian kode yang menghitungnya, dan rumus mana yang dibuat Divo sendiri.||The core formulas follow a published modeling manual. The documentation gives the equation number, the code that calculates it, and which formulas are Divo's own.]]</p>
+    <p>[[Hasilnya dibandingkan otomatis dengan program lain yang ditulis terpisah dari rumus yang sama.||Results are compared automatically with separate programs written from the same formulas.]]</p>
+    <p class="tautan"><a href="{{docs}}model.html">[[Baca rumus intinya||Read the core formulas]]</a><a href="{{docs}}testing.html">[[Lihat cara mengujinya||See how it is tested]]</a><a href="{{docs}}sources.html">[[Daftar pustaka||Bibliography]]</a></p>
+  </div>
+  <div class="bukti">
+    <figure><div class="rumus">{{rumus}}</div>
+      <figcaption>[[Batas kapasitas. Asal: Hanaoka dkk. (2015), persamaan 7. Faktor ketersediaan <i>A</i> adalah rumus Divo.||Capacity limit. Origin: Hanaoka et al. (2015), equation 7. The availability factor <i>A</i> is a Divo formula.]]</figcaption></figure>
+    <figure><div class="geser" tabindex="0"><table><caption>{{lct_nama}}</caption><tbody>{{lct_baris}}</tbody></table></div>
+      <figcaption>[[Dari daftar teknologi bawaan. Sumber: <a href="{{lct_tautan}}">Danish Energy Agency, Technology Data</a>, melalui kumpulan data PyPSA, harga 2025.||From the built-in technology list. Source: <a href="{{lct_tautan}}">Danish Energy Agency, Technology Data</a>, through the PyPSA collection, 2025 prices.]]</figcaption></figure>
+  </div>
+</section>
+
+<section class="unduh" id="unduh">
+  <div class="isi-unduh">
+    <h2>[[Unduh Divo {{versi}}||Download Divo {{versi}}]]</h2>
+    <p>[[Untuk Windows 10 dan 11, 64-bit. Python, hak administrator, dan internet tidak diperlukan. Gratis, dengan lisensi Apache 2.0.||For Windows 10 and 11, 64-bit. No Python, administrator rights, or internet needed. Free under the Apache 2.0 licence.]]</p>
+    <a class="utama" href="{{rilis}}{{exe}}">[[Unduh installer||Download the installer]] <span>{{mb}} MB</span></a>
+    <ul>
+      <li><a href="{{rilis}}{{zip}}">[[Versi tanpa pemasangan (zip)||Portable version (zip)]]</a>, [[untuk komputer yang tidak boleh dipasangi program||for computers where programs cannot be installed]]</li>
+      <li><a href="{{akar}}demo/?bahasa=[[id||en]]">[[Demo di browser||Browser demo]]</a>, [[berjalan di komputer Anda dan tidak bisa menyimpan berkas||runs on your computer and cannot save files]]</li>
+      <li><a href="{{docs}}install.html">[[Dari kode sumber||From source]]</a>, [[untuk Python 3.11 ke atas||for Python 3.11 or later]]</li>
+    </ul>
+  </div>
+  <div class="langkah">
+    <h3>[[Windows akan menampilkan peringatan||Windows will show a warning]]</h3>
+    <p>[[Installer Divo belum bertanda tangan digital, jadi Windows menyebutnya "penerbit tidak dikenal". Pastikan dulu berkasnya asli:||The installer is not digitally signed yet, so Windows calls it an "unknown publisher". First check that the file is genuine:]]</p>
+    <ol>
+      <li>[[Buka PowerShell di folder unduhan, lalu jalankan:||Open PowerShell in your download folder and run:]]<code class="blok">Get-FileHash {{exe}}</code></li>
+      <li>[[Cocokkan hasilnya dengan sidik ini:||Compare the result with this fingerprint:]]<code class="blok">{{sha}}</code></li>
+      <li>[[Bila sama, buka installernya. Pada peringatan Windows pilih <b>Info selengkapnya</b>, lalu <b>Tetap jalankan</b>.||If they match, open the installer. In the Windows warning choose <b>More info</b>, then <b>Run anyway</b>.]]</li>
+    </ol>
+  </div>
+</section>
+
+<section class="tanya">
+  <h2>[[Sebelum Anda memakainya||Before you use it]]</h2>
+  <div>
+    <details open><summary>[[Apa yang belum bisa dilakukan Divo?||What can Divo not do yet?]]</summary>
+      <ul>
+        <li>[[Optimasi berjalan tahun demi tahun dan tidak melihat tahun berikutnya.||Optimization runs year by year and does not look ahead.]]</li>
+        <li>[[Energi dihitung per tahun. Listrik per jam dan baterai belum ada.||Energy is calculated per year. There is no hourly electricity and no batteries.]]</li>
+        <li>[[Hanya CO2, dan satu wilayah dalam satu proyek.||CO2 only, and one region per project.]]</li>
+      </ul></details>
+    <details><summary>[[Apakah data pabrik saya dikirim ke internet?||Is my plant data sent over the internet?]]</summary>
+      <p>[[Tidak. Divo berjalan di komputer Anda, tanpa akun dan tanpa statistik pemakaian. Demo di browser juga menghitung di komputer Anda; yang diambil dari internet hanya programnya.||No. Divo runs on your computer, without accounts or usage statistics. The browser demo also calculates on your computer; only the program itself is loaded from the internet.]] <a href="{{docs}}files.html">[[Berkas dan privasi||Files and privacy]]</a></p></details>
+    <details><summary>[[Bisakah harga teknologinya langsung dipakai?||Can I use the technology prices as they are?]]</summary>
+      <p>[[Pakai sebagai perkiraan awal. Harganya berasal dari Amerika Serikat dan Eropa, sebagian dari tahun 2008 dan 2009. Divo menyesuaikan inflasi dan kursnya; faktor lokasi dan penawaran pemasok perlu Anda isi sendiri.||Use them as a first estimate. They come from the United States and Europe, some from 2008 and 2009. Divo adjusts inflation and currency; the location factor and supplier quotes are yours to enter.]] <a href="{{docs}}technologies.html">[[Semua sumbernya||All sources]]</a></p></details>
+    <details><summary>[[Bolehkah Divo dipakai untuk pekerjaan komersial?||Can I use Divo for commercial work?]]</summary>
+      <p>[[Boleh. Lisensi Apache 2.0 mengizinkan pemakaian, perubahan, dan penyebaran, termasuk untuk pekerjaan berbayar, selama pemberitahuan lisensinya ikut disertakan. Bila hasilnya Anda terbitkan, sebutkan Divo dan sumber rumusnya.||Yes. The Apache 2.0 licence allows use, changes, and distribution, including for paid work, as long as the licence notices are kept. If you publish results, name Divo and the source of its formulas.]] <a href="{{docs}}sources.html#[[cara-mengutip-divo||how-to-cite-divo]]">[[Cara mengutip||How to cite]]</a></p></details>
+    <details><summary>[[Saya baru mengenal pemodelan. Mulai dari mana?||I am new to modeling. Where do I start?]]</summary>
+      <p>[[Ikuti tutorial dua belas langkah, sekitar satu setengah jam, dari membuka contoh sampai membuat model sendiri.||Follow the twelve-step tutorial. It takes about an hour and a half, from opening an example to building your own model.]] <a href="{{docs}}tutorial.html">Tutorial</a></p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="{{akar}}logo-terang.svg" alt="Divo" width="145" height="40">
+  <p>Industrial Decarbonization Modeling Platform</p>
+  <nav aria-label="[[Kaki halaman||Footer]]"><a href="{{docs}}intro.html">[[Dokumentasi||Documentation]]</a><a href="{{docs}}changes.html">[[Perubahan||Changes]]</a><a href="{{repo}}">[[Kode sumber||Source code]]</a><a href="{{repo}}/issues">[[Laporkan masalah||Report a problem]]</a><a href="{{repo}}/blob/main/LICENSE">Apache 2.0</a></nav>
+</footer>
+<script type="module" src="{{akar}}penjelajah.js"></script>
+<script type="module" src="{{akar}}situs.js"></script>
+</body>
+</html>

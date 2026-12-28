@@ -1,0 +1,20 @@
+@page{size:A4;margin:16mm 15mm 18mm;@bottom-right{content:counter(page) " / " counter(pages);font:8.5pt "Segoe UI",Arial,sans-serif;color:#595f64}}
+html,body{height:auto;overflow:visible;background:#fff}
+body{display:block;font:10pt/1.45 "Segoe UI",Arial,sans-serif}
+article{width:680px}
+header{display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--merek-aksen);padding-bottom:9px;margin-bottom:22px;color:var(--merek)}
+header img{height:34px}
+@page{@bottom-left{content:"Divo";font:600 8.5pt "Segoe UI",Arial,sans-serif;color:#374151}}
+h1{color:var(--merek);font-size:17pt;margin:26px 0 8px;break-after:avoid;border-bottom:1px solid var(--line);padding-bottom:3px}
+h1.judul{font-size:24pt;margin:0 0 4px;border:0;line-height:1.2}
+h2{font-size:12pt;margin:18px 0 4px;break-after:avoid}
+h3{font-size:9.5pt;margin:12px 0 4px;break-after:avoid}
+p{margin:0 0 8px}
+.kecil{font-size:8.5pt;color:var(--mute);margin:3px 0}
+.blok .plot{break-inside:avoid}
+table.tb{width:100%;font-size:8.5pt;margin:2px 0 6px}
+table.tb.p{font-size:7.5pt}
+table.tb th,table.tb td{height:auto;padding:2px 5px;white-space:normal}
+table.tb td:not(.l){white-space:nowrap}
+table.tb tr{break-inside:avoid}
+table.tb:not(:has(tr:nth-child(16))){break-inside:avoid}

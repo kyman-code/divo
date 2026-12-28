@@ -1,0 +1,32 @@
+name: Problem / Masalah
+description: Something does not work, or a number looks wrong. / Ada yang tidak berjalan, atau ada angka yang meragukan.
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not attach company data. A `.divo` file also contains its older versions. / Jangan melampirkan data perusahaan. Berkas `.divo` juga memuat versi lamanya."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / Apa yang terjadi, dan apa yang seharusnya?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it / Langkah untuk mengulanginya
+      description: If possible, start from a built-in example. / Bila bisa, mulai dari contoh bawaan.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Divo and Windows version / Versi Divo dan Windows
+      placeholder: Divo 1.1.0, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error log / Catatan kesalahan
+      description: "From %USERPROFILE%\\.divo\\kesalahan.txt, if there is one."
+      render: text

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{bahasa}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{judul}} · Divo</title>
+<meta name="theme-color" content="#374151">
+<link rel="icon" type="image/png" href="{{akar}}divo.png">
+<link rel="alternate" hreflang="[[en||id]]" href="../[[en||id]]/{{halaman}}">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="{{akar}}docs.css">
+</head>
+<body>
+<a class="lompat" href="#isi">[[Langsung ke isi||Skip to content]]</a>
+<header>
+  <button class="buka-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="logo" href="{{beranda}}" aria-label="[[Beranda Divo||Divo home]]"><img src="{{akar}}logo-terang.svg" alt="Divo" width="98" height="27"></a>
+  <div class="cari" role="search"><input type="search" id="cari" placeholder="[[Cari di dokumentasi||Search the documentation]]" aria-label="[[Cari di dokumentasi||Search the documentation]]" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="temuan" data-kosong="[[Tidak ada yang cocok.||Nothing matches.]]"><div id="temuan" role="listbox" hidden></div></div>
+  <a class="tepi" href="{{beranda}}#unduh">[[Unduh||Download]]</a>
+  <a class="tepi" href="{{repo}}">GitHub</a>
+  <div class="bahasa" role="group" aria-label="[[Bahasa||Language]]"><a href="../id/{{halaman}}" lang="id" [[aria-current="true"||]]>ID</a><a href="../en/{{halaman}}" lang="en" [[||aria-current="true"]]>EN</a></div>
+</header>
+<div class="badan{{kosong}}">
+<nav id="menu" aria-label="[[Halaman dokumentasi||Documentation pages]]">{{nav}}<p>[[Versi||Version]] {{versi}}</p></nav>
+<main id="isi"><article>{{isi}}</article>
+<nav class="lanjut" aria-label="[[Halaman berikutnya||Next pages]]">{{lanjut}}</nav>
+<p class="perbaiki"><a href="{{sumber}}">[[Lihat halaman ini di GitHub||View this page on GitHub]]</a> · <a href="{{repo}}/issues">[[Laporkan kesalahan||Report a mistake]]</a></p></main>
+<aside aria-label="[[Di halaman ini||On this page]]"><h2>[[Di halaman ini||On this page]]</h2><ul>{{daftar}}</ul></aside>
+</div>
+<script type="module" src="{{akar}}docs.js" data-salin="[[Salin||Copy]]" data-tersalin="[[Tersalin||Copied]]"></script>
+</body>
+</html>

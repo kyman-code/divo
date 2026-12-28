@@ -1,0 +1,29 @@
+:root{
+--merek:#374151;--merek-aksen:#A3E635;--merek-hijau:#4D7C0F;--merek-tepi:#6B7280;--merek-tulisan:#FFFFFF;--merek-redup:#D1D5DB;--merek-sorot:#4B5563;--merek-aksen-terang:#BEF264}
+/* Semua warna dan ukuran Divo ada di berkas ini. Blok pertama adalah merek; laporan Word, PDF, dan Excel membacanya dari sini juga. */
+:root{color-scheme:light;--chrome:#f3f4f6;--strip:#e5e7eb;--panel:#fff;--line:#c0c5cc;--grid:#dcdfe3;--ink:#1b1f24;--mute:#565e69;--axis:#7b828c;
+--sel:#4d7c0f;--selbg:#e1f1c1;--rpas:#f1f5fa;--rmin:#faf6ef;--hover:#f1f8e2;--in:#0a3fb8;--calc:#6c737c;--chg:#fff1ad;--lock:#f1f2f4;--err:#b3261e;--ok:#2d7a46;--il:#4b5563;--if:#fff;
+--row:24px;--fs:13px}
+/* Gambar pabrik di halaman awal, dan latar bilah perintah */
+:root{--pita:#f7f8f9;--al-badan:#d5d9de;--al-gelap:#8d97a3;--al-tepi:#374151;--al-hijau:#a3e635;--al-panas:#f2a33c;--al-asap:#8a919b;--al-langit:#f7f9fa;--al-tanah:#374151}
+:root[data-tema=gelap]{--pita:#2a2e33;--al-badan:#aab2bb;--al-gelap:#69737f;--al-tepi:#14171b;--al-asap:#9aa3ad;--al-langit:#262b31;--al-tanah:#69737f}
+/* Warna grafik: palet tersendiri yang terbaca oleh orang buta warna, bukan warna merek */
+:root{--s0:#257de0;--s1:#f47230;--s2:#00b894;--s3:#f2a600;--s4:#ee7fac;--s5:#008a17;--s6:#6a4ce2;--s7:#ec4647;--sx:#8d9398}
+/* Tahun pasang di layar Stok: satu warna, makin tua makin baru */
+:root{--tua:#9aa1a9;--baru0:#86b6ef;--baru1:#5598e7;--baru2:#2a78d6;--baru3:#1c5cab;--baru4:#104281;--baru5:#0b2c58}
+:root[data-tema=gelap]{--tua:#737b84;--baru0:#2a62ab;--baru1:#3987e5;--baru2:#6da7ec;--baru3:#9ec5f4;--baru4:#cde2fb;--baru5:#f0f6fe}
+:root[data-aksen=biru]{--sel:#2f6fb3;--selbg:#cfe2f5;--hover:#e6eff8}
+:root[data-aksen=abu]{--sel:#374151;--selbg:#d9dde3;--hover:#eceef1}
+:root[data-tema=gelap]{color-scheme:dark;--chrome:#2f3338;--strip:#3a3f46;--panel:#22262b;--line:#4d545d;--grid:#373c43;--ink:#e6e8ea;--mute:#abb1b9;--axis:#8b929b;
+--sel:#a3e635;--selbg:#3d4f1c;--rpas:#262d35;--rmin:#2f2b26;--hover:#2d3524;--in:#93b9ff;--calc:#9aa1a9;--chg:#514711;--lock:#2a2e33;--err:#ff8f86;--ok:#7fc894;--il:#b9bfc7;--if:#383d44}
+:root[data-tema=gelap]{--s0:#338ced;--s1:#e76624;--s2:#00a888;--s3:#d28e05;--s4:#e24d8b;--s5:#0aac23;--s6:#9887ef;--s7:#eb6263;--sx:#8b9196}
+:root[data-tema=gelap][data-aksen=biru]{--sel:#5a9be0;--selbg:#274a6e;--hover:#2f3a45}
+:root[data-tema=gelap][data-aksen=abu]{--sel:#aab1b7;--selbg:#4b5055;--hover:#37393b}
+:root[data-kepadatan=rapat]{--row:20px;--fs:12px}
+:root[data-kepadatan=lega]{--row:31px;--fs:14px}
+/* Ikon alat di gambar pabrik, dan garis aliran energinya */
+:root{--al-isi:#fff;--al-garis:#374151;--al-abu:#c9ced2;--ik-panas:#c26a12}
+:root[data-tema=gelap]{--al-isi:#2c3238;--al-garis:#c3c9d0;--al-abu:#5c656f;--ik-panas:#f0a35c}
+/* Ikon berwarna di pohon dan tombol cepat */
+:root{--ik-emas:#d9a63a;--ik-emas-t:#8a6414;--ik-kuning:#f4cf72;--ik-kuning-k:#f2c12e;--ik-koin:#e6c65a;--ik-koin-t:#6b4d0e;--ik-biru:#4f7cbc;--ik-biru-t:#2b4a7a;--ik-biru-s:#2f6fb3;--ik-biru-m:#9db7d6;--ik-langit:#8fb0c9;--ik-langit-t:#3c5f7a;--ik-hijau:#2f7a3a;--ik-hijau-m:#3c9a4b;--ik-hijau-t:#256b31;--ik-merah:#c2453e;--ik-merah-t:#7d231e;--ik-merah-s:#b8323f;--ik-kayu:#c69a63;--ik-kayu-t:#6b4d25;--ik-kayu-m:#dcc29a;--ik-batu:#b59a72;--ik-batu-t:#6d5a3c;--ik-abu-m:#c9ced2;--ik-abu:#9aa3ab;--ik-panah:#4d7c0f;--ik-putih:#fff}
+:root[data-tema=gelap]{--ik-panah:#a3e635}

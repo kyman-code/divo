@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use Divo, please cite it together with the manual behind its core formulas, listed under references."
+title: "Divo: Industrial Decarbonization Modeling Platform"
+type: software
+version: 1.1.0
+date-released: 2026-12-28
+license: Apache-2.0
+url: "https://kyman-code.github.io/divo/"
+repository-code: "https://github.com/kyman-code/divo"
+authors:
+  - family-names: Firmansyah
+    given-names: Vicky
+keywords:
+  - industrial decarbonization
+  - energy system modeling
+  - optimization
+  - marginal abatement cost
+references:
+  - type: report
+    title: "AIM Enduse Model Manual"
+    year: 2015
+    institution:
+      name: "National Institute for Environmental Studies"
+    authors:
+      - family-names: Hanaoka
+        given-names: Tatsuya
+      - family-names: Masui
+        given-names: Toshihiko
+      - family-names: Matsuoka
+        given-names: Yuzuru
+      - family-names: Hibino
+        given-names: Go
+      - family-names: Fujiwara
+        given-names: Kazuya
+      - family-names: Motoki
+        given-names: Yuko
+      - family-names: Oshiro
+        given-names: Ken

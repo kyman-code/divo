@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{bahasa}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{nama}}</title>
+<link rel="icon" href="divo.png" type="image/png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-kunci="{{kunci}}" data-versi="{{versi}}" data-nama="{{nama}}">
+<header id="utama"><span class="merek"></span><div id="menu" role="menubar"></div><span class="fn"></span><span class="kn"></span></header>
+<div id="tool" role="toolbar"></div>
+<div id="putus" role="alert" hidden></div>
+<main>
+  <nav id="nav"></nav>
+  <button id="pohon" type="button" hidden></button>
+  <div class="zone v" id="kiri" data-zone="kiri"></div>
+  <div class="grip v" data-grip="kiri"></div>
+  <div id="tengah">
+    <section id="work"><div id="view"></div></section>
+    <div class="grip h" data-grip="bawah"></div>
+    <div class="zone h" id="bawah" data-zone="bawah"></div>
+  </div>
+  <div id="beranda" hidden></div>
+  <div class="grip v" data-grip="kanan"></div>
+  <div class="zone v" id="kanan" data-zone="kanan"></div>
+</main>
+<footer id="foot"></footer>
+<div id="pop" role="menu" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="file" accept=".xlsx,.csv" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+Divo
+Copyright 2026 Vicky Firmansyah
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+METHODS
+The core formulas follow Hanaoka, T. (ed.) et al. (2015), AIM Enduse Model
+Manual, AIM Interim Report 2015, National Institute for Environmental Studies,
+Japan. They were implemented independently from the published equations. No text,
+figures, or program code of the manual or its software are included.
+The interface is inspired by LEAP. No code, text, or icons of LEAP are included.
+Divo is an independent project, not affiliated with or endorsed by the authors,
+institutions, or owners named here. All names belong to their owners.
+
+DATA
+src/divo/data/lct.json and src/divo/data/alat.json contain individual numbers
+cited from the sources below. Each number names its source and place. Full links
+are in docs/en/technologies.md.
+- Danish Energy Agency, Technology Data (CC BY 4.0)
+- European Commission JRC, JRC-EU-TIMES (CC BY 4.0)
+- PyPSA technology-data collection, outputs (CC BY 4.0), https://github.com/PyPSA/technology-data
+- Vogl, V., Åhman, M., Nilsson, L.J. (2018), J. Cleaner Production 203 (CC BY 4.0)
+- US EPA (2010, 2012) and Lawrence Berkeley National Laboratory (LBNL-4314E,
+  LBNL-4395E), reports of the United States government and its laboratories
+- National Petroleum Council (2019), IEA (2019), IPCC (2006), Tartière and
+  Astolfi (2017), Aghahosseini and Breyer (2020), World Bank/ESMAP (2020):
+  single figures cited
+Changes: numbers were selected, and are converted by the application for price
+year, currency, location, and unit. The original values are kept in the files.
+
+Fuel properties in src/divo/fuels.py come from Regulation (EU) 2018/2066, Annex
+VI, Table 1, which cites the IPCC 2006 Guidelines, and from Brack, D. (2017),
+Chatham House.
+
+SOFTWARE
+The Windows release includes these packages under their own licences, which are
+shipped with it: Python (PSF), HiGHS/highspy (MIT), NumPy (BSD-3-Clause),
+openpyxl (MIT), et_xmlfile (MIT). The browser demo loads Pyodide (MPL-2.0) from
+jsDelivr. The website loads the Figtree typeface (SIL Open Font License 1.1)
+from jsDelivr.

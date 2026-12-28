@@ -1,0 +1,4320 @@
+{
+"tanggal": "2026-12-27",
+"versi": "1.0.0",
+"angka": [
+{
+"teknologi": "semen-konveyor",
+"jenis": "investasi",
+"nilai": 4.1,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 20,
+"dicari": [
+"4.1"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-konveyor",
+"jenis": "hemat",
+"nilai": 2.9,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 20,
+"dicari": [
+"2.9"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-konveyor",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Mechanical Transport Systems (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-elevator",
+"jenis": "investasi",
+"nilai": 3.43,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 20,
+"dicari": [
+"3.43"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-elevator",
+"jenis": "hemat",
+"nilai": 2.5,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 20,
+"dicari": [
+"2.5"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-elevator",
+"jenis": "operasi",
+"nilai": -0.17,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 20,
+"dicari": [
+"0.17"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-elevator",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Mechanical Transport Systems (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-silo",
+"jenis": "investasi",
+"nilai": 5.0,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"5.0"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-silo",
+"jenis": "hemat",
+"nilai": 2.45,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"1.4",
+"3.5"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-silo",
+"jenis": "umur",
+"nilai": 25,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"25"
+],
+"baris": "Raw meal blending systems (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-campur",
+"jenis": "investasi",
+"nilai": 2.5,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"2.50"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-campur",
+"jenis": "hemat",
+"nilai": 16700,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"16,700"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-campur",
+"jenis": "hemat",
+"nilai": 1.0,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"1"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-campur",
+"jenis": "operasi",
+"nilai": 0.02,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"0.02"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-campur",
+"jenis": "umur",
+"nilai": 25,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"25"
+],
+"baris": "Raw meal blending systems (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-giling-baku-rol",
+"jenis": "investasi",
+"nilai": 7.6,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"7.6"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-giling-baku-rol",
+"jenis": "hemat",
+"nilai": 10,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"9",
+"11"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-giling-baku-rol",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Use of High Efficiency Roller Mills (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-giling-baku-vrm",
+"jenis": "investasi",
+"nilai": 33,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"33"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-giling-baku-vrm",
+"jenis": "hemat",
+"nilai": 8.3,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"8.3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-giling-baku-vrm",
+"jenis": "operasi",
+"nilai": -0.17,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 21,
+"dicari": [
+"0.17"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-giling-baku-vrm",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Use of High Efficiency Roller Mills (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-pemisah-baku",
+"jenis": "investasi",
+"nilai": 3,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pemisah-baku",
+"jenis": "hemat",
+"nilai": 4.5,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"3.8",
+"5.2"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pemisah-baku",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "High Efficiency Classifiers (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-kiln-kendali",
+"jenis": "investasi",
+"nilai": 0.3,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"0.3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-kiln-kendali",
+"jenis": "hemat",
+"nilai": 3.75,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 22,
+"dicari": [
+"2.5",
+"5"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-kiln-kendali",
+"jenis": "umur",
+"nilai": 13,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 43,
+"dicari": [
+"13"
+],
+"baris": "Process control & management (w)",
+"cocok": true
+},
+{
+"teknologi": "semen-gyrotherm",
+"jenis": "investasi",
+"nilai": 0.8,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"0.8"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-gyrotherm",
+"jenis": "hemat",
+"nilai": 6.35,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 23,
+"dicari": [
+"2.7",
+"10"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-gyrotherm",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Kiln combustion system improvements (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-isolasi",
+"jenis": "investasi",
+"nilai": 0.21,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.21"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-isolasi",
+"jenis": "hemat",
+"nilai": 0.205,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.1",
+"0.31"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-isolasi",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Kiln shell heat loss reduction (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-refraktori",
+"jenis": "investasi",
+"nilai": 0.5,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"0.50"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-refraktori",
+"jenis": "hemat",
+"nilai": 49800,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 24,
+"dicari": [
+"49,800"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-refraktori",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Kiln shell heat loss reduction (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-pendingin",
+"jenis": "investasi",
+"nilai": 8,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"8"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pendingin",
+"jenis": "hemat",
+"nilai": 0.22,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.22"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pendingin",
+"jenis": "hemat",
+"nilai": -3,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pendingin",
+"jenis": "operasi",
+"nilai": 0.17,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.17"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pendingin",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "conversion to grate clinker cooler (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-whr",
+"jenis": "investasi",
+"nilai": 3,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"2",
+"4"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-whr",
+"jenis": "hemat",
+"nilai": 13.5,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"7",
+"20"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-whr",
+"jenis": "operasi",
+"nilai": 0.25,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 25,
+"dicari": [
+"0.2",
+"0.3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-whr",
+"jenis": "umur",
+"nilai": 35,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"35"
+],
+"baris": "heat recovery for cogeneration (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-siklon",
+"jenis": "investasi",
+"nilai": 2.9,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 26,
+"dicari": [
+"2.90"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-siklon",
+"jenis": "hemat",
+"nilai": 3,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 26,
+"dicari": [
+"3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-siklon",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Low pressure drop cyclones for suspension pre-heaters (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-pemanas-bertingkat",
+"jenis": "investasi",
+"nilai": 23,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 26,
+"dicari": [
+"23"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pemanas-bertingkat",
+"jenis": "hemat",
+"nilai": 0.4,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 26,
+"dicari": [
+"0.4"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pemanas-bertingkat",
+"jenis": "umur",
+"nilai": 40,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"40"
+],
+"baris": "conversion from dry to multi-stage pre-heater kilns (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-tambah-tingkat",
+"jenis": "investasi",
+"nilai": 12.8,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 27,
+"dicari": [
+"12.80"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-tambah-tingkat",
+"jenis": "hemat",
+"nilai": 108200,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 27,
+"dicari": [
+"108,200"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-tambah-tingkat",
+"jenis": "hemat",
+"nilai": -1,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 27,
+"dicari": [
+"1"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-tambah-tingkat",
+"jenis": "umur",
+"nilai": 40,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"40"
+],
+"baris": "conversion from dry to multi-stage pre-heater kilns (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-ph",
+"jenis": "investasi",
+"nilai": 88,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 27,
+"dicari": [
+"88"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-ph",
+"jenis": "hemat",
+"nilai": 1.2,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 27,
+"dicari": [
+"1.2"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-ph",
+"jenis": "operasi",
+"nilai": -0.08,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 28,
+"dicari": [
+"0.08"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-ph",
+"jenis": "umur",
+"nilai": 40,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"40"
+],
+"baris": "conversion from dry to multi-stage pre-heater kilns (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-phpc",
+"jenis": "investasi",
+"nilai": 96,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 28,
+"dicari": [
+"96"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-phpc",
+"jenis": "hemat",
+"nilai": 0.7,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 28,
+"dicari": [
+"0.7"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-phpc",
+"jenis": "operasi",
+"nilai": -0.08,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 28,
+"dicari": [
+"0.08"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-phpc",
+"jenis": "umur",
+"nilai": 40,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"40"
+],
+"baris": "conversion from dry to pre-heater, pre-calciner kilns (d)",
+"cocok": true
+},
+{
+"teknologi": "semen-roller-press",
+"jenis": "investasi",
+"nilai": 4.8,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 30,
+"dicari": [
+"2.3",
+"7.3"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-roller-press",
+"jenis": "hemat",
+"nilai": 14,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 30,
+"dicari": [
+"6",
+"22"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-roller-press",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "High pressure roller press-pre grinding",
+"cocok": true
+},
+{
+"teknologi": "semen-vrm",
+"jenis": "investasi",
+"nilai": 35,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 30,
+"dicari": [
+"35"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-vrm",
+"jenis": "hemat",
+"nilai": 9,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 30,
+"dicari": [
+"9"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-vrm",
+"jenis": "operasi",
+"nilai": 0.17,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 30,
+"dicari": [
+"0.17"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-vrm",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "Roller press/horomill system",
+"cocok": true
+},
+{
+"teknologi": "semen-pemisah",
+"jenis": "investasi",
+"nilai": 2,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 31,
+"dicari": [
+"2"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pemisah",
+"jenis": "hemat",
+"nilai": 2.1,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 31,
+"dicari": [
+"1.7",
+"6"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pemisah",
+"jenis": "operasi",
+"nilai": 0.04,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 31,
+"dicari": [
+"0.04"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-pemisah",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"20"
+],
+"baris": "High Efficiency Classifiers",
+"cocok": true
+},
+{
+"teknologi": "semen-motor",
+"jenis": "investasi",
+"nilai": 0.67,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 31,
+"dicari": [
+"0.67"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-motor",
+"jenis": "hemat",
+"nilai": 4,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 31,
+"dicari": [
+"4"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-motor",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"10"
+],
+"baris": "High efficiency motors",
+"cocok": true
+},
+{
+"teknologi": "semen-kipas",
+"jenis": "investasi",
+"nilai": 0.46,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 32,
+"dicari": [
+"0.46"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-kipas",
+"jenis": "hemat",
+"nilai": 0.9,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 32,
+"dicari": [
+"0.9"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "semen-kipas",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_semen.pdf",
+"halaman_pdf": 42,
+"dicari": [
+"10"
+],
+"baris": "High efficiency motors",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-panas",
+"jenis": "investasi",
+"nilai": 4.7,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"4.7"
+],
+"baris": "Sinter plant heat recovery",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-panas",
+"jenis": "hemat",
+"nilai": 0.55,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.55"
+],
+"baris": "Sinter plant heat recovery",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-panas",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Sinter plant heat recovery",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-lapisan",
+"jenis": "investasi",
+"nilai": 0,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0"
+],
+"baris": "Increasing bed depth",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-lapisan",
+"jenis": "hemat",
+"nilai": 0.09,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.09"
+],
+"baris": "Increasing bed depth",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-lapisan",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Increasing bed depth",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-kendali",
+"jenis": "investasi",
+"nilai": 0.21,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.21"
+],
+"baris": "Improved process control",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-kendali",
+"jenis": "hemat",
+"nilai": 0.05,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.05"
+],
+"baris": "Improved process control",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-kendali",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Improved process control (sinter plant)",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-limbah",
+"jenis": "investasi",
+"nilai": 0.29,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.29"
+],
+"baris": "Use of waste fuels",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-limbah",
+"jenis": "hemat",
+"nilai": 0.18,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.18"
+],
+"baris": "Use of waste fuels",
+"cocok": true
+},
+{
+"teknologi": "baja-sinter-limbah",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Use of waste fuels in the sinter plant",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-lembap",
+"jenis": "investasi",
+"nilai": 76.6,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"76.6"
+],
+"baris": "Coal moisture control",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-lembap",
+"jenis": "hemat",
+"nilai": 0.3,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.3"
+],
+"baris": "Coal moisture control",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-lembap",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Coal moisture control",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-terprogram",
+"jenis": "investasi",
+"nilai": 0.37,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.37"
+],
+"baris": "Programmed heating",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-terprogram",
+"jenis": "hemat",
+"nilai": 0.17,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.17"
+],
+"baris": "Programmed heating",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-terprogram",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Programmed heating - coke plant",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-cdq",
+"jenis": "investasi",
+"nilai": 109.5,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"109.5"
+],
+"baris": "Coke dry quenching",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-cdq",
+"jenis": "hemat",
+"nilai": 1.2,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"1.2"
+],
+"baris": "Coke dry quenching",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-cdq",
+"jenis": "operasi",
+"nilai": 0.78,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.78"
+],
+"baris": "Coke dry quenching",
+"cocok": true
+},
+{
+"teknologi": "baja-kokas-cdq",
+"jenis": "umur",
+"nilai": 18,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"18"
+],
+"baris": "Coke dry quenching",
+"cocok": true
+},
+{
+"teknologi": "baja-pci-130",
+"jenis": "investasi",
+"nilai": 11.0,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"11"
+],
+"baris": "Pulverized coal injection to 130",
+"cocok": true
+},
+{
+"teknologi": "baja-pci-130",
+"jenis": "hemat",
+"nilai": 0.77,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.77"
+],
+"baris": "Pulverized coal injection to 130",
+"cocok": true
+},
+{
+"teknologi": "baja-pci-130",
+"jenis": "operasi",
+"nilai": -3.1,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"-3.1"
+],
+"baris": "Pulverized coal injection to 130",
+"cocok": true
+},
+{
+"teknologi": "baja-pci-130",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Pulverized coal injection to 130",
+"cocok": true
+},
+{
+"teknologi": "baja-pci-225",
+"jenis": "investasi",
+"nilai": 8.1,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"8.1"
+],
+"baris": "Pulverized coal injection to 225",
+"cocok": true
+},
+{
+"teknologi": "baja-pci-225",
+"jenis": "hemat",
+"nilai": 0.57,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.57"
+],
+"baris": "Pulverized coal injection to 225",
+"cocok": true
+},
+{
+"teknologi": "baja-pci-225",
+"jenis": "operasi",
+"nilai": -1.6,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"-1.6"
+],
+"baris": "Pulverized coal injection to 225",
+"cocok": true
+},
+{
+"teknologi": "baja-pci-225",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Pulverized coal injection to 225",
+"cocok": true
+},
+{
+"teknologi": "baja-ngi-140",
+"jenis": "investasi",
+"nilai": 7.8,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"7.8"
+],
+"baris": "Injection of natural gas to 140",
+"cocok": true
+},
+{
+"teknologi": "baja-ngi-140",
+"jenis": "hemat",
+"nilai": 0.9,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.9"
+],
+"baris": "Injection of natural gas to 140",
+"cocok": true
+},
+{
+"teknologi": "baja-ngi-140",
+"jenis": "operasi",
+"nilai": -3.1,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"-3.1"
+],
+"baris": "Injection of natural gas to 140",
+"cocok": true
+},
+{
+"teknologi": "baja-ngi-140",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Injection of natural gas to 140",
+"cocok": true
+},
+{
+"teknologi": "baja-trt",
+"jenis": "investasi",
+"nilai": 31.3,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"31.3"
+],
+"baris": "Top pressure recovery turbines",
+"cocok": true
+},
+{
+"teknologi": "baja-trt",
+"jenis": "hemat",
+"nilai": 0.11,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.11"
+],
+"baris": "Top pressure recovery turbines",
+"cocok": true
+},
+{
+"teknologi": "baja-trt",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"15"
+],
+"baris": "Top pressure recovery turbines",
+"cocok": true
+},
+{
+"teknologi": "baja-bfg",
+"jenis": "investasi",
+"nilai": 0.47,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.47"
+],
+"baris": "Recovery of BFG",
+"cocok": true
+},
+{
+"teknologi": "baja-bfg",
+"jenis": "hemat",
+"nilai": 0.07,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.07"
+],
+"baris": "Recovery of BFG",
+"cocok": true
+},
+{
+"teknologi": "baja-bfg",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"15"
+],
+"baris": "Recovery of blast furnace gas",
+"cocok": true
+},
+{
+"teknologi": "baja-stove-otomatis",
+"jenis": "investasi",
+"nilai": 0.47,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.47"
+],
+"baris": "Hot-blast stove automation",
+"cocok": true
+},
+{
+"teknologi": "baja-stove-otomatis",
+"jenis": "hemat",
+"nilai": 0.37,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.37"
+],
+"baris": "Hot-blast stove automation",
+"cocok": true
+},
+{
+"teknologi": "baja-stove-otomatis",
+"jenis": "umur",
+"nilai": 5,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"5"
+],
+"baris": "Hot blast stove automation",
+"cocok": true
+},
+{
+"teknologi": "baja-stove-rekuperator",
+"jenis": "investasi",
+"nilai": 2.2,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"2.2"
+],
+"baris": "Recuperator hot-blast stove",
+"cocok": true
+},
+{
+"teknologi": "baja-stove-rekuperator",
+"jenis": "hemat",
+"nilai": 0.08,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 64,
+"dicari": [
+"0.08"
+],
+"baris": "Recuperator hot-blast stove",
+"cocok": true
+},
+{
+"teknologi": "baja-stove-rekuperator",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Recuperator hot blast stove",
+"cocok": true
+},
+{
+"teknologi": "baja-tanur-kendali",
+"jenis": "investasi",
+"nilai": 0.56,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.56"
+],
+"baris": "Improved blast furnace control systems",
+"cocok": true
+},
+{
+"teknologi": "baja-tanur-kendali",
+"jenis": "hemat",
+"nilai": 0.4,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.4"
+],
+"baris": "Improved blast furnace control systems",
+"cocok": true
+},
+{
+"teknologi": "baja-tanur-kendali",
+"jenis": "umur",
+"nilai": 5,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"5"
+],
+"baris": "Improved blast furnace control systems",
+"cocok": true
+},
+{
+"teknologi": "baja-bof-gas",
+"jenis": "investasi",
+"nilai": 34.4,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"34.4"
+],
+"baris": "BOF gas plus sensible heat recovery",
+"cocok": true
+},
+{
+"teknologi": "baja-bof-gas",
+"jenis": "hemat",
+"nilai": 0.92,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.92"
+],
+"baris": "BOF gas plus sensible heat recovery",
+"cocok": true
+},
+{
+"teknologi": "baja-bof-gas",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "BOF gas + sensible heat recovery",
+"cocok": true
+},
+{
+"teknologi": "baja-bof-kipas",
+"jenis": "investasi",
+"nilai": 0.31,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.31"
+],
+"baris": "Variable speed drive on ventilation fans",
+"cocok": true
+},
+{
+"teknologi": "baja-bof-kipas",
+"jenis": "hemat",
+"nilai": 0.003,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.003"
+],
+"baris": "Variable speed drive on ventilation fans",
+"cocok": true
+},
+{
+"teknologi": "baja-bof-kipas",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Variable speed drive on ventilation fans",
+"cocok": true
+},
+{
+"teknologi": "baja-ladle",
+"jenis": "investasi",
+"nilai": 0.09,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.09"
+],
+"baris": "Efficient caster ladle/tundish heating",
+"cocok": true
+},
+{
+"teknologi": "baja-ladle",
+"jenis": "hemat",
+"nilai": 0.02,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.02"
+],
+"baris": "Efficient caster ladle/tundish heating",
+"cocok": true
+},
+{
+"teknologi": "baja-ladle",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Efficient ladle preheating",
+"cocok": true
+},
+{
+"teknologi": "baja-slab-tipis",
+"jenis": "investasi",
+"nilai": 234.9,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"234.9"
+],
+"baris": "Near net shape casting - thin slab",
+"cocok": true
+},
+{
+"teknologi": "baja-slab-tipis",
+"jenis": "hemat",
+"nilai": 3.5,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"3.5"
+],
+"baris": "Near net shape casting - thin slab",
+"cocok": true
+},
+{
+"teknologi": "baja-slab-tipis",
+"jenis": "hemat",
+"nilai": 0.64,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.64"
+],
+"baris": "Near net shape casting - thin slab",
+"cocok": true
+},
+{
+"teknologi": "baja-slab-tipis",
+"jenis": "operasi",
+"nilai": -54.8,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"-54.8"
+],
+"baris": "Near net shape casting - thin slab",
+"cocok": true
+},
+{
+"teknologi": "baja-slab-tipis",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Thin slab casting",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-penggerak",
+"jenis": "investasi",
+"nilai": 0.3,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.3"
+],
+"baris": "Energy efficient drives",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-penggerak",
+"jenis": "hemat",
+"nilai": 0.01,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.01"
+],
+"baris": "Energy efficient drives",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-penggerak",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Energy-efficient drives in the rolling mill",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-panas-langsung",
+"jenis": "investasi",
+"nilai": 23.5,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"23.5"
+],
+"baris": "Hot charging",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-panas-langsung",
+"jenis": "hemat",
+"nilai": 0.6,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.6"
+],
+"baris": "Hot charging",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-panas-langsung",
+"jenis": "operasi",
+"nilai": -2.1,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"-2.1"
+],
+"baris": "Hot charging",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-panas-langsung",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Hot charging",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-kendali",
+"jenis": "investasi",
+"nilai": 1.1,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"1.1"
+],
+"baris": "Process control in hot strip mill",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-kendali",
+"jenis": "hemat",
+"nilai": 0.3,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.3"
+],
+"baris": "Process control in hot strip mill",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-kendali",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Process control in hot strip mill",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-pembakar",
+"jenis": "investasi",
+"nilai": 3.9,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"3.9"
+],
+"baris": "Recuperative and regenerative burners",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-pembakar",
+"jenis": "hemat",
+"nilai": 0.7,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.7"
+],
+"baris": "Recuperative and regenerative burners",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-pembakar",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Recuperative burners",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-isolasi",
+"jenis": "investasi",
+"nilai": 15.6,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"15.6"
+],
+"baris": "Insulation of furnaces",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-isolasi",
+"jenis": "hemat",
+"nilai": 0.16,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.16"
+],
+"baris": "Insulation of furnaces",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-isolasi",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Insulation of furnaces",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-oksigen",
+"jenis": "investasi",
+"nilai": 0.79,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.79"
+],
+"baris": "Controlling oxygen levels",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-oksigen",
+"jenis": "hemat",
+"nilai": 0.33,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.33"
+],
+"baris": "Controlling oxygen levels",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-oksigen",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"15"
+],
+"baris": "Controlling oxygen levels and VSDs",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-air",
+"jenis": "investasi",
+"nilai": 1.3,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"1.3"
+],
+"baris": "Waste heat recovery (cooling water)",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-air",
+"jenis": "hemat",
+"nilai": 0.03,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.03"
+],
+"baris": "Waste heat recovery (cooling water)",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-air",
+"jenis": "operasi",
+"nilai": 0.11,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.11"
+],
+"baris": "Waste heat recovery (cooling water)",
+"cocok": true
+},
+{
+"teknologi": "baja-rol-air",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"15"
+],
+"baris": "Waste heat recovery from cooling water",
+"cocok": true
+},
+{
+"teknologi": "baja-anil-panas",
+"jenis": "investasi",
+"nilai": 4.2,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"4.2"
+],
+"baris": "Heat recovery on the annealing line",
+"cocok": true
+},
+{
+"teknologi": "baja-anil-panas",
+"jenis": "hemat",
+"nilai": 0.3,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.3"
+],
+"baris": "Heat recovery on the annealing line",
+"cocok": true
+},
+{
+"teknologi": "baja-anil-panas",
+"jenis": "hemat",
+"nilai": 0.02,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.02"
+],
+"baris": "Heat recovery on the annealing line",
+"cocok": true
+},
+{
+"teknologi": "baja-anil-panas",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Heat recovery on the annealing line",
+"cocok": true
+},
+{
+"teknologi": "baja-pikel-uap",
+"jenis": "investasi",
+"nilai": 4.4,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"4.4"
+],
+"baris": "Reduced steam use (pickling line)",
+"cocok": true
+},
+{
+"teknologi": "baja-pikel-uap",
+"jenis": "hemat",
+"nilai": 0.19,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.19"
+],
+"baris": "Reduced steam use (pickling line)",
+"cocok": true
+},
+{
+"teknologi": "baja-pikel-uap",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Reduced steam use in the pickling line",
+"cocok": true
+},
+{
+"teknologi": "baja-pantau-otomatis",
+"jenis": "investasi",
+"nilai": 1.7,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"1.7"
+],
+"baris": "Automated monitoring and targeting system",
+"cocok": true
+},
+{
+"teknologi": "baja-pantau-otomatis",
+"jenis": "hemat",
+"nilai": 0.21,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.21"
+],
+"baris": "Automated monitoring and targeting system",
+"cocok": true
+},
+{
+"teknologi": "baja-pantau-otomatis",
+"jenis": "umur",
+"nilai": 5,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"5"
+],
+"baris": "Automated monitoring and targeting system",
+"cocok": true
+},
+{
+"teknologi": "baja-perawatan",
+"jenis": "investasi",
+"nilai": 0.02,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.02"
+],
+"baris": "Preventive maintenance",
+"cocok": true
+},
+{
+"teknologi": "baja-perawatan",
+"jenis": "hemat",
+"nilai": 0.43,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.43"
+],
+"baris": "Preventive maintenance",
+"cocok": true
+},
+{
+"teknologi": "baja-perawatan",
+"jenis": "hemat",
+"nilai": 0.02,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.02"
+],
+"baris": "Preventive maintenance",
+"cocok": true
+},
+{
+"teknologi": "baja-perawatan",
+"jenis": "operasi",
+"nilai": 0.03,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.03"
+],
+"baris": "Preventive maintenance",
+"cocok": true
+},
+{
+"teknologi": "baja-perawatan",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Preventative Maintenance",
+"cocok": true
+},
+{
+"teknologi": "baja-ems",
+"jenis": "investasi",
+"nilai": 0.23,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.23"
+],
+"baris": "Energy monitoring and management system",
+"cocok": true
+},
+{
+"teknologi": "baja-ems",
+"jenis": "hemat",
+"nilai": 0.11,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.11"
+],
+"baris": "Energy monitoring and management system",
+"cocok": true
+},
+{
+"teknologi": "baja-ems",
+"jenis": "hemat",
+"nilai": 0.01,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.01"
+],
+"baris": "Energy monitoring and management system",
+"cocok": true
+},
+{
+"teknologi": "baja-ems",
+"jenis": "umur",
+"nilai": 5,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"5"
+],
+"baris": "Energy monitoring and management system",
+"cocok": true
+},
+{
+"teknologi": "eaf-kendali",
+"jenis": "investasi",
+"nilai": 1.5,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"1.5"
+],
+"baris": "Improved process control (neural network)",
+"cocok": true
+},
+{
+"teknologi": "eaf-kendali",
+"jenis": "hemat",
+"nilai": 0.11,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.11"
+],
+"baris": "Improved process control (neural network)",
+"cocok": true
+},
+{
+"teknologi": "eaf-kendali",
+"jenis": "operasi",
+"nilai": -1.6,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"-1.6"
+],
+"baris": "Improved process control (neural network)",
+"cocok": true
+},
+{
+"teknologi": "eaf-kendali",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Improved process control (neural network)",
+"cocok": true
+},
+{
+"teknologi": "eaf-trafo",
+"jenis": "investasi",
+"nilai": 4.3,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"4.3"
+],
+"baris": "Transformer efficiency--ultra-high power",
+"cocok": true
+},
+{
+"teknologi": "eaf-trafo",
+"jenis": "hemat",
+"nilai": 0.06,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.06"
+],
+"baris": "Transformer efficiency--ultra-high power",
+"cocok": true
+},
+{
+"teknologi": "eaf-trafo",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"15"
+],
+"baris": "Transformer efficiency - UHP transformers",
+"cocok": true
+},
+{
+"teknologi": "eaf-terak-busa",
+"jenis": "investasi",
+"nilai": 15.6,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"15.6"
+],
+"baris": "Foamy slag practice",
+"cocok": true
+},
+{
+"teknologi": "eaf-terak-busa",
+"jenis": "hemat",
+"nilai": 0.07,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.07"
+],
+"baris": "Foamy slag practice",
+"cocok": true
+},
+{
+"teknologi": "eaf-terak-busa",
+"jenis": "operasi",
+"nilai": -2.8,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"-2.8"
+],
+"baris": "Foamy slag practice",
+"cocok": true
+},
+{
+"teknologi": "eaf-terak-busa",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Foamy slag",
+"cocok": true
+},
+{
+"teknologi": "eaf-oxyfuel",
+"jenis": "investasi",
+"nilai": 7.5,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"7.5"
+],
+"baris": "Oxy-fuel burners",
+"cocok": true
+},
+{
+"teknologi": "eaf-oxyfuel",
+"jenis": "hemat",
+"nilai": 0.14,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.14"
+],
+"baris": "Oxy-fuel burners",
+"cocok": true
+},
+{
+"teknologi": "eaf-oxyfuel",
+"jenis": "operasi",
+"nilai": -6.2,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"-6.2"
+],
+"baris": "Oxy-fuel burners",
+"cocok": true
+},
+{
+"teknologi": "eaf-oxyfuel",
+"jenis": "umur",
+"nilai": 10,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"10"
+],
+"baris": "Oxy-fuel burners",
+"cocok": true
+},
+{
+"teknologi": "eaf-dc",
+"jenis": "investasi",
+"nilai": 6.1,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"6.1"
+],
+"baris": "DC arc furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-dc",
+"jenis": "hemat",
+"nilai": 0.32,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.32"
+],
+"baris": "DC arc furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-dc",
+"jenis": "operasi",
+"nilai": -3.9,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"-3.9"
+],
+"baris": "DC arc furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-dc",
+"jenis": "umur",
+"nilai": 30,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"30"
+],
+"baris": "DC-Arc furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-consteel",
+"jenis": "investasi",
+"nilai": 7.8,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"7.8"
+],
+"baris": "Scrap preheating--tunnel furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-consteel",
+"jenis": "hemat",
+"nilai": 0.22,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.22"
+],
+"baris": "Scrap preheating--tunnel furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-consteel",
+"jenis": "operasi",
+"nilai": -3.0,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"-3"
+],
+"baris": "Scrap preheating--tunnel furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-consteel",
+"jenis": "umur",
+"nilai": 30,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"30"
+],
+"baris": "Scrap preheating - Tunnel furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-fuchs",
+"jenis": "investasi",
+"nilai": 9.4,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"9.4"
+],
+"baris": "Scrap preheating, post-combustion--shaft furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-fuchs",
+"jenis": "hemat",
+"nilai": -0.7,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"-0.7"
+],
+"baris": "Scrap preheating, post-combustion--shaft furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-fuchs",
+"jenis": "hemat",
+"nilai": 0.43,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.43"
+],
+"baris": "Scrap preheating, post-combustion--shaft furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-fuchs",
+"jenis": "operasi",
+"nilai": -6.2,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"-6.2"
+],
+"baris": "Scrap preheating, post-combustion--shaft furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-fuchs",
+"jenis": "umur",
+"nilai": 30,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"30"
+],
+"baris": "FUCHS Shaft furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-gas-buang",
+"jenis": "investasi",
+"nilai": 3.1,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"3.1"
+],
+"baris": "Flue gas monitoring and control",
+"cocok": true
+},
+{
+"teknologi": "eaf-gas-buang",
+"jenis": "hemat",
+"nilai": 0.05,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.05"
+],
+"baris": "Flue gas monitoring and control",
+"cocok": true
+},
+{
+"teknologi": "eaf-gas-buang",
+"jenis": "umur",
+"nilai": 15,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"15"
+],
+"baris": "Fluegas Monitoring and Control",
+"cocok": true
+},
+{
+"teknologi": "eaf-ebt",
+"jenis": "investasi",
+"nilai": 5.0,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"5"
+],
+"baris": "Eccentric bottom tapping",
+"cocok": true
+},
+{
+"teknologi": "eaf-ebt",
+"jenis": "hemat",
+"nilai": 0.05,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.05"
+],
+"baris": "Eccentric bottom tapping",
+"cocok": true
+},
+{
+"teknologi": "eaf-ebt",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Eccentric Bottom Tapping (EBT)",
+"cocok": true
+},
+{
+"teknologi": "eaf-twin",
+"jenis": "investasi",
+"nilai": 9.4,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"9.4"
+],
+"baris": "DC twin-shell with scrap preheating",
+"cocok": true
+},
+{
+"teknologi": "eaf-twin",
+"jenis": "hemat",
+"nilai": 0.07,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.07"
+],
+"baris": "DC twin-shell with scrap preheating",
+"cocok": true
+},
+{
+"teknologi": "eaf-twin",
+"jenis": "operasi",
+"nilai": -1.7,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"-1.7"
+],
+"baris": "DC twin-shell with scrap preheating",
+"cocok": true
+},
+{
+"teknologi": "eaf-twin",
+"jenis": "umur",
+"nilai": 30,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"30"
+],
+"baris": "Twin Shell w/ scrap preheating",
+"cocok": true
+},
+{
+"teknologi": "eaf-perawatan",
+"jenis": "investasi",
+"nilai": 0.02,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 68,
+"dicari": [
+"0.02"
+],
+"baris": "Preventive maintenance",
+"cocok": true
+},
+{
+"teknologi": "eaf-perawatan",
+"jenis": "hemat",
+"nilai": 0.09,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 68,
+"dicari": [
+"0.09"
+],
+"baris": "Preventive maintenance",
+"cocok": true
+},
+{
+"teknologi": "eaf-perawatan",
+"jenis": "hemat",
+"nilai": 0.05,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 68,
+"dicari": [
+"0.05"
+],
+"baris": "Preventive maintenance",
+"cocok": true
+},
+{
+"teknologi": "eaf-perawatan",
+"jenis": "operasi",
+"nilai": 0.03,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 68,
+"dicari": [
+"0.03"
+],
+"baris": "Preventive maintenance",
+"cocok": true
+},
+{
+"teknologi": "eaf-perawatan",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"20"
+],
+"baris": "Preventative Maintenance",
+"cocok": true
+},
+{
+"teknologi": "eaf-ems",
+"jenis": "investasi",
+"nilai": 0.23,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 68,
+"dicari": [
+"0.23"
+],
+"baris": "Energy monitoring and management systems",
+"cocok": true
+},
+{
+"teknologi": "eaf-ems",
+"jenis": "hemat",
+"nilai": 0.02,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 68,
+"dicari": [
+"0.02"
+],
+"baris": "Energy monitoring and management systems",
+"cocok": true
+},
+{
+"teknologi": "eaf-ems",
+"jenis": "hemat",
+"nilai": 0.01,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 68,
+"dicari": [
+"0.01"
+],
+"baris": "Energy monitoring and management systems",
+"cocok": true
+},
+{
+"teknologi": "eaf-ems",
+"jenis": "umur",
+"nilai": 5,
+"berkas": "lbnl_baja.pdf",
+"halaman_pdf": 41,
+"dicari": [
+"5"
+],
+"baris": "Energy monitoring and management system",
+"cocok": true
+},
+{
+"teknologi": "baja-chp",
+"jenis": "investasi",
+"nilai": 22.7,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"22.7"
+],
+"baris": "Combined heat and power/cogeneration",
+"cocok": true
+},
+{
+"teknologi": "baja-chp",
+"jenis": "hemat",
+"nilai": 0.03,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.03"
+],
+"baris": "Combined heat and power/cogeneration",
+"cocok": true
+},
+{
+"teknologi": "baja-chp",
+"jenis": "hemat",
+"nilai": 0.35,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.35"
+],
+"baris": "Combined heat and power/cogeneration",
+"cocok": true
+},
+{
+"teknologi": "baja-kipas-pompa",
+"jenis": "investasi",
+"nilai": 2.0,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"2"
+],
+"baris": "Variable speed drives: flue gas control, pumps",
+"cocok": true
+},
+{
+"teknologi": "baja-kipas-pompa",
+"jenis": "hemat",
+"nilai": 0.02,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 66,
+"dicari": [
+"0.02"
+],
+"baris": "Variable speed drives: flue gas control, pumps",
+"cocok": true
+},
+{
+"teknologi": "eaf-kecepatan",
+"jenis": "investasi",
+"nilai": 2.0,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"2"
+],
+"baris": "Adjustable speed drives",
+"cocok": true
+},
+{
+"teknologi": "eaf-kecepatan",
+"jenis": "hemat",
+"nilai": 0.05,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.05"
+],
+"baris": "Adjustable speed drives",
+"cocok": true
+},
+{
+"teknologi": "eaf-kedap",
+"jenis": "hemat",
+"nilai": 0.36,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.36"
+],
+"baris": "Airtight operation",
+"cocok": true
+},
+{
+"teknologi": "eaf-contiarc",
+"jenis": "hemat",
+"nilai": 0.72,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.72"
+],
+"baris": "Contiarc furnace",
+"cocok": true
+},
+{
+"teknologi": "eaf-refraktori",
+"jenis": "hemat",
+"nilai": 0.036,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 67,
+"dicari": [
+"0.036"
+],
+"baris": "Engineered refractories",
+"cocok": true
+},
+{
+"teknologi": "baja-pelumas",
+"jenis": "hemat",
+"nilai": 0.016,
+"berkas": "epa_ironsteel.pdf",
+"halaman_pdf": 65,
+"dicari": [
+"0.016"
+],
+"baris": "Install lubrication system",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-dea",
+"jenis": "investasi",
+"nilai": 3520536.8832,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement capture / investment",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-dea",
+"jenis": "penurunan",
+"nilai": 3520536.8832,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement capture / investment",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-dea",
+"jenis": "tetap",
+"nilai": 3.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement capture / FOM",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-dea",
+"jenis": "variabel",
+"nilai": 3.1433,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement capture / VOM",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-dea",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement capture / lifetime",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-dea",
+"jenis": "tangkap",
+"nilai": 90.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement capture / capture_rate",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-dea",
+"jenis": "pakai",
+"nilai": 0.833,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement capture / heat-input",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-dea",
+"jenis": "pakai",
+"nilai": 0.025,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement capture / electricity-input",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-npc",
+"jenis": "investasi",
+"nilai": 3253638.9129,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement carbon capture retrofit / investment",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-npc",
+"jenis": "tetap",
+"nilai": 7.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement carbon capture retrofit / FOM",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-npc",
+"jenis": "umur",
+"nilai": 20.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement carbon capture retrofit / lifetime",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-npc",
+"jenis": "tangkap",
+"nilai": 90.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement carbon capture retrofit / capture_rate",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-npc",
+"jenis": "pakai",
+"nilai": 0.76,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement carbon capture retrofit / gas-input",
+"cocok": true
+},
+{
+"teknologi": "ccs-semen-npc",
+"jenis": "pakai",
+"nilai": 0.16,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement carbon capture retrofit / electricity-input",
+"cocok": true
+},
+{
+"teknologi": "ccs-boiler",
+"jenis": "investasi",
+"nilai": 3143336.5029,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / investment",
+"cocok": true
+},
+{
+"teknologi": "ccs-boiler",
+"jenis": "penurunan",
+"nilai": 3143336.5029,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / investment",
+"cocok": true
+},
+{
+"teknologi": "ccs-boiler",
+"jenis": "tetap",
+"nilai": 3.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / FOM",
+"cocok": true
+},
+{
+"teknologi": "ccs-boiler",
+"jenis": "variabel",
+"nilai": 3.1433,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / VOM",
+"cocok": true
+},
+{
+"teknologi": "ccs-boiler",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / lifetime",
+"cocok": true
+},
+{
+"teknologi": "ccs-boiler",
+"jenis": "tangkap",
+"nilai": 90.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / capture_rate",
+"cocok": true
+},
+{
+"teknologi": "ccs-boiler",
+"jenis": "pakai",
+"nilai": 0.833,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / heat-input",
+"cocok": true
+},
+{
+"teknologi": "ccs-boiler",
+"jenis": "pakai",
+"nilai": 0.03,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / electricity-input",
+"cocok": true
+},
+{
+"teknologi": "klinker-kering",
+"jenis": "investasi",
+"nilai": 1462704.4046,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement dry clinker / investment",
+"cocok": true
+},
+{
+"teknologi": "klinker-kering",
+"jenis": "tetap",
+"nilai": 4.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement dry clinker / FOM",
+"cocok": true
+},
+{
+"teknologi": "klinker-kering",
+"jenis": "variabel",
+"nilai": 6.679,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement dry clinker / VOM",
+"cocok": true
+},
+{
+"teknologi": "klinker-kering",
+"jenis": "umur",
+"nilai": 30.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement dry clinker / lifetime",
+"cocok": true
+},
+{
+"teknologi": "klinker-kering",
+"jenis": "pakai",
+"nilai": 0.9444,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement dry clinker / heat-input",
+"cocok": true
+},
+{
+"teknologi": "klinker-kering",
+"jenis": "pakai",
+"nilai": 0.0694,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement dry clinker / electricity-input",
+"cocok": true
+},
+{
+"teknologi": "klinker-kering",
+"jenis": "CO2 proses",
+"nilai": 0.52,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "cement dry clinker / carbondioxide-output",
+"cocok": true
+},
+{
+"teknologi": "klinker-kering",
+"jenis": "pakai",
+"nilai": 1.65,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 10,
+"dicari": [
+"1.65"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "hdri-eaf",
+"jenis": "investasi",
+"nilai": 574,
+"berkas": "vogl.pdf",
+"halaman_pdf": 6,
+"dicari": [
+"574"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "hdri-eaf",
+"jenis": "tetap",
+"nilai": 3,
+"berkas": "vogl.pdf",
+"halaman_pdf": 4,
+"dicari": [
+"3%"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "hdri-eaf",
+"jenis": "variabel",
+"nilai": 80.747,
+"berkas": "vogl.pdf",
+"halaman_pdf": 4,
+"dicari": [
+"1777",
+"53.2",
+"11"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "hdri-eaf",
+"jenis": "umur",
+"nilai": 20,
+"berkas": "vogl.pdf",
+"halaman_pdf": 4,
+"dicari": [
+"20"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "hdri-eaf",
+"jenis": "pakai",
+"nilai": 3.48,
+"berkas": "vogl.pdf",
+"halaman_pdf": 4,
+"dicari": [
+"3.48"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "hdri-eaf",
+"jenis": "pakai",
+"nilai": 1.504,
+"berkas": "vogl.pdf",
+"halaman_pdf": 4,
+"dicari": [
+"1504"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "hdri-eaf",
+"jenis": "CO2 proses",
+"nilai": 0.053,
+"berkas": "vogl.pdf",
+"halaman_pdf": 6,
+"dicari": [
+"53"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "uap-gas",
+"jenis": "investasi",
+"nilai": 63.3068,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "gas boiler steam / investment",
+"cocok": true
+},
+{
+"teknologi": "uap-gas",
+"jenis": "penurunan",
+"nilai": 63.3068,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "gas boiler steam / investment",
+"cocok": true
+},
+{
+"teknologi": "uap-gas",
+"jenis": "tetap",
+"nilai": 3.9,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "gas boiler steam / FOM",
+"cocok": true
+},
+{
+"teknologi": "uap-gas",
+"jenis": "variabel",
+"nilai": 1.3294,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "gas boiler steam / VOM",
+"cocok": true
+},
+{
+"teknologi": "uap-gas",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "gas boiler steam / lifetime",
+"cocok": true
+},
+{
+"teknologi": "uap-gas",
+"jenis": "efisiensi",
+"nilai": 92.5,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "gas boiler steam / efficiency",
+"cocok": true
+},
+{
+"teknologi": "uap-listrik",
+"jenis": "investasi",
+"nilai": 94.9602,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electric boiler steam / investment",
+"cocok": true
+},
+{
+"teknologi": "uap-listrik",
+"jenis": "penurunan",
+"nilai": 94.9602,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electric boiler steam / investment",
+"cocok": true
+},
+{
+"teknologi": "uap-listrik",
+"jenis": "tetap",
+"nilai": 1.3933,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electric boiler steam / FOM",
+"cocok": true
+},
+{
+"teknologi": "uap-listrik",
+"jenis": "variabel",
+"nilai": 1.1015,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electric boiler steam / VOM",
+"cocok": true
+},
+{
+"teknologi": "uap-listrik",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electric boiler steam / lifetime",
+"cocok": true
+},
+{
+"teknologi": "uap-listrik",
+"jenis": "efisiensi",
+"nilai": 99.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electric boiler steam / efficiency",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa",
+"jenis": "investasi",
+"nilai": 765.4367,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam / investment",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa",
+"jenis": "penurunan",
+"nilai": 765.4367,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam / investment",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa",
+"jenis": "tetap",
+"nilai": 5.7564,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam / FOM",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa",
+"jenis": "variabel",
+"nilai": 3.5477,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam / VOM",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam / lifetime",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa",
+"jenis": "efisiensi",
+"nilai": 89.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam / efficiency",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa-cc",
+"jenis": "investasi",
+"nilai": 1290.8073,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam CC / investment",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa-cc",
+"jenis": "penurunan",
+"nilai": 1290.8073,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam CC / investment",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa-cc",
+"jenis": "tetap",
+"nilai": 5.7564,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam CC / FOM",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa-cc",
+"jenis": "variabel",
+"nilai": 5.9827,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam CC / VOM",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa-cc",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam CC / lifetime",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa-cc",
+"jenis": "efisiensi",
+"nilai": 66.26,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solid biomass boiler steam CC / efficiency",
+"cocok": true
+},
+{
+"teknologi": "uap-biomassa-cc",
+"jenis": "tangkap",
+"nilai": 90.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "biomass boiler capture / capture_rate",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-125",
+"jenis": "investasi",
+"nilai": 1044.5622,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump medium temperature / investment",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-125",
+"jenis": "penurunan",
+"nilai": 1044.5622,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump medium temperature / investment",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-125",
+"jenis": "tetap",
+"nilai": 0.1115,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump medium temperature / FOM",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-125",
+"jenis": "variabel",
+"nilai": 4.0896,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump medium temperature / VOM",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-125",
+"jenis": "umur",
+"nilai": 20.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump medium temperature / lifetime",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-125",
+"jenis": "efisiensi",
+"nilai": 262.5,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump medium temperature / efficiency",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-150",
+"jenis": "investasi",
+"nilai": 1253.4746,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump high temperature / investment",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-150",
+"jenis": "penurunan",
+"nilai": 1253.4746,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump high temperature / investment",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-150",
+"jenis": "tetap",
+"nilai": 0.0929,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump high temperature / FOM",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-150",
+"jenis": "variabel",
+"nilai": 4.0896,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump high temperature / VOM",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-150",
+"jenis": "umur",
+"nilai": 20.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump high temperature / lifetime",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-150",
+"jenis": "efisiensi",
+"nilai": 300.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "industrial heat pump high temperature / efficiency",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-buang",
+"jenis": "investasi",
+"nilai": 889.6044,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central excess-heat-sourced heat pump / investment",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-buang",
+"jenis": "penurunan",
+"nilai": 889.6044,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central excess-heat-sourced heat pump / investment",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-buang",
+"jenis": "tetap",
+"nilai": 0.3003,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central excess-heat-sourced heat pump / FOM",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-buang",
+"jenis": "variabel",
+"nilai": 2.2575,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central excess-heat-sourced heat pump / VOM",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-buang",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central excess-heat-sourced heat pump / lifetime",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-buang",
+"jenis": "efisiensi",
+"nilai": 520.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central excess-heat-sourced heat pump / efficiency",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-udara",
+"jenis": "investasi",
+"nilai": 1270.8634,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central air-sourced heat pump / investment",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-udara",
+"jenis": "penurunan",
+"nilai": 1270.8634,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central air-sourced heat pump / investment",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-udara",
+"jenis": "tetap",
+"nilai": 0.2102,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central air-sourced heat pump / FOM",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-udara",
+"jenis": "variabel",
+"nilai": 2.9254,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central air-sourced heat pump / VOM",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-udara",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central air-sourced heat pump / lifetime",
+"cocok": true
+},
+{
+"teknologi": "pompa-panas-udara",
+"jenis": "efisiensi",
+"nilai": 315.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central air-sourced heat pump / efficiency",
+"cocok": true
+},
+{
+"teknologi": "air-panas-gas",
+"jenis": "investasi",
+"nilai": 73.4692,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas boiler / investment",
+"cocok": true
+},
+{
+"teknologi": "air-panas-gas",
+"jenis": "penurunan",
+"nilai": 73.4692,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas boiler / investment",
+"cocok": true
+},
+{
+"teknologi": "air-panas-gas",
+"jenis": "tetap",
+"nilai": 3.5,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas boiler / FOM",
+"cocok": true
+},
+{
+"teknologi": "air-panas-gas",
+"jenis": "variabel",
+"nilai": 1.4026,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas boiler / VOM",
+"cocok": true
+},
+{
+"teknologi": "air-panas-gas",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas boiler / lifetime",
+"cocok": true
+},
+{
+"teknologi": "air-panas-gas",
+"jenis": "efisiensi",
+"nilai": 103.5,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas boiler / efficiency",
+"cocok": true
+},
+{
+"teknologi": "air-panas-listrik",
+"jenis": "investasi",
+"nilai": 86.8272,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central resistive heater / investment",
+"cocok": true
+},
+{
+"teknologi": "air-panas-listrik",
+"jenis": "penurunan",
+"nilai": 86.8272,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central resistive heater / investment",
+"cocok": true
+},
+{
+"teknologi": "air-panas-listrik",
+"jenis": "tetap",
+"nilai": 1.6077,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central resistive heater / FOM",
+"cocok": true
+},
+{
+"teknologi": "air-panas-listrik",
+"jenis": "variabel",
+"nilai": 1.269,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central resistive heater / VOM",
+"cocok": true
+},
+{
+"teknologi": "air-panas-listrik",
+"jenis": "umur",
+"nilai": 20.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central resistive heater / lifetime",
+"cocok": true
+},
+{
+"teknologi": "air-panas-listrik",
+"jenis": "efisiensi",
+"nilai": 99.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central resistive heater / efficiency",
+"cocok": true
+},
+{
+"teknologi": "bakar-gas",
+"jenis": "investasi",
+"nilai": 18.992,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing gas / investment",
+"cocok": true
+},
+{
+"teknologi": "bakar-gas",
+"jenis": "tetap",
+"nilai": 1.197,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing gas / FOM",
+"cocok": true
+},
+{
+"teknologi": "bakar-gas",
+"jenis": "variabel",
+"nilai": 0.3545,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing gas / VOM",
+"cocok": true
+},
+{
+"teknologi": "bakar-gas",
+"jenis": "umur",
+"nilai": 15.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing gas / lifetime",
+"cocok": true
+},
+{
+"teknologi": "bakar-gas",
+"jenis": "efisiensi",
+"nilai": 100.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing gas / efficiency",
+"cocok": true
+},
+{
+"teknologi": "bakar-padat",
+"jenis": "investasi",
+"nilai": 278.5499,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing solid fuels / investment",
+"cocok": true
+},
+{
+"teknologi": "bakar-padat",
+"jenis": "tetap",
+"nilai": 1.5227,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing solid fuels / FOM",
+"cocok": true
+},
+{
+"teknologi": "bakar-padat",
+"jenis": "variabel",
+"nilai": 0.415,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing solid fuels / VOM",
+"cocok": true
+},
+{
+"teknologi": "bakar-padat",
+"jenis": "umur",
+"nilai": 15.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing solid fuels / lifetime",
+"cocok": true
+},
+{
+"teknologi": "bakar-padat",
+"jenis": "efisiensi",
+"nilai": 100.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "direct firing solid fuels / efficiency",
+"cocok": true
+},
+{
+"teknologi": "chp-gas",
+"jenis": "investasi",
+"nilai": 768.0868,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas CHP / investment",
+"cocok": true
+},
+{
+"teknologi": "chp-gas",
+"jenis": "penurunan",
+"nilai": 768.0868,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas CHP / investment",
+"cocok": true
+},
+{
+"teknologi": "chp-gas",
+"jenis": "tetap",
+"nilai": 3.313,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas CHP / FOM",
+"cocok": true
+},
+{
+"teknologi": "chp-gas",
+"jenis": "variabel",
+"nilai": 5.744,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas CHP / VOM",
+"cocok": true
+},
+{
+"teknologi": "chp-gas",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas CHP / lifetime",
+"cocok": true
+},
+{
+"teknologi": "chp-gas",
+"jenis": "efisiensi",
+"nilai": 40.5,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas CHP / efficiency",
+"cocok": true
+},
+{
+"teknologi": "chp-gas",
+"jenis": "hasil samping",
+"nilai": 41.33,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central gas CHP / efficiency-heat",
+"cocok": true
+},
+{
+"teknologi": "chp-biomassa",
+"jenis": "investasi",
+"nilai": 4597.9244,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central solid biomass CHP / investment",
+"cocok": true
+},
+{
+"teknologi": "chp-biomassa",
+"jenis": "penurunan",
+"nilai": 4597.9244,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central solid biomass CHP / investment",
+"cocok": true
+},
+{
+"teknologi": "chp-biomassa",
+"jenis": "tetap",
+"nilai": 2.8762,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central solid biomass CHP / FOM",
+"cocok": true
+},
+{
+"teknologi": "chp-biomassa",
+"jenis": "variabel",
+"nilai": 6.1352,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central solid biomass CHP / VOM",
+"cocok": true
+},
+{
+"teknologi": "chp-biomassa",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central solid biomass CHP / lifetime",
+"cocok": true
+},
+{
+"teknologi": "chp-biomassa",
+"jenis": "efisiensi",
+"nilai": 26.94,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central solid biomass CHP / efficiency",
+"cocok": true
+},
+{
+"teknologi": "chp-biomassa",
+"jenis": "hasil samping",
+"nilai": 82.5,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central solid biomass CHP / efficiency-heat",
+"cocok": true
+},
+{
+"teknologi": "chp-limbah",
+"jenis": "investasi",
+"nilai": 11146.0038,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "waste CHP / investment",
+"cocok": true
+},
+{
+"teknologi": "chp-limbah",
+"jenis": "penurunan",
+"nilai": 11146.0038,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "waste CHP / investment",
+"cocok": true
+},
+{
+"teknologi": "chp-limbah",
+"jenis": "tetap",
+"nilai": 2.3789,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "waste CHP / FOM",
+"cocok": true
+},
+{
+"teknologi": "chp-limbah",
+"jenis": "variabel",
+"nilai": 35.9309,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "waste CHP / VOM",
+"cocok": true
+},
+{
+"teknologi": "chp-limbah",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "waste CHP / lifetime",
+"cocok": true
+},
+{
+"teknologi": "chp-limbah",
+"jenis": "efisiensi",
+"nilai": 20.51,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "waste CHP / efficiency",
+"cocok": true
+},
+{
+"teknologi": "chp-limbah",
+"jenis": "hasil samping",
+"nilai": 76.27,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "waste CHP / efficiency-heat",
+"cocok": true
+},
+{
+"teknologi": "fuel-cell",
+"jenis": "investasi",
+"nilai": 1602.9637,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central hydrogen CHP / investment",
+"cocok": true
+},
+{
+"teknologi": "fuel-cell",
+"jenis": "penurunan",
+"nilai": 1602.9637,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central hydrogen CHP / investment",
+"cocok": true
+},
+{
+"teknologi": "fuel-cell",
+"jenis": "tetap",
+"nilai": 5.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central hydrogen CHP / FOM",
+"cocok": true
+},
+{
+"teknologi": "fuel-cell",
+"jenis": "umur",
+"nilai": 10.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central hydrogen CHP / lifetime",
+"cocok": true
+},
+{
+"teknologi": "fuel-cell",
+"jenis": "efisiensi",
+"nilai": 50.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "central hydrogen CHP / efficiency",
+"cocok": true
+},
+{
+"teknologi": "orc",
+"jenis": "investasi",
+"nilai": 1730.0924,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "organic rankine cycle / investment",
+"cocok": true
+},
+{
+"teknologi": "orc",
+"jenis": "tetap",
+"nilai": 2.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "organic rankine cycle / FOM",
+"cocok": true
+},
+{
+"teknologi": "orc",
+"jenis": "umur",
+"nilai": 30.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "organic rankine cycle / lifetime",
+"cocok": true
+},
+{
+"teknologi": "orc",
+"jenis": "efisiensi",
+"nilai": 12.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "organic rankine cycle / electricity-input",
+"cocok": true
+},
+{
+"teknologi": "plts-atap",
+"jenis": "investasi",
+"nilai": 904.0982,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solar-rooftop commercial / investment",
+"cocok": true
+},
+{
+"teknologi": "plts-atap",
+"jenis": "penurunan",
+"nilai": 904.0982,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solar-rooftop commercial / investment",
+"cocok": true
+},
+{
+"teknologi": "plts-atap",
+"jenis": "tetap",
+"nilai": 1.3559,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solar-rooftop commercial / FOM",
+"cocok": true
+},
+{
+"teknologi": "plts-atap",
+"jenis": "umur",
+"nilai": 37.5,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solar-rooftop commercial / lifetime",
+"cocok": true
+},
+{
+"teknologi": "plts-atap",
+"jenis": "sinar matahari",
+"nilai": 3.77,
+"berkas": "wb_pv.txt",
+"halaman_pdf": 1,
+"dicari": [
+"3.77"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "plts-tanah",
+"jenis": "investasi",
+"nilai": 594.8646,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solar-utility / investment",
+"cocok": true
+},
+{
+"teknologi": "plts-tanah",
+"jenis": "penurunan",
+"nilai": 594.8646,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solar-utility / investment",
+"cocok": true
+},
+{
+"teknologi": "plts-tanah",
+"jenis": "tetap",
+"nilai": 2.1982,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solar-utility / FOM",
+"cocok": true
+},
+{
+"teknologi": "plts-tanah",
+"jenis": "umur",
+"nilai": 37.5,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "solar-utility / lifetime",
+"cocok": true
+},
+{
+"teknologi": "plts-tanah",
+"jenis": "sinar matahari",
+"nilai": 3.77,
+"berkas": "wb_pv.txt",
+"halaman_pdf": 1,
+"dicari": [
+"3.77"
+],
+"baris": "",
+"cocok": true
+},
+{
+"teknologi": "elektrolisis-100",
+"jenis": "tetap",
+"nilai": 4.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electrolysis / FOM",
+"cocok": true
+},
+{
+"teknologi": "elektrolisis-100",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electrolysis / lifetime",
+"cocok": true
+},
+{
+"teknologi": "elektrolisis-100",
+"jenis": "efisiensi",
+"nilai": 58.74,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electrolysis / efficiency",
+"cocok": true
+},
+{
+"teknologi": "elektrolisis-10",
+"jenis": "investasi",
+"nilai": 1760.2684,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electrolysis small / investment",
+"cocok": true
+},
+{
+"teknologi": "elektrolisis-10",
+"jenis": "penurunan",
+"nilai": 1760.2684,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electrolysis small / investment",
+"cocok": true
+},
+{
+"teknologi": "elektrolisis-10",
+"jenis": "tetap",
+"nilai": 4.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electrolysis small / FOM",
+"cocok": true
+},
+{
+"teknologi": "elektrolisis-10",
+"jenis": "umur",
+"nilai": 25.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electrolysis small / lifetime",
+"cocok": true
+},
+{
+"teknologi": "elektrolisis-10",
+"jenis": "efisiensi",
+"nilai": 58.74,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "electrolysis small / efficiency",
+"cocok": true
+},
+{
+"teknologi": "smr",
+"jenis": "investasi",
+"nilai": 659.179294,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR / investment",
+"cocok": true
+},
+{
+"teknologi": "smr",
+"jenis": "tetap",
+"nilai": 5.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR / FOM",
+"cocok": true
+},
+{
+"teknologi": "smr",
+"jenis": "umur",
+"nilai": 30.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR / lifetime",
+"cocok": true
+},
+{
+"teknologi": "smr",
+"jenis": "efisiensi",
+"nilai": 76.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR / efficiency",
+"cocok": true
+},
+{
+"teknologi": "smr-cc",
+"jenis": "investasi",
+"nilai": 764.647981,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR CC / investment",
+"cocok": true
+},
+{
+"teknologi": "smr-cc",
+"jenis": "tetap",
+"nilai": 5.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR CC / FOM",
+"cocok": true
+},
+{
+"teknologi": "smr-cc",
+"jenis": "umur",
+"nilai": 30.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR CC / lifetime",
+"cocok": true
+},
+{
+"teknologi": "smr-cc",
+"jenis": "efisiensi",
+"nilai": 69.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR CC / efficiency",
+"cocok": true
+},
+{
+"teknologi": "smr-cc",
+"jenis": "tangkap",
+"nilai": 90.0,
+"berkas": "pypsa_costs_2025.csv",
+"baris": "SMR CC / capture_rate",
+"cocok": true
+},
+{
+"teknologi": "rasio klinker",
+"jenis": "rasio",
+"nilai": 0.92,
+"berkas": "epa_cement.pdf",
+"halaman_pdf": 10,
+"dicari": [
+"0.92"
+],
+"baris": "",
+"cocok": true
+}
+]
+}

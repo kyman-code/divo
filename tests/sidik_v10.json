@@ -1,0 +1,358 @@
+{
+"semen / Acuan": [
+26,
+"a0a130fb88ac3dd5e9b3d669"
+],
+"semen / Harga karbon saja": [
+26,
+"0f4d52ea3905e5dbacc6108b"
+],
+"semen / Biomassa": [
+26,
+"08d66d7ab46a2c0a7e65d151"
+],
+"semen / Harga karbon": [
+26,
+"2b1e704adb5dc80fe6d31b04"
+],
+"semen / Target terlalu ketat": [
+236,
+"ba79a2ea669ce69b52bfd224"
+],
+"baja / Acuan": [
+26,
+"637bc7f400fdd52d0cb01768"
+],
+"baja / Harga karbon saja": [
+26,
+"25de553ed463109902190c1b"
+],
+"baja / Hidrogen dan skrap": [
+26,
+"71e7ad1355d97dc3cc20798f"
+],
+"baja / Baja rendah karbon": [
+40,
+"ca1c9843cfe699ad2ed28663"
+],
+"acak 0 manual": [
+10,
+"2ea7ac95693dace2cc7281dc"
+],
+"acak 0 tahun-pasang": [
+10,
+"a38a07e93ea4cafe8a3c8123"
+],
+"acak 1 manual": [
+54,
+"15d5bc68657e524d84d0787a"
+],
+"acak 1 tahun-pasang": [
+54,
+"4a12685e698edb45672f81bc"
+],
+"acak 2 manual": [
+32,
+"9992c3b88bdd86e680195f06"
+],
+"acak 2 tahun-pasang": [
+10,
+"b0e817fb6cc18315b5ec4255"
+],
+"acak 3 manual": [
+10,
+"c783f970dbae62b49a918b87"
+],
+"acak 3 tahun-pasang": [
+10,
+"a07ecb21d9560a1d0ff1e737"
+],
+"acak 4 manual": [
+10,
+"b4909551af3044beee9092d3"
+],
+"acak 4 tahun-pasang": [
+10,
+"71e6b0021ce4de4696c0a7de"
+],
+"acak 5 manual": [
+10,
+"fe82721f149e62dc1d5e2ea3"
+],
+"acak 5 tahun-pasang": [
+10,
+"ee2ea3192bdc04bddde830e9"
+],
+"acak 6 manual": [
+10,
+"b1c2af1c0fb3f38a4e39968a"
+],
+"acak 6 tahun-pasang": [
+10,
+"4524ba77c35c10995262aa48"
+],
+"acak 7 manual": [
+10,
+"d18bae6116937cc9123182bc"
+],
+"acak 7 tahun-pasang": [
+10,
+"256f2f9185b59155509f3292"
+],
+"acak 8 manual": [
+76,
+"23a0b944e9e867a7ba75c2ce"
+],
+"acak 8 tahun-pasang": [
+10,
+"32a9bc83108cd229b809d7b2"
+],
+"acak 9 manual": [
+10,
+"473c3ba5603a1c22a24e2fbb"
+],
+"acak 9 tahun-pasang": [
+10,
+"0900e0052bc872c390a321f5"
+],
+"acak 10 manual": [
+10,
+"89f12e2d8da27fb424ded4b9"
+],
+"acak 10 tahun-pasang": [
+10,
+"6403ecaebc2f39604067acd5"
+],
+"acak 11 manual": [
+10,
+"335dacafb0c34a5c07e90ff4"
+],
+"acak 11 tahun-pasang": [
+10,
+"fb34067f87e9956e7a318536"
+],
+"acak 12 manual": [
+10,
+"b2c02dacd09830dfdf71a245"
+],
+"acak 12 tahun-pasang": [
+10,
+"c0b0155ee001cdf2fb900058"
+],
+"acak 13 manual": [
+11,
+"ae1846563fc0a1c8e1c79b44"
+],
+"acak 13 tahun-pasang": [
+10,
+"05c52e409502c2a11784fd4f"
+],
+"acak 14 manual": [
+10,
+"ab611679b28f73267b6aaa4f"
+],
+"acak 14 tahun-pasang": [
+29,
+"015e4515842a3dd960b62baf"
+],
+"acak 15 manual": [
+10,
+"0beeb68dfb19a63745509501"
+],
+"acak 15 tahun-pasang": [
+10,
+"0a1756655db8b0e16e6b67df"
+],
+"acak 16 manual": [
+54,
+"e1583eadc66026e2293b30d6"
+],
+"acak 16 tahun-pasang": [
+10,
+"6d355a70cc288913d670010f"
+],
+"acak 17 manual": [
+10,
+"3f4411930e9446252cb85a95"
+],
+"acak 17 tahun-pasang": [
+10,
+"a50ca1db99d3e701b4755d88"
+],
+"acak 18 manual": [
+10,
+"2865526a523472d6bd25c76f"
+],
+"acak 18 tahun-pasang": [
+29,
+"a9ebf0bd3e1120e00360b3f0"
+],
+"acak 19 manual": [
+10,
+"e8150589d8b5fe5a6735554a"
+],
+"acak 19 tahun-pasang": [
+10,
+"c458297d0a3f9b5fbab87e10"
+],
+"acak 20 manual": [
+18,
+"b6100b9989e5b91e3d4b1973"
+],
+"acak 20 tahun-pasang": [
+32,
+"b1a455b3bef87d528eec7ba6"
+],
+"acak 21 manual": [
+10,
+"42d9db523303fb7a7d9d36fd"
+],
+"acak 21 tahun-pasang": [
+10,
+"f60df6c0974d0bf4eeb3d1fa"
+],
+"acak 22 manual": [
+10,
+"ec9f628b462a1fd33ee76300"
+],
+"acak 22 tahun-pasang": [
+10,
+"37146326f1866aa60009eda9"
+],
+"acak 23 manual": [
+54,
+"dc363455557452aa8a3c845a"
+],
+"acak 23 tahun-pasang": [
+10,
+"99c9d6c4f4308d2d4d344675"
+],
+"acak 24 manual": [
+10,
+"de3ce99509ba4c42311c45c2"
+],
+"acak 24 tahun-pasang": [
+10,
+"4d5d0c9a2b175d2e4749ac98"
+],
+"acak 25 manual": [
+10,
+"7c6d957a56edcdf3d90cece7"
+],
+"acak 25 tahun-pasang": [
+54,
+"1e53e82df81cbf02a68c1e6a"
+],
+"acak 26 manual": [
+10,
+"26261c5f03526b7622f92e11"
+],
+"acak 26 tahun-pasang": [
+10,
+"15c77d0629ea1523a5e9a742"
+],
+"acak 27 manual": [
+76,
+"d17f4a61cee6244c56035225"
+],
+"acak 27 tahun-pasang": [
+10,
+"32c757dd5e9b3fbbe9fcf27b"
+],
+"acak 28 manual": [
+10,
+"02dc62046af4de65e53b6b78"
+],
+"acak 28 tahun-pasang": [
+10,
+"bd99405dba00f349a94260bd"
+],
+"acak 29 manual": [
+10,
+"ae36e13e7dabe9ad0916e6b6"
+],
+"acak 29 tahun-pasang": [
+10,
+"05f2dc71776b815fe9adf591"
+],
+"acak 30 manual": [
+10,
+"9fdeb88cd067b5fe5bf8d6f1"
+],
+"acak 30 tahun-pasang": [
+98,
+"e9437000fa3c81d9739bbb0c"
+],
+"acak 31 manual": [
+10,
+"c855abc11ff55171424ae1ab"
+],
+"acak 31 tahun-pasang": [
+10,
+"931315ceb45ec3141ea90846"
+],
+"acak 32 manual": [
+32,
+"ed4c941fc2e5fb097141d04b"
+],
+"acak 32 tahun-pasang": [
+10,
+"42a26c958b0b4a853fc61550"
+],
+"acak 33 manual": [
+10,
+"29ffabb76052979036e6434c"
+],
+"acak 33 tahun-pasang": [
+10,
+"b0e7c76466fb4503d5c92b81"
+],
+"acak 34 manual": [
+10,
+"71e349eb11ae78df9e6041fc"
+],
+"acak 34 tahun-pasang": [
+10,
+"cdba85684f6a217278dbd769"
+],
+"acak 35 manual": [
+76,
+"59d954bbdda12b4940eb38da"
+],
+"acak 35 tahun-pasang": [
+12,
+"2600cabba2144c147fc7fb6d"
+],
+"acak 36 manual": [
+10,
+"c7eb76d3e65840f0ae25040c"
+],
+"acak 36 tahun-pasang": [
+10,
+"4f14d5d812ac348341a50b85"
+],
+"acak 37 manual": [
+55,
+"85211bfe97b8485655a973a5"
+],
+"acak 37 tahun-pasang": [
+10,
+"f6cc8027029f1b4e2c8dcb50"
+],
+"acak 38 manual": [
+10,
+"bcaf1a7e8f72751f6c0f498f"
+],
+"acak 38 tahun-pasang": [
+10,
+"a3ab175d6cf2ca182f4d3d30"
+],
+"acak 39 manual": [
+10,
+"41122b28d241f7d874e1ec13"
+],
+"acak 39 tahun-pasang": [
+10,
+"f3cec2a956fe2c993a4e0436"
+]
+}
