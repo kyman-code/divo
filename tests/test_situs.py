@@ -37,7 +37,7 @@ def test_situs_lengkap(site):
         assert len(index) > 150 and not any("\\frac" in x[4] for x in index)
     for f in ("index.html", "en/index.html"):
         h = (site / f).read_text("utf-8")
-        assert "{{" not in h and "releases/download/v1.2.0/Divo-1.2.0-pasang.exe" in h
+        assert "{{" not in h and "releases/download/v1.2.1/Divo-1.2.1-pasang.exe" in h
     assert (site / "demo" / "kode.json").is_file()
 
 

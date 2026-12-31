@@ -34,8 +34,8 @@ Divo is a free desktop application that calculates how an industry can cut its g
 
 | Option | What you need |
 |---|---|
-| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.0/Divo-1.2.0-pasang.exe) | Windows 10 or 11, 64-bit. No Python, administrator rights, or internet |
-| [Portable zip](https://github.com/kyman-code/divo/releases/download/v1.2.0/Divo-1.2.0-tanpa-pasang.zip) | The same, for computers where programs cannot be installed |
+| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-pasang.exe) | Windows 10 or 11, 64-bit. No Python, administrator rights, or internet |
+| [Portable zip](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-tanpa-pasang.zip) | The same, for computers where programs cannot be installed |
 | [Browser demo](https://kyman-code.github.io/divo/demo/?bahasa=en) | A browser. It runs on your own computer; nothing you type is sent anywhere |
 | From source | Python 3.11 or later: `python -m pip install -e ".[test,excel]"`, then `divo` |
 

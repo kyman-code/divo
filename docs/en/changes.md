@@ -1,6 +1,8 @@
 # Changes
 
-## v1.2.1 (not released yet)
+## v1.2.1 (December 2026)
+
+This release replaces v1.2.0. The project format is the same.
 
 - Built-in fuels now carry combustion CH4 and N2O factors from IPCC 2006 Vol. 2 Ch. 2 Table 2.3 (manufacturing industries and construction). This applies to new projects. Existing projects get them by applying their fuel set again.
 - CO2 factors are unchanged, so results that count CO2 only stay the same. The Ammonia and fertiliser example counts CO2e, so its numbers shift slightly.

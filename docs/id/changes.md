@@ -1,6 +1,8 @@
 # Perubahan
 
-## v1.2.1 (belum dirilis)
+## v1.2.1 (Desember 2026)
+
+Rilis ini menggantikan v1.2.0. Format proyeknya sama.
 
 - Bahan bakar bawaan kini berisi faktor CH4 dan N2O pembakaran dari IPCC 2006 Jilid 2 Bab 2 Tabel 2.3 (industri manufaktur dan konstruksi). Berlaku untuk proyek baru. Proyek lama mendapatkannya dengan memakai lagi set bahan bakarnya.
 - Faktor CO2 tidak berubah, jadi hasil yang hanya menghitung CO2 tetap sama. Contoh Amonia dan pupuk menghitung CO2e, jadi angkanya bergeser sedikit.

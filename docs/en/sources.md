@@ -98,14 +98,14 @@ These formulas are not in that manual. Some are common engineering economics, so
 
 If you use Divo for a report or paper, state the version, and also cite Hanaoka et al. (2015) as the origin of its formulas:
 
-> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, version 1.2.0. https://github.com/kyman-code/divo
+> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, version 1.2.1. https://github.com/kyman-code/divo
 
 ```bibtex
 @software{divo2026,
   title   = {Divo: Industrial Decarbonization Modeling Platform},
   author  = {Firmansyah, Vicky},
   year    = {2026},
-  version = {1.2.0},
+  version = {1.2.1},
   license = {Apache-2.0},
   url     = {https://github.com/kyman-code/divo}
 }

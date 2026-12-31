@@ -98,14 +98,14 @@ Rumus berikut tidak ada di manual itu. Sebagian adalah rumus ekonomi teknik yang
 
 Bila Divo dipakai untuk laporan atau makalah, tulis versinya, dan kutip juga Hanaoka dkk. (2015) sebagai asal rumusnya:
 
-> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, versi 1.2.0. https://github.com/kyman-code/divo
+> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, versi 1.2.1. https://github.com/kyman-code/divo
 
 ```bibtex
 @software{divo2026,
   title   = {Divo: Industrial Decarbonization Modeling Platform},
   author  = {Firmansyah, Vicky},
   year    = {2026},
-  version = {1.2.0},
+  version = {1.2.1},
   license = {Apache-2.0},
   url     = {https://github.com/kyman-code/divo}
 }

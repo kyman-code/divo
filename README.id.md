@@ -34,8 +34,8 @@ Divo adalah aplikasi desktop gratis untuk menghitung bagaimana sebuah industri m
 
 | Cara | Yang dibutuhkan |
 |---|---|
-| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.0/Divo-1.2.0-pasang.exe) | Windows 10 atau 11, 64-bit. Tanpa Python, hak administrator, atau internet |
-| [Versi tanpa pemasangan](https://github.com/kyman-code/divo/releases/download/v1.2.0/Divo-1.2.0-tanpa-pasang.zip) | Sama, untuk komputer yang tidak boleh dipasangi program |
+| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-pasang.exe) | Windows 10 atau 11, 64-bit. Tanpa Python, hak administrator, atau internet |
+| [Versi tanpa pemasangan](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-tanpa-pasang.zip) | Sama, untuk komputer yang tidak boleh dipasangi program |
 | [Demo di browser](https://kyman-code.github.io/divo/demo/?bahasa=id) | Browser. Demo berjalan di komputer Anda sendiri; isian Anda tidak dikirim ke mana pun |
 | Dari kode sumber | Python 3.11 ke atas: `python -m pip install -e ".[test,excel]"`, lalu `divo` |
 
