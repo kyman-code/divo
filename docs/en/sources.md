@@ -61,6 +61,7 @@ The software: [HiGHS](https://highs.dev), MIT licence.
 | Biodiesel density, range of SNI 04-7182-2006 | [Lemigas journal](https://journal.lemigas.esdm.go.id/index.php/LPMGB/article/view/148/136) |
 | Energy per litre of biodiesel relative to diesel | [US DOE AFDC, Fuel Properties Comparison](https://afdc.energy.gov/fuels/properties) |
 | Biogenic CO2 of wood in the IPCC set, 112 t CO2/TJ | [Brack, D. (2017), *Woody Biomass for Power and Heat*](https://www.chathamhouse.org/2017/02/woody-biomass-power-and-heat), Chatham House |
+| Combustion CH4 and N2O factors of fuels, manufacturing industries and construction | IPCC (2006), *Guidelines for National Greenhouse Gas Inventories*, Vol. 2, Ch. 2, Table 2.3 |
 | 100-year global warming potentials (GWP) of AR4, AR5, and AR6 | [GHG Protocol, IPCC Global Warming Potential Values](https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf), version 2.0 (August 2024) |
 | Location-based and market-based Scope 2 | [GHG Protocol Scope 2 Guidance](https://ghgprotocol.org/sites/default/files/2023-03/Scope%202%20Guidance.pdf), WRI and WBCSD |
 

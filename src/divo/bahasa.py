@@ -299,7 +299,8 @@ SOURCES = ("Kalibrasi terhadap statistik {0}", "Mata uang utama", "IPCC 2006, di
            "ESDM, tabel faktor emisi CO2 dan nilai kalor netto bahan bakar nasional",
            "IPCC 2006, dikutip di Pedoman GRK Sub Bidang Ketenagalistrikan ESDM (2019), lampiran 3",
            "Belum ada sumber resmi; isi dari hasil uji",
-           "Dihitung Divo: campuran per volume; energi per liter dari US DOE AFDC, massa jenis dari Lemigas dan SNI 04-7182-2006")
+           "Dihitung Divo: campuran per volume; energi per liter dari US DOE AFDC, massa jenis dari Lemigas dan SNI 04-7182-2006",
+           "IPCC 2006 Jilid 2 Bab 2 Tabel 2.3 (industri manufaktur dan konstruksi)")
 
 
 def source(text: str) -> str:

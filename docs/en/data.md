@@ -76,72 +76,72 @@ Grid emission factors by interconnection system are not bundled yet. Enter them 
 
 <!-- tabel:bahan-bakar -->
 
-### Indonesia set (ESDM), version 1.0.0 (2026-12-28)
+### Indonesia set (ESDM), version 1.1.0 (2026-12-31)
 
-| Fuel | Net calorific value (GJ/t) | Fossil CO2 (kg/GJ) | Biogenic CO2 (kg/GJ) |
-|---|---|---|---|
-| Gasoline RON 98 | 44.62 | 68.91 | – |
-| Gasoline RON 92 | 44.61 | 69.04 | – |
-| Gasoline RON 90 | 44.61 | 69.29 | – |
-| Gasoline RON 88 | 44.61 | 69.67 | – |
-| Aviation turbine fuel | 43.81 | 72.36 | – |
-| Kerosene | 43.75 | 72.43 | – |
-| Gas oil CN 53 | 43.55 | 72.85 | – |
-| Gas oil CN 51 | 43.43 | 72.93 | – |
-| Gas oil CN 48 | 43.27 | 73.28 | – |
-| Industrial diesel oil | 42.63 | 74.52 | – |
-| Fuel oil | 40.79 | 77.9 | – |
-| LPG | 46.12 | 65.41 | – |
-| Liquefied gas for vehicles | 46.29 | 64.89 | – |
-| Natural gas | 45.22 | 57.64 | – |
-| Liquefied natural gas | 47.12 | 57.27 | – |
-| Indonesian coal, low rank | 14.8 | 106.476 | – |
-| Indonesian coal, medium rank | 18.7 | 100.575 | – |
-| Indonesian coal, high rank | 24.1 | 94.715 | – |
-| Indonesian coal, very high rank | 28.5 | 95.062 | – |
-| Indonesian coal, national average | 19.8 | 99.718 | – |
-| Anthracite | 26.7 | 98.3 | – |
-| Coking coal | 28.2 | 94.6 | – |
-| Bituminous coal | 25.8 | 94.6 | – |
-| Sub-bituminous coal | 18.9 | 96.1 | – |
-| Lignite | 11.9 | 101 | – |
-| Coal briquettes | 20.7 | 97.5 | – |
-| Coke | 28.2 | 107 | – |
-| Coal tar | 28 | 80.7 | – |
-| Peat | 9.76 | 106 | – |
-| Coke oven gas | 38.7 | 44.4 | – |
-| Blast furnace gas | 2.47 | 260 | – |
-| Oxygen furnace gas | 7.06 | 182 | – |
-| Crude oil | 42.3 | 73.3 | – |
-| Ethane | 46.4 | 61.6 | – |
-| Naphtha | 44.5 | 73.3 | – |
-| Petroleum coke | 32.5 | 97.5 | – |
-| Refinery gas | 49.5 | 57.6 | – |
-| Waste oil | 40.2 | 73.3 | – |
-| Industrial waste | – | 143 | – |
-| Wood and wood waste | 15.6 | 0 | 112 |
-| Other solid biomass | 11.6 | 0 | 100 |
-| Charcoal | 29.5 | 0 | – |
-| Biodiesel | 27 | 0 | 70.8 |
-| Bioethanol | 27 | 0 | – |
-| Biogas | 50.4 | 0 | 54.6 |
-| Palm kernel shell | 11.6 | 0 | 100 |
-| Rice husk | 11.6 | 0 | 100 |
-| Sawdust | 15.6 | 0 | 112 |
-| RDF | – | – | – |
-| Waste tyres | – | – | – |
-| Sludge | – | – | – |
+| Fuel | Net calorific value (GJ/t) | Fossil CO2 (kg/GJ) | Biogenic CO2 (kg/GJ) | CH4 (kg/TJ) | N2O (kg/TJ) |
+|---|---|---|---|---|---|
+| Gasoline RON 98 | 44.62 | 68.91 | – | 3 | 0.6 |
+| Gasoline RON 92 | 44.61 | 69.04 | – | 3 | 0.6 |
+| Gasoline RON 90 | 44.61 | 69.29 | – | 3 | 0.6 |
+| Gasoline RON 88 | 44.61 | 69.67 | – | 3 | 0.6 |
+| Aviation turbine fuel | 43.81 | 72.36 | – | 3 | 0.6 |
+| Kerosene | 43.75 | 72.43 | – | 3 | 0.6 |
+| Gas oil CN 53 | 43.55 | 72.85 | – | 3 | 0.6 |
+| Gas oil CN 51 | 43.43 | 72.93 | – | 3 | 0.6 |
+| Gas oil CN 48 | 43.27 | 73.28 | – | 3 | 0.6 |
+| Industrial diesel oil | 42.63 | 74.52 | – | 3 | 0.6 |
+| Fuel oil | 40.79 | 77.9 | – | 3 | 0.6 |
+| LPG | 46.12 | 65.41 | – | 1 | 0.1 |
+| Liquefied gas for vehicles | 46.29 | 64.89 | – | 1 | 0.1 |
+| Natural gas | 45.22 | 57.64 | – | 1 | 0.1 |
+| Liquefied natural gas | 47.12 | 57.27 | – | 1 | 0.1 |
+| Indonesian coal, low rank | 14.8 | 106.476 | – | 10 | 1.5 |
+| Indonesian coal, medium rank | 18.7 | 100.575 | – | 10 | 1.5 |
+| Indonesian coal, high rank | 24.1 | 94.715 | – | 10 | 1.5 |
+| Indonesian coal, very high rank | 28.5 | 95.062 | – | 10 | 1.5 |
+| Indonesian coal, national average | 19.8 | 99.718 | – | 10 | 1.5 |
+| Anthracite | 26.7 | 98.3 | – | 10 | 1.5 |
+| Coking coal | 28.2 | 94.6 | – | 10 | 1.5 |
+| Bituminous coal | 25.8 | 94.6 | – | 10 | 1.5 |
+| Sub-bituminous coal | 18.9 | 96.1 | – | 10 | 1.5 |
+| Lignite | 11.9 | 101 | – | 10 | 1.5 |
+| Coal briquettes | 20.7 | 97.5 | – | 10 | 1.5 |
+| Coke | 28.2 | 107 | – | 10 | 1.5 |
+| Coal tar | 28 | 80.7 | – | 10 | 1.5 |
+| Peat | 9.76 | 106 | – | 2 | 1.5 |
+| Coke oven gas | 38.7 | 44.4 | – | 1 | 0.1 |
+| Blast furnace gas | 2.47 | 260 | – | 1 | 0.1 |
+| Oxygen furnace gas | 7.06 | 182 | – | 1 | 0.1 |
+| Crude oil | 42.3 | 73.3 | – | 3 | 0.6 |
+| Ethane | 46.4 | 61.6 | – | 1 | 0.1 |
+| Naphtha | 44.5 | 73.3 | – | 3 | 0.6 |
+| Petroleum coke | 32.5 | 97.5 | – | 3 | 0.6 |
+| Refinery gas | 49.5 | 57.6 | – | 1 | 0.1 |
+| Waste oil | 40.2 | 73.3 | – | 30 | 4 |
+| Industrial waste | – | 143 | – | 30 | 4 |
+| Wood and wood waste | 15.6 | 0 | 112 | 30 | 4 |
+| Other solid biomass | 11.6 | 0 | 100 | 30 | 4 |
+| Charcoal | 29.5 | 0 | – | 200 | 4 |
+| Biodiesel | 27 | 0 | 70.8 | 3 | 0.6 |
+| Bioethanol | 27 | 0 | – | 3 | 0.6 |
+| Biogas | 50.4 | 0 | 54.6 | 1 | 0.1 |
+| Palm kernel shell | 11.6 | 0 | 100 | 30 | 4 |
+| Rice husk | 11.6 | 0 | 100 | 30 | 4 |
+| Sawdust | 15.6 | 0 | 112 | 30 | 4 |
+| RDF | – | – | – | 30 | 4 |
+| Waste tyres | – | – | – | 30 | 4 |
+| Sludge | – | – | – | 30 | 4 |
 
 ### What differs in the IPCC 2006 set
 
 These six replace the graded fuels above. All other fuels are the same, but biogenic CO2 is filled in for wood only.
 
-| Fuel | Net calorific value (GJ/t) | Fossil CO2 (kg/GJ) | Biogenic CO2 (kg/GJ) |
-|---|---|---|---|
-| Gasoline | 44.3 | 69.3 | – |
-| Diesel | 43 | 74.1 | – |
+| Fuel | Net calorific value (GJ/t) | Fossil CO2 (kg/GJ) | Biogenic CO2 (kg/GJ) | CH4 (kg/TJ) | N2O (kg/TJ) |
+|---|---|---|---|---|---|
+| Gasoline | 44.3 | 69.3 | – | 3 | 0.6 |
+| Diesel | 43 | 74.1 | – | 3 | 0.6 |
 
-*Sources: ESDM and Regulation (EU) 2018/2066, Annex VI Table 1. See [Sources](sources.md#standards-and-emission-factors).*
+*Sources: CO2 and calorific values from ESDM and Regulation (EU) 2018/2066, Annex VI Table 1; CH4 and N2O from IPCC 2006 Vol. 2 Ch. 2 Table 2.3. See [Sources](sources.md#standards-and-emission-factors).*
 
 <!-- akhir -->
 

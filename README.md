@@ -74,7 +74,6 @@ More in [Python and terminal commands](docs/en/python.md).
 - Optimization runs year by year and does not look ahead.
 - Energy is calculated per year: no hourly electricity, no batteries.
 - One region, and no whole-number decisions.
-- Combustion CH4 and N2O factors are not prefilled; enter your own.
 - No market interest rates or tariffs are bundled, and the finance figures are not investment advice.
 - Technology prices come from the United States and Europe, some from 2008 and 2009. Enter a location factor before using them for decisions.
 - Numbers in the built-in examples are illustrative.

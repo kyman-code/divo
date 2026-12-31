@@ -11,7 +11,7 @@ from .book import BASE, Book
 from .examples import cement_book, steel_book
 from .store import calculate, open_project, save_project
 
-__version__ = "1.2.0"
+__version__ = "1.2.1.dev1"
 TRIAL = "dev" in __version__            # versi uji dipasang berdampingan dengan rilis, dengan folder dan data sendiri
 APP = "Divo Uji" if TRIAL else "Divo"
 TAGLINE = "Industrial Decarbonization Modeling Platform"

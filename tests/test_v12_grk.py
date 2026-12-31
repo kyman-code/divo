@@ -1,6 +1,7 @@
 """v1.2 tahap 2: gas rumah kaca selain CO2 dan hasil dalam CO2e."""
 import sqlite3
 from contextlib import closing
+from dataclasses import replace
 
 import pytest
 
@@ -392,8 +393,11 @@ def test_variabel_buatan_sendiri_bisa_membaca_co2e():
 
 
 def test_listrik_dan_bahan_tanpa_emisi_tidak_diminta_faktor_ch4():
-    b = cement_book()
-    b.set((PROJECT, "", "cakupan gas"), "CO2e")
-    p, _, problems = View(b, BASE).build()
-    named = {x.addr.name for x in problems if x.addr and x.addr.var.startswith("faktor emisi ")}
-    assert named == {"Batu bara", "Biomassa"}
+    def named(b):
+        b.set((PROJECT, "", "cakupan gas"), "CO2e")
+        return {x.addr.name for x in View(b, BASE).build()[2] if x.addr and x.addr.var.startswith("faktor emisi ")}
+
+    b = cement_book()                                    # seperti proyek sebelum v1.2.1: belum ada faktor bawaan
+    b.fuels = [replace(f, ef_ch4=None, ef_n2o=None) for f in b.fuels]
+    assert named(b) == {"Batu bara", "Biomassa"}
+    assert named(cement_book()) == set()

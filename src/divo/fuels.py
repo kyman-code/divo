@@ -4,6 +4,9 @@ Dua set. `ipcc_fuels` mengambil Tabel 1 Lampiran VI Peraturan (EU) 2018/2066, ya
 tidak memuat faktor CO2 biogenik; hanya kayu yang diisi dari sumber lain, sisanya dibiarkan kosong.
 `esdm_fuels` memakai faktor nasional Kementerian ESDM untuk BBM, gas, dan batu bara; sisanya dari IPCC, dengan
 CO2 biogenik dari lampiran IPCC di pedoman ESDM. Angka tanpa sumber dibiarkan kosong.
+
+CH4 dan N2O pembakaran (v1.2.1) untuk kedua set memakai IPCC 2006 Jilid 2 Bab 2 Tabel 2.3, yaitu pembakaran
+stasioner di industri manufaktur dan konstruksi. Tabel ESDM hanya memuat CO2.
 """
 import math
 from copy import copy
@@ -36,8 +39,33 @@ def _b(name, english, heat, ef_bio=None, source=EU):
     return Fuel(name, heat, 0.0, ef_bio, source, note)
 
 
+# ---- CH4 dan N2O (v1.2.1) ----------------------------------------------------
+
+GRK = "IPCC 2006 Jilid 2 Bab 2 Tabel 2.3 (industri manufaktur dan konstruksi)"
+# (kg CH4, kg N2O) per TJ. Kunci: nama bahan bakar di kedua set
+_CH4_N2O = {nama: angka for angka, daftar in (
+    ((3.0, 0.6), ("Minyak mentah", "Bensin", "Minyak tanah", "Solar", "Minyak bakar", "Nafta", "Kokas minyak bumi", "Biodiesel", "Bioetanol",
+                  "Bensin RON 98", "Bensin RON 92", "Bensin RON 90", "Bensin RON 88", "Avtur", "Solar CN 53", "Solar CN 51", "Solar CN 48", "Minyak diesel")),
+    ((1.0, 0.1), ("Gas alam", "LNG", "LPG", "LGV", "Etana", "Gas kilang", "Gas oven kokas", "Gas tanur tinggi", "Gas tanur oksigen", "Biogas")),
+    ((10.0, 1.5), ("Antrasit", "Batu bara kokas", "Batu bara bituminus", "Batu bara subbituminus", "Lignit", "Briket batu bara", "Kokas", "Ter batu bara",
+                   "Batu bara Indonesia kalori rendah", "Batu bara Indonesia kalori sedang", "Batu bara Indonesia kalori tinggi",
+                   "Batu bara Indonesia kalori sangat tinggi", "Batu bara Indonesia rata-rata")),
+    ((2.0, 1.5), ("Gambut",)),
+    ((30.0, 4.0), ("Minyak bekas", "Limbah industri", "Kayu dan limbah kayu", "Biomassa padat lain",
+                   "Cangkang sawit", "Sekam padi", "Serbuk gergaji", "RDF", "Ban bekas", "Lumpur")),
+    ((200.0, 4.0), ("Arang",)),
+) for nama in daftar}
+
+
+def _gas(fuels: list) -> list:
+    for f in fuels:
+        f.ef_ch4, f.ef_n2o = _CH4_N2O[f.name]
+        f.ghg_source = GRK
+    return fuels
+
+
 def ipcc_fuels() -> list:
-    return [
+    return _gas([
         _f("Antrasit", "Anthracite", 26.7, 98.3),
         _f("Batu bara kokas", "Coking coal", 28.2, 94.6),
         _f("Batu bara bituminus", "Other bituminous coal", 25.8, 94.6),
@@ -69,12 +97,12 @@ def ipcc_fuels() -> list:
         _b("Biodiesel", "Biodiesels", 27.0),
         _b("Bioetanol", "Biogasoline", 27.0),
         _b("Biogas", "Other biogas", 50.4),
-    ]
+    ])
 
 
 # ---- Set Indonesia (v1.2) ----------------------------------------------------
 
-VERSI, TANGGAL = "1.0.0", "2026-12-28"
+VERSI, TANGGAL = "1.1.0", "2026-12-31"
 
 TABEL = "ESDM, tabel faktor emisi CO2 dan nilai kalor netto bahan bakar nasional"
 PEDOMAN = "IPCC 2006, dikutip di Pedoman GRK Sub Bidang Ketenagalistrikan ESDM (2019), lampiran 3"
@@ -116,7 +144,7 @@ def esdm_fuels() -> list:
             f.ef_bio, f.source, f.note = round(bio / 1000, 9), PEDOMAN, f.note.split(".")[0]
     tambah = [Fuel(n, heat, None, None, TANPA, en) if bio is None else Fuel(n, heat, 0.0, round(bio / 1000, 9), PEDOMAN, en)
               for n, en, heat, bio in _ALTERNATIF]
-    return nasional + lain + tambah
+    return _gas(nasional + lain + tambah)
 
 
 SETS = {"esdm": esdm_fuels, "ipcc": ipcc_fuels}
@@ -160,7 +188,12 @@ def switch(current: list, name: str, used: set, translate=lambda f: f) -> list:
     for make in SETS.values():
         for f in make():
             for x in (f, translate(copy(f))):
-                bawaan.setdefault(x.name, []).append((x.heat, x.ef_fossil, x.ef_bio))
-    milik = {f.name: f for f in current if (f.heat, f.ef_fossil, f.ef_bio) not in bawaan.get(f.name, [])}
+                bawaan.setdefault(x.name, []).append(((x.heat, x.ef_fossil, x.ef_bio), (x.ef_ch4, x.ef_n2o)))
+
+    def asli(f):
+        """Masih angka bawaan. CH4 dan N2O yang kosong (proyek sebelum v1.2.1) bukan isian pengguna."""
+        return any((f.heat, f.ef_fossil, f.ef_bio) == co2 and all(a is None or a == b for a, b in zip((f.ef_ch4, f.ef_n2o), gas))
+                   for co2, gas in bawaan.get(f.name, []))
+    milik = {f.name: f for f in current if not asli(f)}
     nama = {f.name for f in baru}
     return [milik.get(f.name, f) for f in baru] + [f for f in current if f.name not in nama and (f.name in used or f.name in milik)]

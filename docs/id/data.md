@@ -76,72 +76,72 @@ Faktor emisi listrik per jaringan belum disertakan. Isi sendiri pada pemasok lis
 
 <!-- tabel:bahan-bakar -->
 
-### Set Indonesia (ESDM), versi 1.0.0 (2026-12-28)
+### Set Indonesia (ESDM), versi 1.1.0 (2026-12-31)
 
-| Bahan bakar | Nilai kalor (GJ/t) | CO2 fosil (kg/GJ) | CO2 biogenik (kg/GJ) |
-|---|---|---|---|
-| Bensin RON 98 | 44,62 | 68,91 | – |
-| Bensin RON 92 | 44,61 | 69,04 | – |
-| Bensin RON 90 | 44,61 | 69,29 | – |
-| Bensin RON 88 | 44,61 | 69,67 | – |
-| Avtur | 43,81 | 72,36 | – |
-| Minyak tanah | 43,75 | 72,43 | – |
-| Solar CN 53 | 43,55 | 72,85 | – |
-| Solar CN 51 | 43,43 | 72,93 | – |
-| Solar CN 48 | 43,27 | 73,28 | – |
-| Minyak diesel | 42,63 | 74,52 | – |
-| Minyak bakar | 40,79 | 77,9 | – |
-| LPG | 46,12 | 65,41 | – |
-| LGV | 46,29 | 64,89 | – |
-| Gas alam | 45,22 | 57,64 | – |
-| LNG | 47,12 | 57,27 | – |
-| Batu bara Indonesia kalori rendah | 14,8 | 106,476 | – |
-| Batu bara Indonesia kalori sedang | 18,7 | 100,575 | – |
-| Batu bara Indonesia kalori tinggi | 24,1 | 94,715 | – |
-| Batu bara Indonesia kalori sangat tinggi | 28,5 | 95,062 | – |
-| Batu bara Indonesia rata-rata | 19,8 | 99,718 | – |
-| Antrasit | 26,7 | 98,3 | – |
-| Batu bara kokas | 28,2 | 94,6 | – |
-| Batu bara bituminus | 25,8 | 94,6 | – |
-| Batu bara subbituminus | 18,9 | 96,1 | – |
-| Lignit | 11,9 | 101 | – |
-| Briket batu bara | 20,7 | 97,5 | – |
-| Kokas | 28,2 | 107 | – |
-| Ter batu bara | 28 | 80,7 | – |
-| Gambut | 9,76 | 106 | – |
-| Gas oven kokas | 38,7 | 44,4 | – |
-| Gas tanur tinggi | 2,47 | 260 | – |
-| Gas tanur oksigen | 7,06 | 182 | – |
-| Minyak mentah | 42,3 | 73,3 | – |
-| Etana | 46,4 | 61,6 | – |
-| Nafta | 44,5 | 73,3 | – |
-| Kokas minyak bumi | 32,5 | 97,5 | – |
-| Gas kilang | 49,5 | 57,6 | – |
-| Minyak bekas | 40,2 | 73,3 | – |
-| Limbah industri | – | 143 | – |
-| Kayu dan limbah kayu | 15,6 | 0 | 112 |
-| Biomassa padat lain | 11,6 | 0 | 100 |
-| Arang | 29,5 | 0 | – |
-| Biodiesel | 27 | 0 | 70,8 |
-| Bioetanol | 27 | 0 | – |
-| Biogas | 50,4 | 0 | 54,6 |
-| Cangkang sawit | 11,6 | 0 | 100 |
-| Sekam padi | 11,6 | 0 | 100 |
-| Serbuk gergaji | 15,6 | 0 | 112 |
-| RDF | – | – | – |
-| Ban bekas | – | – | – |
-| Lumpur | – | – | – |
+| Bahan bakar | Nilai kalor (GJ/t) | CO2 fosil (kg/GJ) | CO2 biogenik (kg/GJ) | CH4 (kg/TJ) | N2O (kg/TJ) |
+|---|---|---|---|---|---|
+| Bensin RON 98 | 44,62 | 68,91 | – | 3 | 0,6 |
+| Bensin RON 92 | 44,61 | 69,04 | – | 3 | 0,6 |
+| Bensin RON 90 | 44,61 | 69,29 | – | 3 | 0,6 |
+| Bensin RON 88 | 44,61 | 69,67 | – | 3 | 0,6 |
+| Avtur | 43,81 | 72,36 | – | 3 | 0,6 |
+| Minyak tanah | 43,75 | 72,43 | – | 3 | 0,6 |
+| Solar CN 53 | 43,55 | 72,85 | – | 3 | 0,6 |
+| Solar CN 51 | 43,43 | 72,93 | – | 3 | 0,6 |
+| Solar CN 48 | 43,27 | 73,28 | – | 3 | 0,6 |
+| Minyak diesel | 42,63 | 74,52 | – | 3 | 0,6 |
+| Minyak bakar | 40,79 | 77,9 | – | 3 | 0,6 |
+| LPG | 46,12 | 65,41 | – | 1 | 0,1 |
+| LGV | 46,29 | 64,89 | – | 1 | 0,1 |
+| Gas alam | 45,22 | 57,64 | – | 1 | 0,1 |
+| LNG | 47,12 | 57,27 | – | 1 | 0,1 |
+| Batu bara Indonesia kalori rendah | 14,8 | 106,476 | – | 10 | 1,5 |
+| Batu bara Indonesia kalori sedang | 18,7 | 100,575 | – | 10 | 1,5 |
+| Batu bara Indonesia kalori tinggi | 24,1 | 94,715 | – | 10 | 1,5 |
+| Batu bara Indonesia kalori sangat tinggi | 28,5 | 95,062 | – | 10 | 1,5 |
+| Batu bara Indonesia rata-rata | 19,8 | 99,718 | – | 10 | 1,5 |
+| Antrasit | 26,7 | 98,3 | – | 10 | 1,5 |
+| Batu bara kokas | 28,2 | 94,6 | – | 10 | 1,5 |
+| Batu bara bituminus | 25,8 | 94,6 | – | 10 | 1,5 |
+| Batu bara subbituminus | 18,9 | 96,1 | – | 10 | 1,5 |
+| Lignit | 11,9 | 101 | – | 10 | 1,5 |
+| Briket batu bara | 20,7 | 97,5 | – | 10 | 1,5 |
+| Kokas | 28,2 | 107 | – | 10 | 1,5 |
+| Ter batu bara | 28 | 80,7 | – | 10 | 1,5 |
+| Gambut | 9,76 | 106 | – | 2 | 1,5 |
+| Gas oven kokas | 38,7 | 44,4 | – | 1 | 0,1 |
+| Gas tanur tinggi | 2,47 | 260 | – | 1 | 0,1 |
+| Gas tanur oksigen | 7,06 | 182 | – | 1 | 0,1 |
+| Minyak mentah | 42,3 | 73,3 | – | 3 | 0,6 |
+| Etana | 46,4 | 61,6 | – | 1 | 0,1 |
+| Nafta | 44,5 | 73,3 | – | 3 | 0,6 |
+| Kokas minyak bumi | 32,5 | 97,5 | – | 3 | 0,6 |
+| Gas kilang | 49,5 | 57,6 | – | 1 | 0,1 |
+| Minyak bekas | 40,2 | 73,3 | – | 30 | 4 |
+| Limbah industri | – | 143 | – | 30 | 4 |
+| Kayu dan limbah kayu | 15,6 | 0 | 112 | 30 | 4 |
+| Biomassa padat lain | 11,6 | 0 | 100 | 30 | 4 |
+| Arang | 29,5 | 0 | – | 200 | 4 |
+| Biodiesel | 27 | 0 | 70,8 | 3 | 0,6 |
+| Bioetanol | 27 | 0 | – | 3 | 0,6 |
+| Biogas | 50,4 | 0 | 54,6 | 1 | 0,1 |
+| Cangkang sawit | 11,6 | 0 | 100 | 30 | 4 |
+| Sekam padi | 11,6 | 0 | 100 | 30 | 4 |
+| Serbuk gergaji | 15,6 | 0 | 112 | 30 | 4 |
+| RDF | – | – | – | 30 | 4 |
+| Ban bekas | – | – | – | 30 | 4 |
+| Lumpur | – | – | – | 30 | 4 |
 
 ### Yang berbeda di set IPCC 2006
 
 Enam jenis ini menggantikan jenis per mutu di atas. Bahan bakar lain sama, tetapi CO2 biogenik hanya terisi untuk kayu.
 
-| Bahan bakar | Nilai kalor (GJ/t) | CO2 fosil (kg/GJ) | CO2 biogenik (kg/GJ) |
-|---|---|---|---|
-| Bensin | 44,3 | 69,3 | – |
-| Solar | 43 | 74,1 | – |
+| Bahan bakar | Nilai kalor (GJ/t) | CO2 fosil (kg/GJ) | CO2 biogenik (kg/GJ) | CH4 (kg/TJ) | N2O (kg/TJ) |
+|---|---|---|---|---|---|
+| Bensin | 44,3 | 69,3 | – | 3 | 0,6 |
+| Solar | 43 | 74,1 | – | 3 | 0,6 |
 
-*Sumber: ESDM dan Peraturan (EU) 2018/2066, Lampiran VI Tabel 1. Lihat [Sumber](sources.md#standar-dan-faktor-emisi).*
+*Sumber: CO2 dan nilai kalor dari ESDM dan Peraturan (EU) 2018/2066, Lampiran VI Tabel 1; CH4 dan N2O dari IPCC 2006 Jilid 2 Bab 2 Tabel 2.3. Lihat [Sumber](sources.md#standar-dan-faktor-emisi).*
 
 <!-- akhir -->
 

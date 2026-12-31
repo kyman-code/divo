@@ -74,7 +74,6 @@ Selengkapnya di [Python dan perintah terminal](docs/id/python.md).
 - Optimasi berjalan tahun demi tahun dan tidak melihat tahun berikutnya.
 - Energi dihitung per tahun: belum ada listrik per jam dan baterai.
 - Satu wilayah, dan tanpa keputusan bilangan bulat.
-- Faktor CH4 dan N2O pembakaran belum terisi bawaan; isi sendiri.
 - Tidak ada bunga atau tarif pasar bawaan, dan angka keuangannya bukan nasihat investasi.
 - Harga teknologi berasal dari Amerika Serikat dan Eropa, sebagian dari tahun 2008 dan 2009. Isi faktor lokasi sebelum memakainya untuk keputusan.
 - Angka di contoh bawaan adalah ilustrasi.

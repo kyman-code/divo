@@ -61,6 +61,7 @@ Perangkat lunaknya: [HiGHS](https://highs.dev), lisensi MIT.
 | Massa jenis biodiesel, rentang SNI 04-7182-2006 | [Jurnal Lemigas](https://journal.lemigas.esdm.go.id/index.php/LPMGB/article/view/148/136) |
 | Energi per liter biodiesel dibanding solar | [US DOE AFDC, Fuel Properties Comparison](https://afdc.energy.gov/fuels/properties) |
 | CO2 biogenik kayu pada set IPCC, 112 t CO2/TJ | [Brack, D. (2017), *Woody Biomass for Power and Heat*](https://www.chathamhouse.org/2017/02/woody-biomass-power-and-heat), Chatham House |
+| Faktor CH4 dan N2O pembakaran bahan bakar, industri manufaktur dan konstruksi | IPCC (2006), *Guidelines for National Greenhouse Gas Inventories*, Jilid 2, Bab 2, Tabel 2.3 |
 | Nilai pemanasan global (GWP) 100 tahun AR4, AR5, dan AR6 | [GHG Protocol, IPCC Global Warming Potential Values](https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf), versi 2.0 (Agustus 2024) |
 | Scope 2 berbasis lokasi dan berbasis pasar | [GHG Protocol Scope 2 Guidance](https://ghgprotocol.org/sites/default/files/2023-03/Scope%202%20Guidance.pdf), WRI dan WBCSD |
 

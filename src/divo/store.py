@@ -19,9 +19,9 @@ from datetime import datetime
 from pathlib import Path
 
 from . import pfd
-from .bahasa import T, revive
+from .bahasa import T, english, revive
 from .book import ACCOUNT, BASE, OPTIMIZE, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, UserVar
-from .fuels import Fuel
+from .fuels import GRK, Fuel
 from .model import DataError
 from .run import TABLES
 from .schema import STATS, Addr
@@ -83,13 +83,18 @@ def same(a: Book, b: Book) -> bool:
     return to_dict(a) == to_dict(b)
 
 
+def _gas_counts(b: Book, f: Fuel) -> bool:
+    """CH4 dan N2O bawaan tidak memengaruhi hasil proyek yang hanya menghitung CO2, jadi tidak ikut sidik jarinya."""
+    return (f.ef_ch4, f.ef_n2o) != (None, None) and (b.co2e() or f.ghg_source not in (GRK, english(GRK)))
+
+
 def fingerprint(b: Book, scenario: str) -> str:
     """Sidik jari data yang memengaruhi satu skenario. Sumber dan keterangan tidak ikut."""
     d, chain = to_dict(b), b.order(scenario)
     data = dict(
         info={k: v for k, v in d["info"].items() if k not in LOOKS},
         currencies=[[c.code, c.rate] for c in b.currencies],
-        fuels=[[f.name, f.heat, f.ef_fossil, f.ef_bio] + ([f.ef_ch4, f.ef_n2o] if (f.ef_ch4, f.ef_n2o) != (None, None) else [])
+        fuels=[[f.name, f.heat, f.ef_fossil, f.ef_bio] + ([f.ef_ch4, f.ef_n2o] if _gas_counts(b, f) else [])
                for f in b.fuels if any(x.fuel == f.name for x in b.flows)],
         flows=sorted([f.name, f.kind, f.unit, f.fuel] for f in b.flows),        # urutan di pohon bukan data
         techs=sorted([t.name, t.process, t.output, t.capacity_unit] for t in b.techs),

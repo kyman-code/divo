@@ -92,8 +92,9 @@ class Isi:
             rows = []
             for f in daftar:
                 nama = english_fuel(copy(f)).name if self.en else f.name
-                rows.append((nama, "–" if f.heat is None else self.angka(f.heat), "–" if f.ef_fossil is None else self.angka(round(f.ef_fossil * 1000, 4)), "–" if f.ef_bio is None else self.angka(round(f.ef_bio * 1000, 4))))
-            head = [self.pilih("Bahan bakar", "Fuel"), self.pilih("Nilai kalor (GJ/t)", "Net calorific value (GJ/t)"), self.pilih("CO2 fosil (kg/GJ)", "Fossil CO2 (kg/GJ)"), self.pilih("CO2 biogenik (kg/GJ)", "Biogenic CO2 (kg/GJ)")]
+                rows.append((nama, "–" if f.heat is None else self.angka(f.heat), "–" if f.ef_fossil is None else self.angka(round(f.ef_fossil * 1000, 4)), "–" if f.ef_bio is None else self.angka(round(f.ef_bio * 1000, 4)),
+                             self.angka(f.ef_ch4), self.angka(f.ef_n2o)))
+            head = [self.pilih("Bahan bakar", "Fuel"), self.pilih("Nilai kalor (GJ/t)", "Net calorific value (GJ/t)"), self.pilih("CO2 fosil (kg/GJ)", "Fossil CO2 (kg/GJ)"), self.pilih("CO2 biogenik (kg/GJ)", "Biogenic CO2 (kg/GJ)"), "CH4 (kg/TJ)", "N2O (kg/TJ)"]
             return tabel(head, rows)
         baru = esdm_fuels()
         diganti = [f for f in ipcc_fuels() if f.name not in {x.name for x in baru}]
@@ -102,8 +103,8 @@ class Isi:
             self.pilih("### Yang berbeda di set IPCC 2006", "### What differs in the IPCC 2006 set"),
             self.pilih("Enam jenis ini menggantikan jenis per mutu di atas. Bahan bakar lain sama, tetapi CO2 biogenik hanya terisi untuk kayu.",
                        "These six replace the graded fuels above. All other fuels are the same, but biogenic CO2 is filled in for wood only."), baris(diganti),
-            self.pilih("*Sumber: ESDM dan Peraturan (EU) 2018/2066, Lampiran VI Tabel 1. Lihat [Sumber](sources.md#standar-dan-faktor-emisi).*",
-                       "*Sources: ESDM and Regulation (EU) 2018/2066, Annex VI Table 1. See [Sources](sources.md#standards-and-emission-factors).*")])
+            self.pilih("*Sumber: CO2 dan nilai kalor dari ESDM dan Peraturan (EU) 2018/2066, Lampiran VI Tabel 1; CH4 dan N2O dari IPCC 2006 Jilid 2 Bab 2 Tabel 2.3. Lihat [Sumber](sources.md#standar-dan-faktor-emisi).*",
+                       "*Sources: CO2 and calorific values from ESDM and Regulation (EU) 2018/2066, Annex VI Table 1; CH4 and N2O from IPCC 2006 Vol. 2 Ch. 2 Table 2.3. See [Sources](sources.md#standards-and-emission-factors).*")])
 
     def tabel_lct(self):
         d, out, urut = self.lct, [], {}

@@ -456,7 +456,9 @@ Selama cakupan gas CO2, layar dan hasilnya sama seperti sebelumnya. Sesudah memi
 - **Batas.** Di **Properti** batas emisi, **Gas yang dibatasi** memilih CO2 atau CO2e.
 - **Hasil.** Grafik emisi, laporan, biaya-manfaat, dan kurva abatement memakai CO2e, dengan rincian per gas. **Massa gas selain CO2** menampilkan massanya dalam ton.
 
-Divo belum mengisi faktor CH4 dan N2O bawaan. Faktor yang kosong dihitung nol, dan daftar **Masalah** menyebut bahan bakarnya.
+Bahan bakar bawaan sudah berisi faktor CH4 dan N2O dari IPCC 2006 Jilid 2 Bab 2 Tabel 2.3, yaitu pembakaran stasioner di industri manufaktur dan konstruksi. Angkanya faktor default untuk satu jenis bahan bakar, bukan untuk satu jenis tungku; ganti bila Anda punya hasil uji. Faktor yang kosong, misalnya pada bahan bakar buatan sendiri, dihitung nol, dan daftar **Masalah** menyebut bahan bakarnya.
+
+Proyek yang dibuat sebelum v1.2.1 menyimpan daftar bahan bakarnya sendiri, jadi belum berisi faktor ini. Untuk mengisinya, buka daftar **Bahan bakar acuan** dan pakai lagi set yang sama, yaitu **Pakai set Indonesia (ESDM)…** atau **Pakai set IPCC 2006…**. Angka yang sudah Anda ubah tidak tertimpa.
 
 CH4 dan N2O dari biomassa tetap dihitung walaupun CO2 biogeniknya dipisahkan. Penangkapan karbon hanya menangkap CO2. CH4 memakai satu nilai GWP, yaitu CH4 non-fosil (AR5: 28), untuk pembakaran dan proses. Faktor emisi Scope 2 dipakai sebagaimana Anda isi.
 

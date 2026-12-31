@@ -132,7 +132,7 @@ def _english(text: str) -> str:
 
 def english_fuel(f):
     """Satu bahan bakar bawaan dalam bahasa Inggris."""
-    f.name, f.source, f.note = _english(f.name), _english(f.source), _english(f.note)
+    f.name, f.source, f.note, f.ghg_source = _english(f.name), _english(f.source), _english(f.note), _english(f.ghg_source)
     return f
 
 

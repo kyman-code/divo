@@ -452,7 +452,9 @@ While gas coverage is CO2, the screens and results are as before. After you choo
 - **Limits.** In the **Properties** of an emission limit, **Gases limited** chooses CO2 or CO2e.
 - **Results.** Emission charts, reports, cost-benefit, and the abatement curve use CO2e, with a breakdown by gas. **Mass of non-CO2 gases** shows their mass in tonnes.
 
-Divo does not fill in CH4 and N2O factors yet. An empty factor counts as zero, and the **Problems** list names the fuel.
+Built-in fuels already carry CH4 and N2O factors from IPCC 2006 Vol. 2 Ch. 2 Table 2.3, stationary combustion in manufacturing industries and construction. They are default factors for a fuel type, not for a particular furnace type; replace them if you have test results. An empty factor, for example on a fuel you added yourself, counts as zero, and the **Problems** list names the fuel.
+
+Projects made before v1.2.1 keep their own fuel list, so they do not have these factors yet. To add them, open the **Reference fuel** list and apply the same set again, with **Use the Indonesia set (ESDM)…** or **Use the IPCC 2006 set…**. Numbers that you changed are not overwritten.
 
 CH4 and N2O from biomass are still counted although its biogenic CO2 is kept apart. Carbon capture takes CO2 only. CH4 uses one GWP, that of non-fossil CH4 (AR5: 28), for both combustion and process. Scope 2 emission factors are used as you enter them.
 
