@@ -40,3 +40,15 @@ def test_setiap_fitur_punya_gambar_dalam_bahasanya(halaman, lang):
     seen = re.findall(r'<img[^>]+src="[^"]*gambar/([a-z]+)-(id|en)\.webp"', halaman[lang])
     assert GAMBAR <= {name for name, _ in seen}
     assert {x for _, x in seen} == {lang}
+
+
+def test_dokumentasi_serupa_dengan_halaman_utama(tmp_path):
+    out = situs.build(tmp_path / "hasil")
+    warna = lambda h: re.search(r'<meta name="theme-color" content="(#\w+)">', h)[1]
+    logo = lambda h: re.search(r'class="logo"[^>]*><img src="[./]*([\w-]+\.svg)"', h)[1]
+    utama = (out / "index.html").read_text("utf-8")
+    for lang in ("id", "en"):
+        h = (out / "docs" / lang / "model.html").read_text("utf-8")
+        assert (warna(h), logo(h)) == (warna(utama), logo(utama))
+    judul = lambda css: re.search(r"--judul:\"([^\"]+)\"", (out / css).read_text("utf-8"))[1]
+    assert judul("docs.css") == judul("situs.css")

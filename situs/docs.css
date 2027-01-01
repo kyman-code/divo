@@ -1,5 +1,6 @@
 @import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css");
-:root{--merek:#374151;--tepi:#6b7280;--redup:#d1d5db;--lime:#a3e635;--hijau:#4d7c0f;--pilih:#e1f1c1;--tinta:#1b1f24;--mute:#565e69;--garis:#d5d9de;--lembut:#f3f4f6;--atas:60px;--kode:Consolas,"Cascadia Mono",Menlo,monospace}
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css");
+:root{--merek:#374151;--tepi:#6b7280;--redup:#d1d5db;--lime:#a3e635;--hijau:#4d7c0f;--pilih:#e1f1c1;--tinta:#1b1f24;--mute:#565e69;--garis:#d5d9de;--lembut:#f3f4f6;--atas:60px;--malam:#1f2933;--judul:"Bricolage Grotesque Variable","Figtree Variable",system-ui,sans-serif;--kode:Consolas,"Cascadia Mono",Menlo,monospace}
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--atas) + 20px);-webkit-text-size-adjust:100%;scrollbar-color:#aab2bb transparent}
 body{margin:0;font:16.500px/1.65 "Figtree Variable",Figtree,"Segoe UI",system-ui,sans-serif;color:var(--tinta);background:#fff;font-variant-numeric:tabular-nums;accent-color:var(--hijau)}
@@ -9,17 +10,18 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--hijau);outline-offset:2px}
 .lompat{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;z-index:20}
 .lompat:focus{left:8px}
-header{position:sticky;top:0;z-index:10;height:var(--atas);background:var(--merek);color:#fff;display:flex;align-items:center;gap:22px;padding:0 24px}
-header :focus-visible{outline-color:var(--lime)}
-.tepi{color:#fff;text-decoration:none;font-weight:500;font-size:15.500px}
-.tepi:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:.35em}
-.bahasa{display:flex;border:1px solid var(--tepi)}
-.bahasa a{color:#fff;text-decoration:none;padding:4px 10px;font-size:14px;font-weight:600;line-height:1.35}
-.bahasa a:hover{background:#4b5563}
-.bahasa a[aria-current]{background:var(--lime);color:var(--merek)}
-.buka-menu{display:none;font:inherit;font-weight:600;font-size:15px;background:none;color:#fff;border:1px solid var(--tepi);padding:4px 12px}
+header{position:sticky;top:0;z-index:10;height:var(--atas);background:var(--lime);color:var(--malam);display:flex;align-items:center;gap:22px;padding:0 24px}
+header :focus-visible{outline-color:var(--malam)}
+header ::selection{background:var(--malam);color:#fff}
+.tepi{color:var(--malam);text-decoration:none;font-weight:600;font-size:15.500px}
+.tepi:hover{color:var(--malam);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.bahasa{display:flex;border:2px solid var(--malam)}
+.bahasa a{color:var(--malam);text-decoration:none;padding:3px 10px;font-size:14px;font-weight:700;line-height:1.4}
+.bahasa a:hover{background:#b9ee5a}
+.bahasa a[aria-current]{background:var(--malam);color:#fff}
+.buka-menu{display:none;font:inherit;font-weight:700;font-size:15px;background:none;color:var(--malam);border:2px solid var(--malam);padding:3px 12px}
 .cari{position:relative;flex:1;max-width:520px;margin:0 auto 0 170px}
-.cari input{width:100%;font:inherit;font-size:15.500px;padding:7px 12px;border:1px solid var(--tepi);background:#fff;color:var(--tinta);border-radius:0}
+.cari input{width:100%;font:inherit;font-size:15.500px;padding:6px 12px;border:2px solid var(--malam);background:#fff;color:var(--tinta);border-radius:0}
 .cari input::placeholder{color:var(--mute);opacity:1}
 #temuan{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;color:var(--tinta);border:1px solid var(--tepi);box-shadow:0 10px 28px #1b1f2433;max-height:min(70vh,520px);overflow:auto}
 #temuan a{display:block;padding:9px 13px;color:inherit;text-decoration:none;border-bottom:1px solid var(--garis);line-height:1.4}
@@ -47,7 +49,8 @@ aside a:hover,aside a.kini{color:var(--tinta);text-decoration:underline;text-dec
 .tanpa-daftar aside{visibility:hidden}
 
 h1,h2,h3,h4{line-height:1.2;text-wrap:balance;letter-spacing:-.015em}
-h1{font-size:2.5rem;margin:0 0 .6em;letter-spacing:-.028em}
+article h1,article h2,article h3{font-family:var(--judul);color:var(--malam)}
+h1{font-size:clamp(2.4rem,4vw,3.2rem);font-weight:800;line-height:1.02;margin:0 0 .6em;letter-spacing:-.034em}
 article h2{font-size:1.65rem;margin:2.1em 0 .55em}
 article h3{font-size:1.24rem;margin:1.8em 0 .45em}
 article h4{font-size:1.05rem;margin:1.5em 0 .4em}
@@ -106,7 +109,7 @@ header{gap:12px;padding:0 14px}
 #menu.buka{display:block}
 #menu li a{padding-block:7px}
 main{padding-top:26px}
-h1{font-size:2rem}
+h1{font-size:2.1rem}
 article h2{font-size:1.45rem}
 .rumus>div{padding-inline:12px}
 .logo img{width:80px;height:auto}
