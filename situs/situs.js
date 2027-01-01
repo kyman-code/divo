@@ -21,7 +21,8 @@ const cards = [...document.querySelectorAll('.kartu')].map(el => {
     let m = 0; draw(0);
     timer = setInterval(() => { draw(++m); if (m >= n) clearInterval(timer); }, 170);
   };
-  el.querySelector('.sk').textContent = own(pick);
+  // Contoh pasokan menghitung Scope 2 berbasis pasar (dengan PPA dan REC), jadi angka 0-nya perlu diberi keterangan
+  el.querySelector('.sk').textContent = d.pasar ? `${own(pick)}, ${say('pasar')}` : own(pick);
   draw(n);
   el.querySelector('.main-kartu').addEventListener('click', play);
   el.querySelector('.lihat').addEventListener('click', () => {

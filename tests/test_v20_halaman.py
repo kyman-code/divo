@@ -60,3 +60,10 @@ def test_logo_di_bidang_hijau_daunnya_putih(tmp_path):
         src = re.search(r'class="logo"[^>]*><img src="([^"]+)"', (out / f).read_text("utf-8"))[1]
         svg = ((out / f).parent / src).read_text("utf-8").upper()
         assert "#FFFFFF" in svg and "#A3E635" not in svg, (f, src)      # daun hijau tidak terlihat di bidang hijau
+
+
+def test_menu_dokumentasi_punya_jalan_ke_halaman_utama(tmp_path):
+    out = situs.build(tmp_path / "hasil")               # di ponsel logonya disembunyikan, jadi menunya yang mengantar pulang
+    for lang, home in (("id", "../../"), ("en", "../../en/")):
+        menu = re.search(r'<nav id="menu".*?</nav>', (out / "docs" / lang / "model.html").read_text("utf-8"), re.S)[0]
+        assert f'<a class="pulang" href="{home}">' in menu

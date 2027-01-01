@@ -62,6 +62,7 @@ h1{font-size:clamp(2.7rem,6.4vw,6.4rem);font-weight:800;line-height:.98;letter-s
 .aksi .main-kartu{min-width:78px}
 .ajakan{background:var(--lime);color:var(--malam);padding:22px;display:flex;align-items:center;font-family:var(--judul);font-weight:700;font-size:1.5rem;line-height:1.15}
 .ajakan:hover{background:var(--lime2)}
+a.ajakan{color:var(--malam);text-decoration:none}
 .panggung{padding:8px 0 0;overflow-x:clip;scroll-margin-top:0}
 .panggung>h2{padding:0 var(--sisi) 20px;font-size:clamp(1.6rem,2.8vw,2.4rem)}
 
