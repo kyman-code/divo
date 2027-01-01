@@ -148,6 +148,7 @@ Semua data yang bisa diisi, dikelompokkan menurut tempatnya di pohon model. Kolo
 | **Stok** | Kapasitas terpasang. | minimum, maksimum |
 | **Pasokan** | Maksimum membatasi pembelian; minimum mewajibkan pemakaian. | minimum, maksimum |
 | **Emisi** | CO2 bersih seluruh model, atau proses tertentu. | maksimum |
+| **Anggaran karbon** | Jumlah CO2 bersih beberapa tahun sekaligus. Hanya optimasi seluruh periode yang memakainya. | maksimum |
 | **Retrofit** | Kapasitas yang diretrofit per tahun. Teknologi diisi asal; tujuan. | maksimum |
 
 <!-- akhir -->

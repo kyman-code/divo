@@ -142,10 +142,28 @@ Skenario menyimpan hanya data yang berbeda dari induknya. Mengubah induk ikut me
 
 - **Tambah skenario** membuat turunan. **Gabungkan** memakai perubahan dari beberapa skenario sekaligus; bila bertabrakan, yang teratas dipakai.
 - **Mode** menentukan cara menghitung: [optimasi atau accounting](#optimasi-dan-accounting).
+- **Periode** (untuk mode optimasi) memilih [tahun demi tahun atau seluruh periode](#tahun-demi-tahun-atau-seluruh-periode).
 - Bagian bawah layar membandingkan data dua skenario, beserta sebab perbedaannya.
 - **Tindakan lain…** berisi salin, ganti nama, ubah induk, salin hasil menjadi accounting, dan hapus.
 
 Tahun historis hanya diisi di Data dasar, supaya semua skenario berangkat dari keadaan yang sama.
+
+## Banyak pabrik
+
+Satu proyek bisa memuat beberapa pabrik. Buka menu **Model**, **Tambah pabrik…**, beri nama pabrik yang sekarang dan pabrik barunya. Pabrik baru mula-mula sama persis dengan pabrik pertama.
+
+- **Pabrik** di bilah atas memilih pabrik yang sedang diisi atau dilihat. Yang Anda ubah saat satu pabrik dipilih hanya berlaku di pabrik itu, kecuali data bersama: pengaturan proyek selain harga karbon, dan batas gabungan.
+- Data yang tidak diubah mengikuti pabrik pertama. Mengubah pabrik pertama ikut mengubah pabrik lain di data yang belum mereka isi sendiri. Harga juga begitu: bisa diisi khusus untuk satu pabrik. Daftar skenarionya sama untuk semua pabrik.
+- Baris bertanda **khusus** sudah berbeda dari pabrik pertama. Klik kanan, **Ikuti pabrik pertama**, untuk membuang bedanya. Di pilihan **Semua**, tanda **beda** menyebut pabrik mana yang mengisinya sendiri.
+- Kapasitas yang sudah ada disimpan utuh per pabrik. Begitu satu tahun pemasangan diubah di sebuah pabrik, pabrik itu menyimpan semua tahun pemasangan teknologi tersebut, dan perubahan di pabrik pertama untuk data itu tidak lagi ikut. Di Excel atau CSV, tulis semua tahun pemasangan pabrik itu.
+- Batas emisi dan anggaran karbon punya sifat **Cakupan pabrik**. **Tiap pabrik** berarti angka yang sama berlaku di masing-masing pabrik, kecuali pabrik itu mengisi angkanya sendiri. **Gabungan semua pabrik** berarti satu angka untuk jumlah seluruh pabrik, dan emisinya diturunkan di pabrik yang paling murah.
+- Di Hasil, **Semua pabrik** menampilkan jumlahnya. Pilih pecahan **Pabrik** pada grafik untuk membandingkan jalur antarpabrik. Kurva abatement, pilihan teknologi, dan kalibrasi butuh satu pabrik, jadi pilih dulu pabriknya.
+- Laporan dan PowerPoint untuk semua pabrik memuat total, perbandingan antarpabrik, dan kurva abatement tiap pabrik. Bila satu pabrik dipilih, isinya pabrik itu saja.
+- Di Excel dan CSV muncul kolom **Pabrik**. Kosong berarti berlaku di semua pabrik yang tidak mengisinya sendiri.
+
+Menghapus pabrik membuang isian khususnya, dan bisa diurungkan. Pabrik pertama tidak bisa dihapus. Antarpabrik tidak ada aliran bahan, misalnya klinker yang dikirim ke pabrik lain.
+
+Proyek berisi lebih dari satu pabrik hanya bisa dibuka Divo 2.0 ke atas. Sebelum menulisnya, Divo menyimpan salinan berkas aslinya di folder yang sama. Proyek satu pabrik tidak berubah bentuknya.
 
 ## Stok
 
@@ -164,7 +182,7 @@ Kapasitas setiap teknologi menurut tahun pasangnya. Pilih satu teknologi, atau s
 
 Pada mode optimasi, solver yang memutuskan jumlahnya. Pada mode accounting, Anda mengisinya di **Rencana analis**.
 
-Optimasi berjalan tahun demi tahun. Pensiun dini karena itu dinilai dari penghematan tahun itu saja: biaya operasi tetap yang tidak perlu dibayar lagi dan biaya operasi yang lebih murah, dibanding cicilan penggantinya. Sisa umur aset tidak ikut ditimbang.
+Pada periode tahun demi tahun, pensiun dini dinilai dari penghematan tahun itu saja: biaya operasi tetap yang tidak perlu dibayar lagi dan biaya operasi yang lebih murah, dibanding cicilan penggantinya. Sisa umur aset tidak ikut ditimbang. Pada [seluruh periode](#tahun-demi-tahun-atau-seluruh-periode), penghematan di semua tahun yang tersisa dalam masa simulasi ikut ditimbang.
 
 ## Perhitungan
 
@@ -187,7 +205,8 @@ Selama menghitung, Anda tetap bisa memakai layar lain atau menekan **Hentikan**.
 Pilih jenis tampilan di baris tab, lalu atur skenario, tahun, dan satuannya. **Pilihan lain** berisi saringan dan bentuk tampilan.
 
 - **Ke dasbor** menyimpan tampilan beserta pengaturannya.
-- **Ekspor…** menulis tabel ke Excel atau CSV, atau gambar ke PNG atau SVG.
+- **Ekspor…** menulis tabel ke Excel atau CSV, gambar ke PNG atau SVG, atau satu tampilan ke PowerPoint.
+- **Catatan tahun…** menandai tahun penting pada grafik per tahun, misalnya awal kebijakan atau tahun target. Tulis satu baris satu catatan, tahun lalu teksnya. Garisnya muncul di layar, laporan, dan PowerPoint, dan tersimpan di proyek.
 - Bila ada pesan bahwa hasil tidak sesuai lagi dengan data terakhir, tekan F9.
 
 ### Grafik
@@ -218,6 +237,13 @@ Selisih setiap skenario terhadap skenario acuan: tambahan biaya, emisi yang dihi
 
 Setiap langkah dibandingkan dengan teknologi acuan untuk produk yang sama. Tinggi batang adalah biaya per ton CO2, lebarnya potensi penurunan.
 
+Ada dua **Cara**:
+
+- **Berurutan** (bawaan). Langkah termurah diterapkan dulu, sebanyak yang bisa. Langkah berikutnya dihitung dari keadaan sesudahnya, jadi potensinya boleh dijumlahkan: ujung kurva sama dengan emisi bila semua langkah diterapkan sekaligus. Urutannya urutan penerapan, sehingga biaya sebuah langkah bisa lebih rendah daripada langkah sebelumnya.
+- **Satu per satu**. Setiap langkah dibandingkan sendiri dengan keadaan hasil hitung, seperti di versi 1.2. Dua langkah yang saling memengaruhi terhitung ganda, jadi lebarnya tidak boleh dijumlahkan.
+
+Contoh pengaruh berurutan: sesudah tungku listrik diterapkan, langkah yang menghemat kaca menghemat kaca dari tungku listrik, yang emisinya lebih kecil, sehingga potensinya turun. Langkah yang tidak dicentang dilewati, dan langkah sesudahnya dihitung ulang.
+
 - Biaya negatif berarti langkahnya menghemat uang.
 - Teknologi acuan bisa diganti di **Pilihan lain**, dan langkah bisa dimatikan lewat tandanya di tabel.
 - Biayanya memakai tingkat diskonto sosial tanpa pajak dan subsidi, sehingga bisa berbeda dari pilihan solver yang memakai tingkat diskonto perusahaan.
@@ -225,6 +251,25 @@ Setiap langkah dibandingkan dengan teknologi acuan untuk produk yang sama. Tingg
 ### Pilihan teknologi
 
 Mengapa setiap teknologi dipakai atau tidak pada satu tahun: biaya per satuan produk, kapasitas yang tersedia, dan batas yang mentok. Produk antara dinilai menurut biaya satu satuan tambahan.
+
+### Penyebab
+
+Mengapa emisi turun atau naik. Selisihnya dipecah menurut enam penyebab, dan jumlah keenamnya sama persis dengan selisihnya, tanpa sisa (metode LMDI, Ang 2005). Yang dipecah adalah Scope 1 bersih ditambah Scope 2 pada basis proyek.
+
+- **Bandingkan dengan**: skenario acuan, atau **Antar tahun** untuk satu skenario pada dua tahun.
+- **Wedge**: dari garis acuan ke garis skenario, satu lapisan untuk tiap proses, per tahun. Bagian yang diarsir adalah tambahan dari proses yang emisinya justru naik.
+- **Per penyebab**: tangga dari emisi acuan ke emisi skenario pada tahun yang dipilih.
+
+| Penyebab | Artinya |
+|---|---|
+| Jumlah produksi | Produk yang dibuat lebih banyak atau lebih sedikit |
+| Pemakaian energi per produk | Energi dan bahan bakar per satuan produk |
+| Ganti bahan bakar | Bagian setiap bahan bakar dalam energi proses, juga faktor emisinya |
+| Faktor listrik | Emisi per satuan listrik atau energi lain yang dibeli, termasuk listrik buatan sendiri yang menggantikan pembelian |
+| Emisi proses | Emisi bukan dari pembakaran per satuan produk |
+| Penangkapan CO2 | CO2 yang ditangkap |
+
+Kelompok teknologi pada wedge adalah proses, karena teknologi di dalam satu proses saling menggantikan. Bila satuan produknya berbeda-beda, jumlah produksi dihitung sebagai indeks terhadap tahun dasar. Ketiga tabelnya ikut dalam **Ekspor**, dan laporan punya bagian **Penyebab emisi**.
 
 ### Kalibrasi
 
@@ -265,6 +310,34 @@ Di skenario optimasi setiap uji dioptimasi ulang; di skenario accounting rencana
 
 Untuk memeriksa satu baris sendiri: ubah angka itu di Data dengan persentase yang sama, hitung, lalu bandingkan biaya per tonnya dengan yang di Biaya-manfaat; keduanya harus sama. Rumus lain yang merujuk angka itu tidak ikut berubah di dalam uji.
 
+### Penggeser
+
+Untuk mencoba asumsi sambil melihat grafiknya. Pilih **Jenis uji** **Penggeser** di tab **Sensitivitas**, lalu geser angkanya; hasilnya dihitung ulang setiap kali penggeser dilepas.
+
+- Paling banyak enam angka sekaligus: harga karbon, tingkat diskonto, harga energi dan bahan, produksi, dan investasi per teknologi. Yang tampil bisa diganti di daftar di bawah penggeser.
+- Persen berarti perubahan dari angka di skenario itu. Bila skenarionya belum punya harga karbon, penggesernya mengisi harga dalam USD per ton CO2.
+- Yang tampil: biaya total, emisi kumulatif, emisi tahun akhir, emisi per tahun dibanding proyek, pilihan yang berubah, dan kurva abatement berurutan untuk **Tahun kurva** yang dipilih.
+- Menggeser tidak mengubah proyek. **Simpan ke skenario** menulis angkanya ke skenario yang dipilih (turunannya ikut), dan bisa diurungkan. Sesudah disimpan, tekan **Hitung**. **Kembalikan** mengembalikan semua penggeser ke nol.
+- Tahun historis tidak ikut berubah, karena selalu dibaca dari Data dasar. Angka yang disimpan menjadi angka biasa; rumus di sel itu diganti.
+
+### Monte Carlo
+
+Tornado mengubah satu angka saja setiap kali. Monte Carlo mengubah semua angka yang tidak pasti sekaligus, berkali-kali, sehingga terlihat seberapa lebar hasilnya bisa menyebar.
+
+1. Di tab **Sensitivitas**, pilih **Jenis uji** **Monte Carlo**, lalu **Skenario** dan **Skenario acuan**.
+2. Centang angka yang tidak pasti dan isi **Batas bawah** dan **Batas atas**. Daftarnya sama dengan uji tornado. Kosongkan **Paling mungkin** bila setiap nilai di dalam rentang sama peluangnya; isi bila ada nilai yang lebih mungkin (sebaran segitiga). Untuk angka dalam persen, 0 berarti angka di proyek.
+3. Atur **Jumlah hitungan** (bawaan 500, paling banyak 10.000) dan **Benih acak**, lalu tekan **Jalankan simulasi**. **Hentikan** membatalkannya.
+
+Yang tampil:
+
+- P10, P50, P90 untuk biaya total, emisi kumulatif, dan biaya per ton. P50 adalah nilai tengah; 8 dari 10 hitungan berada di antara P10 dan P90. Grafik batangnya menunjukkan sebaran semua hitungan.
+- **Emisi per tahun**: pita P10 sampai P90, garis P50, dan garis tanpa perubahan.
+- **Seberapa sering teknologi dipasang** (skenario optimasi): berapa hitungan yang membangunnya atau memasangnya sebagai retrofit, dan tahun pertamanya.
+
+Benih acak yang sama dengan isian yang sama mengulang hasil yang sama. Rentang adalah pilihan Anda, bukan data, sehingga P10 dan P90 hanya sebaik rentang yang diisi. Angka ditarik saling bebas: hubungan antarangka, misalnya harga gas yang naik bersama batu bara, belum dimodelkan. Isi proyek tidak berubah, dan isian rentang tidak disimpan di berkas proyek; **Ekspor…** ke Excel memuat rentang yang dipakai dan hasil setiap hitungan.
+
+Lama hitungnya sebanding dengan jumlah hitungan dikali lama satu kali **Hitung**, dua kali bila skenario acuannya berbeda. Contoh semen kecil butuh sekitar dua sampai tiga menit untuk 500 hitungan. Cara seluruh periode lebih lama; mulailah dengan 100 hitungan.
+
 ## Dasbor
 
 Kumpulan tampilan dari layar Hasil. Tambahkan dengan tombol **Ke dasbor**.
@@ -300,7 +373,7 @@ Yang perlu diperiksa sebelum dipakai untuk keputusan:
 - Alat yang umurnya lebih pendek dari teknologi tempatnya dipasang tidak dihitung biaya penggantiannya.
 - Beberapa penghematan di teknologi yang sama tidak selalu bisa dijumlahkan.
 - PLTS dihitung per tahun, tanpa membedakan siang dan malam. Isi luas atau kapasitas maksimumnya, dan [pangsa pasokan maksimumnya](#pasokan-energi).
-- Optimasi berjalan tahun demi tahun. LCT murah yang dipasang lebih dulu bisa menunda CCS di alat yang sama, sehingga biaya di satu dua tahun sesudahnya naik.
+- Pada periode tahun demi tahun, LCT murah yang dipasang lebih dulu bisa menunda CCS di alat yang sama, sehingga biaya di satu dua tahun sesudahnya naik. Periode [seluruh periode](#tahun-demi-tahun-atau-seluruh-periode) melihat ke depan sebelum memasang.
 
 **Tambah LCT sendiri…** meminta sumber untuk setiap angka. Untuk banyak sekaligus, buat contoh isian Excel, isi, lalu impor. **Ekspor untuk diusulkan…** menulis tambahan Anda ke Excel supaya bisa dikirim ke pengelola paket.
 
@@ -402,7 +475,7 @@ Data boleh diisi dalam satuan sumbernya, misalnya USD/t, GJ/t, atau MWh/t. Divo 
 
 ## Optimasi dan accounting
 
-**Optimasi biaya**: untuk setiap tahun, solver mencari kombinasi teknologi, bahan bakar, investasi, dan retrofit dengan biaya paling rendah yang memenuhi permintaan dan semua batas.
+**Optimasi biaya**: solver mencari kombinasi teknologi, bahan bakar, investasi, dan retrofit dengan biaya paling rendah yang memenuhi permintaan dan semua batas.
 
 **Accounting**: Anda menentukan pangsa setiap teknologi dan bahan bakar. Kapasitas yang kurang dibangun otomatis. Pangsa satu aliran harus berjumlah 100%; salah satunya boleh "sisanya".
 
@@ -414,10 +487,29 @@ Data boleh diisi dalam satuan sumbernya, misalnya USD/t, GJ/t, atau MWh/t. Divo 
 | Campuran bahan bakar | Anda isi | Dihitung di dalam rentang yang diizinkan |
 | Pensiun dini | Anda isi | Dihitung bila diizinkan |
 | Batas emisi | Hanya diperiksa | Wajib dipenuhi |
+| Anggaran karbon | Hanya diperiksa | Wajib dipenuhi pada seluruh periode; hanya dilaporkan pada tahun demi tahun |
 
 **Optimasi pasokan saja** membiarkan solver memilih pemasok energi, sedangkan pangsa teknologi di proses mengikuti isian Anda. **Optimasi permintaan saja** sebaliknya.
 
-Semuanya memakai data dan rumus yang sama, jadi hasilnya bisa dibandingkan langsung. Tahun dihitung satu per satu: solver tidak mengetahui harga di masa depan.
+Semuanya memakai data dan rumus yang sama, jadi hasilnya bisa dibandingkan langsung.
+
+### Tahun demi tahun atau seluruh periode
+
+Pilih di **Periode**, di sebelah **Mode** pada bilah atas. Pilihannya disimpan per skenario.
+
+| Periode | Cara kerja | Kapan dipakai |
+|---|---|---|
+| **Tahun demi tahun** (bawaan) | Setiap tahun dipilih sendiri. Harga dan batas tahun berikutnya belum diketahui | Meniru pabrik yang memutuskan investasi berdasarkan keadaan saat itu |
+| **Seluruh periode** | Semua tahun dipilih sekaligus, dengan biaya total paling rendah | Menyusun peta jalan menuju target, dan memakai anggaran karbon |
+
+Pada seluruh periode, biaya setiap tahun dinilai ke tahun dasar dengan **tingkat diskonto sosial** proyek, dan investasi dihitung sebagai cicilan tahunan selama masih dalam masa simulasi. Hasilnya tetap dilaporkan per tahun.
+
+Yang perlu diingat saat membacanya:
+
+- Seluruh periode menganggap semua harga, permintaan, dan batas di masa depan sudah pasti. Hasilnya adalah jalur terbaik bila perkiraan itu benar, jadi cenderung lebih optimistis daripada kenyataan.
+- Teknologi bisa dibangun lebih awal atau lebih lambat daripada tahun demi tahun. Untuk melihat bedanya, salin skenario atau buat turunannya, ganti **Periode**, hitung, lalu buka **Biaya-manfaat** dengan skenario yang satu sebagai acuan. Tabel investasi yang maju atau mundur muncul di bawahnya.
+- Perhitungannya lebih lama. Bila ada batas laju pembangunan dengan "dasar laju", Divo juga memakai keputusan ya atau tidak, sehingga bisa lebih lama lagi.
+- Divo 1.2.1 dan sebelumnya tidak bisa membuka proyek yang sudah memakai seluruh periode atau anggaran karbon. Saat menyimpan pertama kali, salinan berkas lama dibuat di folder yang sama.
 
 ## Batas
 
@@ -426,12 +518,15 @@ Tambahkan lewat **Model**, **Tambah batas…**, lalu isi minimum atau maksimumny
 | Jenis | Contoh |
 |---|---|
 | Emisi | Emisi pabrik paling tinggi 500 kt CO2 pada 2035 |
+| Anggaran karbon | Jumlah emisi 2025 sampai 2040 paling tinggi 6.000 kt CO2 |
 | Pangsa teknologi | Semen klinker rendah paling banyak 60% |
 | Pangsa campuran | Biomassa paling banyak 30% dari panas kiln |
 | Pembangunan | Tanur baru paling banyak 300 kt per tahun |
 | Stok | Kapasitas CCS paling banyak 800 kt |
 | Pasokan | Skrap yang tersedia 700 kt per tahun |
 | Retrofit | Kiln yang diubah paling banyak 200 kt per tahun |
+
+**Anggaran karbon** membatasi jumlah emisi beberapa tahun sekaligus, bukan emisi setiap tahun. Isi satu angka di **maksimum**, lalu tahun awal dan akhirnya di **Properti**, **Dari tahun** dan **Sampai tahun**. Kosong berarti tahun dasar dan tahun akhir proyek. Solver bebas membagi anggaran itu antartahun, sehingga hanya berlaku pada [seluruh periode](#tahun-demi-tahun-atau-seluruh-periode). Skenario tahun demi tahun tetap menampilkan jumlah emisinya di catatan hasil.
 
 Batas yang mustahil dipenuhi tidak menggagalkan perhitungan. Divo melaporkan batas mana yang bertentangan dan berapa kurangnya.
 
@@ -498,9 +593,17 @@ Berkas bisa ditulis dalam bahasa Indonesia atau Inggris, lihat [bahasa](#bahasa)
 
 ## Laporan
 
-**Hasil**, **Buat laporan PDF dan Word…** Pilih judul, bahasa, skenario, dan bagiannya. Laporan dibuat memakai Microsoft Edge atau Google Chrome yang sudah ada di komputer Anda, tanpa internet.
+**Hasil**, **Buat laporan PDF dan Word…** Pilih judul, bahasa, skenario, dan bagiannya. Bagian kurva abatement memuat kurva berurutan lalu kurva satu per satu. Laporan dibuat memakai Microsoft Edge atau Google Chrome yang sudah ada di komputer Anda, tanpa internet.
 
 Bila proyek memuat data ilustrasi, tandanya ikut tercetak.
+
+### PowerPoint
+
+Di jendela yang sama, **Buat PowerPoint…** menulis isi yang dipilih sebagai salindia. Grafiknya grafik PowerPoint asli: warna, judul, dan bentuknya bisa diubah, dan angkanya bisa dibuka dengan Edit Data. Angkanya sama dengan yang di layar. Untuk satu tampilan saja, pakai **Ekspor…** di Hasil, lalu pilih PowerPoint.
+
+Diagram aliran (Sankey) tidak bisa dibuat sebagai grafik PowerPoint, jadi tidak disertakan; angkanya ada di tabel neraca. Membuat PowerPoint tidak memerlukan Edge atau Chrome.
+
+Proyek yang berisi catatan tahun hanya bisa dibuka Divo 1.3 ke atas. Sebelum menulisnya, Divo menyimpan salinan berkas aslinya di folder yang sama.
 
 ## Bahasa
 
@@ -526,6 +629,21 @@ Panel bisa dipindahkan dengan menyeret judulnya. Bila panel Model ditutup, tombo
 Divo tidak mengirim data ke mana pun dan tidak membutuhkan internet. Melepas aplikasi tidak menghapus proyek Anda.
 
 Demo web berbeda: proyeknya hanya ada di tab itu dan hilang saat tab ditutup. Pakai demo hanya untuk data contoh.
+
+## Pindah dari v1.2
+
+Pemasang v2.0 menggantikan v1.2 di folder yang sama. Proyek dan pengaturan Anda tetap ada.
+
+- **Hasilnya sama.** Proyek v1.2 memberi angka yang sama selama fitur barunya belum dipakai.
+- **Formatnya hanya berubah bila perlu.** Proyek yang mulai memakai seluruh periode, anggaran karbon, catatan tahun, atau lebih dari satu pabrik tidak bisa dibuka lagi di v1.2. Berkas aslinya disalin dulu di folder yang sama.
+
+| Yang baru | Tempatnya |
+|---|---|
+| Banyak pabrik | [Banyak pabrik](#banyak-pabrik) |
+| Seluruh periode dan anggaran karbon | [Tahun demi tahun atau seluruh periode](#tahun-demi-tahun-atau-seluruh-periode) |
+| Penyebab perubahan emisi | [Penyebab](#penyebab) |
+| Penggeser dan Monte Carlo | [Penggeser](#penggeser), [Monte Carlo](#monte-carlo) |
+| PowerPoint | [PowerPoint](#powerpoint) |
 
 ## Pindah dari v1.1
 

@@ -177,6 +177,36 @@ $$\min \; C^{\text{bangun}} + C^{\text{operasi}} + C^{\text{beli}} + C^{\text{ka
 | $C^{\text{karbon}}$ | $\tau_t \cdot \sum Q_s$, ditambah Scope 2 bila dipilih |
 | $C^{\text{akhir}}$ | selisih bunga dari pensiun dini, lihat [Umur aset dan biaya](assets.md) |
 
+## Seluruh periode
+
+Bila skenario memakai seluruh periode, semua tahun diselesaikan dalam satu model. Persamaan setiap tahunnya sama dengan di atas, disambung oleh kapasitas yang terbawa ke tahun berikutnya. Yang diminimalkan:
+
+$$\min \; \sum_{t} \frac{C_t}{(1 + r)^{t - t_0}}$$
+
+*Rumus Divo: nilai kini biaya tahunan. Kode: `horizon.optimize_horizon`*
+
+- $C_t$ adalah biaya tahun $t$ yang dilaporkan, dengan semua cicilan yang masih berjalan, bersih dari subsidi investasi. $r$ adalah tingkat diskonto sosial, dan $t_0$ tahun dasar.
+- Investasi masuk sebagai cicilan hanya untuk tahun yang ada di dalam periode.
+- Batas laju pembangunan yang punya dasar minimum memerlukan satu pilihan ya atau tidak per batas per tahun, sehingga modelnya menjadi program bilangan bulat campuran.
+
+Anggaran karbon $B$ untuk tahun $a$ sampai $b$ menjadi satu batas atas jumlah emisinya:
+
+$$\sum_{t = a}^{b} Q_t \le B$$
+
+*Rumus Divo. Kode: `horizon.optimize_horizon`*
+
+Hasilnya dilaporkan tahun demi tahun lewat jalur yang sama dengan optimasi biasa, sehingga tabelnya bisa dibandingkan langsung.
+
+## Banyak pabrik
+
+Setiap pabrik punya modelnya sendiri dengan permintaan, kapasitas, dan batasnya. Tanpa batas gabungan, model-model itu diselesaikan sendiri-sendiri, sehingga hasil satu pabrik sama persis dengan proyek yang berisi pabrik itu saja, dan total adalah jumlahnya. Batas emisi atau anggaran karbon gabungan menyatukan semua pabrik ke dalam satu model:
+
+$$\min \; \sum_{p} C_{p,t} \quad \text{dengan} \quad \sum_{p} Q_{p,t} \le L_t$$
+
+*Rumus Divo. Kode: `plants.run`*
+
+Penurunan emisi karena itu dipilih di pabrik yang paling murah menurunkannya. Tidak ada aliran bahan antarpabrik.
+
 ## Persamaan manual yang tidak dipakai
 
 | Persamaan | Isi | Alasannya |

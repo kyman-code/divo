@@ -1,5 +1,35 @@
 # Changes
 
+## v2.0.0 (January 2027)
+
+This release replaces v1.2.1, and also holds everything prepared as v1.3, which was not released separately. A v1.2 project gives the same results as long as the new features are not used.
+
+**Several factories**
+
+- Several factories in one project. Each further factory only stores the data that differs from the first.
+- Results per factory and in total, comparing the factories in charts, reports, and PowerPoint.
+- Emission limits and carbon budgets per factory or combined. With a combined limit, emissions are cut in the factory where it is cheapest.
+- The carbon price and other prices can be entered for one factory. Excel and CSV carry a Factory column.
+
+**Planning and analysis**
+
+- Whole-period optimization, chosen per scenario, with a carbon budget over several years. Year by year stays the default.
+- The causes of an emission difference between two scenarios or two years, split into six (LMDI, no residual), and a wedge chart.
+- A sequential abatement cost curve: the cheapest step is applied first. The one-by-one curve is still there.
+- Sliders for six key figures that recompute at once and can be saved into a scenario.
+- Monte Carlo simulation with ranges you enter: P10, P50, P90, an emission band per year, and how often each technology is installed.
+
+**Reports**
+
+- Export to PowerPoint with editable charts, for the report or for a single view.
+- Year notes on charts, carried into the report and PowerPoint.
+
+**Fixes**
+
+- Reverting to the parent scenario in the fuel or currency list no longer causes an error.
+
+**Project files.** A project that uses the whole period, a carbon budget, or year notes is saved in format 7. A project with more than one factory, or with a combined limit, is saved in format 8. Neither can be opened by v1.2.1, and the original file is copied first. Other projects stay in format 6.
+
 ## v1.2.1 (December 2026)
 
 This release replaces v1.2.0. The project format is the same.

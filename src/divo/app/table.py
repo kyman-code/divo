@@ -660,6 +660,8 @@ def _list_table(b, k) -> dict:
 def put_list(b: Book, k: str, name: str, col: str, raw, decimal=",") -> None:
     raw = raw.strip() if isinstance(raw, str) else raw
     x = next(x for x in (b.fuels if k == "acuan" else b.currencies) if (x.name if k == "acuan" else x.code) == name)
+    if col == "cara":                                    # "Kembalikan ke induk": daftar ini berlaku untuk semua skenario
+        raise EditError(T("Daftar ini tidak punya induk, jadi tidak ada yang bisa dikembalikan."))
     if col in ("source", "note", "ghg_source"):
         setattr(x, col, str(raw or ""))
         return

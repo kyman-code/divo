@@ -10,9 +10,9 @@ from openpyxl.utils import get_column_letter
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from . import units
+from . import plants, units
 from .bahasa import J, T, Unit, revive, rowname, say
-from .book import BASE, Book, View
+from .book import BASE, Book, View, layer
 from .schema import SPEC, Addr
 from . import TAGLINE
 from .model import PURCHASE
@@ -174,9 +174,11 @@ def _values(b, look, ws):
     head(ws, ["Pilihan", "Skenario", "Data", "Satuan", "Asal nilai", "Isian"] + years, [16, 24, 56, 18, 24, 34] + [10] * len(years), "G2")
     r = 1
     base = None
-    for s in [BASE] + [x.name for x in b.scenarios]:
-        v = View(b, s)
-        addrs = {a: None for n in reversed(v.chain) for a in b.cells.get(n, {})}
+    each = [(p, b.for_plant(p) if p else b) for p in b.plants or [""]]          # banyak pabrik: setiap pabrik dengan datanya sendiri
+    for s, plant, one in ((s, p, one) for p, one in each for s in [BASE] + [x.name for x in b.scenarios]):
+        v = View(one, s)
+        label = plants.title(layer(s, plant)) if plant else s
+        addrs = {a: None for n in reversed(v.chain) for a in one.cells.get(n, {})}
         for f in b.flows:                                # nilai dari daftar bahan bakar ikut ditampilkan
             if f.fuel:
                 addrs |= {Addr("Aliran", f.name, x): None for x in ("faktor emisi fosil", "faktor emisi biogenik")}
@@ -184,12 +186,12 @@ def _values(b, look, ws):
             if (a.kind, a.var) not in SPEC:
                 continue
             shown = v.read(a)
-            cell, origin = b.find(s, a)
-            unit, k = _unit(b, a, shown)
+            cell, origin = one.find(s, a)
+            unit, k = _unit(one, a, shown)
             r += 1
             if base is None and isinstance(shown, dict) and a.var == "permintaan":
                 base = r
-            for c, x in enumerate((T("{0} | {1}", s, a), s, str(a), Unit(unit), T(origin) if origin == "Nilai bawaan" else origin, describe(cell) if cell else None), 1):
+            for c, x in enumerate((T("{0} | {1}", label, a), label, str(a), Unit(unit), T(origin) if origin == "Nilai bawaan" else origin, describe(cell) if cell else None), 1):
                 put(ws, r, c, x or None)
             for i, y in enumerate(years, 7):
                 x = shown[y] if isinstance(shown, dict) else shown
@@ -281,7 +283,7 @@ def _sources(ws, b):
     head(ws, ["Skenario", "Data", "Isian"], (28, 60, 60))
     rows = b.without_source()
     for r, (s, a) in enumerate(rows, 2):
-        for c, x in enumerate((s, str(a), describe(b.cells[s][a])), 1):
+        for c, x in enumerate((plants.title(s), str(a), describe(b.cells[s][a])), 1):
             put(ws, r, c, x)
     if not rows:
         put(ws, 2, 1, T("Semua data sudah punya sumber."))

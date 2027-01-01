@@ -58,6 +58,7 @@ The solver also puts a price on every limit: how much cost would fall if that li
 
 ## Limitations
 
-- Decisions are taken year by year, without looking ahead.
+- Year by year, decisions are taken without looking ahead. The whole period assumes that all future prices and limits are certain.
+- Whole-number decisions are used only for build-rate limits with a minimum base in the whole period.
 - All relations are linear. Economies of scale (large equipment being cheaper per tonne) are not calculated.
-- There is no uncertainty. Compare several scenarios to see the effect of different prices.
+- Uncertainty is not part of the optimization. Use the sensitivity test, the Monte Carlo simulation, or several scenarios.

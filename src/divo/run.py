@@ -9,7 +9,8 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from .bahasa import T
-from .model import PURCHASE, REST, DataError, EmissionLimit, Project, State, at, validate, values
+from .gases import CO2E
+from .model import PURCHASE, REST, DataError, EmissionBudget, EmissionLimit, Project, State, at, validate, values
 from .physics import buys, carry_over, coef, ended, evaluate, initial_stock
 from .yearly import Fixed, active, best, build_year, conflict, flow_prices, violations
 
@@ -29,6 +30,9 @@ class Result:
     stocks: dict = field(default_factory=dict)      # {tahun: stok setelah pembangunan}
     active: list = field(default_factory=list)      # batas yang mentok, lihat yearly.active
     prices: list = field(default_factory=list)      # biaya satu satuan tambahan setiap aliran
+    horizon: str = "tahunan"                        # "tahunan" | "seluruh" (horizon.py)
+    lost: dict = field(default_factory=dict)        # {tahun: kapasitas yang umurnya habis}
+    plants: dict = field(default_factory=dict)      # {pabrik: Result}; tabel di atas jumlah semuanya (plants.py)
 
     @property
     def feasible(self) -> bool:
@@ -45,7 +49,7 @@ class Result:
     def _store(self, year, x, stock, assets, m):
         self.active += active(m, x)
         self.prices += flow_prices(m)
-        self.decisions[year], self.stocks[year] = x, stock
+        self.decisions[year], self.stocks[year], self.lost[year] = x, stock, m.lost
         for k, rows in evaluate(self.project, year, x, stock, assets, m.lost).items():
             self.tables[k] += rows
         for b in self.tables["neraca"][-len(self.project.flows):]:
@@ -53,6 +57,33 @@ class Result:
             main = any(t.output == f.name for t in self.project.techs)
             if main and b["kelebihan"] > 1e-6 * (b["produksi"] + b["beli"]):
                 self.notes.append(T("{0}: produksi {1} berlebih {2} {3}.", year, f.name, format(b['kelebihan'], ".4g"), f.unit))
+
+
+def emitted(r: Result, x: EmissionBudget) -> float:
+    """Jumlah emisi yang dihitung anggaran `x` di sepanjang tahunnya."""
+    years = x.years(r.project)
+    col = "co2e" if x.gas == CO2E and r.project.ghg == CO2E else "bersih"
+    total = sum(e[col] for e in r.tables["emisi"] if e["tahun"] in years and (x.processes is None or e["proses"] in x.processes))
+    if x.scope2:
+        col = "scope2_pasar" if x.basis == "pasar" else "scope2"
+        if x.flows is None:
+            total += sum(e[col] for e in r.tables["emisi_total"] if e["tahun"] in years)
+        else:
+            total += sum(e[col] for e in r.tables["pembelian"] if e["tahun"] in years and e["aliran"] in x.flows)
+    return total
+
+
+def check_budgets(r: Result) -> None:
+    """Anggaran karbon diperiksa sesudah dihitung. Optimasi tahun demi tahun tidak memakainya, jadi cukup diberi tahu."""
+    p = r.project
+    for x in (x for x in p.limits if isinstance(x, EmissionBudget)):
+        total = emitted(r, x)
+        if r.mode != "accounting" and r.horizon != "seluruh":
+            r.notes.append(T("Anggaran karbon '{0}' hanya diperhitungkan pada optimasi seluruh periode. Jumlah emisinya di sini {1} {2}, anggarannya {3} {2}.",
+                             x.name, format(total, ".6g"), p.emission_unit, format(x.max, ".6g")))
+        elif total - x.max > 1e-6 * max(abs(x.max), abs(total)):
+            r.violations.append(dict(tahun=x.years(p)[-1], batas=x.name, jenis="batas", arah=T("melebihi maksimum"),
+                                     besar=total - x.max, satuan=p.emission_unit))
 
 
 def _builds(x):
@@ -90,6 +121,8 @@ def optimize(p: Project, scenario: str = "", tick=None, plan: Plan | None = None
     for x in p.limits:
         if isinstance(x, EmissionLimit) and len({round(v, 12) for v in values(x.max)}) > 1:
             res.notes.append(T("Batas '{0}' berubah antartahun. Optimasi per tahun tidak melihat tahun berikutnya, sehingga investasi untuk batas yang lebih ketat bisa datang terlambat.", x.name))
+    if plan is None:                               # mode optimasi sebagian diperiksa sesudah modenya diberi nama, di book.run
+        check_budgets(res)
     return res
 
 
@@ -225,6 +258,7 @@ def account(p: Project, plan: Plan, scenario: str = "", tick=None) -> Result:
         stock = m.stock_after(x)
         res._store(year, x, stock, assets, m)
         prev = _builds(x)
+    check_budgets(res)
     return res
 
 

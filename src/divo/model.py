@@ -223,6 +223,26 @@ class EmissionLimit:
     scope2: bool = False
     basis: str = "lokasi"             # Scope 2 yang dihitung: lokasi | pasar
     gas: str = CO2                    # co2 | co2e; co2e hanya berlaku bila cakupan proyek co2e
+    flows: list | None = None         # Scope 2 hanya dari pembelian aliran ini: batas satu pabrik di model gabungan
+
+
+@dataclass
+class EmissionBudget:
+    """Anggaran karbon: jumlah CO2 bersih dari `first` sampai `last` (0 = tahun dasar dan tahun akhir).
+
+    Hanya optimasi seluruh periode yang memakainya saat memilih teknologi; cara lain cukup melaporkannya."""
+    name: str
+    max: float
+    first: int = 0
+    last: int = 0
+    processes: list | None = None
+    scope2: bool = False
+    basis: str = "lokasi"
+    gas: str = CO2
+    flows: list | None = None
+
+    def years(self, p) -> range:
+        return range(max(self.first or p.base_year, p.base_year), min(self.last or p.end_year, p.end_year) + 1)
 
 
 @dataclass
@@ -252,6 +272,7 @@ class Project:
     ghg: str = CO2                    # co2 | co2e: apakah gas selain CO2 dihitung (v1.2)
     gwp: str = DEFAULT_GWP            # edisi IPCC untuk CO2e
     carbon_gas: str = CO2             # yang dikenai harga karbon: co2 | co2e
+    plant_prices: dict = field(default_factory=dict)   # harga karbon teknologi atau aliran yang berbeda antarpabrik, di model gabungan
 
     def __post_init__(self):
         self.index()
@@ -414,7 +435,7 @@ def validate(p: Project) -> None:
             known(w, x.flow)
         top = 1 if isinstance(x, (ShareLimit, MixLimit)) else float("inf")
         within(T("{0}, minimum", w), getattr(x, "min", None), 0, top)
-        if not isinstance(x, EmissionLimit):          # batas emisi boleh negatif
+        if not isinstance(x, (EmissionLimit, EmissionBudget)):          # batas emisi boleh negatif
             within(T("{0}, maksimum", w), x.max, 0, top)
         if isinstance(x, MixLimit) and x.tech in p.tech:
             m = next((m for m in p.tech[x.tech].mixes if m.name == x.mix), None)
@@ -423,14 +444,16 @@ def validate(p: Project) -> None:
         if isinstance(x, RetrofitLimit) and x.target in p.tech and \
                 all(r.source != x.source for r in p.tech[x.target].retrofits):
             bad.append(T("{0}: retrofit dari '{1}' ke '{2}' tidak tersedia.", w, x.source, x.target))
-        if isinstance(x, EmissionLimit) and x.processes is not None:
+        if isinstance(x, (EmissionLimit, EmissionBudget)) and x.processes is not None:
             for n in x.processes:
                 if n not in {t.process for t in p.techs}:
                     bad.append(T("{0}: proses '{1}' belum ada.", w, n))
-            if x.scope2:
+            if x.scope2 and x.flows is None:
                 bad.append(T("{0}: Scope 2 hanya bisa dibatasi untuk seluruh model.", w))
-        if isinstance(x, EmissionLimit) and x.basis not in BASES:
+        if isinstance(x, (EmissionLimit, EmissionBudget)) and x.basis not in BASES:
             bad.append(T("{0}: basis Scope 2 '{1}' tidak dikenal.", w, x.basis))
+        if isinstance(x, EmissionBudget) and not x.years(p):
+            bad.append(T("{0}: tidak ada tahun yang dicakup; periksa tahun awal dan akhirnya.", w))
     if p.basis not in BASES:
         bad.append(T("Proyek: basis Scope 2 '{0}' tidak dikenal.", p.basis))
     if bad:

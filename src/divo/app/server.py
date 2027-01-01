@@ -23,21 +23,21 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from urllib.request import Request, urlopen
 
 from ..bahasa import J, T, Unit, low, result_name, revive, say, walk
-from .. import APP, __version__
-from ..book import BASE, View
+from .. import APP, __version__, plants
+from ..book import BASE, View, unlayer
 from ..examples import english_fuel
 from ..fuels import SETS, blend, switch
 from ..alat import AlatError, bersihkan
 from ..lct import LctError, terapkan
 from ..model import DataError
 from ..gases import GASES
-from ..schema import LIMIT_TYPES, SPEC, TECH
+from ..schema import EMISSION_TYPES, LIMIT, LIMIT_TYPES, SPEC, TECH
 from ..series import SeriesError, Value
 from ..sheet import SheetError
 from ..store import FileError
 from ..units import UnitError
 from .. import analysis, links, practice, variables
-from . import alat, board, fx, gambar, lct, objects, problem, report, res, stock, table
+from . import alat, board, fx, gambar, lct, objects, pptx, problem, report, res, stock, table, views
 from .objects import EditError
 from .session import ChangedError, Session, home, projects_folder
 
@@ -133,14 +133,38 @@ class Api:
     def table(self, branch, scenario=BASE, tab="", trl=0):
         with self.s.lock:
             self.s._need()
-            b = self.s.book
+            b = self.s.data_book()
             if not objects.exists(b, branch):
                 branch = "proyek"
             scenario = scenario if scenario == BASE or b.scenario(scenario) else self.s.scenarios()[0]
             look = self.s.settings.data
             tab = "*" if look["susunan"] == "daftar" else "" if tab == "*" else tab
-            return dict(branch=branch, scenario=scenario, table=table.table(b, branch, scenario, tab, look["tahun"], look, self.s.outcome(scenario), int(trl or 0)) | dict(usang=scenario in b.cells and self.s.status(scenario) == "usang"), props=objects.properties(b, branch),
+            got = dict(branch=branch, scenario=scenario, table=table.table(b, branch, scenario, tab, look["tahun"], look, self.s.outcome(scenario, total=self._joint(branch)), int(trl or 0)) | dict(usang=scenario in b.cells and self.s.status(scenario) == "usang"), props=objects.properties(self.s.book, branch),
                         steps=self._steps() if branch == "proyek" else [])
+            if self.s.book.plants:
+                self._mark(got["table"], scenario)
+            return got
+
+    def _joint(self, branch) -> bool:
+        """Batas gabungan dibandingkan dengan hasil semua pabrik, bukan satu pabrik."""
+        what, kind, name = objects.split_key(branch)
+        return bool(self.s.book.plants) and kind == LIMIT and (x := self.s.book.limit(name)) is not None and x.joint and x.type in EMISSION_TYPES
+
+    def _mark(self, t, scenario):
+        """Menandai baris yang isiannya berbeda antarpabrik."""
+        plant, head = self.s.data_plant(), self.s.book.plants[0]
+        differ = plants.overrides(self.s.book, scenario)
+        for r in t.get("rows", ()):
+            if r.get("calc") or r.get("item") and ":" not in r["id"]:
+                continue
+            try:
+                who = differ.get(table.to_addr(r["id"]), [])
+            except (ValueError, KeyError, TypeError):
+                continue
+            if plant != head and plant in who:
+                r["khusus"] = True
+            elif plant == head and who:
+                r["beda"] = who
 
     def _steps(self):
         """Urutan membuat model dari kosong; tercentang bila sudah ada isinya."""
@@ -156,58 +180,68 @@ class Api:
                      go=objects.key("Teknologi", b.techs[0].name) if b.techs else "bagian:Proses"),
                 dict(done=bool(self.s.runs), text=T("Hitung, lalu buka Hasil"), run=True)]
 
+    # ---- Pabrik (v2.0)
+    def plant(self, do, name="", new="", first="", scenario=BASE, id="", ids=()):
+        if do == "ikut":
+            def follow(b):
+                for i in ids or [id]:
+                    plants.follow(b, scenario, self.s.active(), table.to_addr(i))
+            self.s.change(T("Ikuti pabrik pertama"), follow, dict(scenario=scenario))
+            return {}
+        return self.s.manage_plants(do, name, new, first)
+
     def edit(self, branch, scenario, changes, label=""):
         n = len(changes)
         text = label or (T("Isi data") if n == 1 else T("Isi {0} sel", n))
         if n == 1 and branch not in ("acuan", "uang") and not str(changes[0]["id"]).startswith(table.CALC):
             text = T("Isi {0}", table.title(table.to_addr(changes[0]['id'])))
-        self.s.change(text, lambda b: table.edit(b, branch, scenario, changes, self.dec, self.s.settings.data["tahun"]), dict(branch=branch, scenario=scenario))
+        self.s.change(text, self.s.on_plant(lambda b: table.edit(b, branch, scenario, changes, self.dec, self.s.settings.data["tahun"])), dict(branch=branch, scenario=scenario))
 
     def add_item(self, branch, scenario, var, item="", sub="", value=None, options=()):
-        got = self.s.change(T("Tambah baris"), lambda b: table.add_item(b, branch, scenario, var, item, sub, value, self.dec, options), dict(branch=branch, scenario=scenario))
+        got = self.s.change(T("Tambah baris"), self.s.on_plant(lambda b: table.add_item(b, branch, scenario, var, item, sub, value, self.dec, options)), dict(branch=branch, scenario=scenario))
         return dict(row=got)
 
     def drop_items(self, branch, scenario, ids):
         def do(b):
             for i in ids:
                 objects.delete_row(b, branch, i) if branch in ("acuan", "uang") else table.drop_item(b, table.to_addr(i))
-        self.s.change(T("Hapus baris"), do, dict(branch=branch, scenario=scenario))
+        self.s.change(T("Hapus baris"), do if branch in ("acuan", "uang") else self.s.on_plant(do), dict(branch=branch, scenario=scenario))
 
     def chart(self, scenario, ids):
         with self.s.lock:
             self.s._need()
-            return dict(chart=table.chart(self.s.book, scenario, ids, self.s.outcome(scenario)))
+            return dict(chart=table.chart(self.s.data_book(), scenario, ids, self.s.outcome(scenario)))
 
     def stock(self, scenario=BASE, pick="", year=None):
         """Layar Stok."""
         with self.s.lock:
             self.s._need()
             scenario = scenario if scenario == BASE or self.s.book.scenario(scenario) else BASE
-            run = self.s.result(scenario)
-            return dict(stock=stock.build(self.s.book, scenario, run, pick, year) | dict(usang=run is not None and self.s.status(scenario) == "usang"))
+            run = self.s.part(self.s.result(scenario), self.s.data_plant())
+            return dict(stock=stock.build(self.s.data_book(), scenario, run, pick, year) | dict(usang=run is not None and self.s.status(scenario) == "usang"))
 
     def problem(self, scenario=BASE):
         """Ringkasan persoalan di layar Perhitungan."""
         with self.s.lock:
             self.s._need()
             self.s.book.order(scenario)                  # nama basi ditolak dengan pesan, bukan galat program
-            run = self.s.result(scenario)
-            return dict(problem=problem.summary(self.s.book, scenario, run, run is not None and self.s.status(scenario) == "usang"))
+            run = self.s.part(self.s.result(scenario), self.s.data_plant())
+            return dict(problem=problem.summary(self.s.data_book(), scenario, run, run is not None and self.s.status(scenario) == "usang"))
 
     def find(self, text, scope, scenario, ids=()):
         with self.s.lock:
             self.s._need()
-            hits = table.search(self.s.book, text, *self._scope(scope, scenario, ids), self.dec)
+            hits = table.search(self.s.data_book(), text, *self._scope(scope, scenario, ids), self.dec)
             return dict(count=len(hits), hits=[dict(scenario=s, addr=list(a), place=table.title(a), field=f, value=v) for s, a, f, v in hits[:200]])
 
     def replace(self, text, new, scope, scenario, ids=()):
-        n = self.s.change(T("Ganti '{0}' dengan '{1}'", text, new), lambda b: table.replace(b, text, new, *self._scope(scope, scenario, ids), self.dec), dict(scenario=scenario))
+        n = self.s.change(T("Ganti '{0}' dengan '{1}'", text, new), self.s.on_plant(lambda b: table.replace(b, text, new, *self._scope(scope, scenario, ids), self.dec)), dict(scenario=scenario))
         return dict(count=n)
 
     def _scope(self, scope, scenario, ids):
         if scope == "tabel":
             return [scenario], {table.to_addr(i) for i in ids if not i.startswith(table.CALC)}
-        return ([scenario] if scope == "skenario" else list(self.s.book.cells)), None
+        return ([scenario] if scope == "skenario" else [k for k in self.s.book.cells if not unlayer(k)[1]]), None
 
     # ---- Pohon
     def branch(self, do, key="", **p):
@@ -220,6 +254,8 @@ class Api:
                    switch=lambda b: objects.switch(b, key, p["to"]))
         if do not in run:
             raise EditError(T("Perintah tidak dikenal."))
+        if do in ("copy", "delete", "rename", "move", "switch", "set") and self.s.book and not objects.exists(self.s.book, key):       # pohonnya bisa tertinggal selangkah
+            raise EditError(T("'{0}' sudah tidak ada di proyek ini.", name or key))
         got = self.s.change(J(" ", [words[do], name or T("proyek")]), run[do], dict(branch=key))
         return dict(said=got) if do == "delete" else dict(key=got)
 
@@ -227,7 +263,7 @@ class Api:
         """Pilihan untuk dialog tambah."""
         with self.s.lock:
             self.s._need()
-            b = self.s.book
+            b = self.s.data_book()
             tech = b.tech(objects.split_key(key)[2]) if key.startswith("objek:Teknologi/") else None
             return dict(flows=[dict(name=f.name, kind=f.kind, unit=f.unit) for f in b.flows], processes=objects.processes(b), techs=[t.name for t in b.techs],
                         fuels=[f.name for f in b.fuels], limits={k: dict(help=v[0], needs=list(v[1])) for k, v in LIMIT_TYPES.items()}, sections=objects.SECTIONS, offers=objects.OFFERS,
@@ -241,7 +277,7 @@ class Api:
     def _lct(self, make):
         with self.s.lock:
             self.s._need()
-            return make(self.s.book, self.s.pustaka)
+            return make(self.s.data_book(), self.s.pustaka)
 
     def lct(self):
         return self._lct(lambda b, p: lct.daftar(b, p))
@@ -346,9 +382,9 @@ class Api:
 
     # ---- Gambar pabrik (PFD) dan letak kotak diagram
     def _hasil(self, scenario):
-        b = self.s.book
+        b = self.s.data_book()
         scenario = scenario if b.scenario(scenario) else BASE
-        run = self.s.result(scenario)
+        run = self.s.part(self.s.result(scenario), self.s.data_plant())
         return b, scenario, run and analysis.model(run)
 
     def pfd(self, scenario=BASE, id="", year=None):
@@ -361,7 +397,7 @@ class Api:
         """Susunan awal dari model. Letaknya dihitung layar, lalu dikirim lewat pfd_ubah."""
         with self.s.lock:
             self.s._need()
-            b = self.s.book
+            b = self.s.data_book()
             return gambar.dari_model(b, scenario if b.scenario(scenario) else BASE)
 
     def pfd_neraca(self, scenario, id, year=None):
@@ -381,7 +417,7 @@ class Api:
     # ---- Skenario
     def scenario(self, do, name="", **p):
         words = dict(tambah=T("Tambah skenario"), salin=T("Salin skenario"), nama=T("Ganti nama skenario"), hapus=T("Hapus skenario"), urut=T("Urutkan skenario"),
-                     mode=T("Ubah mode"), induk=T("Ubah induk"), gabungan=T("Ubah gabungan"), catatan=T("Ubah catatan"))
+                     mode=T("Ubah mode"), periode=T("Ubah periode optimasi"), induk=T("Ubah induk"), gabungan=T("Ubah gabungan"), catatan=T("Ubah catatan"))
         return dict(name=self.s.change(J(" ", [words.get(do, do), name]), lambda b: objects.scenario(b, do, name, **p), dict(scenario=name)))
 
     def copy_result(self, scenario, name):
@@ -461,11 +497,20 @@ class Api:
     def view(self, what="grafik", choice=None):
         return dict(result=self.s.view(what, **(choice or {})))
 
+    def slide_items(self, scenario=None):
+        return self.s.slide_items(scenario)
+
+    def slide(self, scenario, values=None, year=None):
+        return self.s.slide(scenario, values, year)
+
+    def slide_save(self, scenario, values=None):
+        return self.s.slide_save(scenario, values)
+
     def sens_items(self, scenario=None, reference=None):
         return self.s.sens_items(scenario, reference)
 
-    def sens_start(self, scenario, reference, mode="tornado", items=None, x=None, y=None, nx=5, ny=5):
-        return self.s.sens_start(scenario=scenario, reference=reference, mode=mode, items=items or [], x=x, y=y, nx=nx, ny=ny)
+    def sens_start(self, scenario, reference, mode="tornado", items=None, x=None, y=None, nx=5, ny=5, runs=None, seed=None):
+        return self.s.sens_start(scenario=scenario, reference=reference, mode=mode, items=items or [], x=x, y=y, nx=nx, ny=ny, runs=runs, seed=seed)
 
     def sens_stop(self):
         return dict(ok=self.s.sens_stop())
@@ -492,11 +537,11 @@ class Api:
         """Tampilan Proses, atau RES bila `what` "res"."""
         with self.s.lock:
             self.s._need()
-            b = self.s.book
+            b = self.s.data_book()
             scenario = scenario if b.scenario(scenario) else BASE
             if what != "res":
                 return board.diagram(b, scenario) | dict(letak={k[7:]: v for k, v in b.layouts.items() if k.startswith("proses:")})
-            run = self.s.result(scenario)
+            run = self.s.part(self.s.result(scenario), self.s.data_plant())
             return res.build(b, scenario, board.connections(b, scenario), run, year, detail) | dict(usang=run is not None and self.s.status(scenario) == "usang")
 
     def board(self, do, i=None, **p):
@@ -514,9 +559,10 @@ class Api:
         with self.s.lock:
             self.s._need()
             a = table.to_addr(id)
-            if reason := View(self.s.book, scenario).misplaced(a):       # cabangnya baru saja dihapus
+            b = self.s.data_book()
+            if reason := View(b, scenario).misplaced(a):       # cabangnya baru saja dihapus
                 raise EditError(reason)
-            return fx.options(self.s.book, scenario, a, self.s.settings.lang)
+            return fx.options(b, scenario, a, self.s.settings.lang)
 
     def fx_try(self, scenario, id, text):
         """Pratinjau rumus yang belum disimpan. Proyek tidak berubah."""
@@ -524,7 +570,8 @@ class Api:
             self.s._need()
             self.s.links_here()
             a = table.to_addr(id)
-            return dict(coba=practice.attempt(self.s.book, scenario, a, text), sekarang=fx.now(self.s.book, scenario, a))
+            b = self.s.data_book()
+            return dict(coba=practice.attempt(b, scenario, a, text), sekarang=fx.now(b, scenario, a))
 
     def fx_practice(self, text, cell="latihan"):
         """Kotak latihan di panduan: proyek kecil di memori, bukan proyek pengguna."""
@@ -550,7 +597,7 @@ class Api:
     def calibrate(self, do, name="", value="", scenario=""):
         rows = [] if do == "statistik" else self.s.view("kalibrasi", scenario=scenario).get("data", {}).get("baris", [])
         words = dict(statistik=T("Isi statistik"), terapkan=T("Terapkan faktor kalibrasi"), lepas=T("Lepas faktor kalibrasi"))
-        self.s.change(J(" ", [x for x in (words.get(do, do), name) if x]), lambda b: board.calibrate(b, do, rows, self.dec, name, value), dict(scenario=scenario))
+        self.s.change(J(" ", [x for x in (words.get(do, do), name) if x]), self.s.on_plant(lambda b: board.calibrate(b, do, rows, self.dec, name, value)), dict(scenario=scenario))
 
     def save_view(self, path, what, choice=None, title="", overwrite=False, lang=""):
         return dict(path=self.s.save_view(path, overwrite, what, choice or {}, title, lang))
@@ -611,6 +658,31 @@ class Api:
             self._reports.pop(key, None)
         return dict(pdf=str(pdf), word=str(word))
 
+    def year_notes(self, notes=None):
+        return self.s.year_notes(notes)
+
+    def pptx(self, path, overwrite=False, title="", author="", scenarios=(), sections=None, lang=""):
+        """D5-1: isi yang sama dengan laporan, sebagai salindia dengan grafik yang bisa diedit."""
+        return self._deck(path, overwrite, lang, lambda: self.s.compose(title, author, scenarios, sections))
+
+    def pptx_view(self, path, what, choice=None, title="", overwrite=False, lang=""):
+        def blocks():
+            v = self.s.view(what, **(choice or {}))
+            if v["empty"]:
+                raise EditError(views.needs_plant() if v.get("pilih") else T("Belum ada hasil untuk diekspor."))
+            v = v | dict(title=title or v["title"], sub="" if title and v["sub"].lower() in title.lower() else v["sub"])
+            return [dict(t="gambar", view=v, kind=(choice or {}).get("kind", ""), tables=[report.brief(t) for t in v["tables"]], notes=v["notes"])]
+        return self._deck(path, overwrite, lang, blocks)
+
+    def _deck(self, path, overwrite, lang, compose):
+        lang = self.s.settings.file_lang(lang)
+        target = self.s._target(path, overwrite, ".pptx")
+        blocks = compose()
+        name = self.s.book.name
+        footer = walk(J(", ", [x for x in (name, low(objects.label(self.s.book)), T("dibuat dengan Divo {0}", __version__)) if x]), lang, self.dec)
+        blocks = walk(blocks, lang, self.dec)
+        return dict(path=self.s._put(target, lambda: pptx.write(target, blocks, footer, lang, self.dec)))
+
     def report_page(self, id):
         x = self._reports.get(id)
         if x is None:
@@ -625,7 +697,7 @@ class Api:
 ALLOWED = {n for n in vars(Api) if not n.startswith("_") and n not in ("dec", "told")}
 LIGHT = {"fx_list", "fx_names", "fx_try", "fx_practice", "excel_links", "lct", "lct_rinci", "lct_banding", "lct_formulir", "lct_upload", "lct_excel", "alat", "alat_rinci", "alat_ikon", "alat_upload", "alat_ekspor", "pfd", "pfd_usul", "pfd_neraca", "trouble", "notice", "versions", "compare_versions", "ping", "table", "stock", "problem", "chart", "find", "options", "compare", "problems", "files", "dialog", "view", "diagram", "names", "save_view", "save_image", "catalog", "extract", "copy_extract",
          "save_extract", "sections", "report", "open_file", "report_page", "report_images",
-         "sens_items", "sens_start", "sens_stop", "sens_state", "sens_save", "keuangan", "keu_ekspor"}      # tidak mengubah apa pun, jadi tidak perlu mengirim seluruh keadaan
+         "pptx", "pptx_view", "sens_items", "sens_start", "sens_stop", "sens_state", "sens_save", "slide_items", "slide", "keuangan", "keu_ekspor"}      # tidak mengubah apa pun, jadi tidak perlu mengirim seluruh keadaan
 
 
 def native_dialog(mode, name, kinds, session) -> str | None:
@@ -642,7 +714,7 @@ def native_dialog(mode, name, kinds, session) -> str | None:
     return got.stdout.strip() if got.returncode == 0 else None
 
 
-_KINDS = dict(divo=T("Proyek Divo"), excel=T("Excel atau CSV"), png=T("Gambar PNG"), svg=T("Gambar SVG"), laporan=T("Laporan PDF"), json=T("Berkas JSON"))
+_KINDS = dict(divo=T("Proyek Divo"), excel=T("Excel atau CSV"), png=T("Gambar PNG"), svg=T("Gambar SVG"), laporan=T("Laporan PDF"), pptx=T("Presentasi PowerPoint"), json=T("Berkas JSON"))
 _DIALOG = """
 import sys, tkinter
 from tkinter import filedialog

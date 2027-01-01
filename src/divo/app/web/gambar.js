@@ -2,7 +2,7 @@
 // Dipakai layar Hasil, dasbor, ekspor, dan halaman laporan, jadi tidak tahu apa-apa tentang aplikasinya.
 import {tr} from './bahasa.js';
 import {esc, num} from './dasar.js';
-import {plot, fold, ticks} from './grafik.js';
+import {plot, fold, ticks, yearMarks} from './grafik.js';
 
 const C = i => i >= 0 && i < 8 ? `var(--s${i})` : 'var(--sx)';
 const pen = document.createElement('canvas').getContext('2d');
@@ -83,6 +83,61 @@ export function tornado(el, {rows, base, unit, title = '', low = '', high = ''})
   el.innerHTML = legend([[C(0), low], [C(1), high]]) + svg(W, H, tr('Grafik {0} dalam {1}', title, unit), g);
   hover(el, e => { const i = e?.target.closest?.('[data-i]')?.dataset.i; if (i === undefined) return null; const r = rows[i];
     return `<b>${esc(r.n)}</b>${lines([[`<i style="background:${C(0)}"></i> ${esc(r.loAt)}`, `${num(r.lo)} (${delta(r.lo)})`], [`<i style="background:${C(1)}"></i> ${esc(r.hiAt)}`, `${num(r.hi)} (${delta(r.hi)})`]])}${esc(unit)}`; });
+}
+
+// ---- Sebaran hasil Monte Carlo: berapa hitungan jatuh di setiap rentang nilai
+const DASHED = 'repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)';
+export function histogram(el, {values, unit, marks = [], base = null, title = '', height = 260}) {
+  const v = values.filter(x => x !== null);
+  let lo = Math.min(...v), hi = Math.max(...v);
+  const flat = hi - lo <= 1e-9 * Math.max(1, Math.abs(hi));              // semua hitungan sama: satu batang di tengah
+  if (flat) { const pad = Math.abs(hi) * .01 || 1; lo -= pad; hi += pad; }
+  const K = flat ? 5 : Math.max(8, Math.min(30, Math.round(Math.sqrt(v.length) * 1.3))), step = (hi - lo) / K, count = Array(K).fill(0);
+  v.forEach(x => count[Math.min(K - 1, Math.max(0, Math.floor((x - lo) / step)))]++);
+  const W = Math.max(260, el.clientWidth || 640), H = height, top = 46, bottom = 22;
+  const T = ticks(0, Math.max(...count), 4), most = T.at(-1), left = 14 + 7 * Math.max(...T.map(t => num(t).length)), right = 16;
+  const X = x => left + (x - lo) / (hi - lo) * (W - left - right), Y = c => top + (1 - c / most) * (H - top - bottom);
+  let g = `<text x="2" y="12" class="m">${tr('Hitungan')}</text>`, tail = -99;
+  for (const t of T) g += `<path d="M${left} ${Y(t)}H${W - right}" stroke="var(--grid)"/><text x="${left - 6}" y="${Y(t) + 4}" text-anchor="end" class="m">${num(t)}</text>`;
+  for (const t of ticks(lo, hi, Math.max(2, Math.floor((W - left) / 110)))) {
+    const text = num(t, 4), w = wide(text) / 2;
+    if (t < lo || t > hi || X(t) - w < tail + 10 || X(t) + w > W) continue;
+    tail = X(t) + w; g += `<text x="${X(t)}" y="${H - 6}" text-anchor="middle" class="m">${text}</text>`;
+  }
+  count.forEach((c, i) => { if (c) g += `<rect x="${X(lo + i * step) + 1}" y="${Y(c)}" width="${Math.max(1, X(lo + step) - X(lo) - 2)}" height="${Y(0) - Y(c)}" fill="var(--s0)"/>`; });
+  g += `<path d="M${left} ${Y(0)}H${W - right}" stroke="var(--axis)"/>`;
+  if (base !== null) g += `<path d="M${X(base)} ${top - 4}V${Y(0)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`;
+  marks.forEach(([name, x], i) => { const y = 12 + (i % 2) * 15, half = wide(name, 11) / 2;       // berselang-seling supaya tidak bertumpuk
+    g += `<path d="M${X(x)} ${y + 4}V${Y(0)}" stroke="var(--ink)"/><text x="${Math.max(left + half, Math.min(W - half, X(x)))}" y="${y + 1}" text-anchor="middle" font-size="11">${esc(name)}</text>`; });
+  el.innerHTML = legend([['var(--s0)', tr('Hitungan')], [DASHED, tr('Tanpa perubahan'), true]]) + svg(W, H, tr('Grafik {0} dalam {1}', title, unit), g);
+  hover(el, e => {
+    if (!e) return null;
+    const x = e.clientX - el.querySelector('svg').getBoundingClientRect().left, i = Math.floor((lo + (x - left) / (W - left - right) * (hi - lo) - lo) / step);
+    if (i < 0 || i >= K) return null;
+    return `<b>${num(lo + i * step, 5)} … ${num(lo + (i + 1) * step, 5)}</b> ${esc(unit)}${lines([[tr('Hitungan'), num(count[i])], [tr('Persen'), num(100 * count[i] / v.length, 3)]])}`;
+  });
+}
+
+// ---- Pita: rentang P10 sampai P90 dan nilai tengah per tahun
+export function band(el, {years, lo, mid, hi, base, unit, height = 260}) {
+  const n = years.length, W = Math.max(260, el.clientWidth || 640), H = height, top = 24, bottom = 22;
+  const min = Math.min(...lo, ...base), max = Math.max(...hi, ...base);
+  const T = ticks(min < max * .6 ? Math.min(0, min) : min, max > min ? max : min + 1, Math.max(3, Math.floor(H / 46)));
+  const left = 14 + 7 * Math.max(...T.map(t => num(t, 4).length)), right = 16;
+  const X = i => left + (W - left - right) * (n > 1 ? i / (n - 1) : .5), Y = y => top + (T.at(-1) - y) / (T.at(-1) - T[0]) * (H - top - bottom);
+  const path = y => y.map((v, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(v)}`).join('');
+  let g = `<text x="2" y="12" class="m">${esc(unit)}</text>`;
+  for (const t of T) g += `<path d="M${left} ${Y(t)}H${W - right}" stroke="var(--grid)"/><text x="${left - 6}" y="${Y(t) + 4}" text-anchor="end" class="m">${num(t, 4)}</text>`;
+  const every = Math.ceil(44 / Math.max(1, (W - left - right) / Math.max(1, n - 1)));
+  years.forEach((y, i) => { if (i === n - 1 || i % every === 0 && X(n - 1) - X(i) > 46) g += `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === n - 1 && n > 1 ? 'end' : 'middle'}" class="m">${y}</text>`; });
+  g += `<path d="${path(hi)}${lo.map((v, i) => `L${X(i)} ${Y(v)}`).reverse().join('')}Z" fill="var(--s0)" opacity=".25"/>`;
+  g += `<path d="${path(mid)}" fill="none" stroke="var(--s0)" stroke-width="2"/><path d="${path(base)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`;
+  el.innerHTML = legend([['color-mix(in srgb,var(--s0) 30%,transparent)', tr('P10 sampai P90')], ['var(--s0)', 'P50', true], [DASHED, tr('Tanpa perubahan'), true]]) + svg(W, H, tr('Grafik {0} dalam {1}', tr('Emisi per tahun'), unit), g + `<path class="h" stroke="var(--ink)" stroke-dasharray="2 2" visibility="hidden"/>`);
+  const rule = el.querySelector('.h');
+  hover(el, e => { if (!e) { rule.setAttribute('visibility', 'hidden'); return null; }
+    const x = e.clientX - el.querySelector('svg').getBoundingClientRect().left, i = years.reduce((b, _, k) => Math.abs(X(k) - x) < Math.abs(X(b) - x) ? k : b, 0);
+    rule.setAttribute('d', `M${X(i)} ${top}V${H - bottom}`); rule.setAttribute('visibility', 'visible');
+    return `<b>${years[i]}</b> ${esc(unit)}${lines([['P90', num(hi[i])], ['P50', num(mid[i])], ['P10', num(lo[i])], [tr('Tanpa perubahan'), num(base[i])]])}`; });
 }
 
 // ---- Menata simpul ke kolom, juga bila rantainya berputar (panas buang menjadi listrik)
@@ -171,7 +226,7 @@ export function macc(el, d, {height = 340, title = ''} = {}) {
   for (const v of T) g += `<path d="M${left} ${Y(v)}H${W - right}" stroke="var(--grid)"/><text x="${left - 6}" y="${Y(v) + 4}" text-anchor="end" class="m">${num(v, 4)}</text>`;
   const XT = ticks(0, sum, Math.max(2, Math.floor((W - left) / 110))).filter(v => v <= sum * 1.0001);
   for (const v of XT) g += `<path d="M${X(v)} ${H - bottom}v4" stroke="var(--axis)"/><text x="${X(v)}" y="${H - bottom + 17}" text-anchor="middle" class="m">${num(v, 4)}</text>`;
-  g += `<text x="${W - right}" y="${H - 5}" text-anchor="end" class="m">${tr('Potensi setiap langkah, berjajar ({0})', esc(d.satuan_potensi))}</text>`;
+  g += `<text x="${W - right}" y="${H - 5}" text-anchor="end" class="m">${d.cara === 'urut' ? tr('Potensi berurutan, tanpa hitung ganda ({0})', esc(d.satuan_potensi)) : tr('Potensi setiap langkah, berjajar ({0})', esc(d.satuan_potensi))}</text>`;
   L.forEach((s, i) => { const x = X(at), w = Math.max(2, X(at + s.potensi) - x), y = Math.min(Y(0), Y(s.biaya)), h = Math.max(1.5, Math.abs(Y(s.biaya) - Y(0))); at += s.potensi;
     const cx = Math.max(x + w / 2, tail + 13), ty = s.biaya >= 0 ? y - 6 : y + h + 14; tail = cx + wide(String(s.no)) / 2;
     g += `<g data-i="${i}"><rect x="${x}" y="${top}" width="${Math.max(6, w)}" height="${H - top - bottom}" fill="transparent"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C(KINDS.indexOf(s.jenis))}" stroke="var(--panel)" stroke-width="${w > 6 ? 1.5 : 0}"/>${w > 130 && h > 24 ? `<text x="${x + 8}" y="${s.biaya >= 0 ? y + 17 : y + h - 8}" fill="var(--panel)" class="on">${esc(cut(s.langkah, w - 16))}</text>` : ''}</g>`; top_ += `<text x="${cx}" y="${ty}" text-anchor="middle" font-weight="600" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${s.no}</text>`; });
@@ -181,16 +236,73 @@ export function macc(el, d, {height = 340, title = ''} = {}) {
   hover(el, e => { const i = e?.target.closest?.('[data-i]')?.dataset.i; if (i === undefined) return null; const s = L[i]; return `<b>${s.no}. ${esc(s.langkah)}</b>${lines([[tr('Biaya'), `${num(s.biaya, 4)} ${esc(d.satuan)}`], [tr('Potensi'), `${num(s.potensi, 4)} ${esc(d.satuan_potensi)}`], [tr('Teknologi acuan'), esc(s.acuan)]])}`; });
 }
 
+// ---- Wedge: jarak dari garis acuan ke garis skenario, satu lapisan untuk tiap kelompok teknologi
+let hatches = 0;
+export function wedge(el, d, {height = 340, title = '', at = null} = {}) {
+  const w = d.wedge, years = w.tahun, n = years.length, W = Math.max(250, el.clientWidth || 720), H = height, top = 24, bottom = 22;
+  const low = w.skenario.map((s, i) => s - w.naik[i]), T = ticks(Math.min(0, ...low), Math.max(0, ...w.acuan, ...w.skenario) || 1, Math.max(3, Math.floor(H / 46))), lo = T[0], hi = T.at(-1);
+  const names = w.nama.map(x => cut(x, 120)), right = 10 + Math.max(...names.map(x => wide(x))), left = 14 + 7 * Math.max(...T.map(v => num(v, 4).length));
+  const X = i => left + (W - left - right) * (n > 1 ? i / (n - 1) : .5), Y = v => top + (hi - v) / (hi - lo) * (H - top - bottom);
+  const path = v => v.map((y, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(y)}`).join(''), back = v => v.map((y, i) => `L${X(i)} ${Y(y)}`).reverse().join('');
+  const keep = new Set(w.lapisan.map((l, j) => [j, Math.max(0, ...l.y)]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]));
+  const colors = w.lapisan.map((_, j) => keep.has(j) ? C(j) : 'var(--sx)'), up = [...low], any = w.naik.some(v => v > (hi - lo) / 400), id = `arsir-${++hatches}`;
+  let g = `<defs><pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="var(--ink)" opacity=".55"/></pattern></defs><text x="2" y="12" class="m">${esc(d.satuan)}</text>`;
+  for (const v of T) g += `<path d="M${left} ${Y(v)}H${W - right}" stroke="var(--grid)"/><text x="${left - 6}" y="${Y(v) + 4}" text-anchor="end" class="m">${num(v, 4)}</text>`;
+  const every = Math.ceil(44 / Math.max(1, (W - left - right) / Math.max(1, n - 1)));
+  years.forEach((y, i) => { if (i === n - 1 || i % every === 0 && X(n - 1) - X(i) > 46) g += `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === n - 1 && n > 1 ? 'end' : 'middle'}" class="m">${y}</text>`; });
+  g += `<path d="${path(low)}L${X(n - 1)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="var(--strip)"/>`;
+  w.lapisan.forEach((l, j) => { if (!l.y.some(v => v > 0)) return; const a = [...up]; l.y.forEach((v, i) => up[i] += v); g += `<path d="${path(up)}${back(a)}Z" fill="${colors[j]}" stroke="var(--panel)" stroke-width="1.5"/>`; });
+  if (any) g += `<path d="${path(w.skenario)}${back(low)}Z" fill="url(#${id})"/>`;
+  g += `<path d="${path(w.acuan)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/><path d="${path(w.skenario)}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  g += `<path d="M${left} ${Y(0)}H${W - right}" stroke="var(--axis)"/>`;
+  const ends = [[names[0], Y(w.acuan.at(-1))], [names[1], Y(w.skenario.at(-1))]].sort((a, b) => a[1] - b[1]);
+  if (ends[1][1] - ends[0][1] < 15) { const mid = (ends[0][1] + ends[1][1]) / 2; ends[0][1] = mid - 8; ends[1][1] = mid + 8; }
+  ends.forEach(([t, y]) => g += `<text x="${W - right + 7}" y="${y + 4}">${esc(t)}</text>`);
+  g += yearMarks(d.catatan, years, X, top, H - bottom, W);
+  const mark = years.indexOf(at); if (mark >= 0) g += `<path d="M${X(mark)} ${top}V${H - bottom}" stroke="var(--ink)" opacity=".45"/>`;
+  const items = [...w.lapisan.map((l, j) => [colors[j], l.n, l.y.some(v => v > 0)]).filter(x => x[2]), ...(any ? [['repeating-linear-gradient(45deg,var(--ink) 0 2px,var(--strip) 2px 4px)', tr('Diarsir: tambahan dari proses yang emisinya naik')]] : []), ['var(--strip)', tr('Emisi yang tersisa')]];
+  el.innerHTML = legend(items.map(([c, t]) => [c, t])) + svg(W, H, tr('Grafik wedge {0}', title), g + `<path class="h" stroke="var(--ink)" stroke-dasharray="2 2" visibility="hidden"/>`);
+  const rule = el.querySelector('.h');
+  hover(el, e => { if (!e) { rule.setAttribute('visibility', 'hidden'); return null; }
+    const x = e.clientX - el.querySelector('svg').getBoundingClientRect().left, i = years.reduce((b, _, k) => Math.abs(X(k) - x) < Math.abs(X(b) - x) ? k : b, 0);
+    rule.setAttribute('d', `M${X(i)} ${top}V${H - bottom}`); rule.setAttribute('visibility', 'visible');
+    return `<b>${years[i]}</b> ${esc(d.satuan)}${lines([[esc(w.nama[0]), num(w.acuan[i])], ...w.lapisan.map((l, j) => [`<i style="background:${colors[j]}"></i> ${esc(l.n)}`, l.y[i] ? '−' + num(l.y[i]) : '']).filter(r => r[1]), ...(w.naik[i] ? [[tr('Kenaikan'), '+' + num(w.naik[i])]] : []), [`<b>${esc(w.nama[1])}</b>`, `<b>${num(w.skenario[i])}</b>`]])}`; });
+}
+
+// ---- Tangga: dari emisi awal ke emisi akhir, satu anak tangga untuk tiap penyebab
+export function steps(el, d, {title = ''} = {}) {
+  const B = d.batang, W = Math.max(250, el.clientWidth || 640), RH = 30, top = 26, H = top + B.length * RH + 6, signed = v => v > 0 ? '+' + num(v, 4) : num(v, 4);
+  const side = Math.min(W * .38, Math.max(...B.map(b => wide(b.n, 12, true))) + 14), right = 72;
+  let run = 0; const rows = B.map(b => { const from = b.jenis === 'total' ? 0 : run, to = b.jenis === 'total' ? b.v : run + b.v; run = to; return {...b, from, to}; });
+  const T = ticks(Math.min(0, ...rows.map(r => r.to)), Math.max(0, ...rows.map(r => r.to)) || 1, Math.max(3, Math.floor((W - side - right) / 90))), lo = T[0], hi = T.at(-1);
+  const X = v => side + (v - lo) / (hi - lo) * (W - side - right), color = r => r.jenis === 'total' ? 'var(--axis)' : r.v < 0 ? C(0) : C(1);
+  let g = `<text x="0" y="${top - 12}" class="m">${esc(cut(d.satuan, side - 8))}</text>`, tail = -99;
+  for (const v of T) { const t = num(v, 4), half = wide(t) / 2, ok = X(v) - half > tail + 8; if (ok) tail = X(v) + half; g += `<path d="M${X(v)} ${top - 4}V${H - 6}" stroke="var(--grid)"/>${ok ? `<text x="${X(v)}" y="${top - 9}" text-anchor="middle" class="m">${t}</text>` : ''}`; }
+  g += `<path d="M${X(0)} ${top - 4}V${H - 6}" stroke="var(--axis)"/>`;
+  rows.forEach((r, i) => {
+    const y = top + i * RH, mid = y + RH / 2, a = X(Math.min(r.from, r.to)), size = Math.abs(X(r.to) - X(r.from)), total = r.jenis === 'total';
+    g += `<g data-i="${i}"><rect x="0" y="${y}" width="${W}" height="${RH}" fill="transparent"/><text x="0" y="${mid + 4}"${total ? ' font-weight="600"' : ''}>${esc(cut(r.n, side - 10))}</text>`;
+    if (r.v) g += `<rect x="${a}" y="${mid - 8}" width="${Math.max(1, size)}" height="16" fill="${color(r)}"/>`;
+    if (i < rows.length - 1) g += `<path d="M${X(r.to)} ${mid + 8}V${mid + RH - 8}" stroke="var(--axis)" stroke-dasharray="2 2"/>`;
+    g += `<text x="${a + size + 6}" y="${mid + 4}" stroke="var(--panel)" stroke-width="4" paint-order="stroke"${total ? ' font-weight="600"' : ''}>${total ? num(r.v, 4) : signed(r.v) || '0'}</text></g>`;
+  });
+  el.innerHTML = legend([[C(0), tr('Menurunkan')], [C(1), tr('Menaikkan')], ['var(--axis)', tr('Jumlah emisi')]]) + svg(W, H, tr('Grafik {0} dalam {1}', title, d.satuan), g);
+  const diff = B.at(-1).v - B[0].v;
+  hover(el, e => { const i = e?.target.closest?.('[data-i]')?.dataset.i; if (i === undefined) return null; const r = rows[i];
+    return `<b>${esc(r.n)}</b>${lines([[r.jenis === 'total' ? tr('Emisi') : tr('Perubahan'), `${r.jenis === 'total' ? num(r.v) : signed(r.v) || '0'} ${esc(d.satuan)}`], ...(r.jenis === 'total' || !diff ? [] : [[tr('Bagian dari selisih'), `${num(100 * r.v / diff, 3)}%`]])])}`; });
+}
+
 // ---- Memilih gambar untuk satu tampilan
 const stacks = q => q.measure !== 'umur' && !!q.total || q.value === 'persen';      // yang tidak dijumlahkan tidak boleh ditumpuk
 export const kindsOf = q => q.by === 'total' ? [['garis', tr('Garis')], ['batang', tr('Batang')]] : stacks(q) ? [['area', tr('Area bertumpuk')], ['batang', tr('Batang bertumpuk')], ['garis', tr('Garis')]] : [['garis', tr('Garis')], ['kelompok', tr('Batang')]];
 export const kindOf = (q, wish) => { const K = kindsOf(q); return K.some(k => k[0] === wish) ? wish : stacks(q) && (q.years.length <= 8 || ['pensiun', 'sisa_nilai'].includes(q.measure)) ? 'batang' : K[0][0]; };
-export const drawn = v => !v.empty && ['grafik', 'sankey', 'manfaat', 'abatement', 'teknologi'].includes(v.what);
+export const drawn = v => !v.empty && ['grafik', 'sankey', 'manfaat', 'abatement', 'teknologi', 'penyebab'].includes(v.what);
 export function draw(el, v, {kind = '', height = 300, move = null, open = null} = {}) {
   const d = v.data, title = `${v.title} ${v.sub || ''}`;
-  if (v.what === 'grafik') return plot(el, {years: d.years, series: fold(d.series), unit: d.unit, kind: kindOf(d, kind), net: d.total, title, height});
+  if (v.what === 'grafik') return plot(el, {years: d.years, series: fold(d.series), unit: d.unit, kind: kindOf(d, kind), net: d.total, title, height, marks: d.catatan});
   if (v.what === 'sankey') return sankey(el, d, {height, title, move, open});
   if (v.what === 'abatement') return macc(el, d, {height, title});
+  if (v.what === 'penyebab') return d.chart === 'wedge' ? wedge(el, d, {height, title, at: v.choice.year}) : steps(el, d, {title});
   if (v.what === 'manfaat') return hbars(el, {title, unit: tr('Nilai kini tambahan biaya, {0}', d.uang), total: tr('Tambahan biaya'), parts: [tr('Investasi'), tr('Operasi'), tr('Energi dan bahan')],
     rows: d.baris.filter(r => !r.acuan).map(r => ({n: r.skenario, sub: r.per_ton === null ? tr('Tidak menurunkan emisi') : `${num(r.per_ton, 3)} ${d.satuan}`, total: r.tambahan, parts: {[tr('Investasi')]: r.selisih.investasi, [tr('Operasi')]: r.selisih.operasi, [tr('Energi dan bahan')]: r.selisih.energi_bahan}}))});
   if (v.what === 'teknologi') return hbars(el, {title, unit: d.satuan, parts: d.bagian, line: d.patokan, lineLabel: d.marginal ? tr('Biaya satu satuan tambahan') : tr('Rata-rata'), total: tr('Jumlah'),
@@ -216,7 +328,7 @@ export function picture(el, {title = '', sub = '', foot = ''} = {}) {
   if (title) { y += 15; g += `<text x="${P}" y="${y}" font-size="16" font-weight="600">${esc(title)}</text>`; y += 6; }
   if (sub) { y += 13; g += `<text x="${P}" y="${y}" class="m">${esc(cut(sub, W))}</text>`; y += 6; }
   let x = P; const items = [...el.querySelectorAll('.leg span')]; if (items.length) y += 16;
-  for (const s of items) { const i = s.querySelector('i'), t = s.textContent, w = wide(t) + (i ? 16 : 0) + 16; if (x + w > W + P && x > P) { x = P; y += 18; } const thin = i?.style.height === '2px'; if (i) g += `<rect x="${x}" y="${y - (thin ? 5 : 9)}" width="10" height="${thin ? 2 : 10}" fill="${esc(i.style.background)}"/>`; g += `<text x="${x + (i ? 15 : 0)}" y="${y}">${esc(t)}</text>`; x += w; }
+  for (const s of items) { const i = s.querySelector('i'), t = s.textContent, w = wide(t) + (i ? 16 : 0) + 16; if (x + w > W + P && x > P) { x = P; y += 18; } const thin = i?.style.height === '2px'; const bg = i?.style.background || '', fill = bg.includes('gradient') ? 'var(--axis)' : bg; if (i) g += `<rect x="${x}" y="${y - (thin ? 5 : 9)}" width="10" height="${thin ? 2 : 10}" fill="${esc(fill)}"/>`; g += `<text x="${x + (i ? 15 : 0)}" y="${y}">${esc(t)}</text>`; x += w; }
   y += 8; inner.setAttribute('x', P); inner.setAttribute('y', y); inner.removeAttribute('role'); const all = y + H + (foot ? 26 : 10); if (foot) g += `<text x="${P}" y="${all - 9}" class="m" font-size="11">${esc(foot)}</text>`;
   const text = `<svg xmlns="http://www.w3.org/2000/svg" width="${W + 2 * P}" height="${all}" viewBox="0 0 ${W + 2 * P} ${all}" font-family="Segoe UI,Arial,sans-serif" font-size="12"><style>text{fill:${vars['--ink']}}.m{fill:${vars['--mute']}}.on{fill:#fff}</style><rect width="100%" height="100%" fill="#fff"/>${g}${new XMLSerializer().serializeToString(inner)}</svg>`;
   return text.replace(/var\((--\w+)\)/g, (_, v) => vars[v] || '#000');

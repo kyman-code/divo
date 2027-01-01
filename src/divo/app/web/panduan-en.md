@@ -142,10 +142,28 @@ A scenario stores only the data that differ from its parent. Changing a parent c
 
 - **Add scenario** creates a child. **Combine** uses the changes of several scenarios at once; if they conflict, the top one is used.
 - **Mode** decides how it is calculated: [optimization or accounting](#optimization-and-accounting).
+- **Horizon** (for optimization mode) chooses [year by year or whole period](#year-by-year-or-whole-period).
 - The lower part of the screen compares the data of two scenarios, with the reason for each difference.
 - **Other actions…** contains copy, rename, change parent, copy results into accounting, and delete.
 
 Historical years are entered only in Base data, so that all scenarios start from the same situation.
+
+## Several factories
+
+One project can hold several factories. Open the **Model** menu, **Add factory…**, and name the current factory and the new one. The new factory starts out exactly like the first.
+
+- **Factory** in the top bar chooses the factory you are filling in or looking at. What you change while one factory is chosen applies only to it, except shared data: project settings other than the carbon price, and combined limits.
+- Data you have not changed follows the first factory. Changing the first factory also changes the others wherever they have no input of their own. Prices too: they can be entered for one factory. All factories have the same list of scenarios.
+- Rows marked **own** already differ from the first factory. Right-click, **Follow the first factory**, to drop the difference. Under **All**, the **differs** mark names the factories that fill the row in themselves.
+- Existing capacity is stored as a whole per factory. Once you change one installation year in a factory, that factory keeps all installation years of the technology, and later changes to that data in the first factory no longer carry over. In Excel or CSV, write all installation years of that factory.
+- Emission limits and carbon budgets have the property **Factory scope**. **Each factory** means the same figure applies to every factory, unless a factory enters its own. **All factories combined** means one figure for the total of all factories, and emissions are cut where it is cheapest.
+- In Results, **All factories** shows the total. Break a chart down by **Factory** to compare the pathways of the factories. The abatement curve, technology choice, and calibration need one factory, so choose it first.
+- A report or PowerPoint for all factories holds the total, the comparison between factories, and an abatement curve per factory. With one factory chosen it covers that factory only.
+- Excel and CSV files gain a **Factory** column. Empty means the row applies to every factory that does not set its own.
+
+Deleting a factory removes its own inputs, and can be undone. The first factory cannot be deleted. There are no material flows between factories, such as clinker sent to another plant.
+
+A project with more than one factory can only be opened by Divo 2.0 or later. Before writing it, Divo saves a copy of the original file in the same folder. A single-factory project keeps its shape.
 
 ## Stock
 
@@ -164,7 +182,7 @@ The **Replacement method** is chosen for each technology:
 
 In optimization mode the solver decides the amounts. In accounting mode you enter them in the **Analyst's plan**.
 
-Optimization runs year by year. Early retirement is therefore judged by the savings of that year only: the fixed operating cost that no longer has to be paid and cheaper operation, compared with the annualized investment of the replacement. The remaining life of the asset is not weighed.
+With the year-by-year horizon, early retirement is judged by the savings of that year only: the fixed operating cost that no longer has to be paid and cheaper operation, compared with the annualized investment of the replacement. The remaining life of the asset is not weighed. With the [whole period](#year-by-year-or-whole-period), the savings of all the years left in the simulation are weighed.
 
 ## Calculation
 
@@ -187,6 +205,7 @@ While it is calculating you can keep using the other screens or press **Stop**.
 Choose the type of view in the row of tabs, then set the scenarios, years, and units. **More options** contains filters and the form of the view.
 
 - **To dashboard** saves the view with its settings.
+- **Year notes…** marks important years on charts by year, such as the start of a policy or a target year. Write one note per line, the year and then the text. The line appears on screen, in the report, and in PowerPoint, and is saved in the project.
 - **Export…** writes the table to Excel or CSV, or the picture to PNG or SVG.
 - If a message says that results no longer match the latest data, press F9.
 
@@ -218,6 +237,13 @@ The difference between each scenario and the reference scenario: added cost, avo
 
 Each measure is compared with the reference technology for the same product. The height of a bar is the cost per tonne of CO2, its width is the reduction potential.
 
+There are two **Method** choices:
+
+- **Sequential** (default). The cheapest measure is applied first, as far as it can go. The next one is computed from the state after it, so the potentials can be added up: the end of the curve equals the emissions with all measures applied at once. The order is the order of application, so a measure can cost less than the one before it.
+- **One by one**. Each measure is compared on its own with the calculated result, as in version 1.2. Two measures that affect each other are counted twice, so their widths must not be added up.
+
+An example of the sequential effect: after the electric furnace is applied, a measure that saves glass saves glass from the electric furnace, which emits less, so its potential falls. An unticked measure is skipped, and the measures after it are computed again.
+
 - A negative cost means that the measure saves money.
 - You can change the reference technology under **More options**, and switch measures off with their tick in the table.
 - The costs use the social discount rate without taxes and subsidies, so they can differ from the choice of the solver, which uses the company's discount rate.
@@ -225,6 +251,25 @@ Each measure is compared with the reference technology for the same product. The
 ### Technology choice
 
 Why each technology is used or not in a year: the cost per unit of product, the capacity available, and the binding limits. Intermediate products are valued at the cost of one additional unit.
+
+### Causes
+
+Why emissions fall or rise. The difference is split into six causes, and the six add up exactly to the difference, with nothing left over (LMDI method, Ang 2005). What is split is net Scope 1 plus Scope 2 on the basis set for the project.
+
+- **Compare with**: a reference scenario, or **Between years** for one scenario in two years.
+- **Wedge**: from the reference line to the scenario line, one layer for each process, year by year. The hatched part is what is added by processes whose emissions rise.
+- **By cause**: steps from the reference emissions to the scenario emissions in the chosen year.
+
+| Cause | What it means |
+|---|---|
+| Output | More or less product is made |
+| Energy use per product | Energy and fuel per unit of product |
+| Fuel switch | Each fuel's share of a process's energy, and its emission factor |
+| Electricity factor | Emissions per unit of bought electricity or other bought energy, including own generation that replaces purchases |
+| Process emissions | Non-combustion emissions per unit of product |
+| CO2 capture | CO2 that is captured |
+
+The technology groups in the wedge are the processes, because the technologies within one process replace each other. When the products have different units, output is counted as an index against the base year. All three tables go out with **Export**, and the report has a **Causes of emission change** section.
 
 ### Calibration
 
@@ -265,6 +310,34 @@ In an optimization scenario every test is optimized again; in an accounting scen
 
 To check a row yourself: change that figure in Data by the same percentage, calculate, and compare the cost per tonne with the one on Cost-benefit; they must be the same. Other formulas that refer to the figure do not follow inside a test.
 
+### Sliders
+
+For trying assumptions while watching the chart. Choose the **Test type** **Sliders** on the **Sensitivity** tab, then move a figure; the result is calculated again each time a slider is released.
+
+- Up to six figures at once: carbon price, discount rate, energy and material prices, production, and investment per technology. You can change which ones are shown in the list under the sliders.
+- A percentage is a change from the figure in that scenario. If the scenario has no carbon price yet, the slider sets one in USD per tonne of CO2.
+- Shown: total cost, cumulative emissions, emissions in the last year, emissions per year against the project, the choices that changed, and the sequential abatement curve for the chosen **Curve year**.
+- Moving a slider does not change the project. **Save to scenario** writes the figures to the chosen scenario (its children follow), and can be undone. After saving, press **Calculate**. **Reset** puts every slider back to zero.
+- Historical years do not change, because they are always read from the base data. A saved figure becomes a plain number; a formula in that cell is replaced.
+
+### Monte Carlo
+
+A tornado test changes one figure at a time. Monte Carlo changes every uncertain figure at once, many times, which shows how widely the result can spread.
+
+1. On the **Sensitivity** tab, choose the **Test type** **Monte Carlo**, then the **Scenario** and the **Reference scenario**.
+2. Tick the uncertain figures and fill in the **Lower bound** and **Upper bound**. The list is the same as for the tornado test. Leave **Most likely** empty if every value in the range is equally likely; fill it in if one value is more likely (triangular distribution). For figures in percent, 0 means the figure in the project.
+3. Set the **Number of runs** (500 by default, at most 10,000) and the **Random seed**, then press **Run simulation**. **Stop** cancels it.
+
+What you see:
+
+- P10, P50, P90 of total cost, cumulative emissions, and cost per tonne. P50 is the middle value; 8 in 10 runs lie between P10 and P90. The bar chart shows the spread of all runs.
+- **Emissions per year**: the P10 to P90 band, the P50 line, and the line without changes.
+- **How often technologies are installed** (optimization scenarios): in how many runs each one is built or fitted as a retrofit, and its first year.
+
+The same random seed with the same input repeats the same result. The ranges are your choice, not data, so P10 and P90 are only as good as the ranges. Figures are drawn independently of each other: links between them, such as a gas price rising with the coal price, are not modelled. Your project does not change, and the ranges are not saved in the project file; **Export…** to Excel holds the ranges used and the result of every run.
+
+The time needed is the number of runs times the time of one **Calculate**, twice that if the reference scenario is different. The small cement example takes about two to three minutes for 500 runs. The whole-horizon method is slower; start with 100 runs.
+
 ## Dashboard
 
 A collection of views from the Results screen. Add them with the **To dashboard** button.
@@ -300,7 +373,7 @@ Check these before using the figures for a decision:
 - For equipment with a shorter lifetime than the technology it is fitted to, the cost of replacing it is not counted.
 - Several savings on the same technology cannot always be added up.
 - Solar is calculated per year, without telling day from night. Enter its area or maximum capacity, and its [maximum share of supply](#energy-supply).
-- Optimization runs year by year. A cheap LCT installed first can delay CCS on the same equipment, so the cost of a year or two after that goes up.
+- With the year-by-year horizon, a cheap LCT installed first can delay CCS on the same equipment, so the cost of a year or two after that goes up. The [whole period](#year-by-year-or-whole-period) horizon looks ahead before installing.
 
 **Add your own LCT…** asks for a source for every figure. To add many at once, create the example Excel sheet, fill it in, then import it. **Export to propose…** writes your additions to Excel so you can send them to the pack's maintainer.
 
@@ -402,7 +475,7 @@ Data may be entered in the unit of their source, for example USD/t, GJ/t, or MWh
 
 ## Optimization and accounting
 
-**Cost optimization**: for each year, the solver finds the combination of technologies, fuels, investment, and retrofits with the lowest cost that meets demand and all limits.
+**Cost optimization**: the solver finds the combination of technologies, fuels, investment, and retrofits with the lowest cost that meets demand and all limits.
 
 **Accounting**: you set the share of each technology and fuel. Missing capacity is built automatically. The shares of one flow must add up to 100%; one of them may be "remainder".
 
@@ -414,10 +487,29 @@ Data may be entered in the unit of their source, for example USD/t, GJ/t, or MWh
 | Fuel mix | You enter | Calculated within the allowed range |
 | Early retirement | You enter | Calculated where allowed |
 | Emission limits | Only checked | Must be met |
+| Carbon budget | Only checked | Must be met with the whole period; only reported year by year |
 
 **Optimize supply only** lets the solver choose the energy suppliers, while technology shares in the processes follow your entries. **Optimize demand only** does the reverse.
 
-All of them use the same data and formulas, so their results can be compared directly. Years are calculated one by one: the solver does not know future prices.
+All of them use the same data and formulas, so their results can be compared directly.
+
+### Year by year or whole period
+
+Choose it in **Horizon**, next to **Mode** on the top bar. The choice is saved per scenario.
+
+| Horizon | How it works | When to use it |
+|---|---|---|
+| **Year by year** (default) | Each year is chosen on its own. Prices and limits of later years are not yet known | To mimic a plant that decides investments on the situation at the time |
+| **Whole period** | All years are chosen at once, with the lowest total cost | To draw a roadmap towards a target, and to use a carbon budget |
+
+With the whole period, the cost of every year is valued at the base year with the project's **social discount rate**, and investment counts as an annual instalment for as long as it falls within the simulation. Results are still reported year by year.
+
+Keep in mind when reading them:
+
+- The whole period treats all future prices, demand and limits as certain. The result is the best path if those forecasts are right, so it tends to be more optimistic than reality.
+- Technologies may be built earlier or later than year by year. To see the difference, copy the scenario or create a child of it, change **Horizon**, calculate, then open **Cost-benefit** with one of the two as the reference. A table of investments brought forward or delayed appears below.
+- Calculation takes longer. With a construction rate limit that has a "rate base", Divo also uses yes or no decisions, which can take longer still.
+- Divo 1.2.1 and earlier cannot open a project that uses the whole period or a carbon budget. When you first save it, a copy of the old file is made in the same folder.
 
 ## Limits
 
@@ -426,12 +518,15 @@ Add one with **Model**, **Add limit…**, then enter its minimum or maximum.
 | Type | Example |
 |---|---|
 | Emissions | Plant emissions at most 500 kt CO2 in 2035 |
+| Carbon budget | Total emissions 2025 to 2040 at most 6,000 kt CO2 |
 | Technology share | Low-clinker cement at most 60% |
 | Mix share | Biomass at most 30% of kiln heat |
 | New construction | New furnaces at most 300 kt per year |
 | Stock | CCS capacity at most 800 kt |
 | Supply | Scrap available 700 kt per year |
 | Retrofit | Kilns changed at most 200 kt per year |
+
+A **carbon budget** limits the total emissions of several years together, not the emissions of each year. Enter one number in **maximum**, then its first and last year in **Properties**, **From year** and **To year**. Empty means the project's base year and end year. The solver is free to share the budget among the years, so it only applies with the [whole period](#year-by-year-or-whole-period). A year-by-year scenario still shows its total emissions in the result notes.
 
 A limit that cannot be met does not make the calculation fail. Divo reports which limits conflict and how large the gap is.
 
@@ -498,9 +593,17 @@ Files can be written in Indonesian or English, see [language](#language). Divo r
 
 ## Report
 
-**Results**, **Create PDF and Word report…** Choose the title, language, scenarios, and sections. The report is made with the Microsoft Edge or Google Chrome that is already on your computer, without the internet.
+**Results**, **Create PDF and Word report…** Choose the title, language, scenarios, and sections. The abatement section holds the sequential curve and then the one-by-one curve. The report is made with the Microsoft Edge or Google Chrome that is already on your computer, without the internet.
 
 If the project contains illustrative data, that mark is printed too.
+
+### PowerPoint
+
+In the same window, **Create PowerPoint…** writes the chosen content as slides. The charts are real PowerPoint charts: colors, titles, and chart types can be changed, and the numbers open with Edit Data. The numbers are the same as on screen. For a single view, use **Export…** in Results, then choose PowerPoint.
+
+A flow diagram (Sankey) cannot be made into a PowerPoint chart, so it is left out; its numbers are in the balance table. Creating PowerPoint does not need Edge or Chrome.
+
+A project that holds year notes can only be opened by Divo 1.3 or later. Before writing it, Divo keeps a copy of the original file in the same folder.
 
 ## Language
 
@@ -526,6 +629,21 @@ Panels can be moved by dragging their title. When the Model panel is closed, the
 Divo does not send data anywhere and does not need the internet. Uninstalling the app does not delete your projects.
 
 The web demo is different: its project exists only in that tab and is lost when the tab closes. Use the demo only for example data.
+
+## Moving from v1.2
+
+The v2.0 installer replaces v1.2 in the same folder. Your projects and settings remain.
+
+- **Results are the same.** A v1.2 project gives the same numbers as long as the new features are not used.
+- **The format changes only when needed.** A project that starts using the whole period, a carbon budget, year notes, or more than one factory can no longer be opened by v1.2. The original file is copied first, in the same folder.
+
+| New | Where |
+|---|---|
+| Several factories | [Several factories](#several-factories) |
+| Whole period and carbon budget | [Year by year or whole period](#year-by-year-or-whole-period) |
+| Causes of emission changes | [Causes](#causes) |
+| Sliders and Monte Carlo | [Sliders](#sliders), [Monte Carlo](#monte-carlo) |
+| PowerPoint | [PowerPoint](#powerpoint) |
 
 ## Moving from v1.1
 

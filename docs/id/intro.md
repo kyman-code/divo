@@ -17,21 +17,23 @@ Divo adalah perangkat lunak pemodelan untuk menjawab satu pertanyaan: **bagaiman
 ## Yang bisa dikerjakan
 
 - Memodelkan rantai proses satu pabrik atau satu sektor: produk, alat, energi, bahan, dan umur alatnya.
-- Mencari kombinasi teknologi termurah setiap tahun, atau menghitung akibat dari rencana yang Anda tentukan sendiri.
+- Mencari kombinasi teknologi termurah, tahun demi tahun atau untuk seluruh periode, atau menghitung akibat dari rencana yang Anda tentukan sendiri.
 - Membandingkan skenario: harga karbon, batas emisi, harga energi, ketersediaan teknologi.
 - Memilih asal listrik: PLN, PLTS atap, PPA, REC, dan kogenerasi.
 - Menerapkan teknologi rendah karbon dari daftar bawaan yang setiap angkanya bersumber.
 - Menggambar diagram proses pabrik dan memeriksa neraca massa dan energinya.
-- Membaca hasil lewat grafik, neraca, Sankey, biaya-manfaat, dan kurva abatement, lalu membuat laporan.
+- Membaca hasil lewat grafik, neraca, Sankey, biaya-manfaat, dan kurva abatement, lalu membuat laporan PDF, Word, atau PowerPoint.
+- Memuat beberapa pabrik dalam satu proyek, dengan batas emisi per pabrik atau gabungan.
+- Memecah penyebab perubahan emisi.
 - Menghitung gas rumah kaca selain CO2 dalam CO2e.
-- Menguji angka mana yang paling menentukan hasil.
+- Menguji angka mana yang paling menentukan hasil, juga dengan simulasi Monte Carlo.
 - Menghitung siapa membayar, siapa mendapat apa, dan siapa menanggung risiko dari sebuah investasi.
 
 ## Yang belum bisa
 
 - Listrik per jam, baterai, dan tarif beban puncak.
 - Beberapa wilayah sekaligus.
-- Optimasi yang melihat tahun-tahun ke depan.
+- Aliran bahan antarpabrik.
 - Keputusan bilangan bulat, misalnya "bangun satu atau dua kiln".
 
 ## Asal-usulnya

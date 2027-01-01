@@ -3,6 +3,8 @@
 import {tr} from './bahasa.js';
 import {$, esc, num, raw, locale} from './dasar.js';
 import {tornado, picture, png} from './gambar.js';
+import {setupSlide} from './penggeser.js';
+import {mcHtml, mcCharts} from './montecarlo.js';
 
 const METRICS = [['biaya', 'Biaya total', 'uang'], ['emisi', 'Emisi kumulatif', 'emisi'], ['per_ton', 'Biaya per ton', 'per_ton']];
 const clean = s => String(s).replace(/[\\/:*?"<>|\n]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 110);
@@ -10,12 +12,17 @@ const clean = s => String(s).replace(/[\\/:*?"<>|\n]/g, '-').replace(/\s+/g, ' '
 export function setupSens(app, {tabs, here}) {
   const {api, ui, say, fail, menu, opts, saveAs} = app, S = () => app.S();
   let st, D = null, J = null, timer, ticket = 0;
-  const reset = () => { st = {ref: null, mode: 'tornado', metric: 'biaya', edit: {}, off: {}, x: null, y: null, nx: 5, ny: 5, open: null}; D = J = null; clearTimeout(timer); };
+  let slide = null;
+  const reset = () => { slide?.reset(); st = {ref: null, mode: 'tornado', metric: 'biaya', edit: {}, off: {}, x: null, y: null, nx: 5, ny: 5, open: null, runs: '500', seed: '1'}; D = J = null; clearTimeout(timer); };
   reset();
+  const select = (label, k, list_, val) => `<label title="${label}"><span>${label}</span><select data-uc="${k}" id="u-c-${k}" aria-label="${label}">${opts(list_, val)}</select></label>`;
+  const modes = () => select(tr('Jenis uji'), 'mode', [['tornado', tr('Tornado')], ['dua', tr('Dua arah')], ['geser', tr('Penggeser')], ['mc', tr('Monte Carlo')]], st.mode);
+  const go = () => st.mode === 'mc' ? tr('Jalankan simulasi') : tr('Jalankan uji');
+  slide = setupSlide(app, {tabs, here: () => here() && st.mode === 'geser', controls: (d, more) => `${d ? select(tr('Skenario'), 'sc', d.daftar_skenario, d.skenario) : ''}${modes()}${more}`});
   const shown = () => J?.hasil?.jenis === st.mode ? J.hasil : null;      // hasil tornado tidak ditampilkan di bawah isian dua arah, dan sebaliknya
 
   const sc = () => D.skenario;
-  const range = x => ({low: x.low, high: x.high, ...st.edit[sc()]?.[x.key]});
+  const range = x => ({low: x.low, high: x.high, likely: null, ...st.edit[sc()]?.[x.key]});       // likely kosong: sebaran rata
   const on = x => !st.off[sc()]?.includes(x.key);
   const chosen = () => D.angka.filter(on);
   const unit = x => x.unit === 'poin' ? tr('poin') : x.kind === 'hemat' || x.kind === 'gas' ? x.unit : '%';
@@ -24,15 +31,17 @@ export function setupSens(app, {tabs, here}) {
   const parse = v => { const s = String(v).trim(); return s ? +(locale.desimal === ',' ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '')) : NaN; };
 
   // ---- Susunan uji
-  const inputs = (x, what) => { const r = range(x); return ['low', 'high'].map(k => `<input type="text" class="stat" id="u-${k}-${esc(what)}" data-ur="${esc(x.key)}" data-side="${k}" value="${esc(raw(r[k]))}" aria-label="${k === 'low' ? tr('Batas bawah {0}', esc(x.label)) : tr('Batas atas {0}', esc(x.label))}">`); };
+  const named = (k, label) => k === 'low' ? tr('Batas bawah {0}', label) : k === 'high' ? tr('Batas atas {0}', label) : tr('Paling mungkin {0}', label);
+  const inputs = (x, what, sides = ['low', 'high']) => { const r = range(x); return sides.map(k => `<input type="text" class="stat" id="u-${k}-${esc(what)}" data-ur="${esc(x.key)}" data-side="${k}" value="${r[k] === null ? '' : esc(raw(r[k]))}"${k === 'likely' ? ` placeholder="${tr('rata##sebaran')}"` : ''} aria-label="${named(k, esc(x.label))}">`); };
   const sourced = x => x.sourced ? `<span class="tanda" title="${tr('Rentang dari sumber di paket LCT')}">${tr('dari sumber')}</span>` : '';
   function list() {
-    const n = chosen().length, open = st.open ?? !shown();
-    return `<details class="uji" id="u-list"${open ? ' open' : ''}><summary>${tr('Angka yang diuji: {0} dari {1}', n, D.angka.length)}</summary>
+    const n = chosen().length, open = st.open ?? !shown(), mc = st.mode === 'mc', sides = mc ? ['low', 'likely', 'high'] : ['low', 'high'];
+    const count = (k, label) => `<label>${label} <input type="text" class="stat" id="u-${k}" data-mc="${k}" value="${esc(st[k])}"></label>`;
+    return `${mc ? `<div class="acts uji">${count('runs', tr('Jumlah hitungan'))}${count('seed', tr('Benih acak'))}</div>` : ''}<details class="uji" id="u-list"${open ? ' open' : ''}><summary>${mc ? tr('Angka tidak pasti: {0} dari {1}', n, D.angka.length) : tr('Angka yang diuji: {0} dari {1}', n, D.angka.length)}</summary>
       <div class="acts"><button data-u="semua">${tr('Pilih semua')}</button><button data-u="kosong">${tr('Kosongkan')}</button><button data-u="bawaan">${tr('Kembalikan batas bawaan')}</button></div>
-      <div class="tw"><table class="tb"><thead><tr><th class="l">${tr('Angka')}</th><th class="l">${tr('Jenis')}</th><th>${tr('Batas bawah')}</th><th>${tr('Batas atas')}</th><th class="l">${tr('Satuan')}</th></tr></thead><tbody>${D.angka.map(x => { const [a, b] = inputs(x, x.key);
-      return `<tr><td class="l"><label class="ck"><input type="checkbox" data-uk="${esc(x.key)}" id="u-k-${esc(x.key)}"${on(x) ? ' checked' : ''}>${esc(x.label)}</label></td><td class="l">${esc(x.nama_jenis)}</td><td>${a}</td><td>${b}</td><td class="l satu">${esc(unit(x))} ${sourced(x)}</td></tr>`; }).join('')}</tbody></table></div>
-      <p class="mute nt">${tr('Persen berarti perubahan dari angka di proyek. Batas bawaan hanyalah titik awal; ubah sesuai keyakinan Anda.')}</p></details>`;
+      <div class="tw"><table class="tb"><thead><tr><th class="l">${tr('Angka')}</th><th class="l">${tr('Jenis')}</th><th>${tr('Batas bawah')}</th>${mc ? `<th>${tr('Paling mungkin')}</th>` : ''}<th>${tr('Batas atas')}</th><th class="l">${tr('Satuan')}</th></tr></thead><tbody>${D.angka.map(x => { const cells = inputs(x, x.key, sides).map(i => `<td>${i}</td>`).join('');
+      return `<tr><td class="l"><label class="ck"><input type="checkbox" data-uk="${esc(x.key)}" id="u-k-${esc(x.key)}"${on(x) ? ' checked' : ''}>${esc(x.label)}</label></td><td class="l">${esc(x.nama_jenis)}</td>${cells}<td class="l satu">${esc(unit(x))} ${sourced(x)}</td></tr>`; }).join('')}</tbody></table></div>
+      <p class="mute nt">${tr('Persen berarti perubahan dari angka di proyek. Batas bawaan hanyalah titik awal; ubah sesuai keyakinan Anda.')}${mc ? ' ' + tr('Kosongkan Paling mungkin bila setiap nilai di dalam rentang sama peluangnya; isi bila ada nilai yang lebih mungkin.') : ''}</p></details>`;
   }
   function two() {
     const [x, y] = pair(), list_ = D.angka.map(z => [z.key, z.label]);
@@ -75,16 +84,17 @@ export function setupSens(app, {tabs, here}) {
       <p class="mute nt">${tr('Warna menunjukkan naik (jingga) atau turun (biru) dibanding tanpa perubahan.')}</p>${key()}`;
   }
   function result() {
-    const h = shown(); if (!h) return J?.galat ? `<p class="note salah">${esc(J.galat)}</p>` : J?.batal ? `<p class="mute">${tr('Uji dihentikan. Tidak ada yang berubah di proyek.')}</p>` : J?.aktif ? '' : `<p class="mute">${tr('Pilih angka dan batasnya, lalu tekan Jalankan uji. Proyek Anda tidak berubah.')}</p>`;
+    const h = shown(); if (!h) return J?.galat ? `<p class="note salah">${esc(J.galat)}</p>` : J?.batal ? `<p class="mute">${tr('Uji dihentikan. Tidak ada yang berubah di proyek.')}</p>` : J?.aktif ? '' : `<p class="mute">${tr('Pilih angka dan batasnya, lalu tekan {0}. Proyek Anda tidak berubah.', go())}</p>`;
     const other = h.skenario !== D.skenario || h.acuan !== D.acuan;
-    return `${other && !J.aktif ? `<p class="note">${tr('Hasil di bawah dari uji {0}, acuan {1}. Tekan Jalankan uji untuk pilihan di atas.', esc(h.skenario), esc(h.acuan))}</p>` : ''}${J.usang ? `<p class="note">${tr('Data sudah berubah sejak uji ini. Jalankan lagi untuk angka terbaru.')}</p>` : ''}
+    return `${other && !J.aktif ? `<p class="note">${tr('Hasil di bawah dari uji {0}, acuan {1}. Tekan {2} untuk pilihan di atas.', esc(h.skenario), esc(h.acuan), go())}</p>` : ''}${J.usang ? `<p class="note">${tr('Data sudah berubah sejak uji ini. Jalankan lagi untuk angka terbaru.')}</p>` : ''}
       <div class="tabs sub" role="tablist">${METRICS.map(([k, n]) => `<button role="tab" data-um="${k}" aria-selected="${k === st.metric}">${tr(n)}</button>`).join('')}</div>
       <p class="mute nt">${tr('Skenario {0}, acuan {1}.', esc(h.skenario), esc(h.acuan))} ${st.metric === 'biaya' ? tr('Nilai kini semua biaya selama masa simulasi, sudah dikurangi subsidi.') : st.metric === 'emisi' ? tr('Jumlah Scope 1 dan 2 selama masa simulasi.') : tr('Tambahan biaya dibagi emisi yang dihindari terhadap acuan, seperti di Biaya-manfaat.')}</p>
-      ${h.jenis === 'tornado' ? tornadoHtml(h) : twoHtml(h)}`;
+      ${h.jenis === 'tornado' ? tornadoHtml(h) : h.jenis === 'mc' ? mcHtml(h, st.metric, heading(h).unit, noPerTon(h)) : twoHtml(h)}`;
   }
 
   // ---- Seluruh layar
   async function draw() {
+    if (st.mode === 'geser') return slide.draw();
     const t = ++ticket;
     let got, job; try { [got, job] = await Promise.all([api('sens_items', {scenario: ui.sc, reference: st.ref}), api('sens_state')]); } catch (e) { if (t === ticket && here()) $('#view').innerHTML = `${tabs()}<p class="empty">${esc(e.message)}</p>`; return; }
     if (t !== ticket || !here()) return;
@@ -93,10 +103,11 @@ export function setupSens(app, {tabs, here}) {
   }
   function paint() {
     const v = $('#view'), old = v.querySelector('#u-body')?.scrollTop || 0, had = document.activeElement?.id;
-    const sel = (label, k, list_, val) => `<label title="${label}"><span>${label}</span><select data-uc="${k}" id="u-c-${k}" aria-label="${label}">${opts(list_, val)}</select></label>`;
-    v.innerHTML = `${tabs()}<div class="ctl one">${sel(tr('Skenario'), 'sc', D.daftar_skenario, D.skenario)}${sel(tr('Skenario acuan'), 'ref', D.daftar_skenario, D.acuan)}${sel(tr('Jenis uji'), 'mode', [['tornado', tr('Tornado')], ['dua', tr('Dua arah')]], st.mode)}<span class="r">${shown() && !S().demo ? `<button data-u="ekspor">${tr('Ekspor…')}</button>` : ''}${J.aktif ? `<button data-u="stop">${tr('Hentikan')}</button>` : `<button data-u="run" id="u-run">${tr('Jalankan uji')}</button>`}</span></div>
-      <div class="scroll pad" id="u-body"><div id="u-job">${progress()}</div>${st.mode === 'tornado' ? list() : two()}<div id="u-out">${result()}</div></div>`;
+    const sel = select;
+    v.innerHTML = `${tabs()}<div class="ctl one">${sel(tr('Skenario'), 'sc', D.daftar_skenario, D.skenario)}${sel(tr('Skenario acuan'), 'ref', D.daftar_skenario, D.acuan)}${modes()}<span class="r">${shown() && !S().demo ? `<button data-u="ekspor">${tr('Ekspor…')}</button>` : ''}${J.aktif ? `<button data-u="stop">${tr('Hentikan')}</button>` : `<button data-u="run" id="u-run">${go()}</button>`}</span></div>
+      <div class="scroll pad" id="u-body"><div id="u-job">${progress()}</div>${st.mode === 'dua' ? two() : list()}<div id="u-out">${result()}</div></div>`;
     if (shown()?.jenis === 'tornado') drawChart(J.hasil);
+    if (shown()?.jenis === 'mc') mcCharts(v, J.hasil, st.metric, heading(J.hasil).name, heading(J.hasil).unit);
     $('#u-body').scrollTop = old; if (had?.startsWith('u-')) document.getElementById(had)?.focus();
     const d = $('#u-list'); if (d) d.ontoggle = () => { st.open = d.open; };
   }
@@ -113,15 +124,21 @@ export function setupSens(app, {tabs, here}) {
     }, 300);
   }
   async function run() {
-    const item = x => ({key: x.key, ...range(x)}), bad = (st.mode === 'tornado' ? chosen() : pair()).find(x => !Object.values(range(x)).every(Number.isFinite));
+    const item = x => ({key: x.key, ...range(x)}), ok = r => Number.isFinite(r.low) && Number.isFinite(r.high) && (st.mode !== 'mc' || r.likely === null || Number.isFinite(r.likely));
+    const bad = (st.mode === 'dua' ? pair() : chosen()).find(x => !ok(range(x)));
     if (bad) return say(tr('{0}: batas bawah dan atas harus angka.', bad.label), true);
     const how = {scenario: D.skenario, reference: D.acuan, mode: st.mode};
-    if (st.mode === 'tornado') how.items = chosen().map(item); else { const [x, y] = pair(); Object.assign(how, {x: item(x), y: item(y), nx: st.nx, ny: st.ny}); }
+    if (st.mode === 'mc') {
+      const [runs, seed] = [parse(st.runs), parse(st.seed)];
+      if (!Number.isInteger(runs) || !Number.isInteger(seed)) return say(tr('Jumlah hitungan dan benih acak harus bilangan bulat.'), true);
+      Object.assign(how, {runs, seed});
+    }
+    if (st.mode !== 'dua') how.items = chosen().map(item); else { const [x, y] = pair(); Object.assign(how, {x: item(x), y: item(y), nx: st.nx, ny: st.ny}); }
     try { await api('sens_start', how); J = await api('sens_state'); paint(); watch(); } catch (e) { fail(e); }
   }
   function outMenu(x, y) {
-    const h = J.hasil, el = $('#u-plot'), {name} = heading(h), title = `${tr('Uji sensitivitas')}, ${name}`;
-    const table = ext => () => saveAs({title: tr('Ekspor tabel'), kinds: 'excel', name: clean(`${S().name} - ${tr('Uji sensitivitas')}`) + '.' + ext, put: (path, overwrite) => api('sens_save', {path, overwrite})});
+    const h = J.hasil, el = $('#u-plot'), {name} = heading(h), kind = h.jenis === 'mc' ? tr('Simulasi Monte Carlo') : tr('Uji sensitivitas'), title = `${kind}, ${name}`;
+    const table = ext => () => saveAs({title: tr('Ekspor tabel'), kinds: 'excel', name: clean(`${S().name} - ${kind}`) + '.' + ext, put: (path, overwrite) => api('sens_save', {path, overwrite})});
     const image = ext => () => saveAs({title: tr('Simpan gambar'), kinds: ext, name: clean(`${S().name} - ${title}`) + '.' + ext, put: async (path, overwrite) => { const s = picture(el, {title, sub: tr('Skenario {0}, acuan {1}.', h.skenario, h.acuan), foot: [S().name, S().label.toLowerCase(), tr('dibuat dengan Divo')].filter(Boolean).join(', ')}); return api('save_image', {path, overwrite, data: ext === 'png' ? await png(s, 3) : s}); }});
     const has = !!el?.querySelector('svg');
     menu([[tr('Tabel ke Excel…'), table('xlsx')], [tr('Tabel ke CSV…'), table('csv')], null, [tr('Gambar PNG…'), image('png'), '', {off: !has}], [tr('Gambar SVG…'), image('svg'), '', {off: !has}]], x, y);
@@ -129,17 +146,22 @@ export function setupSens(app, {tabs, here}) {
 
   const view = $('#view');
   view.addEventListener('change', e => {
-    if (!here() || !D) return; const t = e.target, d = t.dataset;
+    if (!here()) return; const t = e.target, d = t.dataset;
     if (d.uc === 'sc') { ui.sc = t.value; J = null; return app.refresh(); }
     if (d.uc === 'ref') { st.ref = t.value; return draw(); }
-    if (d.uc === 'mode') { st.mode = t.value; paint(); $('#u-body').scrollTop = 0; return; }
+    if (d.uc === 'mode') { const was = st.mode; st.mode = t.value; if (st.mode === 'geser' || was === 'geser' || !D) return draw(); paint(); $('#u-body').scrollTop = 0; return; }
+    if (!D || st.mode === 'geser') return;
     if (d.uk !== undefined) { const off = new Set(st.off[sc()] || []); t.checked ? off.delete(d.uk) : off.add(d.uk); st.off[sc()] = [...off]; st.open = true; return paint(); }
-    if (d.ur !== undefined) { (st.edit[sc()] ||= {})[d.ur] = {...st.edit[sc()][d.ur], [d.side]: parse(t.value)}; t.classList.toggle('salah', !Number.isFinite(parse(t.value))); return; }
+    if (d.mc) { st[d.mc] = t.value; return; }
+    if (d.ur !== undefined) {
+      const v = d.side === 'likely' && !t.value.trim() ? null : parse(t.value);
+      (st.edit[sc()] ||= {})[d.ur] = {...st.edit[sc()][d.ur], [d.side]: v}; t.classList.toggle('salah', Number.isNaN(v)); return;
+    }
     if (d.uxy) { const [x, y] = pair(); st.x = x.key; st.y = y.key; if (t.value === (d.uxy === 'x' ? st.y : st.x)) [st.x, st.y] = [st.y, st.x]; else st[d.uxy] = t.value; return paint(); }
     if (d.un) st[d.un] = +t.value;
   });
   view.addEventListener('click', e => {
-    if (!here() || !D) return; const u = e.target.closest('[data-u]')?.dataset.u, m = e.target.closest('[data-um]')?.dataset.um;
+    if (!here() || !D || st.mode === 'geser') return; const u = e.target.closest('[data-u]')?.dataset.u, m = e.target.closest('[data-um]')?.dataset.um;
     if (m) { st.metric = m; return paint(); }
     if (u === 'run') run();
     if (u === 'stop') api('sens_stop').then(watch, fail);

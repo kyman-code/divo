@@ -20,14 +20,14 @@ from xml.sax.saxutils import escape
 from .. import __version__, TAGLINE
 from .. import analysis as an
 from ..bahasa import J, T, Unit, cap, say, source
-from ..book import BASE
-from ..store import FileError
+from ..book import BASE, unlayer
+from ..store import FileError, plant_run
 from . import merek
 from . import table as cells
 from . import results, views
 from .objects import EditError
 
-SECTIONS = {"ringkasan": T("Ringkasan"), "emisi": T("Emisi"), "energi": T("Energi dan bahan"), "teknologi": T("Teknologi"), "biaya": T("Biaya"), "manfaat": T("Biaya-manfaat"),
+SECTIONS = {"ringkasan": T("Ringkasan"), "emisi": T("Emisi"), "energi": T("Energi dan bahan"), "teknologi": T("Teknologi"), "biaya": T("Biaya"), "manfaat": T("Biaya-manfaat"), "penyebab": T("Penyebab emisi"),
             "abatement": T("Kurva biaya abatement"), "aliran": T("Neraca dan Sankey"), "dasbor": T("Isi dasbor"), "data": T("Skenario dan sumber data"), "catatan": T("Pesan perhitungan")}
 MONTHS = [T(m) for m in "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split()]
 
@@ -49,20 +49,27 @@ def number(v, dec=",", sig=5) -> str:
 
 # ---- Isi --------------------------------------------------------------------
 
-def compose(book, runs, order=(), title="", author="", scenarios=(), sections=None, problems=()) -> list:
-    """Daftar blok: {t: judul|h1|h2|p|kecil|tabel|gambar, ...}. `runs`: hasil terbaru setiap skenario."""
+def compose(book, runs, order=(), title="", author="", scenarios=(), sections=None, problems=(), plant="") -> list:
+    """Daftar blok: {t: judul|h1|h2|p|kecil|tabel|gambar, ...}. `runs`: hasil terbaru setiap skenario.
+    Pada banyak pabrik, `runs` adalah total, atau bagian `plant` bila satu pabrik dipilih."""
     names = [r.scenario for r in runs]
     chosen = [s for s in (scenarios or names) if s in names]
     if not chosen:
         raise EditError(T("Belum ada hasil untuk dilaporkan. Hitung dulu skenarionya."))
     want = [s for s in SECTIONS if sections is None or s in sections]
     picked, out, now = [r for r in runs if r.scenario in chosen], [], datetime.now()
-    out.append(dict(t="judul", text=title or T("Laporan {0}", book.name), sub=[x for x in (book.region, author, T("{0} {1} {2}", now.day, MONTHS[now.month - 1], now.year)) if x]))
+    sites = book.plants if not plant else []             # total banyak pabrik: ada perbandingan antarpabrik
+    whose = (plant or T("Semua pabrik")) if book.plants else ""
+    if plant:
+        book = book.for_plant(plant)
+    # Tampilan yang butuh data satu pabrik, misalnya kurva abatement, digambar per pabrik
+    each = [(p, [plant_run(r, p) for r in runs if p in r.result.get("plants", {})], book.for_plant(p)) for p in sites] or [(plant, runs, book)]
+    out.append(dict(t="judul", text=title or T("Laporan {0}", book.name), sub=[x for x in (book.region, whose, author, T("{0} {1} {2}", now.day, MONTHS[now.month - 1], now.year)) if x]))
     if book.note:
         out.append(dict(t="p", text=book.note))
 
-    def view(what, height=300, table=True, **c):
-        v = views.build(runs, book, what, order, **c)
+    def view(what, height=300, table=True, runs_=None, book_=None, **c):
+        v = views.build(runs if runs_ is None else runs_, book_ or book, what, order, **c)
         out.append(dict(t="gambar", view=v, kind=c.get("kind", ""), height=height, table=table))
         return v
 
@@ -84,6 +91,8 @@ def compose(book, runs, order=(), title="", author="", scenarios=(), sections=No
         elif part == "emisi":
             if len(chosen) > 1:
                 view("grafik", measure="emisi", by="skenario", scenarios=chosen, kind="garis")
+            if sites:                                    # D6-2: jalur emisi antarpabrik
+                every("grafik", measure="emisi", by="pabrik", kind="garis")
             every("grafik", measure="emisi_rinci", by="komponen", kind="garis")
             if "scope2" in results.measures(picked):
                 every("grafik", measure="scope2", by="komponen", kind="garis")
@@ -104,12 +113,29 @@ def compose(book, runs, order=(), title="", author="", scenarios=(), sections=No
         elif part == "biaya":
             if len(chosen) > 1:
                 view("grafik", measure="biaya", by="skenario", scenarios=chosen, kind="garis")
+            if sites:
+                every("grafik", measure="biaya", by="pabrik", kind="garis")
             every("grafik", measure="biaya", by="komponen")
         elif part == "manfaat":
             if len(chosen) > 1:
                 view("manfaat", reference=first, scenarios=chosen, scenario=first)
+        elif part == "penyebab":                         # D2-4: wedge tiap lima tahun, lalu penyebab di tahun terakhir
+            others = [s for s in chosen if s != first]
+            for s in others:
+                v = view("penyebab", scenario=s, mode="acuan", reference=first, year=end, chart="wedge")
+                years = v["data"]["wedge"]["tahun"]           # gambarnya semua tahun, bukan hanya tahun terakhir
+                v["sub"] = T("{0} terhadap {1}, {2} sampai {3}", s, first, years[0], years[-1])
+                v["tables"] = [t | dict(rows=[r for r in t["rows"] if int(r[0]) % 5 == 0 or r[0] == str(end)]) for t in v["tables"][2:]]
+                v = view("penyebab", scenario=s, mode="acuan", reference=first, year=end, chart="sebab")
+                v["tables"] = v["tables"][:2]
+            if not others:
+                view("penyebab", scenario=first, mode="tahun")
         elif part == "abatement":
-            view("abatement", scenario=first, year=min(end, book.base_year + 5))
+            for p, mine, one in each:
+                for way in ("urut", "sendiri"):              # D3-1 lalu D3-2: berurutan, kemudian satu per satu
+                    v = view("abatement", runs_=mine, book_=one, scenario=first, year=min(end, book.base_year + 5), cara=way)
+                    if p:
+                        v["sub"] = J(", ", [x for x in (p, v.get("sub")) if x])
         elif part == "aliran":
             for s in chosen:
                 view("sankey", height=360, table=False, scenario=s, year=end)
@@ -117,9 +143,13 @@ def compose(book, runs, order=(), title="", author="", scenarios=(), sections=No
         elif part == "dasbor":
             for t in book.board:
                 c = dict(t["choice"])
-                v = views.build(runs, book, t["what"], order, **c)
-                title, sub = t["title"] or v.get("title", ""), v.get("sub", "")
-                out.append(dict(t="gambar", view=v | dict(title=title, sub="" if sub.lower() in title.lower() else sub), kind=c.get("kind", ""), height=max(260, min(420, t["height"])), table=True))
+                for p, mine, one in (each if t["what"] in views.PER_PLANT else [("", runs, book)]):
+                    v = views.build(mine, one, t["what"], order, **c)
+                    title, sub = t["title"] or v.get("title", ""), v.get("sub", "")
+                    sub = "" if sub.lower() in title.lower() else sub
+                    if p and t["what"] in views.PER_PLANT:
+                        sub = J(", ", [x for x in (p, sub) if x])
+                    out.append(dict(t="gambar", view=v | dict(title=title, sub=sub), kind=c.get("kind", ""), height=max(260, min(420, t["height"])), table=True))
         elif part == "data":
             out += _data(book, picked)
         elif part == "catatan":
@@ -128,12 +158,12 @@ def compose(book, runs, order=(), title="", author="", scenarios=(), sections=No
             out.pop()                                    # bagian yang tidak punya isi tidak ditulis
     for x in out:
         if x["t"] == "gambar":
-            x["tables"] = [_brief(t) for t in x["view"].get("tables", [])] if x["table"] else []
+            x["tables"] = [brief(t) for t in x["view"].get("tables", [])] if x["table"] else []
             x["notes"] = x["view"].get("notes", [])
     return out
 
 
-def _brief(t) -> dict:
+def brief(t) -> dict:
     """Tabel per tahun disingkat ke tiap lima tahun, dan kolom satuan yang berulang dibuang, supaya muat di kertas."""
     cols, rows = t["cols"], t["rows"]
     years = [i for i, c in enumerate(cols) if c[1] == "num" and c[0].isdigit()]
@@ -163,11 +193,12 @@ def _summary(book, runs) -> dict:
 
 def _data(book, runs) -> list:
     out, chosen = [dict(t="h2", text=T("Skenario"))], {r.scenario for r in runs}
-    rows = [[s.name, T(BASE) if s.parent == BASE else s.parent, ", ".join(s.sources), cap(T(s.mode)), len(book.cells.get(s.name, {})), s.note] for s in book.scenarios if s.name in chosen]
+    own = lambda name: sum(len(cells) for key, cells in book.cells.items() if unlayer(key)[0] == name)     # termasuk isian per pabrik
+    rows = [[s.name, T(BASE) if s.parent == BASE else s.parent, ", ".join(s.sources), cap(T(s.mode)), own(s.name), s.note] for s in book.scenarios if s.name in chosen]
     out.append(dict(t="tabel", table=views.table(T("Skenario yang dilaporkan"), [(T("Skenario"), "text"), (T("Induk"), "text"), (T("Digabung dari"), "text"), (T("Mode"), "text"), T("Data yang diubah"), (T("Catatan"), "text")], rows)))
     by, empty, none = {}, 0, T("(sumber belum diisi)")
     for s, got in book.cells.items():
-        if s == BASE or s in chosen:
+        if unlayer(s)[0] == BASE or unlayer(s)[0] in chosen:
             for a, v in got.items():
                 src = source((v.source or "").strip())
                 empty += not src

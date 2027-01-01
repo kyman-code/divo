@@ -21,6 +21,11 @@ Divo adalah aplikasi desktop gratis untuk menghitung bagaimana sebuah industri m
 
 - **Memodelkan pabrik atau sektor**: produk, alat, energi, bahan, dan umur setiap aset.
 - **Optimasi atau accounting**: solver mencari kombinasi termurah, atau Anda mengisi pangsanya sendiri. Rumus keduanya sama.
+- **Memuat banyak pabrik dalam satu proyek**: hasil per pabrik dan total, dengan batas emisi per pabrik atau gabungan.
+- **Merencanakan tahun demi tahun atau seluruh periode**: dipilih per skenario, dengan anggaran karbon untuk beberapa tahun.
+- **Melihat mengapa emisi turun**: selisih dua skenario atau dua tahun dipecah menjadi enam penyebab (LMDI, tanpa sisa), dan grafik wedge per proses.
+- **Menguji hasilnya**: kurva abatement berurutan, penggeser yang menghitung ulang, serta Monte Carlo dengan P10, P50, dan P90.
+- **Menyajikannya**: PDF, Word, dan PowerPoint dengan grafik yang bisa diedit, beserta catatan pada tahun penting.
 - **Merencanakan pasokan dan permintaan bersama**: PLN, PLTS atap, PPA, REC, dan kogenerasi di samping teknologi pabrik, dengan Scope 2 berbasis lokasi dan berbasis pasar.
 - **Menerapkan teknologi rendah karbon** dari daftar bawaan berisi 186 teknologi untuk semen, baja, pulp dan kertas, amonia dan pupuk, tekstil, makanan dan minuman, serta utilitas umum. Setiap angkanya menyebut sumber dan halamannya.
 - **Menghitung lebih dari CO2**: CH4, N2O, HFC, PFC, dan SF6 dalam CO2e, dengan faktor bahan bakar Indonesia (ESDM) dan campuran biodiesel.
@@ -34,8 +39,8 @@ Divo adalah aplikasi desktop gratis untuk menghitung bagaimana sebuah industri m
 
 | Cara | Yang dibutuhkan |
 |---|---|
-| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-pasang.exe) | Windows 10 atau 11, 64-bit. Tanpa Python, hak administrator, atau internet |
-| [Versi tanpa pemasangan](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-tanpa-pasang.zip) | Sama, untuk komputer yang tidak boleh dipasangi program |
+| [Installer](https://github.com/kyman-code/divo/releases/download/v2.0.0/Divo-2.0.0-pasang.exe) | Windows 10 atau 11, 64-bit. Tanpa Python, hak administrator, atau internet |
+| [Versi tanpa pemasangan](https://github.com/kyman-code/divo/releases/download/v2.0.0/Divo-2.0.0-tanpa-pasang.zip) | Sama, untuk komputer yang tidak boleh dipasangi program |
 | [Demo di browser](https://kyman-code.github.io/divo/demo/?bahasa=id) | Browser. Demo berjalan di komputer Anda sendiri; isian Anda tidak dikirim ke mana pun |
 | Dari kode sumber | Python 3.11 ke atas: `python -m pip install -e ".[test,excel]"`, lalu `divo` |
 
@@ -69,11 +74,12 @@ print(hasil.series("emisi_total", "scope1"))       # CO2 Scope 1 bersih per tahu
 
 Selengkapnya di [Python dan perintah terminal](docs/id/python.md).
 
-## Batasan v1.2
+## Batasan v2.0
 
-- Optimasi berjalan tahun demi tahun dan tidak melihat tahun berikutnya.
+- Pabrik-pabrik memakai satu daftar skenario yang sama, dan tidak ada aliran bahan di antaranya.
+- Optimasi tahun demi tahun tidak melihat tahun berikutnya; seluruh periode menganggap semua harga dan batas masa depan sudah pasti.
 - Energi dihitung per tahun: belum ada listrik per jam dan baterai.
-- Satu wilayah, dan tanpa keputusan bilangan bulat.
+- Satu wilayah. Keputusan bilangan bulat hanya dipakai untuk batas laju pembangunan berdasar minimum pada seluruh periode.
 - Tidak ada bunga atau tarif pasar bawaan, dan angka keuangannya bukan nasihat investasi.
 - Harga teknologi berasal dari Amerika Serikat dan Eropa, sebagian dari tahun 2008 dan 2009. Isi faktor lokasi sebelum memakainya untuk keputusan.
 - Angka di contoh bawaan adalah ilustrasi.

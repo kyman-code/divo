@@ -76,9 +76,9 @@ def js_keys() -> dict:
 
 
 def table_keys() -> dict:
-    from divo import bahasa, schema, series
+    from divo import bahasa, book, schema, series
     from divo.app import table
-    out = [*schema.KINDS, *schema.LIMIT_TYPES, *series.WAYS, *table.LABEL.values(), *table.MADE.values(), *(g for d in table.GROUPS.values() for g in d), *schema.FLOW_KINDS]
+    out = [*schema.KINDS, *schema.LIMIT_TYPES, *series.WAYS, *table.LABEL.values(), *table.MADE.values(), *(g for d in table.GROUPS.values() for g in d), *schema.FLOW_KINDS, *book.HORIZONS]
     for v in schema.VARS:
         out += [v.name, *v.choices, v.item, v.sub]
     from divo import lct

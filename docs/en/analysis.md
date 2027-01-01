@@ -44,6 +44,42 @@ $$\text{abatement cost} = \frac{c_{\text{step}} - c_{\text{reference}}}{q_{\text
 
 Each step is compared one by one with its reference. **The potentials of two steps that replace the same reference must not be added up.**
 
+## Sequential abatement curve
+
+The steps are the same as in the curve above, but they are applied one by one. Starting from the calculated state, Divo tries every remaining step, applies the one with the lowest cost per tonne as far as it can go, and then recalculates the remaining steps from the new state.
+
+$$\text{cost}_i = \frac{H_i - H_{i-1}}{E_{i-1} - E_i}$$
+
+*Divo formula. Code: `analysis.sequential`*
+
+$H_i$ is the system cost of the whole plant after $i$ steps, and $E_i$ its emissions. Both follow the supply chain: a change in one process also changes the need, cost, and emissions of the intermediate products it uses. The potentials can therefore be added up, and their sum equals the starting emissions less the final emissions. The order is the order of application, so a step can cost less than the one before it.
+
+## Causes of emission changes
+
+The difference in emissions between two states, which are two scenarios in one year or two years, is split into six causes: production volume, energy use per product, fuel switching, electricity factor, process emissions, and CO2 capture. The emissions are net Scope 1 plus Scope 2 on the basis of the project. For process $p$ and fuel or electricity $j$, the emissions are written as a product:
+
+$$v_{pj} = D \cdot \frac{E_p}{D} \cdot \frac{q_{pj}}{E_p} \cdot f_j$$
+
+*The choice of factors is a Divo formula. Code: `decomposition.breakdown`*
+
+$D$ is the production volume, $E_p$ the energy of process $p$, $q_{pj}$ the use of $j$ in that process, and $f_j$ its emission factor. The effect of factor $k$ on the difference is:
+
+$$\Delta V_k = \sum_{p,j} \frac{v^{1}_{pj} - v^{0}_{pj}}{\ln v^{1}_{pj} - \ln v^{0}_{pj}} \ln \frac{x^{1}_{k,pj}}{x^{0}_{k,pj}}$$
+
+*Origin: additive LMDI, Ang (2005); zero values handled after Ang and Liu (2007). Code: `decomposition.compare`*
+
+$x_{k,pj}$ is factor $k$, and the superscripts 0 and 1 mark the first and the second state. The effects add up exactly to the difference in emissions, with no residual. Process emissions and captured CO2 are each split into production and amount per product. A material that cannot be converted to energy units has no share term. The references are in [Sources](sources.md).
+
+## Monte Carlo simulation
+
+The uncertain figures you choose, from the same list as the sensitivity test, are changed at once. Each run draws one value for each figure, independently: uniform between the lower bound $a$ and the upper bound $b$, or triangular when a most likely value is given. For a random number $u$ between 0 and 1:
+
+$$x = a + u \, (b - a)$$
+
+*Common statistical formula. The triangular form uses the inverse of its distribution. Code: `montecarlo.quantile`*
+
+P10, P50, and P90 are percentiles of all successful runs. Links between figures, such as gas and coal prices, are not modeled. The same seed gives the same results. The default is 500 runs, with at most 10,000.
+
 ## Cost-benefit
 
 Differences from the reference scenario are discounted to the base year:

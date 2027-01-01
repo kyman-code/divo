@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 import highspy
 import numpy as np
 
-from .model import (PURCHASE, BuildLimit, EmissionLimit, MixLimit, Project, RetrofitLimit, ShareLimit, State,
+from .model import (PURCHASE, BuildLimit, EmissionBudget, EmissionLimit, MixLimit, Project, RetrofitLimit, ShareLimit, State,
                     StockLimit, SupplyLimit, at, values)
 from .bahasa import T
 from .gases import CO2E
@@ -34,6 +34,10 @@ class Row:
     size: float = 0.0          # ukuran wajar batas ini; pelanggaran dan ketelitian diukur terhadapnya, jadi satuan tidak berpengaruh
     flow: str = ""             # diisi pada neraca satu aliran
     floor: float = 0.0         # ukuran yang diketahui sejak awal, misalnya batas emisi terbesar sepanjang simulasi
+    # Dipakai optimasi seluruh periode, saat stok bawaan menjadi keputusan (horizon.py)
+    stock: dict | None = None  # {kelompok: koefisien stok bawaannya bila dipindah ke ruas kiri}
+    ending: State | None = None     # kelompok yang perpanjangan umurnya dibatasi baris ini
+    growth: tuple | None = None     # (batas, "min" atau "max") untuk batas laju pembangunan
 
     def scale(self, x: dict) -> float:
         """Jumlah nyata terbesar di batas ini menurut keputusan `x`."""
@@ -66,6 +70,9 @@ class YearModel:
     lost: dict = field(default_factory=dict)       # semua kapasitas yang umurnya habis tahun ini
     top: float = 1.0                               # biaya wajar terbesar di antara semua keputusan
     price: list | None = None                      # harga bayangan setiap baris; None bila modelnya tidak punya solusi
+    cap_terms: dict = field(default_factory=dict)  # {kelompok: {keputusan: perubahan stoknya}}
+    integers: set = field(default_factory=set)     # keputusan ya/tidak; hanya dipakai optimasi seluruh periode
+    budget: dict = field(default_factory=dict)     # {nama anggaran karbon: {keputusan: emisinya tahun ini}}
 
     def settle(self, top: float):
         """Biaya retrofit sama untuk semua angkatan, jadi selisih sangat kecil ini mendahulukan pabrik termuda, dan pensiun
@@ -147,7 +154,7 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
     m = YearModel(year, carry=carry, lost=lost or {})
     m.ending = {s: (v, p.tech[s.tech].extend_years) for s, v in sorted(m.lost.items()) if p.tech[s.tech].replace == "perpanjang" and not s.until}
     longer = m.longer
-    tau = at(p.carbon_price, year)
+    tau = lambda name: at(p.plant_prices.get(name, p.carbon_price), year)         # harga karbon di teknologi atau aliran `name`
     new = {t.name: State(t.name, year, year) for t in p.techs}
     moves = [(s, t.name) for t in p.techs for r in t.retrofits for s in sorted(carry) if s.tech == r.source]
     after = {(s, t): State(t, s.built, year, s.until) for s, t in moves}
@@ -198,6 +205,8 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
     for s, to in longer.items():
         cap_terms[to][("E", s)] = 1.0
 
+    m.cap_terms = cap_terms
+
     def add(d, key, v):
         if v:
             d[key] = d.get(key, 0.0) + v
@@ -208,7 +217,7 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
         extra = other_gases(p, c.gases) + sum(other_gases(p, added(u)) for u in c.inputs.values())
         fossil = c.process_co2 + sum(u.fossil for u in c.inputs.values())
         net = net_co2(c.capture, fossil, sum(u.bio for u in c.inputs.values()))
-        var(key, c.opex * (1 - c.opex_subsidy) + tau * (net + taxed * extra), t.output, per[s])
+        var(key, c.opex * (1 - c.opex_subsidy) + tau(s.tech) * (net + taxed * extra), t.output, per[s])
         add(own, key, net)
         add(all_, key, net + extra)
         for k, q in c.out.items():
@@ -222,7 +231,7 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
             for k, u in opts.items():
                 fkey = keys[k] = ("F", s, name, k)
                 net, extra = net_co2(c.capture, u.fossil, u.bio), other_gases(p, added(u))
-                var(fkey, tau * (net + taxed * extra), t.output, per[s] * (need or 1.0))
+                var(fkey, tau(s.tech) * (net + taxed * extra), t.output, per[s] * (need or 1.0))
                 add(use[k], fkey, u.qty)
                 add(own, fkey, net)
                 add(all_, fkey, net + extra)
@@ -234,23 +243,23 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
         # (7): aktivitas tidak melebihi stok x tingkat operasi
         m.rows.append(Row(T("Kapasitas {0} ({1})", s.tech, s.built), "kapasitas",
                           {key: 1.0, **{k: -c.rate * v for k, v in cap_terms[s].items()}}, "<=",
-                          c.rate * carry.get(s, 0.0)))
+                          c.rate * carry.get(s, 0.0), stock={s: -c.rate}))
         if c.least:                                # boleh dilonggarkan, supaya terlihat bila ini yang membuat model buntu
             m.rows.append(Row(T("Beban minimum {0} ({1})", s.tech, s.built), "beban", {key: 1.0, **{k: -c.least * v for k, v in cap_terms[s].items()}},
-                              ">=", c.least * carry.get(s, 0.0), elastic=True, unit=p.flow[t.output].unit))
+                              ">=", c.least * carry.get(s, 0.0), elastic=True, unit=p.flow[t.output].unit, stock={s: -c.least}))
     for s in carry:                                # (27): retrofit paling banyak sebesar sisa stok
         out = {k: -v for k, v in cap_terms[s].items()}
         if out:
-            m.rows.append(Row(T("Stok {0} ({1}) yang tersisa" if ("D", s) in out else "Stok {0} ({1}) yang bisa diretrofit", s.tech, s.built), "stok", out, "<=", carry[s]))
+            m.rows.append(Row(T("Stok {0} ({1}) yang tersisa" if ("D", s) in out else "Stok {0} ({1}) yang bisa diretrofit", s.tech, s.built), "stok", out, "<=", carry[s], stock={s: -1.0}))
     for s, (v, _) in m.ending.items():
-        m.rows.append(Row(T("Perpanjangan umur {0} ({1})", s.tech, s.built), "stok", {("E", s): 1.0}, "<=", v))
+        m.rows.append(Row(T("Perpanjangan umur {0} ({1})", s.tech, s.built), "stok", {("E", s): 1.0}, "<=", v, ending=s))
 
     scope2 = {"lokasi": {}, "pasar": {}}
     offers, bought = buys(p, year), {k: {} for k in p.flow}       # semua pembelian setiap aliran
     for b in offers:
         if b.kind == "rec":
             continue
-        var(b.key, b.price + b.tax + (tau * b.ef(p.basis) if p.carbon_price_scope2 else 0.0), b.flow, 1.0, INF if b.open else 0.0)
+        var(b.key, b.price + b.tax + (tau(b.flow) * b.ef(p.basis) if p.carbon_price_scope2 else 0.0), b.flow, 1.0, INF if b.open else 0.0)
         supply[b.flow][b.key] = bought[b.flow][b.key] = 1.0
         by_tech[b.flow][b.name] = {b.key: 1.0}
         add(scope2["lokasi"], b.key, b.loc)
@@ -259,6 +268,7 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
             more = ("C", *b.key)
             var(more, b.charge, b.flow, 1 / b.load)
             m.rows.append(Row(T("Daya tersambung {0}", _seller(b)), "kapasitas", {b.key: 1.0, more: -b.load}, "<=", b.connected * b.load))
+    buyer = {b.key: b.flow for b in offers}
     recs = _green(p, m, offers, var, tau, scope2["pasar"])
     for k, f in p.flow.items():
         need = at(f.demand, year)                  # (8), (9)
@@ -272,11 +282,22 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
         for sense, s in ((">=", lo), ("<=", hi)):
             if s is not None:
                 label = limit.name + (f" ({tag})" if tag else "")
+                if "growth" in kw:
+                    kw = {**kw, "growth": (limit, "min" if sense == ">=" else "max")}
                 m.rows.append(Row(label, "batas", terms if share_of is None else
                                   _minus(terms, share_of, s), sense, 0.0 if share_of is not None else s,
                                   True, unit, share_of, **kw))
 
     val = lambda s: None if s is None else at(s, year)
+
+    def emitted(x):
+        """Emisi yang dihitung satu batas atau anggaran emisi."""
+        parts = [v for k, v in (wide if x.gas == CO2E else co2).items() if x.processes is None or k in x.processes]
+        market = scope2[x.basis]
+        if x.flows is not None:                    # kunci ("G", REC, pembelian) mengikuti aliran pembeliannya
+            market = {k: v for k, v in market.items() if buyer[k[2] if k[0] == "G" else k] in x.flows}
+        return _sum(parts + ([market] if x.scope2 else []))
+
     for x in p.limits:
         if isinstance(x, ShareLimit):              # (10)-(13)
             chosen = _sum(by_tech[x.flow].get(n, {}) for n in x.techs)
@@ -293,21 +314,23 @@ def build_year(p: Project, year: int, carry: dict, prev_builds: dict | None, los
                 lo, hi = val(x.growth_min), val(x.growth_max)
                 bound(x, r, None if lo is None else (1 + lo) * last,
                       None if hi is None else (1 + hi) * max(last, x.seed),
-                      "kapasitas", tag="laju")
+                      "kapasitas", tag="laju", growth=x)
         elif isinstance(x, StockLimit):            # (20), (21)
             own = [s for s in m.states if s.tech in x.techs]
             base = sum(carry.get(s, 0.0) for s in own)
             shift = lambda s: None if val(s) is None else val(s) - base
-            bound(x, _sum(cap_terms[s] for s in own), shift(x.min), shift(x.max), "kapasitas", floor=base)
+            bound(x, _sum(cap_terms[s] for s in own), shift(x.min), shift(x.max), "kapasitas", floor=base, stock=dict.fromkeys(own, 1.0))
         elif isinstance(x, SupplyLimit):           # (5), (6)
             unit = p.flow[x.flow].unit
             bound(x, use[x.flow], val(x.min), None, unit)
             bound(x, bought[x.flow], None, val(x.max), unit)
         elif isinstance(x, EmissionLimit):         # (4)
-            parts = [v for k, v in (wide if x.gas == CO2E else co2).items() if x.processes is None or k in x.processes]
             # target emisi dilonggarkan paling dulu; ukurannya nilai terbesar sepanjang simulasi
-            bound(x, _sum(parts + ([scope2[x.basis]] if x.scope2 else [])), None, val(x.max), p.emission_unit,
+            bound(x, emitted(x), None, val(x.max), p.emission_unit,
                   priority=1.0, floor=max((abs(v) for v in values(x.max)), default=0.0))
+        elif isinstance(x, EmissionBudget):        # bukan batas tahunan: horizon.py menjumlahkannya antartahun
+            if year in x.years(p):
+                m.budget[x.name] = emitted(x)
         elif isinstance(x, RetrofitLimit):
             own = {("M", s, t): 1.0 for s, t in moves if s.tech == x.source and t == x.target}
             bound(x, own, None, val(x.max), "kapasitas")
@@ -343,7 +366,7 @@ def _green(p, m, offers, var, tau, market) -> dict:
         for b in offers:
             if b.kind != "rec" and b.flow == r.flow and b.mkt > 0 and b.open:
                 key = ("G", r.name, b.key)
-                var(key, r.price - (tau * b.mkt if p.carbon_price_scope2 and p.basis == "pasar" else 0.0), r.flow, 1.0, INF if r.open else 0.0)
+                var(key, r.price - (tau(b.flow) * b.mkt if p.carbon_price_scope2 and p.basis == "pasar" else 0.0), r.flow, 1.0, INF if r.open else 0.0)
                 out[r.name][key] = cover.setdefault(b.key, {})[key] = 1.0
                 market[key] = -b.mkt
     for key, terms in cover.items():
@@ -434,7 +457,7 @@ class SolverError(RuntimeError):
     pass
 
 
-def _run(cost, upper, rows):
+def _run(cost, upper, rows, integers=()):
     """rows = [(indeks, koefisien, bawah, atas)]. Mengembalikan (status, x, harga bayangan setiap baris)."""
     lp = highspy.HighsLp()
     lp.num_col_, lp.num_row_ = len(cost), len(rows)
@@ -455,6 +478,11 @@ def _run(cost, upper, rows):
         h.setOptionValue("dual_feasibility_tolerance", 1e-9)
         for name, value in options.items():
             h.setOptionValue(name, value)
+        if integers:
+            h.setOptionValue("mip_rel_gap", 1e-8)
+            h.setOptionValue("mip_abs_gap", 0.0)
+            V = highspy.HighsVarType
+            lp.integrality_ = [V.kInteger if i in integers else V.kContinuous for i in range(len(cost))]
         h.passModel(lp)
         h.run()
         status = h.getModelStatus()
@@ -489,17 +517,18 @@ def solve(m: YearModel, rows=None, relax=False):
             weight.append(r.priority)
         data.append((idx, val, rhs, INF) if r.sense == ">=" else (idx, val, -INF, rhs))
     k = len(weight)
+    whole = {"integers": {col[k] for k in m.integers}} if m.integers else {}
     if relax:
-        status, x, _ = _run([0.0] * n + weight, upper + [INF] * k, data)
+        status, x, _ = _run([0.0] * n + weight, upper + [INF] * k, data, **whole)
         if status != "optimal":
             raise SolverError(T("Model tidak punya solusi walaupun semua batas dilonggarkan."))
         least = float(np.dot(weight, x[n:]))
         slack = list(range(n, n + k))
         data.append((slack, weight, -INF, least * (1 + 1e-8) + 1e-10))
-        status, x2, _ = _run(cost + [0.0] * k, upper + [INF] * k, data)
+        status, x2, _ = _run(cost + [0.0] * k, upper + [INF] * k, data, **whole)
         x = x2 if status == "optimal" else x
     else:
-        status, x, price = _run(cost, upper, data)
+        status, x, price = _run(cost, upper, data, **whole)
         if rows is m.rows:
             m.price = None if price is None else [y * z / money if abs(y) > 1e-7 else 0.0 for y, z in zip(price, by)]
         if status != "optimal":

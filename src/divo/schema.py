@@ -197,8 +197,11 @@ LIMIT_TYPES = {
     "stok": (T("Kapasitas terpasang."), ("teknologi",), ("minimum", "maksimum")),
     "pasokan": (T("Maksimum membatasi pembelian; minimum mewajibkan pemakaian."), ("aliran",), ("minimum", "maksimum")),
     "emisi": (T("CO2 bersih seluruh model, atau proses tertentu."), (), ("maksimum",)),
+    "anggaran karbon": (T("Jumlah CO2 bersih beberapa tahun sekaligus. Hanya optimasi seluruh periode yang memakainya."), (), ("maksimum",)),
     "retrofit": (T("Kapasitas yang diretrofit per tahun. Teknologi diisi asal; tujuan."), ("teknologi",), ("maksimum",)),
 }
+BUDGET = "anggaran karbon"
+EMISSION_TYPES = ("emisi", BUDGET)          # batas yang menghitung emisi
 SUPPLIER_TYPES = {                      # {jenis: (nama, arti, variabelnya)}
     "beli": (T("Pembelian"), T("Dibeli dari luar tanpa ikatan volume, misalnya pemasok bahan bakar kedua atau golongan tarif lain."),
              ("harga", "pajak energi", "faktor emisi Scope 2", "faktor emisi Scope 2 pasar", "volume minimum", "volume maksimum", "tahun mulai", "tahun selesai",

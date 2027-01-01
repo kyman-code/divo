@@ -108,7 +108,7 @@ def test_layar_tahu_proyeknya_berganti_dan_berkas_yang_lebih_baru_ditolak(api, t
     assert api.s.state()["id"] != lama
     c = sqlite3.connect(p)
     with c:
-        c.execute(f"PRAGMA user_version = {store.FORMAT + 1}")
+        c.execute(f"PRAGMA user_version = {store.FORMAT_PLANTS + 1}")
     c.close()
     with pytest.raises(store.FileError, match="lebih baru"):
         api.open(str(p))

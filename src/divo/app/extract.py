@@ -36,21 +36,27 @@ def catalog(book, runs) -> list:
     return [g for g in out if g["items"]]
 
 
-def extract(book, runs, keys, scenarios, first=None, last=None, step=1, layout="mendatar") -> dict:
-    """Satu tabel berisi semua yang dipilih. `layout`: tahun ke samping ("mendatar") atau satu baris per angka ("menurun")."""
+def extract(book, runs, keys, scenarios, first=None, last=None, step=1, layout="mendatar", plant="") -> dict:
+    """Satu tabel berisi semua yang dipilih. `layout`: tahun ke samping ("mendatar") atau satu baris per angka ("menurun").
+    Pada banyak pabrik, `plant` yang dipilih (kosong: semua); data masukan ditulis per pabrik, hasil mengikuti `runs`."""
     first, last = first or book.first_year, last or book.end_year
     first, last = min(first, last), max(first, last)
     every = range(min(book.first_year, first), max(book.end_year, last) + 1)
     years = [y for y in every if first <= y <= last and (step <= 1 or y % step == 0 or y in (first, last))]
-    rows, notes = [], []                                  # [(skenario, kelompok, variabel, objek, rincian, satuan, {tahun: nilai})]
+    rows, notes, sites = [], [], []                       # [(skenario, kelompok, variabel, objek, rincian, satuan, {tahun: nilai})]
+    each = [(p, book.for_plant(p) if p else book) for p in ([plant] if plant else book.plants or [""])]
+    whole = plant or T("Semua pabrik")
     by = {r.scenario: r for r in runs}
     known = [BASE, *(s.name for s in book.scenarios)]
     for s in [n for n in known if n in scenarios]:
-        view = View(book, s)
+        views_ = [(p, one, View(one, s)) for p, one in each]
         for key in keys:
+            sites += [whole] * (len(rows) - len(sites))
             kind, _, name = key.partition("/")
             if kind == "masukan":
-                rows += _inputs(book, view, s, *name.split("/", 1))
+                for p, one, view in views_:
+                    rows += _inputs(one, view, s, *name.split("/", 1))
+                    sites += [p] * (len(rows) - len(sites))
             elif s == BASE and book.scenarios:
                 continue                                 # Data dasar hanya berisi masukan
             elif s not in by:
@@ -61,14 +67,20 @@ def extract(book, runs, keys, scenarios, first=None, last=None, step=1, layout="
                 got, bad = results.own_series(by[s], book.variables, name)
                 notes += [T("{0}, {1}: {2}", s, name, bad)] if bad else []
                 rows.append((s, T("Variabel sendiri"), name, "", "", v.unit, got))
+    sites += [whole] * (len(rows) - len(sites))
+    heads = HEAD
     rows = [(T(BASE) if r[0] == BASE else r[0], *r[1:]) for r in rows]
+    if book.plants:
+        heads = [HEAD[0], T("Pabrik"), *HEAD[1:]]
+        rows = [(r[0], site, *r[1:]) for r, site in zip(rows, sites)]
+    n = len(heads)                                        # sesudah kolom-kolom ini baru angka per tahun
     if layout == "menurun":
-        cols = [*((h, "text") for h in HEAD), (T("Tahun"), "year"), T("Nilai")]
-        body = [[*r[:6], y, r[6].get(y)] for r in rows for y in years if r[6].get(y) not in (None, "")]
+        cols = [*((h, "text") for h in heads), (T("Tahun"), "year"), T("Nilai")]
+        body = [[*r[:n], y, r[n].get(y)] for r in rows for y in years if r[n].get(y) not in (None, "")]
     else:
-        years = [y for y in years if any(r[6].get(y) not in (None, "") for r in rows)]
-        cols = [*((h, "text") for h in HEAD), *map(str, years)]
-        body = [[*r[:6], *(r[6].get(y) for y in years)] for r in rows]
+        years = [y for y in years if any(r[n].get(y) not in (None, "") for r in rows)]
+        cols = [*((h, "text") for h in heads), *map(str, years)]
+        body = [[*r[:n], *(r[n].get(y) for y in years)] for r in rows]
     return dict(title=T("Ekstrak data"), notes=list(dict.fromkeys(notes)), tables=[dict(title=T("Data"), cols=[list(c) if isinstance(c, tuple) else [c, "num"] for c in cols], rows=body, bold=[])],
                 rows=len(body))
 
@@ -113,9 +125,9 @@ def _results(run, s, measure):
 
 # ---- Menulis ----------------------------------------------------------------
 
-def info_rows(book, sub="", runs=()) -> list:
+def info_rows(book, sub="", runs=(), plant="") -> list:
     """Keterangan di atas tabel: proyek, skenario, dan kapan dihitung (R-07)."""
-    out = [(T("Proyek"), book.name)] + ([(T("Skenario"), sub)] if sub else [])
+    out = [(T("Proyek"), book.name)] + ([(T("Pabrik"), plant or T("Semua pabrik"))] if book.plants else []) + ([(T("Skenario"), sub)] if sub else [])
     if runs:
         out.append((T("Dihitung"), "; ".join(f"{r.scenario}: {r.time[:16].replace('T', ' ')}" for r in runs)))
     return out + ([(T("Keterangan"), book.note)] if book.note else []) + [(T("Dibuat dengan"), f"Divo {__version__}")]

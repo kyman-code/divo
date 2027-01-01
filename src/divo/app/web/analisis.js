@@ -4,8 +4,10 @@ import {$, esc, cap, num, raw, locale, ic} from './dasar.js';
 import {draw, drawn, kindsOf, kindOf, tableHtml, picture, png} from './gambar.js';
 import {setupSens} from './sensitivitas.js';
 
-const WHAT = {grafik: 'Grafik', neraca: 'Neraca', sankey: 'Sankey', manfaat: 'Biaya-manfaat', abatement: 'Kurva abatement', teknologi: 'Pilihan teknologi', kalibrasi: 'Kalibrasi', sensitivitas: 'Sensitivitas'};
+const WHAT = {grafik: 'Grafik', neraca: 'Neraca', sankey: 'Sankey', manfaat: 'Biaya-manfaat', abatement: 'Kurva abatement', teknologi: 'Pilihan teknologi', penyebab: 'Penyebab', kalibrasi: 'Kalibrasi', sensitivitas: 'Sensitivitas'};
 const BASE = 'Data dasar', own = n => n === BASE ? tr(BASE) : n, clean = s => String(s).replace(/[\\/:*?"<>|\n]/g, '-').replace(/\s+/g, ' ').trim().slice(0, 110);
+
+const needsPlant = () => `<p class="empty">${tr('Tampilan ini butuh data satu pabrik. Pilih pabriknya di bilah atas.')}</p>`;
 
 export function setup(app) {
   const {api, ui, dlg, menu, say, fail, go, ask, opts, field, choose, many} = app, S = () => app.S();
@@ -26,7 +28,8 @@ export function setup(app) {
       return sel(tr('Tampilkan'), 'measure', [...o.measure, ['+', tr('Variabel sendiri…')]], c.measure) + sel(tr('Pecah menurut'), 'by', o.by, c.by) + (c.by === 'skenario' ? '' : scen()) + U + sel(tr('Grafik'), 'kind', kindsOf(d), kindOf(d, C().kind)); }
     if (what === 'neraca' || what === 'sankey') return group() + scen() + years();
     if (what === 'manfaat') return sel(tr('Skenario acuan'), 'reference', o.scenario, c.reference) + rate();
-    if (what === 'abatement') return scen() + years() + rate();
+    if (what === 'abatement') return scen() + years() + rate() + sel(tr('Cara'), 'cara', [['urut', tr('Berurutan')], ['sendiri', tr('Satu per satu')]], c.cara);
+    if (what === 'penyebab') return scen() + sel(tr('Bandingkan dengan'), 'vs', [...o.scenario.filter(s => s !== c.scenario || s === c.reference && c.mode === 'acuan'), ['', tr('Antar tahun')]], c.mode === 'tahun' ? '' : c.reference) + (c.mode === 'tahun' ? sel(tr('Dari tahun'), 'first', o.years, c.first) + sel(tr('Sampai'), 'last', o.years, c.last) : sel(tr('Grafik'), 'chart', [['wedge', tr('Wedge')], ['sebab', tr('Per penyebab')]], c.chart) + years());
     if (what === 'teknologi') return (o.product ? sel(tr('Produk'), 'product', o.product, c.product) : '') + scen() + years();
     return scen();
   }
@@ -41,27 +44,27 @@ export function setup(app) {
       if (cmp) L.push(checks(tr('Skenario'), 'scenarios', o.scenario, c.scenarios)); }
     if (what === 'manfaat') L.push(checks(tr('Skenario'), 'scenarios', o.scenario.filter(s => s !== c.reference), R.data.baris.map(r => r.skenario)));
     if (what === 'abatement') for (const [k, list] of Object.entries(R.data.pilihan)) L.push(sel(tr('Acuan {0}', k), 'ref:' + k, list.map(t => [t, t === '(beli)' ? tr('Beli dari luar') : t]), R.data.acuan[k]));
-    if (['grafik', 'sankey', 'manfaat', 'abatement', 'teknologi'].includes(what)) L.push(sel(tr('Bentuk'), 'show', [['keduanya', tr('Grafik dan tabel')], ['grafik', tr('Grafik')], ['tabel', tr('Tabel')]], C().show || 'keduanya'));
+    if (['grafik', 'sankey', 'manfaat', 'abatement', 'teknologi', 'penyebab'].includes(what)) L.push(sel(tr('Bentuk'), 'show', [['keduanya', tr('Grafik dan tabel')], ['grafik', tr('Grafik')], ['tabel', tr('Tabel')]], C().show || 'keduanya'));
     return L;
   }
   const checks = (label, key, list, on) => `<fieldset data-rm="${key}"><legend>${label}</legend>${list.map(x => `<label><input type="checkbox" value="${esc(x)}"${on.includes(x) ? ' checked' : ''}>${esc(own(x))}</label>`).join('')}</fieldset>`;
   const active = () => { const c = R.choice, Y = R.options.years || []; if (what === 'grafik') return Object.keys(c.filters).length + (c.value !== 'mutlak') + (c.first !== Y[0] || c.last !== Y.at(-1)) + (c.step > 1) + (c.by === 'skenario' && c.scenarios.length < R.options.scenario.length); return what === 'abatement' ? Object.keys(c.refs).length : 0; };
 
-  async function load() { const t = ++ticket, c = {...C()}; if (!['manfaat'].includes(what)) c.scenario = ui.sc; const {result} = await api('view', {what, choice: c}); return t === ticket && ui.view === 'hasil' ? result : null; }
+  async function load() { const t = ++ticket, c = {...C()}; if (!['manfaat'].includes(what)) c.scenario = ui.sc; if (what === 'abatement') c.cara ||= 'urut'; const {result} = await api('view', {what, choice: c}); return t === ticket && ui.view === 'hasil' ? result : null; }
   async function drawResult(fetchIt = true) {
     if (what === 'sensitivitas') { ticket++; return sens.draw(); }        // diuji di tempat, tidak butuh hasil hitung yang tersimpan
     const v = $('#view'); if (fetchIt || !R) { try { const got = await load(); if (!got) return; R = got; } catch (e) { return fail(e); } }
-    if (R.empty) { v.innerHTML = tabs() + app.nothing(); return; }
-    const old = v.querySelector('#rb')?.scrollTop || 0, had = document.activeElement?.id, n = active(), stale = what === 'manfaat' || R.choice.by === 'skenario' ? R.stale : R.stale.filter(s => s === R.choice.scenario), X = extra();
+    if (R.empty) { v.innerHTML = tabs() + (R.pilih ? needsPlant() : app.nothing()); return; }
+    const old = v.querySelector('#rb')?.scrollTop || 0, had = document.activeElement?.id, n = active(), stale = what === 'manfaat' || R.choice.by === 'skenario' ? R.stale : R.stale.filter(s => s === R.choice.scenario || R.choice.mode === 'acuan' && s === R.choice.reference), X = extra();
     v.innerHTML = `${tabs()}${stale.length || R.missing.length ? `<div class="note">${stale.length ? tr('Hasil {0} tidak sesuai lagi dengan data terakhir.', esc(stale.join(', '))) : ''} ${R.missing.length ? tr('Belum ada hasil untuk {0}.', esc(R.missing.join(', '))) : ''}<button data-c="run">${tr('Hitung (F9)')}</button></div>` : ''}
-    <div class="ctl one" id="rc">${controls()}<span class="r">${X.length ? `<button data-more aria-expanded="${more}">${tr('Pilihan lain{0}', n ? ` (${n})` : '')}</button>` : ''}${what === 'kalibrasi' ? '' : `${what === 'sankey' && R.data.letak ? `<button data-rapi title="${tr('Kembalikan susunan bawaan')}">${ic('rapi')}${tr('Rapikan otomatis')}</button>` : ''}<button data-pin title="${tr('Simpan tampilan ini ke dasbor')}">${tr('Ke dasbor')}</button>`}<button data-out>${tr('Ekspor…')}</button></span></div>${more && X.length ? `<div class="ctl more">${X.join('')}</div>` : ''}<div class="scroll pad" id="rb"></div>`;
+    <div class="ctl one" id="rc">${controls()}<span class="r">${X.length ? `<button data-more aria-expanded="${more}">${tr('Pilihan lain{0}', n ? ` (${n})` : '')}</button>` : ''}${what === 'kalibrasi' ? '' : `${what === 'sankey' && R.data.letak ? `<button data-rapi title="${tr('Kembalikan susunan bawaan')}">${ic('rapi')}${tr('Rapikan otomatis')}</button>` : ''}<button data-pin title="${tr('Simpan tampilan ini ke dasbor')}">${tr('Ke dasbor')}</button>`}${what === 'grafik' || what === 'penyebab' && R.data.chart === 'wedge' ? `<button data-notes title="${tr('Tandai tahun penting pada grafik')}">${tr('Catatan tahun…')}</button>` : ''}<button data-out>${tr('Ekspor…')}</button></span></div>${more && X.length ? `<div class="ctl more">${X.join('')}</div>` : ''}<div class="scroll pad" id="rb"></div>`;
     body(); $('#rb').scrollTop = old; if (had?.startsWith('r-')) document.getElementById(had)?.focus();
   }
   const heading = v => `<b>${esc(v.title)}${v.sub && v.what !== 'manfaat' ? `, ${esc(v.sub)}` : ''}</b>${v.notes.map(n => `<p class="mute nt">${esc(n)}</p>`).join('')}`;
   function body() {
     const el = $('#rb'), show = C().show || 'keduanya', pic = drawn(R) && show !== 'tabel', tab = !drawn(R) || show !== 'grafik', T = R.tables;
     let cell = null;
-    if (what === 'abatement') { const L = R.data.langkah; cell = (j, i, x) => i !== 1 ? null : `<td class="l"><label class="ck"><input type="checkbox" data-off="${esc(L[j].langkah)}"${R.choice.off.includes(L[j].langkah) ? '' : ' checked'}${L[j].alasan ? ' disabled' : ''}>${esc(x)}</label></td>`; }
+    if (what === 'abatement') { const L = R.data.langkah; cell = (j, i, x) => i !== 1 ? null : `<td class="l"><label class="ck"><input type="checkbox" data-off="${esc(L[j].langkah)}"${R.choice.off.includes(L[j].langkah) ? '' : ' checked'}${L[j].alasan && !R.choice.off.includes(L[j].langkah) ? ' disabled' : ''}>${esc(x)}</label></td>`; }
     if (what === 'kalibrasi') { const L = R.data.baris; cell = (j, i, x) => i === 2 ? `<td><input type="text" class="stat" data-st="${esc(L[j].nama)}" id="r-st${j}" value="${x === null ? '' : esc(raw(x))}" placeholder="${tr('isi statistik')}" aria-label="${tr('Statistik {0}', esc(L[j].nama))}"></td>` : i === 7 && x !== null ? `<td>${num(x)} <button data-cal="${esc(L[j].nama)}"${Math.abs(L[j].usulan - L[j].faktor) < 1e-9 ? ' disabled' : ''}>${tr('Terapkan')}</button></td>` : i === 5 && x !== null ? `<td class="${Math.abs(x) > 5 ? 'salah' : 'ok'}">${num(x, 3)}</td>` : null; }
     el.innerHTML = heading(R) + (what === 'kalibrasi' ? `<div class="acts"><button data-cal="">${tr('Terapkan semua faktor')}</button><button data-uncal>${tr('Lepas semua faktor')}</button></div>` : '') + (pic ? '<div class="plot" id="rp"></div>' : '') + (tab ? T.filter(t => t.rows.length).map(t => `${T.length > 1 ? `<h3>${esc(t.title)}</h3>` : ''}<div class="tw">${tableHtml(t, {split: what === 'neraca' ? R.data.split : -1, cell: t === T[0] ? cell : null})}</div>`).join('') : '');
     if (pic) draw($('#rp'), R, {kind: C().kind, height: show === 'grafik' ? Math.max(280, el.clientHeight - 100) : what === 'sankey' ? Math.max(300, Math.min(460, el.clientHeight * .62)) : 300, ...(what === 'sankey' ? {move: (id, at) => go('letak', {tampilan: R.data.tampilan, isi: {...R.data.letak, [id]: at}}), open: detail} : {})});
@@ -82,6 +85,7 @@ export function setup(app) {
     const c = C();
     if (key === 'measure' && v === '+') { drawResult(false); return variables(); }
     if (key === 'scenario') { ui.sc = v; return app.refresh(); }
+    if (key === 'vs') { Object.assign(c, v ? {mode: 'acuan', reference: v} : {mode: 'tahun'}); return drawResult(); }
     if (key === 'kind' || key === 'show') { c[key] = v; return drawResult(false); }
     if (key === 'rate') { const x = +String(v).replace(locale.desimal === ',' ? ',' : /,/g, locale.desimal === ',' ? '.' : ''); if (!(x >= 0 && x <= 100)) { say(tr('Tingkat diskonto diisi 0 sampai 100 persen.'), true); return drawResult(false); } c.rate = x / 100; return drawResult(); }
     if (key.startsWith('ref:')) c.refs = {...R.choice.refs, [key.slice(4)]: v};
@@ -104,7 +108,7 @@ export function setup(app) {
     if (what === 'sensitivitas') return;
     if (at('more')) { more = !more; drawResult(false); }
     if (y) { const Y = R.options.years, n = Math.max(Y[0], Math.min(Y.at(-1), +$('#r-year').value + +y)); $('#r-year').value = n; slide(n); }
-    if (at('rapi')) go('letak', {tampilan: R.data.tampilan}); if (at('pin')) pin(); if (at('out')) { const r = at('out').getBoundingClientRect(); outMenu(R, $('#rp'), {kind: C().kind}, r.left, r.bottom); }
+    if (at('rapi')) go('letak', {tampilan: R.data.tampilan}); if (at('notes')) yearNotes(); if (at('pin')) pin(); if (at('out')) { const r = at('out').getBoundingClientRect(); outMenu(R, $('#rp'), {kind: C().kind}, r.left, r.bottom); }
     if (cal) go('calibrate', {do: 'terapkan', name: cal.dataset.cal, scenario: R.choice.scenario}).then(ok => ok && say(tr('Faktor kalibrasi tersimpan di Data dasar.'), false, [tr('Hitung ulang'), () => app.run()]));
     if (at('uncal')) go('calibrate', {do: 'lepas', scenario: R.choice.scenario});
   });
@@ -116,7 +120,15 @@ export function setup(app) {
     const tableTo = ext => () => app.saveAs({title: tr('Ekspor tabel'), kinds: 'excel', name: `${nameOf(v)}.${ext}`, put: (path, overwrite) => api('save_view', {path, overwrite, what: v.what, choice: {...v.choice, ...(v.what === 'grafik' ? {kind: kindOf(v.data, opt.kind)} : {})}, title: v.title})});
     const image = ext => () => app.saveAs({title: tr('Simpan gambar'), kinds: ext, name: `${nameOf(v)}.${ext}`, put: async (path, overwrite) => { const s = picture(el, {title: v.title, sub: v.sub, foot: [S().name, S().label.toLowerCase(), tr('dibuat dengan Divo')].filter(Boolean).join(', ')}); return api('save_image', {path, overwrite, data: ext === 'png' ? await png(s, 3) : s}); }});
     const has = !!el?.querySelector('svg');
-    menu([[tr('Tabel ke Excel…'), tableTo('xlsx')], [tr('Tabel ke CSV…'), tableTo('csv')], [tr('Salin tabel'), () => copy(v.tables[0])], null, [tr('Gambar PNG…'), image('png'), '', {off: !has}], [tr('Gambar SVG…'), image('svg'), '', {off: !has}]], x, y);
+    const deck = () => app.saveAs({title: tr('Ekspor ke PowerPoint'), kinds: 'pptx', name: `${nameOf(v)}.pptx`, put: (path, overwrite) => api('pptx_view', {path, overwrite, what: v.what, choice: {...v.choice, ...(v.what === 'grafik' ? {kind: kindOf(v.data, opt.kind)} : {})}, title: v.title})});
+    menu([[tr('Tabel ke Excel…'), tableTo('xlsx')], [tr('Tabel ke CSV…'), tableTo('csv')], [tr('PowerPoint…'), deck], [tr('Salin tabel'), () => copy(v.tables[0])], null, [tr('Gambar PNG…'), image('png'), '', {off: !has}], [tr('Gambar SVG…'), image('svg'), '', {off: !has}]], x, y);
+  }
+
+  // ---- Catatan tahun pada grafik (D5-2): satu baris satu catatan
+  async function yearNotes() {
+    const d = await api('year_notes').catch(fail); if (!d) return;
+    dlg({title: tr('Catatan tahun'), label: tr('Simpan'), body: `<div class="fm"><label for="f-notes">${tr('Tahun dan teks')}</label><textarea id="f-notes" name="notes" rows="7" spellcheck="false" placeholder="${tr('2030 Harga karbon mulai')}">${esc(d.catatan.map(x => `${x.tahun} ${x.teks}`).join('\n'))}</textarea><small>${tr('Satu baris satu catatan: tahun, spasi, lalu teksnya. Garis bertanda muncul pada grafik per tahun, di layar, laporan, dan PowerPoint.')}</small></div>`,
+      ok: async v => { const notes = v.notes.split('\n').map(x => x.trim()).filter(Boolean).map(line => { const m = line.match(/^(\d{4})[\s:.\-–]+(.+)$/); if (!m) throw new Error(tr('Baris "{0}" harus diawali tahun, misalnya: 2030 Harga karbon mulai.', line)); return [+m[1], m[2]]; }); await ask('year_notes', {notes}); }});
   }
 
   // ---- Dasbor (U-06)
@@ -137,8 +149,8 @@ export function setup(app) {
   }
   function fillTile(el) {
     const i = +el.dataset.i, t = S().board[i], r = tiles[i], box = el.querySelector('.in'), show = t.choice.show || 'grafik';
-    if (r.empty) { box.innerHTML = `<p class="empty">${tr('Belum ada hasil. Tekan Hitung.')}</p>`; return; }
-    const stale = r.stale.length && (r.what === 'manfaat' || r.choice.by === 'skenario' || r.stale.includes(r.choice.scenario)), lost = r.notes.slice(0, r.lost), pic = drawn(r) && show !== 'tabel';
+    if (r.empty) { box.innerHTML = r.pilih ? needsPlant() : `<p class="empty">${tr('Belum ada hasil. Tekan Hitung.')}</p>`; return; }
+    const stale = r.stale.length && (r.what === 'manfaat' || r.choice.by === 'skenario' || r.stale.includes(r.choice.scenario) || r.choice.mode === 'acuan' && r.stale.includes(r.choice.reference)), lost = r.notes.slice(0, r.lost), pic = drawn(r) && show !== 'tabel';
     box.innerHTML = `${stale ? `<p class="salah nt">${tr('Hasilnya tidak sesuai lagi dengan data terakhir.')}</p>` : ''}${lost.map(n => `<p class="salah nt">${esc(n)}</p>`).join('')}${pic ? '<div class="plot"></div>' : ''}${!pic || show === 'keduanya' ? r.tables.slice(0, 1).map(x => `<div class="tw">${tableHtml(x, {split: r.what === 'neraca' ? r.data.split : -1})}</div>`).join('') : ''}`;
     box.classList.toggle('pas', pic && show !== 'keduanya' && ['grafik', 'abatement'].includes(r.what));
     if (pic) { const p = box.querySelector('.plot'), free = box.clientHeight - (stale || lost.length ? 24 : 0) - 14; draw(p, r, {kind: t.choice.kind, height: Math.max(130, (show === 'keduanya' ? free * .6 : free) - 28)}); const over = p.scrollHeight - free; if (show !== 'keduanya' && over > 2 && !['manfaat', 'teknologi'].includes(r.what)) draw(p, r, {kind: t.choice.kind, height: Math.max(120, free - 28 - over)}); }
@@ -190,10 +202,12 @@ export function setup(app) {
   // ---- Laporan (F-05)
   async function report() {
     const d = await api('sections').catch(fail), done = S().scenarios.filter(s => s.status === 'terkini' || s.status === 'usang').map(s => s.name); if (!d) return;
-    if (!done.length) return say(tr('Hitung dulu modelnya. Laporan dibuat dari hasil.'), true); if (!d.printer) return say(tr('Laporan membutuhkan Microsoft Edge atau Google Chrome di komputer ini.'), true);
+    if (!done.length) return say(tr('Hitung dulu modelnya. Laporan dibuat dari hasil.'), true);
     const on = ui.rep || {scenarios: done.slice(0, 3), sections: d.sections.map(x => x[0]).filter(k => k !== 'dasbor' || S().board.length)}, old = done.filter(s => S().stale.includes(s));
-    dlg({title: tr('Buat laporan'), label: tr('Buat PDF dan Word…'), body: `${old.length ? `<p class="salah">${tr('Hasil {0} tidak sesuai lagi dengan data terakhir. Hitung dulu bila perlu.', esc(old.join(', ')))}</p>` : ''}<div class="fm">${field(tr('Judul'), 'title', on.title || tr('Laporan {0}', S().name))}${field(tr('Penyusun'), 'author', on.author || '')}${many(tr('Skenario'), 'scenarios', done, on.scenarios)}${choose(tr('Bahasa laporan'), 'lang', [['id', 'Bahasa Indonesia'], ['en', 'English']], on.lang || S().settings.bahasa_berkas || S().settings.bahasa)}<span>${tr('Isi')}</span><fieldset data-many="sections" style="max-height:260px">${d.sections.map(([k, n]) => `<label><input type="checkbox" value="${k}"${on.sections.includes(k) ? ' checked' : ''}${k === 'dasbor' && !S().board.length ? ' disabled' : ''}>${esc(n)}</label>`).join('')}</fieldset></div>`,
-      ok: async v => { if (!v.scenarios.length || !v.sections.length) throw new Error(tr('Pilih minimal satu skenario dan satu bagian.')); ui.rep = v;
+    const chosen = v => { if (!v.scenarios.length || !v.sections.length) throw new Error(tr('Pilih minimal satu skenario dan satu bagian.')); ui.rep = v; return v; };
+    const deck = v => { chosen(v); setTimeout(() => app.saveAs({title: tr('Simpan presentasi'), kinds: 'pptx', name: clean(v.title || S().name) + '.pptx', note: tr('Grafiknya bisa diedit di PowerPoint.'), wait: tr('Membuat presentasi…'), put: (path, overwrite) => api('pptx', {path, overwrite, ...v})})); };
+    dlg({title: tr('Buat laporan'), label: tr('Buat PDF dan Word…'), buttons: [[tr('Buat PowerPoint…'), deck]], body: `${old.length ? `<p class="salah">${tr('Hasil {0} tidak sesuai lagi dengan data terakhir. Hitung dulu bila perlu.', esc(old.join(', ')))}</p>` : ''}<div class="fm">${field(tr('Judul'), 'title', on.title || tr('Laporan {0}', S().name))}${field(tr('Penyusun'), 'author', on.author || '')}${many(tr('Skenario'), 'scenarios', done, on.scenarios)}${choose(tr('Bahasa laporan'), 'lang', [['id', 'Bahasa Indonesia'], ['en', 'English']], on.lang || S().settings.bahasa_berkas || S().settings.bahasa)}<span>${tr('Isi')}</span><fieldset data-many="sections" style="max-height:260px">${d.sections.map(([k, n]) => `<label><input type="checkbox" value="${k}"${on.sections.includes(k) ? ' checked' : ''}${k === 'dasbor' && !S().board.length ? ' disabled' : ''}>${esc(n)}</label>`).join('')}</fieldset></div>`,
+      ok: async v => { chosen(v); if (!d.printer) throw new Error(tr('Laporan membutuhkan Microsoft Edge atau Google Chrome di komputer ini.'));
         setTimeout(() => app.saveAs({title: tr('Simpan laporan'), kinds: 'laporan', name: clean(v.title || S().name) + '.pdf', note: tr('Berkas Word dengan nama yang sama ikut dibuat.'), wait: tr('Membuat laporan. Biasanya kurang dari satu menit…'), done: x => [tr('Laporan selesai: {0} dan versi Word-nya.', x.pdf.split(/[\\/]/).pop()), x.pdf], put: (path, overwrite) => api('report', {path, overwrite, ...v})})); }});
   }
   return {drawResult, drawBoard, reset, topic: () => tr(WHAT[what]), variables, extract, report, pin: () => R && !R.empty && what !== 'kalibrasi' && what !== 'sensitivitas' ? pin() : say(tr('Buka dulu grafiknya di Hasil.')), resize: () => { if (ui.view === 'hasil' && what === 'sensitivitas') sens.draw(); else if (ui.view === 'hasil' && R && !R.empty) body(); if (ui.view === 'dasbor') $('#view').querySelectorAll('.tile').forEach(fillTile); }};

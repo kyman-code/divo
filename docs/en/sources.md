@@ -45,6 +45,13 @@ Divo's interface is inspired by LEAP (Stockholm Environment Institute). Divo is 
 | 37, 39 | Operating cost and objective | [Objective function](model.md#objective-function) |
 | 40, 41 | Calibration | [Calibration](analysis.md#calibration) |
 
+### Decomposing emissions
+
+- Ang, B. W. (2005). The LMDI approach to decomposition analysis: a practical guide. *Energy Policy*, 33(7), 867–871.
+- Ang, B. W., & Liu, N. (2007). Handling zero values in the logarithmic mean Divisia index decomposition approach. *Energy Policy*, 35(1), 238–246.
+
+Used for the [causes of emission changes](analysis.md#causes-of-emission-changes).
+
 ## Solver
 
 > Huangfu, Q., Hall, J.A.J. (2018). Parallelizing the dual revised simplex method. *Mathematical Programming Computation* 10(1), 119–142. [doi:10.1007/s12532-017-0130-5](https://doi.org/10.1007/s12532-017-0130-5)
@@ -83,6 +90,8 @@ These formulas are not in that manual. Some are common engineering economics, so
 | Early retirement and life extension | [Asset life and costs](assets.md#three-ways-to-replace) |
 | Contracts, connected power, RECs, two Scope 2 bases | [Energy supply](supply.md) |
 | The share chain in accounting mode | [Accounting mode](accounting.md) |
+| Whole period, carbon budget, several factories | [Core formulas](model.md#whole-period) |
+| Sequential abatement curve | [Analysis](analysis.md#sequential-abatement-curve) |
 | Relaxation order and the search for conflicting limits | [Solving](solver.md#when-a-target-is-impossible) |
 | Adjustment of technology prices | [Low-carbon technologies](technologies.md#how-prices-are-adjusted) |
 
@@ -98,14 +107,14 @@ These formulas are not in that manual. Some are common engineering economics, so
 
 If you use Divo for a report or paper, state the version, and also cite Hanaoka et al. (2015) as the origin of its formulas:
 
-> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, version 1.2.1. https://github.com/kyman-code/divo
+> Firmansyah, V. (2027). *Divo: Industrial Decarbonization Modeling Platform*, version 2.0.0. https://github.com/kyman-code/divo
 
 ```bibtex
 @software{divo2026,
   title   = {Divo: Industrial Decarbonization Modeling Platform},
   author  = {Firmansyah, Vicky},
-  year    = {2026},
-  version = {1.2.1},
+  year    = {2027},
+  version = {2.0.0},
   license = {Apache-2.0},
   url     = {https://github.com/kyman-code/divo}
 }

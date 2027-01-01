@@ -7,7 +7,7 @@ from ..analysis import model
 from ..gases import CO2E
 from ..model import PURCHASE, State
 from ..physics import coef
-from ..schema import LIMIT, Addr
+from ..schema import BUDGET, EMISSION_TYPES, LIMIT, Addr
 from ..store import Run
 
 
@@ -96,8 +96,13 @@ class Outcome:
             return self._sum("aktivitas", "kapasitas", lambda r: r["teknologi"] in x.techs)
         if x.type == "pasokan":
             return self._sum("neraca", "beli", lambda r: r["aliran"] == x.flow)
-        if x.type == "emisi":
+        if x.type in EMISSION_TYPES:
             col = "co2e" if x.gas == CO2E and any("co2e" in r for r in self.t["emisi"]) else "bersih"
             out = self._sum("emisi", col, lambda r: not x.processes or r["proses"] in x.processes)
-            return {y: v + s for (y, v), s in zip(out.items(), self._sum("emisi_total", "scope2_pasar" if x.basis == "pasar" else "scope2", lambda r: True).values())} if x.scope2 else out
+            if x.scope2:
+                out = {y: v + s for (y, v), s in zip(out.items(), self._sum("emisi_total", "scope2_pasar" if x.basis == "pasar" else "scope2", lambda r: True).values())}
+            if x.type == BUDGET:                   # dibandingkan dengan anggaran: jumlah berjalan sejak tahun awalnya
+                years = [y for y in out if (not x.first or y >= x.first) and (not x.last or y <= x.last)]
+                return {y: sum(out[z] for z in years if z <= y) if y in years else None for y in out}
+            return out
         return None

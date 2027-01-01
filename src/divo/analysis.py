@@ -9,17 +9,18 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import lru_cache
+from types import SimpleNamespace
 
 import numpy as np
 
 from .bahasa import J, Num, T, rowname
 from .bahasa import Unit as UnitName      # `Unit` di bawah adalah biaya per satuan, bukan nama satuan
-from . import units
+from . import plants, units
 from .book import ACCOUNT, BASE, View
 from .gases import CO2E, co2e_unit
-from .model import PURCHASE, DataError, EmissionLimit, MixLimit, ShareLimit, State, StockLimit, at
+from .model import PURCHASE, DataError, EmissionBudget, EmissionLimit, MixLimit, ShareLimit, State, StockLimit, at
 from .physics import added, buys, coef, crf, fixed_cost, net_co2, other_gases, pay_factor, unit_invest
-from .schema import FLOW, PROJECT, SUPPLIER, TECH
+from .schema import EMISSION_TYPES, FLOW, PROJECT, SUPPLIER, TECH
 from .store import Run, from_dict
 
 ENERGY, MASS = "TJ", "kt"
@@ -31,7 +32,7 @@ TINY = 1e-9
 class _Key:
     """Pembungkus supaya satu hasil bisa menjadi kunci ingatan sementara."""
     def __init__(self, run):
-        self.run, self.id = run, (run.data_hash, run.time, run.scenario, run.id)
+        self.run, self.id = run, (run.data_hash, run.time, run.scenario, run.id, run.plant)
 
     def __hash__(self):
         return hash(self.id)
@@ -68,6 +69,8 @@ class Model:
     def __init__(self, run: Run):
         self.run, self.scenario, self.tables = run, run.scenario, run.result["tables"]
         self.book = from_dict(run.snapshot)
+        if run.plant:
+            self.book = self.book.for_plant(run.plant)
         self.years = [r["tahun"] for r in self.tables["biaya"]]
         self._p = self._plan = None
         self._rows, self._peak = {}, None
@@ -75,7 +78,10 @@ class Model:
     @property
     def p(self):
         if self._p is None:
-            self._p, self._plan, problems = View(self.book, self.scenario).build()
+            if self.book.plants:                          # hasil total: permintaan semua pabrik dijumlahkan
+                (self._p, self._plan), problems = plants.total_model(self.book, self.scenario), []
+            else:
+                self._p, self._plan, problems = View(self.book, self.scenario).build()
             if self._p is None:
                 raise DataError([T("Data hasil '{0}' tidak bisa dibaca lagi. Hitung ulang skenario ini.", self.scenario)] + problems[:3])
         return self._p
@@ -130,6 +136,11 @@ class Model:
 
     def dim(self, flow) -> str:
         return units.dimension(self.book.flow(flow).unit)
+
+    @property
+    def energy(self) -> dict:
+        """{aliran: pengali ke TJ} untuk aliran yang satuannya bisa diubah menjadi energi."""
+        return {f.name: k for f in self.book.flows if (k := self.to(f.name, ENERGY)) is not None}
 
     # ---- Satuan yang enak dibaca: USD/t, t CO2/t, USD/t CO2
 
@@ -316,6 +327,7 @@ class Unit:
     credit: float = 0.0                 # nilai hasil samping
     direct: float = 0.0                 # CO2 bersih dari teknologinya sendiri
     upstream: float = 0.0               # CO2 dari listrik dan produk antara yang dipakai
+    uses: dict = field(default_factory=dict)        # {aliran: pemakaian}
 
     @property
     def running(self):
@@ -399,7 +411,7 @@ class Costs:
         """Batas emisi yang mentok bekerja seperti harga karbon tambahan bagi proses yang dibatasinya."""
         worth = {r["batas"]: r["harga"] or 0.0 for r in self.m.run.result.get("active", []) if r["tahun"] == self.year}
         for x in self.p.limits:
-            if isinstance(x, EmissionLimit) and worth.get(x.name):
+            if isinstance(x, (EmissionLimit, EmissionBudget)) and worth.get(x.name):
                 for t in self.p.techs:
                     if x.processes is None or t.process in x.processes:
                         (self.caps_e if x.gas == CO2E and self.p.ghg == CO2E else self.caps)[t.name] += worth[x.name]
@@ -506,6 +518,7 @@ class Costs:
                 uses += [(k, z, need * share.get(k, 0.0)) for k, z in opts.items()]
             for k, z, level in uses:
                 if level:
+                    u.uses[k] = u.uses.get(k, 0.0) + x * level * z.qty
                     u.inputs += x * level * z.qty * self.cost.get(k, 0.0)
                     u.upstream += x * level * z.qty * self.co2.get(k, 0.0)
                     fossil += level * z.fossil
@@ -520,6 +533,7 @@ class Costs:
                 u.credit += x * sum(q * self.psi[k] * self.cost.get(k, 0.0) for k, q in c.out.items() if k != t.output)
         for f in ("opex", "inputs", "carbon", "cap", "credit", "direct", "upstream"):
             setattr(u, f, getattr(u, f) / out)
+        u.uses = {k: v / out for k, v in u.uses.items()}
         if new:
             inv, sub, life, disc = unit_invest(p, tech, y, source)
             s, _, c = rows[0]
@@ -538,7 +552,7 @@ def limits_of(m: Model, tech: str) -> list:
     t, out = m.p.tech[tech], []
     uses = {*t.inputs, *(k for x in t.mixes for k in x.options)}
     for x in m.book.limits:
-        if tech in x.techs or (x.type == "pasokan" and x.flow in uses) or (x.type == "emisi" and (not x.processes or t.process in x.processes)):
+        if tech in x.techs or (x.type == "pasokan" and x.flow in uses) or (x.type in EMISSION_TYPES and (not x.processes or t.process in x.processes)):
             out.append(x.name)
     return out
 
@@ -686,11 +700,11 @@ def macc(m: Model, year: int, refs: dict | None = None, rate: float | None = Non
     c, p, steps, used = Costs(m, year, firm=False, rate=rate), m.p, [], {}
     k_cost, unit = m.per_ton()
 
-    def add(kind, product, ref, name, base, new, amount, tech=None):
+    def add(kind, product, ref, name, base, new, amount, tech=None, **more):
         less = base.co2 - new.co2
         steps.append(dict(jenis=kind, aliran=product, acuan=ref, langkah=name, teknologi=tech, biaya_acuan=base.total, biaya_langkah=new.total,
                           co2_acuan=base.co2, co2_langkah=new.co2, turun=less, jumlah=amount, potensi=max(0.0, less * amount),
-                          biaya=k_cost * (new.total - base.total) / less if less > 1e-9 * max(abs(base.co2), abs(new.co2)) else None))
+                          biaya=k_cost * (new.total - base.total) / less if less > 1e-9 * max(abs(base.co2), abs(new.co2)) else None, **more))
 
     for product in products(m):
         makers = [t for t in p.techs if t.output == product]
@@ -723,19 +737,28 @@ def macc(m: Model, year: int, refs: dict | None = None, rate: float | None = Non
                 pilihan={k: [t.name for t in p.techs if t.output == k] + ([PURCHASE] if c.buy[k] is not None else []) for k in used})
 
 
-def _room(m, c, product, tech) -> float:
-    """Produksi yang masih boleh dipindahkan ke `tech` menurut batas pangsanya, dan menurut sisa hasil samping yang dibutuhkannya."""
+def _room(m, c, product, tech, supplied=None, moves=(), spent=None) -> float:
+    """Produksi yang masih boleh dipindahkan ke `tech` menurut batas pangsanya, dan menurut sisa hasil samping yang dibutuhkannya.
+
+    Untuk kurva berurutan: `supplied` pasokan produk sekarang, `moves` [(produk, asal, tujuan, porsi)] langkah yang
+    sudah diterapkan, dan `spent` hasil samping yang sudah dipakai langkah itu.
+    """
+    supplied = c.supplied[product] if supplied is None else supplied
     room, t = float("inf"), m.p.tech[tech]
     z = coef(m.p, State(tech, c.year, c.year), c.year)
     for k, u in z.inputs.items():
         if c.buy[k] is None and u.qty > 0 and all(x.output != k for x in m.p.techs):        # misalnya panas buang: tidak bisa ditambah
-            room = min(room, c.balance[k]["kelebihan"] / u.qty * z.out[product] * c.psi[product])
+            room = min(room, max(0.0, c.balance[k]["kelebihan"] - (spent or {}).get(k, 0.0)) / u.qty * z.out[product] * c.psi[product])
     for x in m.p.limits:
         if isinstance(x, StockLimit) and x.name == f"Kapasitas maksimum {tech}" and (top := at(x.max, c.year)) is not None:
-            room = min(room, max(0.0, top - c.capacity[tech]) * z.rate * z.out[product] * c.psi[product])
+            into = sum(f * supplied for q, _, to, f in moves if q == product and to == tech)
+            room = min(room, max(0.0, max(0.0, top - c.capacity[tech]) * z.rate * z.out[product] * c.psi[product] - into))
         if isinstance(x, ShareLimit) and x.flow == product and tech in x.techs and x.max is not None and (top := at(x.max, c.year)) is not None:
             now = sum(sum(a * z.out[product] for _, a, z in c.states[n]) * c.psi[product] for n in x.techs if n != PURCHASE)
-            room = min(room, max(0.0, top * c.supplied[product] - now))
+            if supplied != c.supplied[product]:
+                now *= supplied / c.supplied[product]
+            now += sum(f * supplied * ((to in x.techs) - (src in x.techs)) for q, src, to, f in moves if q == product)
+            room = min(room, max(0.0, top * supplied - now))
     return room
 
 
@@ -754,7 +777,160 @@ def _fuels(c, t, mix, product, ref, made, run, add):
             continue
         new = c.unit(ref, new=not c.states[ref], swap={mix.name: share | {main: share[main] - move, k: share[k] + move}})
         a, b = (Unit(**(vars(u) | dict(invest=0.0))) for u in (run, new))
-        add("bahan bakar", product, ref, T("{0} menggantikan {1} di {2}", k, main, ref), a, b, made)
+        add("bahan bakar", product, ref, T("{0} menggantikan {1} di {2}", k, main, ref), a, b, made, campuran=mix.name, bahan=k, utama=main)
+
+
+# ---- D3-1: kurva abatement berurutan ---------------------------------------
+
+class _State:
+    """Neraca pabrik di satu tahun yang bisa diubah langkah demi langkah.
+
+    Tiap aliran per satuan pasokan: pemakaian aliran lain `a`, emisi sendiri `g`, dan biaya sendiri `h`. Biaya dan CO2
+    satu satuan aliran = sendiri + yang terbawa dari pemakaiannya. Emisi seluruhnya = pasokan x emisi sendiri.
+    Keadaan awalnya sama persis dengan biaya dan CO2 rata-rata hasil perhitungan.
+    """
+
+    def __init__(self, m: Model, c: Costs, refs: dict):
+        self.m, self.c, p = m, c, m.p
+        self.flows = list(c.cost)
+        self.pos = {k: i for i, k in enumerate(self.flows)}
+        n = len(self.flows)
+        self.a = np.zeros((n, n))
+        for t in p.techs:
+            if t.output in c.known and t.output in self.pos:
+                for k in p.flow:
+                    if (used := c.taken.get((t.name, k), 0.0)) and k in self.pos:
+                        self.a[self.pos[t.output], self.pos[k]] += used / c.supplied[t.output]
+        co2, cost = (np.array([side[k] for k in self.flows]) for side in (c.co2, c.cost))
+        self.g, self.h = co2 - self.a @ co2, cost - self.a @ cost
+        supply = np.array([c.supplied[k] for k in self.flows])
+        self.final = supply - self.a.T @ supply                     # permintaan dari luar; tidak berubah oleh langkah
+        self.supply, self.co2, self.cost = supply, co2, cost
+        self.refs, self.share = refs, {}                            # porsi pasokan yang masih dibuat acuan
+        for product, ref in refs.items():
+            made = c.balance[product]["beli"] if ref == PURCHASE else sum(x * z.out[product] for _, x, z in c.states[ref]) * c.psi[product]
+            self.share[product] = made / c.supplied[product] if product in c.known else 0.0
+        self.mixes = defaultdict(dict)                              # {acuan: {campuran: pangsa}} sesudah ganti bahan bakar
+        self.moves, self.spent = [], defaultdict(float)
+
+    def emitted(self) -> float:
+        return float(self.g @ self.supply)
+
+    def try_(self, step):
+        """Akibat satu langkah terhadap keadaan sekarang, tanpa menerapkannya. None bila tidak ada yang bisa dipindahkan."""
+        m, c = self.m, self.c
+        product = step["aliran"]
+        ref = self.refs[product]                            # "beli" di sini tetap tanda PURCHASE, bukan teksnya
+        if product not in self.pos:
+            return None
+        i = self.pos[product]
+        pool = self.share[product] * self.supply[i]
+        c.cost = {k: float(self.cost[j]) for k, j in self.pos.items()}
+        c.co2 = {k: float(self.co2[j]) for k, j in self.pos.items()}
+        still = lambda u: Unit(**(vars(u) | dict(invest=0.0)))
+        tried = SimpleNamespace(step=step, mix=None)
+        if step["jenis"] == "bahan bakar":
+            name, k, main, have = step["campuran"], step["bahan"], step["utama"], c.states[ref]
+            swapped = self.mixes.get(ref) or None
+            s, _, z = (have or [(State(ref, c.year, c.year), 1.0, coef(c.p, State(ref, c.year, c.year), c.year))])[0]
+            share = (swapped or {}).get(name) or c.mix(s, z, name)
+            top = next((at(x.max, c.year) for x in c.p.limits if isinstance(x, MixLimit) and (x.tech, x.mix, x.flow) == (ref, name, k)
+                        and x.max is not None and at(x.max, c.year) is not None), 1.0)
+            move = min(share.get(main, 0.0), max(0.0, top - share.get(k, 0.0)))
+            if move <= 1e-9 or pool <= m.trace(product):
+                return None
+            tried.mix = (ref, name, share | {main: share[main] - move, k: share.get(k, 0.0) + move})
+            base = still(c.unit(ref, new=not have, swap=swapped))
+            new = still(c.unit(ref, new=not have, swap=(swapped or {}) | {name: tried.mix[2]}))
+            amount = pool
+        else:
+            tech = step["teknologi"]
+            amount = min(pool, _room(m, c, product, tech, self.supply[i], self.moves, self.spent))
+            if amount <= m.trace(product):
+                return None
+            if ref == PURCHASE:
+                base = Unit(inputs=c.buy[product], upstream=c.buy_co2[product])
+                new = c.unit(tech)
+            else:
+                run = c.unit(ref, new=not c.states[ref], swap=self.mixes.get(ref) or None)
+                if step["jenis"] == "retrofit":
+                    base, new = still(run), c.unit(tech, source=ref)
+                else:
+                    base = run if not m.p.tech[ref].buildable else Unit(**(vars(run) | dict(invest=c.unit(ref).invest)))
+                    new = c.unit(tech)
+        # Pembelian dari luar tidak punya pemakaian: emisi dan biayanya milik aliran itu sendiri
+        bought = step["jenis"] != "bahan bakar" and ref == PURCHASE
+        own = lambda u: (u.upstream, u.inputs) if bought and u is base else (u.direct, u.total - u.inputs)
+        f = amount / self.supply[i]
+        a, g, h = self.a.copy(), self.g.copy(), self.h.copy()
+        for k, j in self.pos.items():
+            a[i, j] += f * (new.uses.get(k, 0.0) - base.uses.get(k, 0.0))
+        g[i] += f * (own(new)[0] - own(base)[0])
+        h[i] += f * (own(new)[1] - own(base)[1])
+        one = np.eye(len(self.flows))
+        co2, cost = np.linalg.solve(one - a, np.column_stack([g, h])).T
+        supply = np.linalg.solve(one - a.T, self.final)
+        tried.__dict__.update(a=a, g=g, h=h, co2=co2, cost=cost, supply=supply, base=base, new=new, amount=amount, f=f,
+                              less=self.emitted() - float(g @ supply), extra=float(h @ supply - self.h @ self.supply))
+        return tried
+
+    def apply(self, tried):
+        step, product = tried.step, tried.step["aliran"]
+        if tried.mix:
+            ref, name, share = tried.mix
+            self.mixes[ref][name] = share
+        else:
+            self.share[product] -= tried.f
+            self.moves.append((product, self.refs[product], step["teknologi"], tried.f))
+            for k, q in tried.new.uses.items():
+                if self.c.buy[k] is None and all(t.output != k for t in self.m.p.techs):
+                    self.spent[k] += q * tried.amount
+        for name in ("a", "g", "h", "co2", "cost", "supply"):
+            setattr(self, name, getattr(tried, name))
+
+
+def sequential(m: Model, year: int, refs: dict | None = None, rate: float | None = None, off=()) -> dict:
+    """Langkah yang sama dengan `macc`, tetapi diterapkan satu per satu: yang termurah dulu, lalu yang berikutnya
+    dihitung dari keadaan sesudahnya, sehingga potensinya tidak terhitung ganda (D3-1).
+
+    Setiap langkah dipakai sebanyak yang bisa. `langkah` diurutkan menurut penerapannya; yang tidak diterapkan di belakang.
+    """
+    x = macc(m, year, refs, rate)
+    c = Costs(m, year, firm=False, rate=rate)
+    state = _State(m, c, x["acuan"])
+    k_cost, _ = m.per_ton()
+    start = state.emitted()
+    least = 1e-6 * abs(start)                                # di bawah ini hanya sisa pembulatan solver
+
+    def filled(tried) -> dict:
+        base, new, less = tried.base, tried.new, tried.less
+        return dict(tried.step, biaya_acuan=base.total, biaya_langkah=new.total, co2_acuan=base.co2, co2_langkah=new.co2,
+                    turun=base.co2 - new.co2, jumlah=float(tried.amount), potensi=max(0.0, less),
+                    biaya=float(k_cost * tried.extra / less) if less > least else None)
+
+    done, rest = [], [s for s in x["langkah"] if s["langkah"] not in off]
+    while rest:
+        tries = [t for s in rest if (t := state.try_(s)) and t.less > least]
+        if not tries:
+            break
+        best = min(tries, key=lambda t: (t.extra / t.less, t.step["langkah"]))
+        done.append(filled(best) | dict(dipakai=True, alasan=""))
+        state.apply(best)
+        rest = [s for s in rest if s is not best.step]
+
+    taken = {s["langkah"] for s in done}
+    for s in x["langkah"]:
+        if s["langkah"] in taken:
+            continue
+        tried = state.try_(s)
+        if s["langkah"] in off:
+            why, got = T("Tidak dicentang"), filled(tried) if tried else s | dict(potensi=0.0, biaya=None)
+        else:
+            why = T("Tidak menurunkan emisi") if s["biaya"] is None else T("Sudah dipakai sampai batasnya") if s["potensi"] <= least \
+                else T("Tidak tersisa sesudah langkah sebelumnya") if not tried else T("Tidak menurunkan emisi lagi sesudah langkah sebelumnya")
+            got = s | dict(potensi=0.0, biaya=None)
+        done.append(got | dict(dipakai=False, alasan=why))
+    return x | dict(langkah=done, emisi_awal=start, emisi_akhir=state.emitted())
 
 
 # ---- R-08: biaya-manfaat terhadap skenario acuan ----------------------------
@@ -778,6 +954,25 @@ def sums(m, rate: float) -> dict:
     t["scope2"] = sum(r["scope2"] for r in m.tables["emisi_total"])
     t["scope2_pasar"] = sum(r.get("scope2_pasar", r["scope2"]) for r in m.tables["emisi_total"])
     return t
+
+
+def new_builds(m) -> dict:
+    """{teknologi: {tahun: kapasitas baru}} dari hasil satu skenario."""
+    out = defaultdict(dict)
+    for r in m.run.result["tables"]["pembangunan"]:
+        if r["asal"] == "baru" and r["kapasitas"] > 1e-6:
+            out[r["teknologi"]][r["tahun"]] = out[r["teknologi"]].get(r["tahun"], 0.0) + r["kapasitas"]
+    return dict(out)
+
+
+def shifted(base: dict, other: dict) -> list:
+    """Teknologi yang jadwal pembangunannya berbeda: (teknologi, tahun pertama di `base`, di `other`, jumlah di `base`, di `other`)."""
+    out = []
+    for name in sorted(base.keys() | other.keys()):
+        a, b = base.get(name, {}), other.get(name, {})
+        if any(abs(a.get(y, 0.0) - b.get(y, 0.0)) > 1e-6 * max(a.get(y, 0.0), b.get(y, 0.0), 1.0) for y in a.keys() | b.keys()):
+            out.append((name, min(a, default=None), min(b, default=None), sum(a.values()), sum(b.values())))
+    return out
 
 
 def cost_benefit(models: list, ref: str, rate: float | None = None) -> dict:

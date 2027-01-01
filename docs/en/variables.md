@@ -148,6 +148,7 @@ Every number that can be entered, grouped by its place in the model tree. The Un
 | **Stock** | Installed capacity. | minimum, maximum |
 | **Supply** | The maximum limits purchases; the minimum requires use. | minimum, maximum |
 | **Emissions** | Net CO2 of the whole model, or of certain processes. | maximum |
+| **Carbon budget** | Net CO2 added up over several years. Only whole-period optimization uses it. | maximum |
 | **Retrofit** | Capacity retrofitted per year. Technology is entered as original; target. | maximum |
 
 <!-- akhir -->

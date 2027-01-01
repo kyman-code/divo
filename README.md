@@ -13,7 +13,7 @@
   <a href="README.id.md">Bahasa Indonesia</a>
 </p>
 
-Divo is a free desktop application that calculates how an industry can cut its greenhouse gas emissions, and what that costs. It finds the cheapest technology pathway year by year, or shows the outcome of a plan you set yourself.
+Divo is a free desktop application that calculates how an industry can cut its greenhouse gas emissions, and what that costs. It finds the cheapest technology pathway, year by year or over the whole period, or shows the outcome of a plan you set yourself.
 
 ![The Divo start page: a small cement plant and its emission pathway to 2050](situs/gambar/awal-en.webp)
 
@@ -21,6 +21,11 @@ Divo is a free desktop application that calculates how an industry can cut its g
 
 - **Model a plant or a sector**: products, equipment, energy, materials, and the age of every asset.
 - **Optimize or account**: let the solver find the least-cost mix, or enter the shares yourself. Both use the same formulas.
+- **Keep several factories in one project**: results per factory and in total, and emission limits per factory or combined.
+- **Plan year by year or over the whole period**: chosen per scenario, with an optional carbon budget over several years.
+- **See why emissions fall**: the difference between two scenarios or two years split into six causes (LMDI, no residual), and a wedge chart by process.
+- **Stress the result**: sequential abatement curve, sliders that recompute, and Monte Carlo with P10, P50, and P90.
+- **Present it**: PDF, Word, and PowerPoint with editable charts, with your notes on key years.
 - **Plan supply and demand together**: grid power, rooftop solar, PPAs, RECs, and cogeneration next to plant technologies, with location-based and market-based Scope 2.
 - **Apply low-carbon technologies** from a built-in list of 186 entries for cement, steel, pulp and paper, ammonia and fertilizer, textiles, food and beverages, and general utilities. Every number names its source and page.
 - **Count more than CO2**: CH4, N2O, HFC, PFC, and SF6 in CO2e, with Indonesian fuel factors (ESDM) and biodiesel blends.
@@ -34,8 +39,8 @@ Divo is a free desktop application that calculates how an industry can cut its g
 
 | Option | What you need |
 |---|---|
-| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-pasang.exe) | Windows 10 or 11, 64-bit. No Python, administrator rights, or internet |
-| [Portable zip](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-tanpa-pasang.zip) | The same, for computers where programs cannot be installed |
+| [Installer](https://github.com/kyman-code/divo/releases/download/v2.0.0/Divo-2.0.0-pasang.exe) | Windows 10 or 11, 64-bit. No Python, administrator rights, or internet |
+| [Portable zip](https://github.com/kyman-code/divo/releases/download/v2.0.0/Divo-2.0.0-tanpa-pasang.zip) | The same, for computers where programs cannot be installed |
 | [Browser demo](https://kyman-code.github.io/divo/demo/?bahasa=en) | A browser. It runs on your own computer; nothing you type is sent anywhere |
 | From source | Python 3.11 or later: `python -m pip install -e ".[test,excel]"`, then `divo` |
 
@@ -69,11 +74,12 @@ print(result.series("emisi_total", "scope1"))      # net Scope 1 CO2 per year
 
 More in [Python and terminal commands](docs/en/python.md).
 
-## Known limits of v1.2
+## Known limits of v2.0
 
-- Optimization runs year by year and does not look ahead.
+- Factories have one common list of scenarios, and there are no material flows between them.
+- Year-by-year optimization does not look ahead; the whole-period option assumes all future prices and limits are certain.
 - Energy is calculated per year: no hourly electricity, no batteries.
-- One region, and no whole-number decisions.
+- One region. Whole-number decisions are used only for construction rate limits with a rate base in whole-period runs.
 - No market interest rates or tariffs are bundled, and the finance figures are not investment advice.
 - Technology prices come from the United States and Europe, some from 2008 and 2009. Enter a location factor before using them for decisions.
 - Numbers in the built-in examples are illustrative.

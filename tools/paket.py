@@ -33,6 +33,29 @@ NO_DLL = re.compile(r"(_test|_ssl|_wmi|_overlapped|_asyncio|_hashlib|libcrypto|l
 SKIP = {"tests", "test", "__pycache__", "include", "f2py", "distutils"}
 
 
+def pinned(version) -> dict:
+    """{pustaka: versi} dari requirements-rilis.txt untuk satu versi Python."""
+    out = {}
+    for line in (ROOT / "requirements-rilis.txt").read_text("utf-8").splitlines():
+        spec, _, marker = line.partition(";")
+        if "==" not in spec or spec.startswith("#"):
+            continue
+        if marker:
+            op, limit = re.fullmatch(r'\s*python_version\s*(>=|<)\s*"([\d.]+)"\s*', marker).groups()
+            if (tuple(version) >= tuple(map(int, limit.split(".")))) != (op == ">="):
+                continue
+        name, _, number = spec.partition("==")
+        out[name.strip()] = number.strip()
+    return out
+
+
+def check_versions(installed=meta.version) -> None:
+    """Berhenti bila pustaka yang akan dikemas bukan versi yang sudah diuji."""
+    wrong = [f"{name}: terpasang {installed(name)}, dikunci {want}" for name, want in pinned(sys.version_info[:2]).items() if installed(name) != want]
+    if wrong:
+        sys.exit("Versi pustaka tidak sesuai requirements-rilis.txt:\n" + "\n".join(wrong))
+
+
 def icon(path: Path) -> None:
     """Ikon Windows yang dibuat dari web/divo.png."""
     from divo.app import merek
@@ -120,6 +143,7 @@ def source(out: Path, name: str) -> None:
 
 def main(out: Path) -> None:
     import demo
+    check_versions()
     if not CSC.exists() or sys.version_info[:2] < (3, 11):
         raise SystemExit("Butuh Windows 64-bit dengan .NET Framework 4 dan Python 3.11 ke atas.")
     version = re.search(r'__version__ = "(.+?)"', (ROOT / "src/divo/__init__.py").read_text("utf-8"))[1]

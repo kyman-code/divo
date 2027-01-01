@@ -14,25 +14,29 @@ import sqlite3
 import tempfile
 import zlib
 from contextlib import closing, contextmanager
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, fields, replace
 from datetime import datetime
 from pathlib import Path
 
 from . import pfd
 from .bahasa import T, english, revive
-from .book import ACCOUNT, BASE, OPTIMIZE, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, UserVar
+from .schema import BUDGET
+from .book import ACCOUNT, BASE, OPTIMIZE, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, UserVar, unlayer
 from .fuels import GRK, Fuel
 from .model import DataError
 from .run import TABLES
 from .schema import STATS, Addr
 from .series import Value
 
-FORMAT = 6                              # 2: susunan pohon dan riwayat (v0.3); 3: dasbor dan variabel sendiri (v0.4); 4: riwayat versi (v0.5); 5: satuan berbahasa Inggris (v1.1); 6: GRK selain CO2 (v1.2)
+FORMAT = 6                              # format proyek tanpa fitur v1.3, supaya Divo 1.2.1 tetap bisa membukanya
+FORMAT_PERIOD = 7                       # 7: fitur v1.3 (seluruh periode, anggaran karbon, catatan tahun); dipakai hanya bila isinya ada
+FORMAT_PLANTS = 8                       # 8: banyak pabrik (v2.0); juga hanya bila dipakai
+# 2: susunan pohon dan riwayat (v0.3); 3: dasbor dan variabel sendiri (v0.4); 4: riwayat versi (v0.5); 5: satuan berbahasa Inggris (v1.1); 6: GRK selain CO2 (v1.2)
 APP_ID = 0x4449564F                     # "DIVO", penanda jenis berkas di kepala SQLite
 LISTS = {"currencies": Currency, "fuels": Fuel, "flows": FlowInfo, "techs": TechInfo, "limits": LimitInfo,
          "suppliers": SupplierInfo, "scenarios": Scenario, "variables": UserVar}
-LOOKS = ("name", "region", "boundary", "note", "folders", "placed", "board", "lct", "links", "layouts", "pfd", "alat", "keuangan")        # tidak memengaruhi hasil
-EXTRAS = ("links", "layouts", "pfd", "alat", "keuangan")              # baru ditulis bila dipakai, jadi berkas proyek lama tidak berubah
+LOOKS = ("name", "region", "boundary", "note", "folders", "placed", "board", "lct", "links", "layouts", "pfd", "alat", "keuangan", "year_notes")        # tidak memengaruhi hasil
+EXTRAS = ("links", "layouts", "pfd", "alat", "keuangan", "year_notes", "plants")    # baru ditulis bila dipakai, jadi berkas proyek lama tidak berubah
 SCALARS = [f.name for f in fields(Book) if f.name not in (*LISTS, "cells")]
 
 
@@ -43,8 +47,24 @@ class FileError(Exception):
 # ---- Bentuk polos, untuk sidik jari dan salinan data ------------------------
 
 def to_dict(b: Book) -> dict:
-    return dict(info={k: getattr(b, k) for k in SCALARS if k not in EXTRAS or getattr(b, k)}, **{k: [asdict(x) for x in getattr(b, k)] for k in LISTS},
+    return dict(info={k: getattr(b, k) for k in SCALARS if k not in EXTRAS or getattr(b, k)}, **{k: [_record(x) for x in getattr(b, k)] for k in LISTS},
                 cells=[[s, *a, _value(v)] for s, cells in b.cells.items() for a, v in cells.items()])
+
+
+# Isian baru yang tidak ditulis selama nilainya bawaan, supaya berkas tanpa fitur baru sama seperti sebelumnya
+ADDED = dict(first=0, last=0, horizon="tahunan", joint=False)
+
+
+def _record(x) -> dict:
+    return {k: v for k, v in asdict(x).items() if k not in ADDED or v != ADDED[k]}
+
+
+def format_needed(b: Book) -> int:
+    """Format terendah yang bisa menyimpan isi proyek ini."""
+    if b.plants or any(x.joint for x in b.limits):
+        return FORMAT_PLANTS
+    new = any(x.type == BUDGET for x in b.limits) or any(getattr(s, "horizon", "tahunan") != "tahunan" for s in b.scenarios) or bool(b.year_notes)
+    return FORMAT_PERIOD if new else FORMAT
 
 
 def _value(v: Value) -> dict:
@@ -91,6 +111,7 @@ def _gas_counts(b: Book, f: Fuel) -> bool:
 def fingerprint(b: Book, scenario: str) -> str:
     """Sidik jari data yang memengaruhi satu skenario. Sumber dan keterangan tidak ikut."""
     d, chain = to_dict(b), b.order(scenario)
+    mine = lambda s: unlayer(s)[0] in chain                       # isian skenario, termasuk lapisan pabriknya
     data = dict(
         info={k: v for k, v in d["info"].items() if k not in LOOKS},
         currencies=[[c.code, c.rate] for c in b.currencies],
@@ -98,10 +119,10 @@ def fingerprint(b: Book, scenario: str) -> str:
                for f in b.fuels if any(x.fuel == f.name for x in b.flows)],
         flows=sorted([f.name, f.kind, f.unit, f.fuel] for f in b.flows),        # urutan di pohon bukan data
         techs=sorted([t.name, t.process, t.output, t.capacity_unit] for t in b.techs),
-        limits=sorted([x.name, x.type, x.techs, x.flow, x.mix, x.processes, x.scope2] for x in b.limits),
+        limits=sorted([x.name, x.type, x.techs, x.flow, x.mix, x.processes, x.scope2] + ([x.first, x.last] if x.first or x.last else []) for x in b.limits),
         chain=[[s, (b.scenario(s).detail if s != BASE else None)] for s in chain],
         mode=b.scenario(scenario).mode if scenario != BASE else "",
-        cells=sorted(([s, *a, {k: x for k, x in v.items() if k not in ("source", "note")}] for s, *a, v in d["cells"] if s in chain and a[2] not in STATS), key=lambda c: c[:6]))
+        cells=sorted(([s, *a, {k: x for k, x in v.items() if k not in ("source", "note")}] for s, *a, v in d["cells"] if mine(s) and a[2] not in STATS), key=lambda c: c[:6]))
     # Modul Pasokan ikut hanya bila dipakai, supaya hasil dari versi sebelumnya tetap dianggap terbaru
     if b.suppliers:
         data["suppliers"] = sorted([x.name, x.flow, x.kind] for x in b.suppliers)
@@ -109,14 +130,18 @@ def fingerprint(b: Book, scenario: str) -> str:
         data["gas"] = sorted([x.name, x.gas] for x in b.limits if x.gas != "co2")
     if any(x.basis != "lokasi" for x in b.limits):
         data["basis"] = sorted([x.name, x.basis] for x in b.limits if x.basis != "lokasi")
-    texts = [v["text"] for s, *a, v in d["cells"] if s in chain and v.get("way") == "rumus"]
+    if any(x.joint for x in b.limits):
+        data["joint"] = sorted(x.name for x in b.limits if x.joint)
+    texts = [v["text"] for s, *a, v in d["cells"] if mine(s) and v.get("way") == "rumus"]
     if any("." in t and ".xls" in t.lower() for t in texts):
         data["links"] = {k: v["isi"] for k, v in sorted(b.links.items())}
     if any("statistik" in t for t in texts):             # biasanya hanya catatan, tetapi rumus boleh merujuknya
-        data["stats"] = sorted(([s, *a, v] for s, *a, v in d["cells"] if s in chain and a[2] in STATS), key=lambda c: c[:6])
+        data["stats"] = sorted(([s, *a, v] for s, *a, v in d["cells"] if mine(s) and a[2] in STATS), key=lambda c: c[:6])
     if away := _elsewhere(b, chain, texts):              # ScenarioValue membaca skenario di luar induknya sendiri
-        data["elsewhere"] = sorted(([s, *a, {k: x for k, x in v.items() if k not in ("source", "note")}] for s, *a, v in d["cells"] if s in away), key=lambda c: c[:6])
+        data["elsewhere"] = sorted(([s, *a, {k: x for k, x in v.items() if k not in ("source", "note")}] for s, *a, v in d["cells"] if unlayer(s)[0] in away), key=lambda c: c[:6])
         data["elsechain"] = [[s, b.order(s)] for s in sorted(away)]
+    if b.mode(scenario) != ACCOUNT and b.horizon(scenario) != "tahunan":     # cara optimasi mengubah hasil
+        data["periode"] = b.horizon(scenario)
     if b.mode(scenario) not in (OPTIMIZE, ACCOUNT):
         data["pasokan"] = sorted(t.name for t in b.techs if t.supply)
     return hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -149,6 +174,12 @@ class Run:
     snapshot: dict
     result: dict                        # tabel hasil, pelanggaran, pertentangan, dan catatan
     id: int | None = None
+    plant: str = ""                     # diisi pada potongan satu pabrik (plant_run); tidak disimpan
+
+
+def plant_run(run: "Run", plant: str) -> "Run":
+    """Bagian satu pabrik dari perhitungan banyak pabrik, dibaca seperti perhitungan biasa."""
+    return replace(run, result=run.result["plants"][plant], plant=plant)
 
 
 def versions() -> dict:
@@ -159,10 +190,16 @@ def versions() -> dict:
     return dict(divo=__version__, highs=highspy.Highs().version(), python=platform.python_version(), numpy=numpy.__version__)
 
 
+def _content(r) -> dict:
+    return dict(tables=r.tables, violations=r.violations, conflicts=r.conflicts, notes=r.notes, active=r.active, prices=r.prices)
+
+
 def calculate(b: Book, scenario: str, tick=None) -> tuple:
     """Menghitung satu skenario. Mengembalikan (Result, Run)."""
     r = b.run(scenario, tick)
-    content = dict(tables=r.tables, violations=r.violations, conflicts=r.conflicts, notes=r.notes, active=r.active, prices=r.prices)
+    content = _content(r)
+    if r.plants:
+        content["plants"] = {name: _content(x) for name, x in r.plants.items()}
     return r, Run(scenario, r.mode, datetime.now().astimezone().isoformat(timespec="seconds"), versions(),
                   fingerprint(b, scenario), to_dict(b), json.loads(json.dumps(content)))
 
@@ -171,10 +208,11 @@ def recompute(run: Run) -> dict:
     """H-08: menghitung ulang dari data yang tersimpan, lalu membandingkan setiap angka."""
     again = from_dict(run.snapshot).run(run.scenario)
     worst, count, rows_differ = 0.0, 0, False
-    for t in TABLES:
-        if t not in run.result["tables"]:
+    pairs = [(run.result["tables"], again.tables)] + [(x["tables"], again.plants[n].tables) for n, x in run.result.get("plants", {}).items()]
+    for t, before, after in ((t, x, y) for x, y in pairs for t in TABLES):
+        if t not in before:
             continue                                     # tabel yang belum ada di versi lama
-        old, new = run.result["tables"][t], again.tables[t]
+        old, new = before[t], after[t]
         rows_differ |= len(old) != len(new)
         top = {k: max((abs(r[k]) for r in old if isinstance(r[k], float)), default=0.0) or 1.0 for k in (old[0] if old else ())}
         for a, b in zip(old, new):
@@ -231,14 +269,14 @@ def format_of(path) -> int | None:
     return int.from_bytes(head[60:64], "big") if whole_ else None
 
 
-def keep_original(path) -> Path | None:
+def keep_original(path, new: int = FORMAT) -> Path | None:
     """P-4: salinan berkas berformat lama di folder yang sama, dibuat sebelum berkas itu ditulis dengan format baru.
 
     Versi Divo yang lama tidak bisa membuka format baru, jadi salinan ini satu-satunya jalan kembali.
     """
     path = Path(path)
     old = format_of(path)
-    if old is None or old >= FORMAT:
+    if old is None or old >= new:
         return None
     n, to = 1, path.with_name(T("{0} (asli, format {1}).divo", path.stem, old))
     while to.exists():
@@ -257,13 +295,16 @@ def save(b: Book, path, runs=(), history=(), versions=()) -> Path | None:
     Mengembalikan alamat salinan aslinya bila berkas yang diganti memakai format lama.
     """
     path = Path(path)
+    number = format_needed(b)
+    if versions and (old := format_of(path) or 0) > FORMAT:   # riwayat versinya mungkin masih memakai fitur baru
+        number = max(number, old)
     fd, tmp = tempfile.mkstemp(prefix=".divo-", suffix=".tmp", dir=path.parent)
     os.close(fd)
     try:
         with closing(sqlite3.connect(tmp)) as db:
             db.executescript(_SQL)
             db.execute(f"PRAGMA application_id = {APP_ID}")
-            db.execute(f"PRAGMA user_version = {FORMAT}")
+            db.execute(f"PRAGMA user_version = {number}")
             d = to_dict(b)
             db.executemany("INSERT INTO info VALUES (?, ?)", [(k, json.dumps(v, ensure_ascii=False)) for k, v in d["info"].items()])
             db.executemany("INSERT INTO objek VALUES (?, ?, ?, ?)",
@@ -277,7 +318,7 @@ def save(b: Book, path, runs=(), history=(), versions=()) -> Path | None:
             db.executemany("INSERT INTO riwayat VALUES (?, ?)", [(i, json.dumps(x, ensure_ascii=False)) for i, x in enumerate(history)])
             db.executemany("INSERT INTO versi VALUES (?, ?, ?, ?, ?)", [(v["id"], v["waktu"], v["nama"], int(v["otomatis"]), v["data"]) for v in versions])
             db.commit()
-        spare = keep_original(path)
+        spare = keep_original(path, number)
         os.replace(tmp, path)
         return spare
     except PermissionError:
@@ -314,7 +355,7 @@ def _open(path):
     try:
         if db.execute("PRAGMA application_id").fetchone()[0] != APP_ID:
             raise FileError(T("'{0}' bukan file proyek Divo.", path.name))
-        if db.execute("PRAGMA user_version").fetchone()[0] > FORMAT:
+        if db.execute("PRAGMA user_version").fetchone()[0] > FORMAT_PLANTS:
             raise FileError(T("'{0}' dibuat oleh versi Divo yang lebih baru.", path.name))
         if db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
             raise FileError(T("'{0}' rusak.", path.name))

@@ -6,6 +6,7 @@ hasilnya, jadi hasil lama tetap terbaca benar walaupun proyeknya sudah berubah.
 """
 from __future__ import annotations
 
+from collections import Counter
 from ..bahasa import J, Num, T, Unit, canon, revive, rowname, unit as unit_words
 from .. import units
 from ..analysis import model
@@ -13,7 +14,7 @@ from ..book import Book, LimitInfo
 from ..gases import GROUP, co2e_unit
 from ..model import PURCHASE
 from ..series import SeriesError
-from ..store import Run
+from ..store import Run, plant_run
 from ..variables import Reader
 
 MEASURES = {
@@ -271,7 +272,8 @@ def query(runs: list, measure="emisi", by="komponen", scenario="", value="mutlak
     measure = measure if measure in offered or measure in mine_ else "emisi"
     title = mine_[measure].name if measure in mine_ else offered[measure][0]
     dims, wanted, trouble = () if measure in mine_ else MEASURES[measure][1], unit, []
-    by = by if by in (*dims, "skenario", "total") else (*dims, "skenario")[0]
+    sites = list(dict.fromkeys(p for r in runs for p in r.result.get("plants", {})))     # pabrik, bila yang dilihat totalnya (D6-2)
+    by = by if by in (*dims, "skenario", "total", *(["pabrik"] if sites else [])) else (*dims, "skenario")[0]
     names = [r.scenario for r in runs]
     scenario = scenario if scenario in names else names[0]
     chosen = [n for n in names if n in scenarios] or names
@@ -351,6 +353,16 @@ def query(runs: list, measure="emisi", by="komponen", scenario="", value="mutlak
         unit = "%" if value == "selisih%" else unit
     elif by == "total":
         series.append(dict(n=title, y=total(rows[scenario]), c=0))
+    elif by == "pabrik":
+        run = runs[names.index(scenario)]
+        factor = {x["satuan"] for x in rows[scenario]}
+        for i, site in enumerate(sites):
+            if site not in run.result.get("plants", {}):
+                continue
+            part = plant_run(run, site)
+            got = [dict(tahun=y, nilai=v, satuan=next(iter(factor), "")) for y, v in own_series(part, variables, mine_[measure].name)[0].items()] \
+                if measure in mine_ else long(part, measure)
+            series.append(dict(n=site, y=total(x for x in got if fits(x) and x["satuan"] in factor), c=i))
     else:
         entity = _entities(runs, measure, by, order)
         for n in [e for e in entity if any(x.get(by) == e for x in rows[scenario])]:
@@ -387,7 +399,7 @@ def query(runs: list, measure="emisi", by="komponen", scenario="", value="mutlak
         notes.append(T("Belum terhitung karena nilai kalornya kosong: {0}.", ', '.join(left)))
     return dict(empty=False, measure=measure, by=by, scenario=scenario, value=value, reference=reference, scenarios=chosen, filters=filters,
                 first=lo, last=hi, step=step, years=shown, unit=unit, series=series, total=sums, notes=notes, title=title, base_unit=next((u for u in choices), unit),
-                options=dict(measure=[[k, v[0]] for k, v in offered.items()] + [[k, v.name] for k, v in mine_.items()], unit=[Unit(u) for u in choices], by=[*([d, DIMS[d]] for d in dims), ["skenario", T("Skenario")], ["total", T("Tidak dipecah")]],
+                options=dict(measure=[[k, v[0]] for k, v in offered.items()] + [[k, v.name] for k, v in mine_.items()], unit=[Unit(u) for u in choices], by=[*([d, DIMS[d]] for d in dims), *([["pabrik", T("Pabrik")]] if sites else []), ["skenario", T("Skenario")], ["total", T("Tidak dipecah")]],
                              scenario=names, years=sorted({y for r in runs for y in years_of(r)}),
                              **{k: v for k, v in options.items() if v}))
 
@@ -405,7 +417,28 @@ def _entities(runs, measure, by, order) -> list:
 
 
 def warnings(run: Run) -> list:
-    """Keterangan satu hasil dengan kata-kata biasa: {level, text, addr, scenario}."""
+    """Keterangan satu hasil dengan kata-kata biasa: {level, text, addr, scenario}.
+
+    Pada banyak pabrik setiap keterangan disebut dengan nama pabriknya; yang sama di semua pabrik cukup sekali.
+    """
+    sites = list(run.result.get("plants", {}))
+    if not sites:
+        return _warnings(run)
+    per = [(p, _warnings(plant_run(run, p))) for p in sites]
+    count = Counter((w["level"], str(w["text"])) for _, ws in per for w in ws)
+    out, said = [], set()
+    for p, ws in per:
+        for w in ws:
+            key = (w["level"], str(w["text"]))
+            if count[key] < len(sites):
+                out.append(w | dict(text=T("{0}: {1}", p, w["text"])))
+            elif key not in said:
+                said.add(key)
+                out.append(w)
+    return out
+
+
+def _warnings(run: Run) -> list:
     r, out, own = run.result, [], {x["name"] for x in run.snapshot["limits"]}
     basis = {x.name: x.covers for x in (LimitInfo(**d) for d in run.snapshot["limits"]) if x.scope2 and x.covers}
     label = lambda n: T("{0} ({1})", n, basis[n]) if n in basis else rowname(n, own)

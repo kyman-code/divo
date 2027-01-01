@@ -4,8 +4,8 @@
 
 | Option | For whom | What you need |
 |---|---|---|
-| [Installer](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-pasang.exe) | Everyday use | Windows 10 or 11, 64-bit |
-| [Portable version](https://github.com/kyman-code/divo/releases/download/v1.2.1/Divo-1.2.1-tanpa-pasang.zip) | Office computers where programs cannot be installed | Windows 10 or 11, 64-bit |
+| [Installer](https://github.com/kyman-code/divo/releases/download/v2.0.0/Divo-2.0.0-pasang.exe) | Everyday use | Windows 10 or 11, 64-bit |
+| [Portable version](https://github.com/kyman-code/divo/releases/download/v2.0.0/Divo-2.0.0-tanpa-pasang.zip) | Office computers where programs cannot be installed | Windows 10 or 11, 64-bit |
 | Browser demo | Trying it with example data | A browser and internet, about 15 MB the first time |
 | [Source code](#from-source) | Developers | Python 3.11 or later |
 
@@ -13,7 +13,7 @@ The screens and the calculation engine are the same in every option. The install
 
 ## Using the installer
 
-1. Download `Divo-1.2.1-pasang.exe` (about 31 MB). *Pasang* is Indonesian for *install*.
+1. Download `Divo-2.0.0-pasang.exe` (about 32 MB). *Pasang* is Indonesian for *install*.
 2. Double-click the file.
 3. If Windows shows "Windows protected your PC", read the next section.
 4. Follow the steps. Divo is installed in `%LOCALAPPDATA%\Programs\Divo` and appears in the Start menu.
@@ -23,17 +23,17 @@ The screens and the calculation engine are the same in every option. The install
 The Divo installer has no digital signature yet, because the certificate is a paid one. That is why Windows shows a warning. First make sure the file is genuine by checking its fingerprint:
 
 ```powershell
-Get-FileHash Divo-1.2.1-pasang.exe
+Get-FileHash Divo-2.0.0-pasang.exe
 ```
 
-Compare the result with the matching line in [SHA256SUMS.txt](https://github.com/kyman-code/divo/releases/download/v1.2.1/SHA256SUMS.txt). If they match, choose **More info**, then **Run anyway**. If they differ, delete the file and download it again from the release page.
+Compare the result with the matching line in [SHA256SUMS.txt](https://github.com/kyman-code/divo/releases/download/v2.0.0/SHA256SUMS.txt). If they match, choose **More info**, then **Run anyway**. If they differ, delete the file and download it again from the release page.
 
 ### Installing without a window
 
 For installation on many computers:
 
 ```powershell
-.\Divo-1.2.1-pasang.exe /diam /tanpa-desktop
+.\Divo-2.0.0-pasang.exe /diam /tanpa-desktop
 ```
 
 | Option | Purpose |
@@ -45,7 +45,7 @@ For installation on many computers:
 
 ## Without installing
 
-Extract `Divo-1.2.1-tanpa-pasang.zip` to any folder, then double-click `Divo.exe`. To remove it, delete the folder.
+Extract `Divo-2.0.0-tanpa-pasang.zip` to any folder, then double-click `Divo.exe`. To remove it, delete the folder.
 
 ## Browser demo
 
@@ -53,7 +53,7 @@ The demo contains all the examples and every screen. Python and the solver run i
 
 ## From source
 
-The calculation engine and the terminal commands are plain Python. Version 1.2.1 has been tested on Windows only; macOS and Linux are untested.
+The calculation engine and the terminal commands are plain Python. Version 2.0.0 has been tested on Windows only; macOS and Linux are untested.
 
 ```powershell
 git clone https://github.com/kyman-code/divo.git

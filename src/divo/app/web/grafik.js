@@ -10,6 +10,14 @@ export function ticks(lo, hi, n) {
   for (let i = Math.floor(lo / step + 1e-9); ; i++) { const v = i * step; out.push(Math.abs(v) < step * 1e-9 ? 0 : v); if (v >= hi - step * 1e-9) break; }
   return out;
 }
+// Catatan tahun (D5-2): garis putus-putus di tahunnya, tulisannya bertingkat supaya tidak saling menimpa
+export function yearMarks(marks, years, X, top, bottom, W) {
+  return (marks || []).filter(([y]) => years.includes(y)).map(([y, text], k) => {
+    const x = X(years.indexOf(y)), t = `${y} ${text}`, left = x + 6.2 * t.length + 6 > W;
+    return `<g class="yn"><path d="M${x} ${top}V${bottom}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/><text x="${left ? x - 4 : x + 4}" y="${top + 11 + 14 * (k % 4)}" text-anchor="${left ? 'end' : 'start'}" font-size="11" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${esc(t)}</text></g>`;
+  }).join('');
+}
+
 // Lebih dari delapan warna tidak bisa dibedakan: sisanya digabung
 export function fold(series, max = 8) {
   if (series.length <= max && series.every(s => s.c < 8)) return series;
@@ -20,7 +28,7 @@ export function fold(series, max = 8) {
   return rest.length ? [...out, {n: tr('Lainnya ({0})', rest.length), c: 99, y: rest[0].y.map((_, i) => rest.reduce((a, s) => a + (s.y[i] || 0), 0))}] : out;
 }
 
-export function plot(el, {years, series, unit = '', kind = 'garis', height = 300, net = null, title = '', line = null}) {
+export function plot(el, {years, series, unit = '', kind = 'garis', height = 300, net = null, title = '', line = null, marks = null}) {
   if (!years.length || !series.some(s => s.y.some(v => typeof v === 'number'))) { el.innerHTML = `<p class="empty">${tr('Belum ada angka untuk digambar.')}</p>`; return; }
   const W = Math.max(210, el.clientWidth || 640), H = height, stack = kind === 'area' || kind === 'batang', bars = kind === 'batang' || kind === 'kelompok', n = years.length;
   const sum = (i, sign) => series.reduce((a, s) => a + (sign * (s.y[i] || 0) > 0 ? s.y[i] : 0), 0);
@@ -64,7 +72,7 @@ export function plot(el, {years, series, unit = '', kind = 'garis', height = 300
   const showNet = net && stack && down.some(v => v < 0);
   if (showNet) g += `<path d="M${net.map((v, i) => `${X(i)} ${Y(v || 0)}`).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2"/>` + net.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v || 0)}" r="3" fill="var(--ink)"/>`).join('');
   if (line) g += `<path d="M${line.y.map((v, i) => `${X(i)} ${Y(v || 0)}`).join('L')}" fill="none" stroke="var(--panel)" stroke-width="5"/><path d="M${line.y.map((v, i) => `${X(i)} ${Y(v || 0)}`).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
-  g += `<path d="M${left} ${Y(Math.max(lo, Math.min(0, hi)))}H${W - right}" stroke="var(--axis)"/>`;
+  g += `<path d="M${left} ${Y(Math.max(lo, Math.min(0, hi)))}H${W - right}" stroke="var(--axis)"/>` + yearMarks(marks, years, X, top, H - bottom, W);
   if (named) {
     const at = series.map((s, j) => ({s, y: Y(s.y.at(-1) ?? 0)})).sort((a, b) => a.y - b.y);
     at.forEach((o, i) => { if (i && o.y < at[i - 1].y + 15) o.y = at[i - 1].y + 15; });

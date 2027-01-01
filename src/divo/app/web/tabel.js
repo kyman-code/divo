@@ -2,6 +2,9 @@
 import {tr} from './bahasa.js';
 import {esc, num, raw, twist} from './dasar.js';
 
+// v2.0: baris yang isiannya berbeda antarpabrik
+const plantMark = r => r.khusus ? `<em class="tanda-pabrik">${tr('khusus')}</em>` : r.beda ? `<em class="tanda-pabrik lain" title="${esc(tr('Berbeda di: {0}', r.beda.join(', ')))}">${tr('beda')}</em>` : '';
+
 const CLASS = {e: 'e', i: 'i', c: 'k', x: 'x', y: 'y', h: 'h'};
 let copied = null;                       // salinan terakhir beserta angka penuhnya
 
@@ -40,7 +43,7 @@ export class Grid {
       if (r.group && r.group !== group) { group = r.group; const closed = shut.has(group) && !q, n = found.filter(x => x.group === group), own = n.filter(x => x.isi).length; h += `<tr class="g"><td><button data-g="${esc(group)}" aria-expanded="${!closed}">${twist}${esc(group)} <small>${own ? tr('{0} dari {1} diisi', own, n.length) : n.length}</small></button></td><td colspan="${data.cols.length + roles}"></td></tr>`; }
       if (r.group && shut.has(r.group) && !q) return;
       const i = this.shown.push(r) - 1;
-      h += `<tr><td class="n${r.err ? ' r' : ''}" data-r="${i}" title="${esc(r.err || r.help || r.name)}">${esc(r.name)}</td>${roles ? `<td class="pr ${r.calc ? 'ht' : ['batas', 'periksa'].includes(r.role) ? 'bt' : ''}">${esc(r.peran)}</td>` : ''}` + data.cols.map((c, j) => {
+      h += `<tr><td class="n${r.err ? ' r' : ''}" data-r="${i}" title="${esc(r.err || r.help || r.name)}">${esc(r.name)}${plantMark(r)}</td>${roles ? `<td class="pr ${r.calc ? 'ht' : ['batas', 'periksa'].includes(r.role) ? 'bt' : ''}">${esc(r.peran)}</td>` : ''}` + data.cols.map((c, j) => {
         const [v, f] = r.c[c.k] || ['', 'x'], text = c.type === 'text' || c.type === 'pick' || typeof v === 'string';
         const pick = this.choices(r, c), shown = typeof v === 'number' ? num(v, /[ei]/.test(f) || c.k === 'nilai' ? 10 : 5) : pick || c.k === 'cara' ? tr(v) : v;
         return `<td class="c ${[...f].map(x => CLASS[x]).join(' ')}${text && (c.type !== 'num') ? ' t' : ''}${pick ? ' pk' : ''}" data-r="${i}" data-c="${j}"${c.type === 'text' && v ? ` title="${esc(v)}"` : ''}>${esc(shown)}</td>`;
@@ -156,7 +159,10 @@ export class Grid {
     if (!td) return;
     if (this.locked(r, c)) return this.h.say(this.why(r, c), this.rows[r].base || this.col(c).past);
     const pick = this.choices(this.rows[r], this.col(c));
-    if (pick && (text === undefined || this.col(c).k !== 'nilai')) return this.h.pick(td, pick, this.cell(r, c)[0], v => { this.el.focus({preventScroll: true}); this.send([[r, c, v]]); });
+    if (pick && (text === undefined || this.col(c).k !== 'nilai')) {
+      const {id} = this.rows[r], {k} = this.col(c), same = () => this.rows[r]?.id === id && this.col(c)?.k === k;      // daftarnya bisa masih terbuka sesudah layar berganti
+      return this.h.pick(td, pick, this.cell(r, c)[0], v => { if (!same()) return; this.el.focus({preventScroll: true}); this.send([[r, c, v]]); });
+    }
     const i = document.createElement('input');
     i.id = 'ed'; i.type = 'text'; i.autocomplete = 'off'; i.spellcheck = false; i.setAttribute('aria-label', `${this.rows[r].name}, ${this.col(c).label}`);
     i.value = text ?? raw(this.cell(r, c)[0]);

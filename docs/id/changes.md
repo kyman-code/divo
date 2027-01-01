@@ -1,5 +1,35 @@
 # Perubahan
 
+## v2.0.0 (Januari 2027)
+
+Rilis ini menggantikan v1.2.1, dan juga memuat semua yang disiapkan sebagai v1.3, yang tidak dirilis terpisah. Proyek v1.2 memberi hasil yang sama selama fitur barunya belum dipakai.
+
+**Banyak pabrik**
+
+- Banyak pabrik dalam satu proyek. Pabrik berikutnya hanya menyimpan data yang berbeda dari pabrik pertama.
+- Hasil per pabrik dan total, dengan perbandingan antarpabrik di grafik, laporan, dan PowerPoint.
+- Batas emisi dan anggaran karbon per pabrik atau gabungan. Dengan batas gabungan, emisi diturunkan di pabrik yang paling murah.
+- Harga karbon dan harga lain bisa diisi khusus untuk satu pabrik. Excel dan CSV membawa kolom Pabrik.
+
+**Perencanaan dan analisis**
+
+- Optimasi seluruh periode, dipilih per skenario, dengan anggaran karbon untuk beberapa tahun. Tahun demi tahun tetap bawaan.
+- Penyebab selisih emisi antara dua skenario atau dua tahun, dipecah menjadi enam (LMDI, tanpa sisa), dan grafik wedge.
+- Kurva biaya abatement berurutan: langkah termurah diterapkan dulu. Kurva satu per satu tetap ada.
+- Penggeser untuk enam angka penting yang langsung menghitung ulang, dan bisa disimpan ke skenario.
+- Simulasi Monte Carlo dengan rentang yang Anda isi: P10, P50, P90, pita emisi per tahun, dan seberapa sering teknologi dipasang.
+
+**Laporan**
+
+- Ekspor ke PowerPoint dengan grafik yang bisa diedit, untuk laporan atau satu tampilan.
+- Catatan tahun pada grafik, ikut ke laporan dan PowerPoint.
+
+**Perbaikan**
+
+- Kembalikan ke induk di daftar bahan bakar atau mata uang tidak lagi menimbulkan galat.
+
+**Berkas proyek.** Proyek yang memakai seluruh periode, anggaran karbon, atau catatan tahun disimpan dengan format 7. Proyek dengan lebih dari satu pabrik, atau dengan batas gabungan, disimpan dengan format 8. Keduanya tidak bisa dibuka v1.2.1, dan berkas aslinya disalin dulu. Proyek lain tetap format 6.
+
 ## v1.2.1 (Desember 2026)
 
 Rilis ini menggantikan v1.2.0. Format proyeknya sama.

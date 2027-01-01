@@ -177,6 +177,36 @@ $$\min \; C^{\text{build}} + C^{\text{operate}} + C^{\text{buy}} + C^{\text{carb
 | $C^{\text{carbon}}$ | $\tau_t \cdot \sum Q_s$, plus Scope 2 if selected |
 | $C^{\text{end}}$ | the interest difference of early retirement, see [Asset life and costs](assets.md) |
 
+## Whole period
+
+When a scenario uses the whole period, all years are solved in one model. The equations of each year are the same as above, linked by the capacity carried into the next year. The objective is:
+
+$$\min \; \sum_{t} \frac{C_t}{(1 + r)^{t - t_0}}$$
+
+*Divo formula: present value of the yearly costs. Code: `horizon.optimize_horizon`*
+
+- $C_t$ is the reported cost of year $t$, with all payments still running, net of investment subsidies. $r$ is the social discount rate, and $t_0$ the base year.
+- Investment enters as annual payments only for the years inside the period.
+- A build-rate limit with a minimum base needs one yes-or-no choice per limit per year, which makes the model a mixed integer program.
+
+A carbon budget $B$ for the years $a$ to $b$ becomes a single limit on the sum of their emissions:
+
+$$\sum_{t = a}^{b} Q_t \le B$$
+
+*Divo formula. Code: `horizon.optimize_horizon`*
+
+The results are reported year by year through the same path as ordinary optimization, so the tables can be compared directly.
+
+## Several factories
+
+Each factory has its own model with its demand, capacity, and limits. Without a combined limit these models are solved separately, so the results of one factory are exactly those of a project holding that factory alone, and the total is their sum. A combined emission limit or carbon budget puts all factories into one model:
+
+$$\min \; \sum_{p} C_{p,t} \quad \text{with} \quad \sum_{p} Q_{p,t} \le L_t$$
+
+*Divo formula. Code: `plants.run`*
+
+The reduction is therefore taken in the factory where it costs least. There are no material flows between factories.
+
 ## Manual equations that are not used
 
 | Equations | Contents | Reason |

@@ -20,9 +20,9 @@ from openpyxl.utils import get_column_letter
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from . import pfd, units
+from . import pfd, plants, units
 from .bahasa import Formula, J, Num, T, Unit, canon, code, english, formula, listed, say, source, unit
-from .book import BASE, MODES, OPTIMIZE, WRONG, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, UserVar, View
+from .book import BASE, HORIZONS, MODES, OPTIMIZE, YEARLY, WRONG, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, UserVar, View, layer, shared, unlayer
 from .expression import FUNCTIONS, compile_formula
 from .fuels import Fuel
 from .gases import CO2, CO2E, SCOPES
@@ -55,16 +55,19 @@ TABLES = {
     "Pemasok": ("suppliers", SupplierInfo, [("Nama", "name", str), ("Aliran", "flow", str), ("Jenis", "kind", str), ("Keterangan", "note", str)]),
     "Batas": ("limits", LimitInfo, [("Nama", "name", str), ("Jenis", "type", str), ("Teknologi", "techs", list), ("Aliran", "flow", str),
                                     ("Campuran", "mix", str), ("Proses", "processes", list), ("Termasuk Scope 2", "scope2", bool),
-                                    ("Keterangan", "note", str), ("Basis Scope 2", "basis", str), ("Gas", "gas", str)]),
+                                    ("Keterangan", "note", str), ("Basis Scope 2", "basis", str), ("Gas", "gas", str),
+                                    ("Dari tahun", "first", float), ("Sampai tahun", "last", float), ("Gabungan semua pabrik", "joint", bool)]),
     "Skenario": ("scenarios", Scenario, [("Nama", "name", str), ("Induk", "parent", str), ("Gabungan dari", "sources", list),
-                                         ("Mode", "mode", str), ("Keterangan", "note", str)]),
+                                         ("Mode", "mode", str), ("Keterangan", "note", str), ("Periode", "horizon", str)]),
     "Bahan bakar": ("fuels", Fuel, [("Nama", "name", str), ("Nilai kalor (GJ/t)", "heat", float), ("CO2 fosil (t CO2/GJ)", "ef_fossil", float),
                                     ("CO2 biogenik (t CO2/GJ)", "ef_bio", float), ("Sumber", "source", str), ("Keterangan", "note", str),
                                     ("CH4 (kg/TJ)", "ef_ch4", float), ("N2O (kg/TJ)", "ef_n2o", float), ("Sumber CH4 dan N2O", "ghg_source", str)]),
     "Mata uang": ("currencies", Currency, [("Kode", "code", str), ("Nilai dalam mata uang utama", "rate", float), ("Sumber", "source", str)]),
     "Variabel sendiri": ("variables", UserVar, [("Nama", "name", str), ("Rumus", "formula", str), ("Satuan", "unit", str), ("Keterangan", "note", str)]),
 }
-NEW = ("Di modul Pasokan", "Basis Scope 2", "Gas", "CH4 (kg/TJ)", "N2O (kg/TJ)", "Sumber CH4 dan N2O")     # kolom sesudah v1.0: boleh tidak ada di berkas lama
+PLANT = "Pabrik"                         # lembar dan kolom yang hanya ada di proyek banyak pabrik
+NEW = ("Di modul Pasokan", "Basis Scope 2", "Gas", "CH4 (kg/TJ)", "N2O (kg/TJ)", "Sumber CH4 dan N2O", "Dari tahun", "Sampai tahun", "Periode",
+       "Gabungan semua pabrik", PLANT)     # kolom sesudah v1.0: boleh tidak ada di berkas lama
 KIND_NAMES = {v[0]: k for k, v in SUPPLIER_TYPES.items()}       # jenis pemasok ditulis dengan namanya, bukan kodenya
 DATA_COLS = ["Skenario", "Objek", "Nama", "Variabel", "Rincian", "Rincian 2", "Cara", "Nilai", "Satuan", "Sumber", "Keterangan"]
 DETAIL = "Rincian salinan"
@@ -112,15 +115,24 @@ def sorted_cells(b: Book) -> list:
     kind = {k: i for i, k in enumerate(KINDS)}
     var = {(v.kind, v.name): i for i, v in enumerate(VARS)}
     objs = {(k, x.name): i for k, xs in ((FLOW, b.flows), (TECH, b.techs), (LIMIT, b.limits), (SUPPLIER, b.suppliers)) for i, x in enumerate(xs)}
+    plant = {p: i for i, p in enumerate(b.plants)}
     rows = [(s, a, v) for s, cells in b.cells.items() for a, v in cells.items()]
-    return sorted(rows, key=lambda r: (scen.get(r[0], 999), kind.get(r[1].kind, 9), objs.get(r[1][:2], 0), var.get((r[1].kind, r[1].var), 999)))
+    at = lambda s: (scen.get(unlayer(s)[0], 999), plant.get(unlayer(s)[1], 0))
+    return sorted(rows, key=lambda r: (*at(r[0]), kind.get(r[1].kind, 9), objs.get(r[1][:2], 0), var.get((r[1].kind, r[1].var), 999)))
 
 
-def data_row(s, a, v, years) -> list:
+def columns(b: Book) -> list:
+    """Judul kolom lembar Data. Proyek banyak pabrik punya kolom Pabrik sesudah Skenario."""
+    return [DATA_COLS[0], PLANT, *DATA_COLS[1:]] if b.plants else DATA_COLS
+
+
+def data_row(s, a, v, years, plants_=False) -> list:
     """Kode milik Divo dibungkus T supaya ditulis dalam bahasa berkasnya; nama dan catatan pengguna tidak."""
     shown = v.number if v.way in ("tetap", "pertumbuhan") else Formula(v.text) if v.way == "rumus" and v.text else T(v.text) if v.text else None
     own = lambda x: T(x) if x == PURCHASE else x
-    return [s, T(a.kind), a.name, T(a.var), own(a.item), own(a.sub), T(v.way), shown, Unit(v.unit), source(v.source), v.note] + [v.points.get(y) for y in years]
+    s, plant = unlayer(s)
+    head_ = [s, plant] if plants_ else [s]
+    return head_ + [T(a.kind), a.name, T(a.var), own(a.item), own(a.sub), T(v.way), shown, Unit(v.unit), source(v.source), v.note] + [v.points.get(y) for y in years]
 
 
 def _kind(x):
@@ -207,13 +219,20 @@ def read_row(b: Book, get, years, decimal=None, percent=lambda col: False):
     bad = v.problem()
     if bad:
         raise SeriesError(bad)
+    if plant := _text(get(PLANT)):
+        if plant not in b.plants:
+            raise SeriesError(T("Pabrik '{0}' tidak ada.", plant))
+        if plant != b.plants[0]:                          # pabrik pertama adalah dasarnya
+            if shared(b, a):
+                raise SeriesError(T("Data ini berlaku untuk semua pabrik, jadi kolom Pabrik harus kosong."))
+            s = layer(s, plant)
     return s, a, v
 
 
 def _check_cell(b: Book, s, a, v) -> str | None:
     """Pemeriksaan yang membutuhkan seluruh tabel: jenis isian dan satuan (D-04)."""
-    view = View(b, s)
-    if not view._usable(a, v, s, SPEC[a.kind, a.var]):
+    view = plants.view(b, s)
+    if not view._usable(a, v, unlayer(s)[0], SPEC[a.kind, a.var]):
         return view.problems[-1].text
     if v.way in ("kosong", "sisanya", "pilihan"):
         return None
@@ -238,7 +257,7 @@ def _settle(b) -> None:
                     compile_formula(v.text)
                 except SeriesError:
                     try:
-                        v.text = settle(b, s, a, v.text)
+                        v.text = settle(b, unlayer(s)[0], a, v.text)
                     except (SeriesError, units.UnitError):
                         pass                             # dilaporkan bersama masalah data lainnya
 
@@ -346,7 +365,7 @@ def read_workbook(path) -> Import:
         raise SheetError(T("Berkas '{0}' tidak ditemukan.", path)) from None
     except Exception:
         raise SheetError(T("'{0}' bukan berkas Excel .xlsx yang bisa dibaca.", path.name)) from None
-    known = _names(["Proyek", *TABLES, "Data", TREE, BOARD, DETAIL, LINKS, PICTURES])
+    known = _names(["Proyek", PLANT, *TABLES, "Data", TREE, BOARD, DETAIL, LINKS, PICTURES])
     sheets = {known.get(n, n): n for n in wv.sheetnames}          # {kode lembar: namanya di berkas ini}
     lost = [n for n in ("Proyek", "Aliran", "Teknologi", "Data") if n not in sheets]
     if lost:
@@ -366,6 +385,14 @@ def read_workbook(path) -> Import:
             setattr(b, attr, unit(x, "id") if attr in ("money", "emission_unit") else x)
         except SeriesError as e:
             rejected.append(Rejected("Proyek", r, T("{0}: {1}", T(label), str(e))))
+    if PLANT in sheets:
+        for r, g, _ in grid(PLANT, ["Nama"])[0]:
+            try:
+                plants.enlist(b, _text(g("Nama")))
+            except DataError as e:
+                rejected.append(Rejected(PLANT, r, str(e)))
+        if len(b.plants) < 2:
+            b.plants = []
     for sheet, (attr, cls, cols) in TABLES.items():
         if sheet not in sheets:
             continue                                     # misalnya template lama tanpa Mata uang: pakai bawaan
@@ -382,6 +409,7 @@ def read_workbook(path) -> Import:
                     raise SeriesError(T("'{0}' sudah ada di baris lain.", x[cols[0][1]]))
                 if cls is Scenario:
                     x["parent"], x["mode"] = canon(x["parent"] or BASE, (BASE,)), canon(x["mode"].lower() or OPTIMIZE, tuple(MODES))
+                    x["horizon"] = canon(x["horizon"].lower() or YEARLY, tuple(HORIZONS))
                     if canon(x["name"], (BASE,)) == BASE:
                         raise SeriesError(T("'{0}' sudah tersedia dan tidak perlu ditulis.", T(BASE)))
                 if cls in (FlowInfo, LimitInfo):
@@ -390,6 +418,9 @@ def read_workbook(path) -> Import:
                 if cls is SupplierInfo:
                     x["kind"] = KIND_NAMES.get(canon(x["kind"], tuple(KIND_NAMES)), x["kind"].lower() or "beli")
                 if cls is LimitInfo:
+                    x["joint"] = x["joint"] and bool(b.plants)
+                    for k in ("first", "last"):
+                        x[k] = int(x[k] or 0)
                     x["basis"] = canon(x["basis"].lower(), BASES) or "lokasi"
                     x["gas"] = x["gas"].strip().lower() or CO2
                     if x["gas"] not in (CO2, CO2E):
@@ -451,16 +482,18 @@ def _read_tree(b, ws):
 
 
 def _read_detail(b, ws, rejected):
+    blank = lambda: {k: [] for k in ("vintages", "state_mix", "surplus", "retrofits", "mixes")}
     for r in range(2, ws.max_row + 1):
-        name, part, text = (ws.cell(r, c).value for c in (1, 2, 3))
+        name, part, text, plant = (ws.cell(r, c).value for c in (1, 2, 3, 4))
         s = b.scenario(_text(name))
         if s is None or not text:
             continue
         try:
-            s.detail = s.detail or {k: [] for k in ("vintages", "state_mix", "surplus", "retrofits", "mixes")}
+            s.detail = s.detail or blank()
+            into = s.detail.setdefault("pabrik", {}).setdefault(_text(plant), blank()) if _text(plant) else s.detail
             if part in ("early", "longer"):              # hanya ditulis bila ada isinya
-                s.detail.setdefault(part, [])
-            s.detail[part] += json.loads(text)
+                into.setdefault(part, [])
+            into[part] += json.loads(text)
         except (KeyError, ValueError, TypeError):
             rejected.append(Rejected(DETAIL, r, T("Isinya berubah dan tidak bisa dibaca. Salin ulang hasil optimasinya.")))
 
@@ -592,6 +625,11 @@ def write_workbook(b: Book, path, problems=(), lang="id") -> None:
         put(ws, r, 2, Unit(getattr(b, attr)) if attr in ("money", "emission_unit") else getattr(b, attr), BLUE, wrap=True).alignment = Alignment(wrap_text=True, vertical="top", horizontal="left")
         put(ws, r, 3, T(text), wrap=True)
 
+    if b.plants:
+        ws = sheet(wb, PLANT)
+        head(ws, ["Nama"], (34,))
+        for r, x in enumerate(b.plants, 2):
+            put(ws, r, 1, x, BLUE)
     spots, sheets = {}, {}
     wide = {"Nama": 34, "Keterangan": 50, "Sumber": 60, "Teknologi": 40, "Gabungan dari": 40, "Induk": 26, "Bahan bakar acuan": 26, "Produk utama": 22, "Rumus": 60}
     for name in ("Aliran", "Teknologi", "Pemasok", "Batas", "Skenario"):
@@ -600,34 +638,41 @@ def write_workbook(b: Book, path, problems=(), lang="id") -> None:
     for name in ("Bahan bakar", "Mata uang", "Variabel sendiri"):
         sheets[name] = sheet(wb, name)
     own = {x.name for x in b.variables}
-    shown = dict(unit=Unit, capacity_unit=Unit, source=source, kind=_kind, type=T, mode=T, basis=T, gas=_scope, formula=lambda x: Formula(x, own))
+    shown = dict(unit=Unit, capacity_unit=Unit, source=source, kind=_kind, type=T, mode=T, horizon=T, basis=T, gas=_scope, formula=lambda x: Formula(x, own))
     for name, (attr, _, cols) in TABLES.items():
         ws = sheets[name]
+        cols = [x for x in cols if x[1] != "joint" or b.plants]
         head(ws, [c for c, _, _ in cols], [wide.get(c, 18) for c, _, _ in cols])
         for r, x in enumerate(getattr(b, attr), 2):
             for c, (_, a, form) in enumerate(cols, 1):
                 v = getattr(x, a)
-                put(ws, r, c, "; ".join(v) if form is list else T(YES if v else NO) if form is bool else None if v == "" else shown.get(a, lambda x: x)(v), BLUE)
+                put(ws, r, c, "; ".join(v) if form is list else T(YES if v else NO) if form is bool else None if v == "" or (a in ("first", "last") and not v) else shown.get(a, lambda x: x)(v), BLUE)
             spots[name, getattr(x, cols[0][1])] = r
 
     ws = data
     pts = {y for cells in b.cells.values() for v in cells.values() for y in v.points}
     years = sorted(set(range(b.first_year, b.end_year + 1)) | pts)
-    head(ws, DATA_COLS + years, (20, 12, 28, 24, 24, 20, 13, 12, 16, 24, 24) + (8.5,) * len(years), "H2")
-    n = 1
+    names, many = columns(b), bool(b.plants)
+    at_ = {c: i for i, c in enumerate(names, 1)}
+    wide_ = [20, 12, 28, 24, 24, 20, 13, 12, 16, 24, 24]
+    if many:
+        wide_.insert(1, 18)
+    head(ws, names + years, (*wide_, *(8.5,) * len(years)), f"{get_column_letter(at_['Cara'] + 1)}2")
+    n, fixed = 1, at_["Rincian 2"]
     for s, a, v in sorted_cells(b):
         n += 1
         spots[s, a] = n
-        for c, x in enumerate(data_row(s, a, v, years), 1):
+        shade = SCEN if unlayer(s) != (BASE, "") else None
+        for c, x in enumerate(data_row(s, a, v, years, many), 1):
             if x is not None and x != "":
-                put(ws, n, c, x, BLACK if c <= 6 else BLUE, SCEN if c <= 6 and s != BASE else None)
+                put(ws, n, c, x, BLACK if c <= fixed else BLUE, shade if c <= fixed else None)
     for p in problems:                                   # data yang dibutuhkan tetapi belum ada: baris kuning
         if _needs_row(p, spots):
             n += 1
             spots[p.scenario, p.addr] = n
-            _blank_row(ws, n, b, p, {c: i for i, c in enumerate(DATA_COLS, 1)})
+            _blank_row(ws, n, b, p, at_)
     last = n + SPARE
-    ws.auto_filter.ref = f"A1:{get_column_letter(len(DATA_COLS) + len(years))}{n}"
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(names) + len(years))}{n}"
 
     ref = sheet(wb, "Daftar isian")
     _reference(ref)
@@ -639,10 +684,13 @@ def write_workbook(b: Book, path, problems=(), lang="id") -> None:
     at = lambda name, col, last: f"'{say(T(name), lang)}'!${col}$2:${col}${last}"
     pick = lambda c, m: at("Pilihan", c, m).replace("$2:", "$1:")
     var_n = len(dict.fromkeys(v.name for v in VARS))
-    choose(data, "B", "Divo_objek", pick("A", len(KINDS)), last)
-    choose(data, "D", "Divo_variabel", pick("B", var_n), last, T("Lihat lembar Daftar isian untuk arti, satuan, dan rinciannya."))
-    choose(data, "G", "Divo_cara", pick("C", len(WAYS)), last, T("Boleh kosong. Hanya Nilai = tetap; hanya kolom tahun = interpolasi."))
-    choose(data, "A", "Divo_skenario", at("Skenario", "A", 100), last, T("Kosong berarti {0}.", T(BASE)))
+    letter = lambda c: get_column_letter(at_[c])
+    choose(data, letter("Objek"), "Divo_objek", pick("A", len(KINDS)), last)
+    choose(data, letter("Variabel"), "Divo_variabel", pick("B", var_n), last, T("Lihat lembar Daftar isian untuk arti, satuan, dan rinciannya."))
+    choose(data, letter("Cara"), "Divo_cara", pick("C", len(WAYS)), last, T("Boleh kosong. Hanya Nilai = tetap; hanya kolom tahun = interpolasi."))
+    choose(data, letter("Skenario"), "Divo_skenario", at("Skenario", "A", 100), last, T("Kosong berarti {0}.", T(BASE)))
+    if many:
+        choose(data, letter(PLANT), "Divo_pabrik", at(PLANT, "A", 100), last, T("Kosong berarti berlaku di semua pabrik yang tidak mengisinya sendiri."))
     choose(sheets["Aliran"], "B", "Divo_jenis_aliran", pick("D", len(FLOW_KINDS)), 500)
     choose(sheets["Aliran"], "D", "Divo_bahan_bakar", at("Bahan bakar", "A", max(len(b.fuels), 1) + 1), 500)
     choose(sheets["Teknologi"], "C", "Divo_aliran", at("Aliran", "A", 500), 500)
@@ -676,14 +724,19 @@ def write_workbook(b: Book, path, problems=(), lang="id") -> None:
             put(ws, r, 2, json.dumps(x, ensure_ascii=False))
     if any(s.detail for s in b.scenarios):
         ws = sheet(wb, DETAIL)
-        head(ws, ["Skenario", "Bagian", "Isi (dibuat Divo, jangan diubah)"], (30, 14, 90))
+        own_ = any("pabrik" in (s.detail or {}) for s in b.scenarios)
+        head(ws, ["Skenario", "Bagian", "Isi (dibuat Divo, jangan diubah)", *([PLANT] if own_ else [])], (30, 14, 90, 24))
         r = 1
         for s in b.scenarios:
-            for part, rows in (s.detail or {}).items():
-                for chunk in _chunks(rows):
-                    r += 1
-                    for c, x in enumerate((s.name, part, chunk), 1):
-                        put(ws, r, c, x)
+            detail = dict(s.detail or {})
+            theirs = detail.pop("pabrik", {})
+            blocks = [(part, chunk, "") for part, rows in detail.items() for chunk in _chunks(rows)]
+            # Setiap bagian pabrik ditulis walaupun kosong, supaya tidak tertukar dengan rencana pabrik pertama
+            blocks += [(part, chunk, plant) for plant, one in theirs.items() for part, rows in one.items() for chunk in (list(_chunks(rows)) or ["[]"])]
+            for block in blocks:
+                r += 1
+                for c, x in enumerate((s.name, *block), 1):
+                    put(ws, r, c, x or None)
     if b.links:                                          # isi Excel lain yang disebut rumus, supaya berkas ini tetap bisa dihitung di komputer lain
         ws = sheet(wb, LINKS)
         head(ws, ["Berkas dan rentang", "Dibaca", "Isi (dibuat Divo, jangan diubah)"], (50, 26, 90))
@@ -905,9 +958,9 @@ def write_csv(b: Book, path, delimiter=",", lang="id") -> None:
 
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f, delimiter=delimiter)
-        w.writerow([say(T(c), lang) for c in DATA_COLS] + years)
+        w.writerow([say(T(c), lang) for c in columns(b)] + years)
         for s, a, v in sorted_cells(b):
-            w.writerow([show(x) for x in data_row(s, a, v, years)])
+            w.writerow([show(x) for x in data_row(s, a, v, years, bool(b.plants))])
 
 
 def read_csv(path, b: Book) -> Import:
@@ -929,7 +982,7 @@ def read_csv(path, b: Book) -> Import:
         raise SheetError(T("'{0}' bukan CSV yang bisa dibaca: {1}.", Path(path).name, e)) from None
     if not table:
         raise SheetError(T("Berkas CSV kosong."))
-    first, known = {}, _names(DATA_COLS)
+    first, known = {}, _names([*DATA_COLS, PLANT])
     for i, k in enumerate(known.get(x.strip(), x.strip()) for x in table[0]):
         first.setdefault(int(k) if k.isdigit() and len(k) == 4 else k, i)
     missing = [c for c in ("Objek", "Nama", "Variabel", "Satuan") if c not in first]
@@ -978,6 +1031,11 @@ def merge(old: Book, new: Book) -> Book:
             out.pfd.append(s | dict(id=f"l{n}"))
     for s, cells in new.cells.items():
         out.cells.setdefault(s, {}).update(cells)
+    out.plants += [p for p in new.plants if p not in out.plants]
+    if not new.plants:                                   # berkas satu pabrik tidak tahu cakupan batas
+        joint = {x.name for x in old.limits if x.joint}
+        for x in out.limits:
+            x.joint = x.name in joint
     return clone(out)
 
 
@@ -995,12 +1053,13 @@ def changes(old: Book, new: Book) -> list:
     compare("Proyek", *({label[k]: str(v) for k, v in d["info"].items() if k in label} for d in (a, b)))
     for sheet, (attr, cls, cols) in TABLES.items():
         names = {f.name: c for c, f_, _ in cols for f in fields(cls) if f.name == f_}
-        own = dict(kind=_kind, type=T, mode=T, basis=T, gas=_scope, unit=Unit, capacity_unit=Unit, source=source)
+        own = dict(kind=_kind, type=T, mode=T, horizon=T, basis=T, gas=_scope, unit=Unit, capacity_unit=Unit, source=source)
         show = lambda x: J("; ", [T("{0}: {1}", T(names[k]), ", ".join(v) if isinstance(v, list) else T(YES) if v is True else own.get(k, lambda x: x)(v)) for k, v in x.items()
                                   if k in names and v not in ("", [], None, False) and (k, v) not in (("basis", "lokasi"), ("gas", CO2))])
         compare(sheet, {x[cols[0][1]]: show(x) for x in a[attr]}, {x[cols[0][1]]: show(x) for x in b[attr]})
-    compare("Data", {_key(s, k): describe(v) for s, c in old.cells.items() for k, v in c.items()},
-            {_key(s, k): describe(v) for s, c in new.cells.items() for k, v in c.items()})
+    compare(PLANT, {p: p for p in old.plants}, {p: p for p in new.plants})
+    compare("Data", {_key(plants.title(s), k): describe(v) for s, c in old.cells.items() for k, v in c.items()},
+            {_key(plants.title(s), k): describe(v) for s, c in new.cells.items() for k, v in c.items()})
     return out
 
 

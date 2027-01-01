@@ -7,6 +7,7 @@ from __future__ import annotations
 import time
 from dataclasses import replace
 
+from .. import montecarlo as mc
 from .. import sensitivity as sens
 from .. import store
 from ..bahasa import J, T, Unit
@@ -29,7 +30,7 @@ def options(book, scenario, reference) -> dict:
                 angka=[x.to_dict() | dict(nama_jenis=sens.KINDS[x.kind]) for x in items])
 
 
-def start(book, scenario, reference, mode="tornado", items=(), x=None, y=None, nx=5, ny=5):
+def start(book, scenario, reference, mode="tornado", items=(), x=None, y=None, nx=5, ny=5, runs=None, seed=None):
     """(tugas, generator hitungannya). Pilihan yang salah ditolak di sini, sebelum mulai."""
     try:
         have = {i.key: i for i in sens.items(book, scenario)}
@@ -40,8 +41,12 @@ def start(book, scenario, reference, mode="tornado", items=(), x=None, y=None, n
                 raise EditError(T("Angka '{0}' tidak ada di skenario ini.", (o or {}).get("key", "")))
             return replace(got, low=o.get("low", got.low), high=o.get("high", got.high))
 
-        steps = sens.two_way_steps(book, scenario, reference, pick(x), pick(y), nx, ny) if mode == "dua" else \
-            sens.tornado_steps(book, scenario, reference, [pick(o) for o in items or ()])
+        if mode == "mc":
+            chosen = [(pick(o), o.get("likely")) for o in items or ()]
+            steps = mc.simulate_steps(book, scenario, reference, chosen, mc.RUNS if runs is None else runs, mc.SEED if seed is None else seed)
+        else:
+            steps = sens.two_way_steps(book, scenario, reference, pick(x), pick(y), nx, ny) if mode == "dua" else \
+                sens.tornado_steps(book, scenario, reference, [pick(o) for o in items or ()])
         done, total = next(steps)                        # memeriksa susunannya, dan berhenti sebelum hitungan pertama
     except (sens.SensError, DataError) as e:
         raise EditError(str(e)) from None
@@ -84,6 +89,8 @@ def tables(h) -> list:
     """Hasil satu uji sebagai tabel Excel atau CSV."""
     u = h["satuan"]
     units = {sens.BIAYA: u["uang"], sens.EMISI: u["emisi"], sens.PER_TON: u["per_ton"]}
+    if h["jenis"] == "mc":
+        return _mc_tables(h, units)
     if h["jenis"] == "tornado":
         cols = [(T("Angka"), "text"), (T("Batas bawah"), "num"), (T("Batas atas"), "num"), (T("Satuan rentang"), "text")]
         for k, name in sens.METRICS.items():
@@ -105,11 +112,36 @@ def tables(h) -> list:
     return out
 
 
+def _mc_tables(h, units) -> list:
+    num, text = lambda name: (name, "num"), lambda name: (name, "text")
+    cols = [text(T("Ukuran")), text(T("Satuan")), num(T("Tanpa perubahan")), num("P10"), num("P50"), num("P90")]
+    rows = [[name, Unit(units[k]), h["dasar"][k], *(h["persentil"][k] or (None,) * 3)] for k, name in sens.METRICS.items()]
+    out = [dict(title=T("Simulasi Monte Carlo"), cols=cols, rows=rows, bold=[])]
+    years = h["emisi_tahun"]
+    out.append(dict(title=T("Emisi per tahun ({0})", Unit(units[sens.EMISI])), cols=[num(T("Tahun")), num(T("Tanpa perubahan")), num("P10"), num("P50"), num("P90")],
+                    rows=[list(r) for r in zip(h["tahun"], years["dasar"], years["p10"], years["p50"], years["p90"])], bold=[]))
+    if h["teknologi"]:
+        cols = [text(T("Teknologi")), num(T("Hitungan")), num(T("Persen")), num(T("Tahun pertama (P10)")), num(T("Tahun pertama (P50)")), num(T("Tahun pertama (P90)")), num(T("Tanpa perubahan"))]
+        rows = [[t["nama"], t["kali"], round(100 * t["kali"] / len(h["tarikan"]), 1), *(t["tahun"] or (None,) * 3), t["dasar"]] for t in h["teknologi"]]
+        out.append(dict(title=T("Seberapa sering teknologi dipasang"), cols=cols, rows=rows, bold=[]))
+    out.append(dict(title=T("Rentang angka"), cols=[text(T("Angka")), num(T("Batas bawah")), num(T("Paling mungkin")), num(T("Batas atas")), text(T("Satuan rentang"))],
+                    rows=[[x["label"], x["low"], x["likely"], x["high"], _unit(x)] for x in h["angka"]], bold=[]))
+    out.append(dict(title=T("Semua hitungan"), cols=[num(T("No.")), *(num(x["label"]) for x in h["angka"]), *(num(T("{0} ({1})", n, Unit(units[k]))) for k, n in sens.METRICS.items())],
+                    rows=[[i + 1, *row, *(h["nilai"][k][i] for k in sens.METRICS)] for i, row in enumerate(h["tarikan"])], bold=[]))
+    return out
+
+
 def _unit(x) -> str:
     return T("poin") if x["unit"] == "poin" else Unit(x["unit"])
 
 
 def notes(h) -> list:
+    if h["jenis"] == "mc":
+        out = [T("Skenario {0}, acuan {1}. Biaya total adalah nilai kini; emisi adalah jumlah Scope 1 dan 2 selama masa simulasi.", h["skenario"], h["acuan"]),
+               T("Simulasi Monte Carlo: {0} hitungan, benih acak {1}. Rentangnya pilihan uji, bukan data.", h["n"], h["benih"]),
+               T("Angka ditarik saling bebas; hubungan antarangka, misalnya harga gas dan batu bara, belum dimodelkan.")]
+        return out + [t for t in (h["gagal"] and T("{0} hitungan tidak berhasil dan tidak ikut dihitung.", h["gagal"]),
+                                  h["melanggar"] and T("{0} hitungan melanggar batas, jadi biayanya belum lengkap.", h["melanggar"])) if t]
     out = [T("Skenario {0}, acuan {1}. Biaya total adalah nilai kini; emisi adalah jumlah Scope 1 dan 2 selama masa simulasi.", h["skenario"], h["acuan"]),
            T("Uji sensitivitas tornado: setiap baris dihitung ulang dengan hanya angka itu yang diubah. Rentangnya pilihan uji, bukan perkiraan peluang.") if h["jenis"] == "tornado" else
            T("Uji sensitivitas dua arah: setiap sel dihitung ulang dengan hanya dua angka itu yang diubah. Rentangnya pilihan uji, bukan perkiraan peluang.")]

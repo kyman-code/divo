@@ -113,7 +113,7 @@ def gather(session, skenario=None, acuan=None) -> tuple:
         session.links_here()
         isi = deepcopy(session.book.keuangan)
         s, r = picked(session, isi, skenario, acuan)
-        runs = [session.result(s), session.result(r)]
+        runs = [session.part(session.result(s), session.active()), session.part(session.result(r), session.active())]
     if s == r:
         raise fin.FinError(T("Skenario dan acuannya sama, jadi tidak ada selisih. Pilih dua skenario yang berbeda."))
     if missing := [n for n, run in zip((s, r), runs) if run is None]:

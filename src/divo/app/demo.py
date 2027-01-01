@@ -21,7 +21,7 @@ from .server import ALLOWED, LIGHT, Api
 from .session import SETTINGS, Session, Settings
 
 BLOCKED = {"open", "save", "files", "dialog", "recover", "discard", "forget", "export", "apply_import", "import", "save_view", "save_image",
-           "save_extract", "sens_save", "report", "report_page", "report_images", "open_file", "lct_upload", "lct_excel", "lct_pasang", "excel_refresh", "alat_upload", "alat_ekspor", "alat_pasang", "keu_ekspor"}
+           "save_extract", "sens_save", "report", "report_page", "report_images", "open_file", "lct_upload", "lct_excel", "lct_pasang", "excel_refresh", "alat_upload", "alat_ekspor", "alat_pasang", "keu_ekspor", "pptx", "pptx_view"}
 SAYS = T("Demo web tidak membuka atau menyimpan berkas. Pasang aplikasi Divo untuk itu.")
 
 

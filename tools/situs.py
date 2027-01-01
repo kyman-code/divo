@@ -122,6 +122,8 @@ class Tex:
             return "<mo>∑</mo>", True
         if c in ("max", "min"):
             return f"<mi>{c}</mi>", True
+        if c == "ln":
+            return "<mi>ln</mi>", False
         if c == "text":
             w = esc(self.words())
             return f"<mtext>{w.replace(' ', chr(160))}</mtext>", False

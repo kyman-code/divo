@@ -38,9 +38,11 @@ There are also two mixed modes: **supply optimization** (you set the plant techn
 
 ## Year by year
 
-Divo optimizes one year at a time. 2031 is calculated after 2030 is finished, with the capacity left over from 2030. The solver does not know the prices or limits of later years.
+By default, Divo optimizes one year at a time. 2031 is calculated after 2030 is finished, with the capacity left over from 2030. The solver does not know the prices or limits of later years.
 
 The reference manual works the same way, and it resembles investment decisions based on today's conditions. Keep the consequence in mind: if an emission limit suddenly tightens in 2040, the solver does not prepare for it in 2035. Divo shows a note when this may happen.
+
+Each scenario can also use the **whole period**: all years are chosen at once, so the solver prepares for later limits and prices. The formulas are in [Core formulas](model.md#whole-period).
 
 ## Scenarios inherit
 

@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-from . import units
+from . import plants, units
 from .bahasa import Lazy, Num, T, Unit, say
 from .book import BASE, DEFAULT, Book, Currency, LimitInfo, View
 from .model import PURCHASE, REST
@@ -430,7 +430,7 @@ def _tiap(b, addr, f, teks, sumber):
         v = cells.get(addr)
         if v is None or v.way in ("kosong", "sisanya", "pilihan"):
             continue
-        view = View(b, s)
+        view = plants.view(b, s)
         k = float(b.factor(addr, v))
         if v.way == "tetap":
             v.number = _bersih(f(v.number, b.base_year, view, k))
@@ -471,7 +471,7 @@ def tambah_biaya(b, addr, rumus, satuan, sumber, catatan=""):
         b.set(addr, rumus, satuan, sumber, catatan)
         return
     for s, v in isi:
-        view, k = View(b, s), float(b.factor(addr, v))
+        view, k = plants.view(b, s), float(b.factor(addr, v))
         tambah = rumus if abs(baru / k - 1) < 1e-12 else f"{_tulis(baru / k)} * {rumus}"
         tree = compile_formula(v.text) if v.way == "rumus" else None
         alone = tree is not None and tree.kind == "fungsi" and tree.value in SERIES       # titik awalnya hilang bila disisipkan ke rumus lain, jadi ditulis per tahun
@@ -838,7 +838,7 @@ class Penerap:
         for s in b.cells:
             if s != BASE and addr not in b.cells[s]:
                 continue
-            for y, x in (View(b, s).series(addr) or {}).items():
+            for y, x in (plants.view(b, s).series(addr) or {}).items():
                 if not isinstance(x, (int, float)) or y < b.base_year or x <= 0:
                     continue
                 if satuan == "%":

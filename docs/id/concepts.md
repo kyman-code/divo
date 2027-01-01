@@ -38,9 +38,11 @@ Ada juga dua cara campuran: **optimasi pasokan** (teknologi pabrik ditentukan An
 
 ## Tahun demi tahun
 
-Optimasi Divo berjalan satu tahun setiap kali. Tahun 2031 dihitung setelah 2030 selesai, dengan kapasitas yang tersisa dari 2030. Solver tidak mengetahui harga atau batas tahun-tahun berikutnya.
+Bawaannya, optimasi Divo berjalan satu tahun setiap kali. Tahun 2031 dihitung setelah 2030 selesai, dengan kapasitas yang tersisa dari 2030. Solver tidak mengetahui harga atau batas tahun-tahun berikutnya.
 
 Cara ini sama dengan manual acuannya dan menyerupai keputusan investasi yang memakai keadaan hari ini. Akibatnya perlu diingat: bila batas emisi mendadak ketat di tahun 2040, solver tidak bersiap sejak 2035. Divo menampilkan catatan bila hal itu mungkin terjadi.
+
+Setiap skenario bisa juga memakai **seluruh periode**: semua tahun dipilih sekaligus, sehingga solver bersiap untuk batas dan harga di tahun-tahun berikutnya. Rumusnya di [Rumus inti](model.md#seluruh-periode).
 
 ## Skenario mewarisi
 

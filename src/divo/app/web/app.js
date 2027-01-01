@@ -19,6 +19,7 @@ const VIEWS = {data: 'Data', diagram: 'Diagram', skenario: 'Skenario', stok: 'St
 const SUSUNAN = [['tumpuk', 'Tumpuk'], ['baris', 'Satu baris'], ['daftar', 'Daftar']];
 const BILAH = [['pita', 'Pita dengan ikon besar'], ['samping', 'Ikon di sisi kiri'], ['klasik', 'Klasik, tab di atas layar']];
 const MODES = () => [['optimasi', tr('Optimasi biaya')], ['accounting', tr('Accounting (pangsa sendiri)')], ['optimasi pasokan', tr('Optimasi pasokan saja')], ['optimasi permintaan', tr('Optimasi permintaan saja')]];
+const HORIZONS = () => [['tahunan', tr('Tahun demi tahun')], ['seluruh', tr('Seluruh periode')]];
 const PANELS = {model: 'Model', properti: 'Properti', grafik: 'Grafik data', pesan: 'Pesan', bantuan: 'Bantuan'};
 let S = {open: false, settings: null}, T = null, M = {problems: [], history: []};
 const ui = {view: 'data', node: 'proyek', sc: BASE, tab: '', q: '', edit: null, cmp: null, scsel: '', open: new Set(), qv: '', fold: new Set(), lain: [], trl: 0, calc: 'persoalan'};
@@ -58,7 +59,7 @@ const many = (label, name, list, on = []) => `<span>${label}</span><fieldset dat
 
 // ---- Menu tarik ----------------------------------------------------------------
 // Isi: [teks, tindakan, pintasan, {tick, off}] | null (garis) | 'judul'
-const LOCAL = () => ['Buka…', 'Simpan', 'Simpan sebagai…', 'Impor dari Excel atau CSV…', 'Ekspor ke Excel atau CSV…', 'Buat laporan PDF dan Word…', 'Perbarui dari Excel…', 'Tabel ke Excel…', 'Tabel ke CSV…', 'Gambar PNG…', 'Gambar SVG…'].map(x => tr(x));      // butuh berkas, jadi mati di demo
+const LOCAL = () => ['Buka…', 'Simpan', 'Simpan sebagai…', 'Impor dari Excel atau CSV…', 'Ekspor ke Excel atau CSV…', 'Buat laporan PDF dan Word…', 'Perbarui dari Excel…', 'Tabel ke Excel…', 'Tabel ke CSV…', 'Gambar PNG…', 'Gambar SVG…', 'PowerPoint…'].map(x => tr(x));      // butuh berkas, jadi mati di demo
 function menu(items, x, y, from) {
   if (DEMO) items = items.map(m => Array.isArray(m) && LOCAL().includes(m[0]) ? [m[0], m[1], tr('di aplikasi unduhan'), {off: true}] : m);
   const p = $('#pop'); p.innerHTML = items.map((m, i) => m === null ? '<hr>' : typeof m === 'string' ? `<em>${esc(m)}</em>` : `<button role="menuitem" data-m="${i}" class="${m[3]?.tick ? 'ck' : ''}"${m[3]?.off ? ' disabled' : ''}><span>${esc(m[0])}</span>${m[2] ? `<kbd>${esc(m[2])}</kbd>` : ''}</button>`).join('');
@@ -86,7 +87,7 @@ const MENUS = {
     tr('Susunan parameter'), ...SUSUNAN.map(([k, n]) => [tr(n), () => set({susunan: k}).then(refresh), '', {tick: S.settings.susunan === k}]), null,
     tr('Gaya bilah'), ...BILAH.map(([k, n]) => [tr(n), () => set({bilah: k}).then(refresh), '', {tick: S.settings.bilah === k}]), null, [tr('Warna, kepadatan, dan angka…'), lookDialog]],
   Model: () => [[tr('Tambah produk…'), () => addFlow('produk')], [tr('Tambah energi…'), () => addFlow('energi')], [tr('Tambah bahan…'), () => addFlow('bahan')], [tr('Tambah produk antara…'), () => addFlow('antara')], [tr('Tambah teknologi…'), () => addTech()], [tr('Tambah pemasok energi…'), () => addSupplier()], [tr('Tambah proses…'), () => addSimple('Proses')],
-    [tr('Tambah batas…'), addLimit], [tr('Tambah asumsi…'), () => addSimple('Asumsi')], [tr('Tambah kelompok…'), addFolder], null, [tr('Terapkan teknologi rendah karbon (LCT)…'), () => show('lct')], null, ...branchMenu(ui.node)].map(x => x && [x[0], x[1], x[2], {off: !S.open || x[3]?.off}]),
+    [tr('Tambah batas…'), addLimit], [tr('Tambah asumsi…'), () => addSimple('Asumsi')], [tr('Tambah kelompok…'), addFolder], null, [tr('Terapkan teknologi rendah karbon (LCT)…'), () => show('lct')], null, [S.plants?.length ? tr('Pabrik…') : tr('Tambah pabrik…'), plantDialog], null, ...branchMenu(ui.node)].map(x => x && [x[0], x[1], x[2], {off: !S.open || x[3]?.off}]),
   Skenario: () => [[tr('Tambah skenario…'), () => addScenario()], [tr('Gabungkan skenario…'), () => addScenario(true)], null, ...scMenu(ui.sc)].map(x => x && [x[0], x[1], x[2], {off: !S.open || x[3]?.off}]),
   Hitung: () => [[tr('Hitung yang berubah'), () => run(), 'F9', {off: !S.open || S.job?.aktif}], [tr('Hitung skenario ini'), () => run([ui.sc], true), '', {off: !S.open || S.job?.aktif || !canRun(ui.sc)}], [tr('Hitung ulang semua'), () => run(null, true), '', {off: !S.open || S.job?.aktif}], null,
     [tr('Hentikan perhitungan'), cancel, 'Esc', {off: !S.job?.aktif}], null, [tr('Ringkasan persoalan'), () => { ui.calc = 'persoalan'; show('hitung'); }, '', {off: !S.open}], [tr('Riwayat perhitungan'), () => { ui.calc = 'riwayat'; show('hitung'); }, '', {off: !S.open}]],
@@ -118,17 +119,36 @@ $('#utama .kn').onclick = e => { const k = e.target.closest('[data-bhs]')?.datas
 $('#menu').onclick = e => { const b = e.target.closest('[data-menu]'); if (!b) return; if (b.getAttribute('aria-expanded') === 'true') return shut(); const r = b.getBoundingClientRect(); menu(MENUS[b.dataset.menu](), r.left, r.bottom, b); };
 $('#menu').onpointerover = e => { const b = e.target.closest('[data-menu]'); if (b && !$('#pop').hidden && $('#menu [aria-expanded=true]') && b.getAttribute('aria-expanded') !== 'true') b.click(); };
 
+// ---- Banyak pabrik (v2.0) ------------------------------------------------------
+// Di layar isian, "Semua pabrik" menampilkan isian pabrik pertama; pilihannya menyebut itu
+function plantSelect() {
+  if (!S.plants.length) return '';
+  const all = ['data', 'diagram', 'stok', 'lct'].includes(ui.view) ? tr('Semua ({0})', S.data_plant) : tr('Semua pabrik');
+  return `<label><span>${tr('Pabrik')}</span><select id="pabrik" title="${esc(tr('Di layar isian, Semua menampilkan isian pabrik pertama. Di hasil, Semua menampilkan jumlah seluruh pabrik.'))}">${opts([['', all], ...S.plants.map(p => [p, p])], S.plant)}</select></label>`;
+}
+function plantDialog() {
+  const L = S.plants, note = tr('Pabrik berikutnya mula-mula sama dengan pabrik pertama. Yang disimpan hanya isian yang Anda ubah di pabrik itu, termasuk harga; data lain mengikuti pabrik pertama. Daftar skenarionya sama untuk semua pabrik.');
+  const add = v => ask('plant', {do: 'tambah', name: v.name, first: v.first || ''});
+  if (!L.length) return dlg({title: tr('Tambah pabrik'), label: tr('Tambah'), body: `<p>${note}</p><div class="fm">${field(tr('Nama pabrik yang sekarang'), 'first', tr('Pabrik 1'))}${field(tr('Nama pabrik baru'), 'name')}</div>`, ok: add});
+  const row = (n, i) => `<li><span>${esc(n)}${i ? '' : ` <small class="mute">${tr('(pabrik pertama)')}</small>`}</span><button type="button" data-ren="${i}">${tr('Ganti nama')}</button><button type="button" data-del="${i}"${i ? '' : ' disabled'}>${tr('Hapus')}</button></li>`;
+  dlg({title: tr('Pabrik'), label: tr('Tambah pabrik'), body: `<ul class="daftar-pabrik">${L.map(row).join('')}</ul><p class="mute">${note}</p><div class="fm">${field(tr('Nama pabrik baru'), 'name')}</div>`, ok: add,
+    ready: f => { f.querySelectorAll('[data-ren]').forEach(b => b.onclick = () => renamePlant(L[+b.dataset.ren])); f.querySelectorAll('[data-del]').forEach(b => b.onclick = () => removePlant(L[+b.dataset.del])); }});
+}
+const renamePlant = n => dlg({title: tr('Ganti nama {0}', n), label: tr('Ganti nama'), body: `<div class="fm">${field(tr('Nama'), 'new', n)}</div>`, ok: v => ask('plant', {do: 'nama', name: n, new: v.new})});
+const removePlant = n => confirm_(tr('Hapus pabrik'), tr("'{0}' dan semua isian khususnya dihapus. Anda masih bisa mengurungkannya.", n), tr('Hapus'), () => ask('plant', {do: 'hapus', name: n}));
+const plantNote = () => !S.plants.length ? '' : S.plant && S.plant !== S.plants[0] ? tr('Yang diubah di sini hanya berlaku di {0}. Baris bertanda khusus sudah berbeda dari {1}; klik kanan untuk mengikutinya lagi.', esc(S.plant), esc(S.plants[0])) : tr('Isian {0} berlaku juga di pabrik lain, kecuali di baris bertanda beda.', esc(S.plants[0]));
+
 function drawTool() {
   const b = (k, i, x, off, name) => DEMO && ['open', 'save', 'import', 'export', 'report'].includes(k) ? '' : `<button class="f" data-t="${k}" title="${esc(x)}" aria-label="${esc(x)}"${off ? ' disabled' : ''}>${ic(i)}<span>${name}</span></button>`, sep = '<i class="sep"></i>', busy = S.job?.aktif, tool = $('#tool'), screens = $('#nav');
   screens.remove(); document.documentElement.dataset.bilah = S.settings.bilah; tool.hidden = !S.open;
-  tool.innerHTML = `<div class="cm">${b('new', 'baru', tr('Proyek baru'), false, tr('Baru'))}${b('open', 'buka', tr('Buka proyek (Ctrl+O)'), false, tr('Buka'))}${b('save', 'simpan', tr('Simpan (Ctrl+S)'), !S.open, tr('Simpan'))}${sep}${b('undo', 'urung', S.undo ? tr('Urungkan: {0} (Ctrl+Z)', S.undo) : tr('Urungkan (Ctrl+Z)'), !S.undo, tr('Urungkan'))}${b('redo', 'ulang', S.redo ? tr('Ulangi: {0} (Ctrl+Y)', S.redo) : tr('Ulangi (Ctrl+Y)'), !S.redo, tr('Ulangi'))}${sep}${b('import', 'impor', tr('Impor dari Excel atau CSV'), false, tr('Impor'))}${b('export', 'ekspor', tr('Ekspor ke Excel atau CSV'), !S.open, tr('Ekspor'))}${b('find', 'cari', tr('Cari dan ganti (Ctrl+H)'), !S.open, tr('Cari'))}${b('extract', 'ekstrak', tr('Ekstrak data'), !S.open, tr('Ekstrak'))}${b('report', 'laporan', tr('Buat laporan PDF dan Word'), !S.open, tr('Laporan'))}</div>` + (S.open ? `${sep}<div class="sk">
-    <label><span>${tr('Skenario')}</span><select id="sc">${S.scenarios.map(s => `<option value="${esc(s.name)}"${s.name === ui.sc ? ' selected' : ''}>${'\u2003'.repeat(s.depth)}${esc(own(s.name))}</option>`).join('')}</select></label>` +
-    (ui.sc !== BASE ? `<label><span>${tr('Mode')}</span><select id="mode">${opts(MODES(), scn(ui.sc)?.mode)}</select></label>` : '') + '</div>' +
+  tool.innerHTML = `<div class="cm">${b('new', 'baru', tr('Proyek baru'), false, tr('Baru'))}${b('open', 'buka', tr('Buka proyek (Ctrl+O)'), false, tr('Buka'))}${b('save', 'simpan', tr('Simpan (Ctrl+S)'), !S.open, tr('Simpan'))}${sep}${b('undo', 'urung', S.undo ? tr('Urungkan: {0} (Ctrl+Z)', S.undo) : tr('Urungkan (Ctrl+Z)'), !S.undo, tr('Urungkan'))}${b('redo', 'ulang', S.redo ? tr('Ulangi: {0} (Ctrl+Y)', S.redo) : tr('Ulangi (Ctrl+Y)'), !S.redo, tr('Ulangi'))}${sep}${b('import', 'impor', tr('Impor dari Excel atau CSV'), false, tr('Impor'))}${b('export', 'ekspor', tr('Ekspor ke Excel atau CSV'), !S.open, tr('Ekspor'))}${b('find', 'cari', tr('Cari dan ganti (Ctrl+H)'), !S.open, tr('Cari'))}${b('extract', 'ekstrak', tr('Ekstrak data'), !S.open, tr('Ekstrak'))}${b('report', 'laporan', tr('Buat laporan PDF dan Word'), !S.open, tr('Laporan'))}</div>` + (S.open ? `${sep}<div class="sk${S.plants.length ? ' banyak' : ''}">
+    ${plantSelect()}<label><span>${tr('Skenario')}</span><select id="sc">${S.scenarios.map(s => `<option value="${esc(s.name)}"${s.name === ui.sc ? ' selected' : ''}>${'\u2003'.repeat(s.depth)}${esc(own(s.name))}</option>`).join('')}</select></label>` +
+    (ui.sc !== BASE ? `<label><span>${tr('Mode')}</span><select id="mode">${opts(MODES(), scn(ui.sc)?.mode)}</select></label>` : '') + (ui.sc !== BASE && scn(ui.sc)?.mode !== 'accounting' ? `<label><span>${tr('Periode')}</span><select id="periode" title="${tr('Tahun demi tahun memilih teknologi tanpa melihat tahun berikutnya. Seluruh periode mempertimbangkan semua tahun sekaligus.')}">${opts(HORIZONS(), scn(ui.sc)?.horizon)}</select></label>` : '') + '</div>' +
     (busy ? `<button id="run" data-t="cancel">${ic('henti')}<span>${tr('Hentikan')}</span></button>` : `<button id="run" data-t="run" title="${tr('Hitung skenario yang datanya berubah (F9)')}">${ic('hitung')}<span>${tr('Hitung')}</span></button>`) : '') + `<span class="kn">${b('help', 'tanya', tr('Bantuan untuk layar ini (F1)'), false, tr('Bantuan'))}</span>`;
   if (S.settings.bilah === 'klasik') $('main').before(screens); else (S.settings.bilah === 'pita' ? tool : $('main')).prepend(screens);
 }
 $('#tool').onclick = e => { const k = e.target.closest('[data-t]')?.dataset.t; ({new: newProject, open: openDialog, save: () => save(), undo, redo, import: () => $('#file').click(), export: exportDialog, find: findDialog, extract: () => A.extract(), report: () => A.report(), run: () => run(), help: () => help.toggle(), cancel})[k]?.(); };
-$('#tool').onchange = e => { if (e.target.id === 'sc') { ui.sc = e.target.value; refresh(); } if (e.target.id === 'mode') go('scenario', {do: 'mode', name: ui.sc, mode: e.target.value}); };
+$('#tool').onchange = e => { if (e.target.id === 'sc') { ui.sc = e.target.value; refresh(); } if (e.target.id === 'pabrik') go('plant', {do: 'pilih', name: e.target.value}); if (e.target.id === 'mode') go('scenario', {do: 'mode', name: ui.sc, mode: e.target.value}); if (e.target.id === 'periode') go('scenario', {do: 'periode', name: ui.sc, horizon: e.target.value}); };
 
 // ---- Panel: buka, tutup, geser, dan pindah (U-04) ------------------------------
 const panel = {};
@@ -320,7 +340,7 @@ async function addFolder() {
 }
 async function addLimit() {
   const o = await api('options', {key: ui.node}), group = sectionOf(ui.node) === 'Batas' ? folderOf(ui.node) : '';
-  const inner = t => { const x = o.limits[t], n = x.needs; return `<small>${esc(x.help)}</small>${n.includes('aliran') ? choose(t === 'pangsa campuran' ? tr('Bahan bakar') : tr('Aliran'), 'flow', o.flows.map(f => f.name)) : ''}${t === 'retrofit' ? choose(tr('Dari'), 'a', o.techs) + choose(tr('Menjadi'), 'b', o.techs) : t === 'pangsa campuran' ? choose(tr('Teknologi'), 'a', o.techs.filter(k => o.mixes[k].length)) + choose(tr('Campuran'), 'mix', [...new Set(Object.values(o.mixes).flat())]) : n.includes('teknologi') ? many(tr('Teknologi'), 'techs', [...o.techs, ...(t === 'pangsa teknologi' ? ['(beli)'] : [])]) : ''}${t === 'emisi' ? many(tr('Hanya proses'), 'processes', o.processes) + `<small>${tr('Tanpa pilihan berarti seluruh model.')}</small>` : ''}`; };
+  const inner = t => { const x = o.limits[t], n = x.needs; return `<small>${esc(x.help)}</small>${n.includes('aliran') ? choose(t === 'pangsa campuran' ? tr('Bahan bakar') : tr('Aliran'), 'flow', o.flows.map(f => f.name)) : ''}${t === 'retrofit' ? choose(tr('Dari'), 'a', o.techs) + choose(tr('Menjadi'), 'b', o.techs) : t === 'pangsa campuran' ? choose(tr('Teknologi'), 'a', o.techs.filter(k => o.mixes[k].length)) + choose(tr('Campuran'), 'mix', [...new Set(Object.values(o.mixes).flat())]) : n.includes('teknologi') ? many(tr('Teknologi'), 'techs', [...o.techs, ...(t === 'pangsa teknologi' ? ['(beli)'] : [])]) : ''}${['emisi', 'anggaran karbon'].includes(t) ? many(tr('Hanya proses'), 'processes', o.processes) + `<small>${tr('Tanpa pilihan berarti seluruh model.')}</small>` : ''}`; };
   dlg({title: tr('Tambah batas'), label: tr('Tambah'), body: `<div class="fm">${field(tr('Nama'), 'name')}${choose(tr('Jenis'), 'type', Object.keys(o.limits).map(k => [k, cap(tr(k))]), 'emisi')}</div><div class="fm" id="lim" style="margin-top:7px">${inner('emisi')}</div><p class="mute" style="margin-top:10px">${tr('Isi angka minimum atau maksimumnya di tabel setelah ini.')}</p>`,
     ready: f => { f.elements.type.onchange = e => f.querySelector('#lim').innerHTML = inner(e.target.value); },
     ok: v => ask('branch', {do: 'add', what: 'Batas', group, name: v.name, type: v.type, flow: v.flow || '', mix: v.mix || '', processes: v.processes || [], techs: v.techs || [v.a, v.b].filter(Boolean)}, made())});
@@ -378,7 +398,8 @@ async function excelDialog() {
 }
 function gridMenu() {
   const L = grid.picked(), items = L.filter(r => r.item);
-  return [[tr('Ubah'), () => grid.edit(), 'F2'], [tr('Kosongkan'), () => grid.clear(), 'Del'], null, [tr('Isi ke kanan'), () => grid.fill('kanan'), 'Ctrl+R'], [tr('Isi ke bawah'), () => grid.fill('bawah'), 'Ctrl+D'], [tr('Kembalikan ke induk'), () => grid.reset(), '', {off: ui.sc === BASE || !L.some(r => r.own)}], null, [tr('Tambah baris…'), addRow, '', {off: !rowsAddable()}], [items.length > 1 ? tr('Hapus {0} baris', items.length) : tr('Hapus baris'), () => go('drop_items', {branch: ui.node, scenario: ui.sc, ids: items.map(r => r.id)}), '', {off: !items.length}], [tr('Cari dan ganti…'), findDialog, 'Ctrl+H']];
+  return [[tr('Ubah'), () => grid.edit(), 'F2'], [tr('Kosongkan'), () => grid.clear(), 'Del'], null, [tr('Isi ke kanan'), () => grid.fill('kanan'), 'Ctrl+R'], [tr('Isi ke bawah'), () => grid.fill('bawah'), 'Ctrl+D'], [tr('Kembalikan ke induk'), () => grid.reset(), '', {off: ui.sc === BASE || !L.some(r => r.own)}], null, [tr('Tambah baris…'), addRow, '', {off: !rowsAddable()}], [items.length > 1 ? tr('Hapus {0} baris', items.length) : tr('Hapus baris'), () => go('drop_items', {branch: ui.node, scenario: ui.sc, ids: items.map(r => r.id)}), '', {off: !items.length}], [tr('Cari dan ganti…'), findDialog, 'Ctrl+H'],
+    ...(S.plants.length ? [null, [tr('Ikuti pabrik pertama'), () => go('plant', {do: 'ikut', scenario: ui.sc, ids: L.filter(r => r.khusus).map(r => r.id)}), '', {off: !L.some(r => r.khusus)}]] : [])];
 }
 const rowsAddable = () => ui.node === 'acuan' || ui.node === 'uang' || ui.node.startsWith('objek:Teknologi/');
 function drawData() {
@@ -400,7 +421,7 @@ function drawData() {
   if (ui.want) { const r = grid.rows.findIndex(x => x.id === ui.want[0]), c = grid.cols.findIndex(x => x.k === ui.want[1]); ui.want = null; if (r >= 0) { gridEl().focus(); grid.go(r, Math.max(0, c)); } }
 }
 // Yang tidak terlihat di tabel selalu disebut: isian yang tidak dipakai mode ini, teknologi yang tersaring, dan hasil yang usang
-const notes = t => { const L = []; if (t.rows.some(r => r.calc && !r.hid)) L.push(!t.ada_hasil ? tr('Baris yang dihitung masih kosong. Hitung dulu skenario ini.') : t.usang ? tr('Angka yang dihitung berasal dari perhitungan sebelum data terakhir diubah.') : '');
+const notes = t => { const L = [plantNote()]; if (t.rows.some(r => r.calc && !r.hid)) L.push(!t.ada_hasil ? tr('Baris yang dihitung masih kosong. Hitung dulu skenario ini.') : t.usang ? tr('Angka yang dihitung berasal dari perhitungan sebelum data terakhir diubah.') : '');
   if (t.simpan) L.push(tr('{0} isian rencana tidak dipakai pada mode optimasi. Nilainya tetap tersimpan dan muncul lagi pada mode accounting.', t.simpan)); if (t.trl_buang) L.push(tr('{0} teknologi dengan TRL di bawah {1} atau tanpa TRL tidak ditampilkan. Semuanya tetap dihitung.', t.trl_buang, t.trl)); return L.filter(Boolean).map(x => `<p>${x}</p>`).join(''); };
 // Tab cabang: bertumpuk per kelompok, atau satu baris dengan tombol Lainnya untuk yang tidak muat
 const tabHtml = (q, t) => `<button role="tab" data-tab="${esc(q.k)}" aria-selected="${q.k === t.tab}" class="${q.isi ? 'isi' : ''}" title="${esc(q.n)}${q.isi ? tr(': sudah diisi') : tr(': masih nilai bawaan atau kosong')}">${esc(q.n)}</button>`;
@@ -460,10 +481,11 @@ function drawProps() {
   const rows = T.props.map(p => { const id = 'p_' + p.key, help = p.help ? `<small>${esc(p.help)}</small>` : '';
     if (p.type === 'many') return `<div><span class="mute">${esc(p.label)}</span><fieldset data-pmany="${p.key}">${p.options.map(o => `<label><input type="checkbox" value="${esc(o)}"${p.value.includes(o) ? ' checked' : ''}>${esc(own(o))}</label>`).join('')}</fieldset>${help}</div>`;
     return `<label>${esc(p.label)}${p.type === 'pick' ? `<select data-prop="${p.key}" id="${id}">${opts(p.options, p.value)}</select>` : p.long ? `<textarea data-prop="${p.key}" id="${id}" rows="2">${esc(p.value)}</textarea>` : `<input type="text" data-prop="${p.key}" id="${id}" value="${esc(p.value)}">`}${help}</label>`; }).join('');
+  el.dataset.node = T.branch;                 // perubahan dari isian ini berlaku untuk cabang ini, juga bila cabang lain sedang dimuat
   const keep = document.activeElement?.id; el.innerHTML = `<div class="props"><div id="cellinfo"></div>${rows}</div>`; if (keep?.startsWith('p_')) $('#' + keep)?.focus(); drawCellInfo();
 }
-panel.properti.addEventListener('change', e => { const p = e.target.dataset.prop, m = e.target.closest('[data-pmany]'); if (p) go('branch', {do: 'set', key: ui.node, prop: p, value: e.target.value}).then(ok => ok || drawProps());
-  if (m) { const old = T.props.find(x => x.key === m.dataset.pmany).value, on = [...m.querySelectorAll('input:checked')].map(i => i.value); go('branch', {do: 'set', key: ui.node, prop: m.dataset.pmany, value: [...old.filter(x => on.includes(x)), ...on.filter(x => !old.includes(x))]}).then(ok => ok || drawProps()); } });
+panel.properti.addEventListener('change', e => { const p = e.target.dataset.prop, m = e.target.closest('[data-pmany]'), key = panel.properti.querySelector('.in').dataset.node; if (p) go('branch', {do: 'set', key, prop: p, value: e.target.value}).then(ok => ok || drawProps());
+  if (m) { const old = T.props.find(x => x.key === m.dataset.pmany).value, on = [...m.querySelectorAll('input:checked')].map(i => i.value); go('branch', {do: 'set', key, prop: m.dataset.pmany, value: [...old.filter(x => on.includes(x)), ...on.filter(x => !old.includes(x))]}).then(ok => ok || drawProps()); } });
 function drawCellInfo() {
   const el = $('#cellinfo'); if (!el) return; const r = ui.view === 'data' && grid.rows[grid.sel.r]; if (!r || r.form === 'daftar') { el.innerHTML = ''; return; }
   const from = r.calc ? tr('Hasil perhitungan terakhir {0}', own(ui.sc)) : r.own ? tr('Diisi di {0}', own(ui.sc)) : r.origin === 'Nilai bawaan' ? tr('Memakai nilai bawaan') : r.origin ? tr('Mengikuti {0}', own(r.origin)) : tr('Belum diisi');

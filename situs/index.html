@@ -35,7 +35,7 @@
   <div class="kepala">
     <h1>[[Hitung jalur dekarbonisasi pabrik dengan biaya terendah.||Find the least-cost path to a low-carbon plant.]]</h1>
     <div class="ajak">
-      <p>[[Divo adalah aplikasi gratis untuk memodelkan pabrik, membandingkan teknologi rendah karbon, dan melihat emisi serta biayanya tahun demi tahun.||Divo is a free application for modeling a plant, comparing low-carbon technologies, and seeing emissions and costs year by year.]]</p>
+      <p>[[Divo adalah aplikasi gratis untuk memodelkan satu atau beberapa pabrik, membandingkan teknologi rendah karbon, dan melihat emisi serta biayanya tahun demi tahun.||Divo is a free application for modeling one or several factories, comparing low-carbon technologies, and seeing emissions and costs year by year.]]</p>
       <div class="tombol">
         <a class="utama" href="{{rilis}}{{exe}}">[[Unduh untuk Windows||Download for Windows]] <span>{{mb}} MB</span></a>
         <a class="kedua" href="{{akar}}demo/?bahasa=[[id||en]]">[[Coba di browser||Try it in your browser]]</a>
@@ -69,7 +69,7 @@
       <button role="tab" id="t-pfd" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[pfd-id||pfd-en]].webp"><b>[[Gambar pabrik||Plant drawing]]</b><span>[[Susun diagram proses dari 61 alat. Neraca massa dan energinya diperiksa otomatis.||Lay out the process from 61 equipment items. Mass and energy balances are checked for you.]]</span></button>
       <button role="tab" id="t-lct" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[lct-id||lct-en]].webp"><b>[[Teknologi rendah karbon||Low-carbon technologies]]</b><span>[[Pilih dari 186 teknologi untuk enam industri dan utilitas umum, lalu terapkan ke model Anda.||Choose from 186 technologies for six industries and general utilities, then apply them to your model.]]</span></button>
       <button role="tab" id="t-stok" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[stok-id||stok-en]].webp"><b>[[Stok aset||Asset stock]]</b><span>[[Lihat umur setiap aset: kapan dibangun, dipensiunkan, atau diretrofit.||See the life of every asset: when it is built, retired, or retrofitted.]]</span></button>
-      <button role="tab" id="t-hasil" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[hasil-id||hasil-en]].webp"><b>[[Hasil||Results]]</b><span>[[Bandingkan emisi, energi, biaya, dan kapasitas antarskenario dalam grafik dan tabel.||Compare emissions, energy, costs, and capacity across scenarios in charts and tables.]]</span></button>
+      <button role="tab" id="t-hasil" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[hasil-id||hasil-en]].webp"><b>[[Hasil||Results]]</b><span>[[Bandingkan emisi, energi, biaya, dan kapasitas antarskenario dan antarpabrik. Lihat penyebab turunnya emisi, lalu ekspor ke Excel, Word, atau PowerPoint.||Compare emissions, energy, costs, and capacity across scenarios and factories. See why emissions fall, then export to Excel, Word, or PowerPoint.]]</span></button>
       <button role="tab" id="t-sankey" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[sankey-id||sankey-en]].webp"><b>[[Aliran energi||Energy flows]]</b><span>[[Ikuti energi dari pembelian sampai ke proses dengan Sankey untuk tahun mana pun.||Follow energy from purchase to process with a Sankey for any year.]]</span></button>
       <button role="tab" id="t-keuangan" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[keuangan-id||keuangan-en]].webp"><b>[[Keuangan||Finance]]</b><span>[[Hitung siapa membayar, siapa mendapat apa, dan siapa menanggung risiko: kredit, leasing, ESCO, PPA, dan hibah.||Work out who pays, who gets what, and who bears the risk: loans, leasing, ESCO, PPAs, and grants.]]</span></button>
     </div>
@@ -133,9 +133,9 @@
   <div>
     <details open><summary>[[Apa yang belum bisa dilakukan Divo?||What can Divo not do yet?]]</summary>
       <ul>
-        <li>[[Optimasi berjalan tahun demi tahun dan tidak melihat tahun berikutnya.||Optimization runs year by year and does not look ahead.]]</li>
+        <li>[[Optimasi seluruh periode menganggap semua harga dan batas masa depan sudah pasti.||Whole-period optimization assumes that all future prices and limits are certain.]]</li>
         <li>[[Energi dihitung per tahun. Listrik per jam dan baterai belum ada.||Energy is calculated per year. There is no hourly electricity and no batteries.]]</li>
-        <li>[[Satu wilayah dalam satu proyek.||One region per project.]]</li>
+        <li>[[Satu wilayah dalam satu proyek, dan tidak ada aliran bahan antarpabrik.||One region per project, and no material flows between factories.]]</li>
       </ul></details>
     <details><summary>[[Apakah data pabrik saya dikirim ke internet?||Is my plant data sent over the internet?]]</summary>
       <p>[[Tidak. Divo berjalan di komputer Anda, tanpa akun dan tanpa statistik pemakaian. Demo di browser juga menghitung di komputer Anda; yang diambil dari internet hanya programnya.||No. Divo runs on your computer, without accounts or usage statistics. The browser demo also calculates on your computer; only the program itself is loaded from the internet.]] <a href="{{docs}}files.html">[[Berkas dan privasi||Files and privacy]]</a></p></details>

@@ -44,6 +44,42 @@ $$\text{biaya abatement} = \frac{c_{\text{langkah}} - c_{\text{acuan}}}{q_{\text
 
 Setiap langkah dibandingkan satu per satu dengan acuannya. **Potensi dua langkah yang menggantikan acuan yang sama tidak boleh dijumlahkan.**
 
+## Kurva abatement berurutan
+
+Langkahnya sama dengan kurva di atas, tetapi diterapkan satu per satu. Mulai dari keadaan hasil perhitungan, Divo mencoba setiap langkah yang tersisa, menerapkan yang biayanya paling rendah per ton sebanyak yang bisa, lalu menghitung ulang langkah sisanya dari keadaan baru.
+
+$$\text{biaya}_i = \frac{H_i - H_{i-1}}{E_{i-1} - E_i}$$
+
+*Rumus Divo. Kode: `analysis.sequential`*
+
+$H_i$ adalah biaya sistem seluruh pabrik sesudah $i$ langkah, dan $E_i$ emisinya. Keduanya mengikuti rantai pasokan: perubahan di satu proses ikut mengubah kebutuhan, biaya, dan emisi produk antara yang dipakainya. Karena itu potensinya boleh dijumlahkan, dan jumlahnya sama dengan emisi awal dikurangi emisi akhir. Urutannya urutan penerapan, sehingga biaya satu langkah bisa lebih rendah daripada langkah sebelumnya.
+
+## Penyebab perubahan emisi
+
+Selisih emisi antara dua keadaan, yaitu dua skenario pada satu tahun atau dua tahun, dipecah menjadi enam penyebab: jumlah produksi, pemakaian energi per produk, ganti bahan bakar, faktor listrik, emisi proses, dan penangkapan CO2. Emisinya Scope 1 bersih ditambah Scope 2 pada basis proyek. Untuk proses $p$ dan bahan bakar atau listrik $j$, emisinya ditulis sebagai hasil kali:
+
+$$v_{pj} = D \cdot \frac{E_p}{D} \cdot \frac{q_{pj}}{E_p} \cdot f_j$$
+
+*Pemilihan faktornya rumus Divo. Kode: `decomposition.breakdown`*
+
+$D$ jumlah produksi, $E_p$ energi proses $p$, $q_{pj}$ pemakaian $j$ di proses itu, dan $f_j$ faktor emisinya. Pengaruh faktor $k$ atas selisihnya:
+
+$$\Delta V_k = \sum_{p,j} \frac{v^{1}_{pj} - v^{0}_{pj}}{\ln v^{1}_{pj} - \ln v^{0}_{pj}} \ln \frac{x^{1}_{k,pj}}{x^{0}_{k,pj}}$$
+
+*Asal: LMDI aditif, Ang (2005); nilai nol ditangani menurut Ang dan Liu (2007). Kode: `decomposition.compare`*
+
+$x_{k,pj}$ adalah faktor ke-$k$, dan pangkat 0 serta 1 menandai keadaan awal dan akhir. Jumlah semua pengaruh sama persis dengan selisih emisinya, tanpa sisa. Emisi proses dan CO2 yang ditangkap masing-masing dipecah menjadi produksi dan jumlah per produk. Bahan yang tidak bisa diubah ke satuan energi tidak punya suku pangsa. Rujukannya ada di [Sumber](sources.md).
+
+## Simulasi Monte Carlo
+
+Angka tidak pasti yang Anda pilih, dari daftar yang sama dengan uji sensitivitas, diubah sekaligus. Setiap hitungan menarik satu nilai untuk setiap angka, saling bebas: rata antara batas bawah $a$ dan atas $b$, atau segitiga bila ada nilai yang paling mungkin. Untuk bilangan acak $u$ antara 0 dan 1:
+
+$$x = a + u \, (b - a)$$
+
+*Rumus statistik umum. Bentuk segitiga memakai kebalikan distribusinya. Kode: `montecarlo.quantile`*
+
+P10, P50, dan P90 adalah persentil dari semua hitungan yang berhasil. Hubungan antarangka, misalnya harga gas dan batu bara, tidak dimodelkan. Benih yang sama memberi hasil yang sama. Bawaannya 500 hitungan, paling banyak 10.000.
+
 ## Biaya-manfaat
 
 Selisih terhadap skenario acuan didiskonto ke tahun dasar:

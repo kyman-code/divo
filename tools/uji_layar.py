@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import zipfile
 import time
 import urllib.request
 from pathlib import Path
@@ -46,6 +47,13 @@ def main(lang, width, height, python=sys.executable):
             g.on("console", lambda m: m.type == "error" and errs.append(m.text))
             js, wait, api = g.evaluate, g.wait_for_timeout, lambda n, **a: g.evaluate(API, [n, a])
             text = lambda sel: js("s => document.querySelector(s)?.innerText || ''", sel)
+
+            def until(cond, ms=15000):
+                """Menunggu sampai `cond` benar; komputer yang sedang sibuk tidak membuat uji gagal. Mengembalikan hasil terakhirnya."""
+                end = time.monotonic() + ms / 1000
+                while not cond() and time.monotonic() < end:
+                    wait(150)
+                return cond()
 
             def drag(sel, dx, dy, frm=(None, None)):
                 x, y = g.eval_on_selector(sel, CENTER) if frm[0] is None else frm
@@ -133,7 +141,8 @@ def main(lang, width, height, python=sys.executable):
             cell.click()
             g.keyboard.type("=Growth(3%)")
             g.keyboard.press("Enter")
-            wait(500)
+            g.wait_for_function("""() => [...document.querySelectorAll('#grid td.c[data-r="0"]')][1]?.innerText.includes('Growth')""", timeout=20000)      # menunggu tersimpan, bukan menebak lamanya
+            wait(300)
             cell.click()
             g.keyboard.press("F1")
             wait(700)
@@ -179,11 +188,11 @@ def main(lang, width, height, python=sys.executable):
                 now = at()
                 ok("T8-1", f"{v}: kotak bisa digeser dan garisnya ikut", sum(was[k] != now[k] for k in was) == 1 and js("() => [...document.querySelectorAll('.dg path')].map(e => e.getAttribute('d')).join()") != line)
                 g.click("[data-rapi]")
-                wait(700)
+                until(lambda: at() != now)
+                wait(300)
                 neat = at()
                 g.keyboard.press("Control+z")
-                wait(600)
-                ok("T8-2", f"{v}: rapikan otomatis bisa diurungkan", neat != now and at() == now)
+                ok("T8-2", f"{v}: rapikan otomatis bisa diurungkan", until(lambda: at() == now) and neat != now)
                 for i, kind in enumerate(("png", "svg")):
                     g.click("[data-foto]")
                     wait(200)
@@ -224,6 +233,104 @@ def main(lang, width, height, python=sys.executable):
             ok("T8-3", "klik simpul membuka rinciannya", g.locator("#dlg[open]").count() == 1)
             g.keyboard.press("Escape")
 
+            # Penyebab emisi: antar tahun, lalu wedge terhadap skenario lain
+            g.click("[data-w=penyebab]")
+            wait(700)
+            g.select_option("#r-vs", "")
+            wait(700)
+            ok("D2-1", "penyebab antar tahun: enam penyebab di antara dua batang jumlah", g.locator("#rp g[data-i]").count() == 8 and g.locator("#r-first").count() == 1, g.locator("#rp g[data-i]").count())
+            others = [v for v in g.eval_on_selector("#r-vs", "e => [...e.options].map(o => o.value)") if v]
+            if others:
+                g.select_option("#r-vs", others[0])
+                wait(700)
+                g.select_option("#r-chart", "wedge")
+                wait(700)
+                box = g.locator("#rp svg").bounding_box()
+                g.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+                wait(200)
+                ok("D2-3", "grafik wedge tergambar dan keterangannya muncul", g.locator("#rp svg path").count() > 3 and g.locator("#rp .tip").is_visible() and g.locator("#rb table.tb").count() == 3)
+
+            # Kurva abatement berurutan (D3-1, D3-2) dan penggeser (D3-3, D3-4)
+            g.click("[data-w=abatement]")
+            g.wait_for_selector("#r-cara")
+            wait(700)
+            seq = g.locator("#rb h3, #rb > b").first.text_content()
+            steps = g.locator("#rp g[data-i]").count()
+            g.select_option("#r-cara", "sendiri")
+            wait(700)
+            one = g.locator("#rb h3, #rb > b").first.text_content()
+            ok("D3-1", "kurva berurutan bawaan, kurva satu per satu tetap bisa dipilih", seq != one and steps <= g.locator("#rp g[data-i]").count(), (seq, one, steps))
+            g.select_option("#r-cara", "urut")
+            g.click("[data-w=sensitivitas]")
+            g.wait_for_selector("#u-c-mode")
+            g.select_option("#u-c-mode", "geser")
+            g.wait_for_selector("#g-emisi svg", timeout=30000)
+            sliders = g.locator("input[data-g]").count()
+            ok("D3-3", "paling banyak enam penggeser, grafik emisi tergambar", 1 <= sliders <= 6 and g.locator("#g-simpan").is_disabled(), sliders)
+            before = g.locator(".angka-baris").text_content()
+            history = g.evaluate("() => document.querySelector('#view') && true")
+            g.locator("input[data-g^='produksi:']").first.evaluate("(e) => { e.value = 40; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); }")
+            g.wait_for_function("t => document.querySelector('.angka-baris')?.textContent !== t", arg=before, timeout=30000)
+            wait(300)
+            ok("D3-3", "menggeser produksi mengubah angka dan grafik", g.locator("#g-emisi svg path").count() > 1 and g.locator("#g-simpan").is_enabled() and history)
+            g.click("#g-simpan")
+            g.wait_for_selector("#toast button", timeout=30000)
+            g.wait_for_function("() => document.querySelector('#g-simpan')?.disabled && !document.querySelector('.geser-kanan.sibuk')", timeout=30000)
+            ok("D3-4", "menyimpan ke skenario mengembalikan penggeser ke nol", all(v == "0" for v in g.eval_on_selector_all("input[data-g]", "e => e.map(x => x.value)")))
+            g.keyboard.press("Control+z")
+            wait(1200)
+
+            # Monte Carlo (D4-1 sampai D4-4)
+            g.click("[data-w=sensitivitas]")
+            g.wait_for_selector("#u-c-mode")
+            g.select_option("#u-c-mode", "mc")
+            g.wait_for_selector("#u-runs")
+            ok("D4-2", "bawaan 500 hitungan", g.input_value("#u-runs") == "500" and g.input_value("#u-seed") == "1")
+            g.fill("#u-runs", "40")
+            g.locator("#u-runs").press("Tab")
+            g.click("#u-run")
+            g.wait_for_selector("#u-band svg", timeout=90000)
+            wait(500)
+            ok("D4-3", "sebaran, P10 P50 P90, dan pita emisi per tahun tampil", g.locator("#u-plot svg rect").count() > 1 and g.locator("#u-angka .angka").count() == 4 and g.locator("#u-band svg path").count() > 3)
+            ok("D4-4", "seberapa sering teknologi dipasang tampil di skenario optimasi", g.locator("#u-teknologi tbody tr").count() > 0)
+            first = g.locator("#u-angka").text_content()
+            g.click("#u-run")
+            wait(800)
+            g.wait_for_selector("#u-band svg", timeout=90000)
+            wait(500)
+            ok("D4-2", "benih yang sama mengulang angka yang sama", g.locator("#u-angka").text_content() == first, first)
+
+            # Catatan tahun (D5-2) dan PowerPoint (D5-1)
+            g.click("[data-w=grafik]")
+            g.wait_for_selector("#rp svg")
+            g.click("[data-notes]")
+            g.fill("#f-notes", "tanpa tahun")
+            g.click("#dlg .ok")
+            wait(200)
+            ok("D5-2", "baris tanpa tahun ditolak dengan contoh", "2030" in text("#dlg .er"), text("#dlg .er"))
+            g.fill("#f-notes", "2030 " + say("Harga karbon mulai", "Carbon price starts"))
+            g.click("#dlg .ok")
+            g.wait_for_selector("#rp svg g.yn", timeout=15000)
+            ok("D5-2", "catatan tahun tampil di grafik", "2030" in g.locator("#rp svg g.yn text").first.text_content())
+            out = Path(tempfile.mkdtemp(prefix="divo-ppt-"))
+            def slides(path):
+                with zipfile.ZipFile(path) as z:
+                    return [n for n in z.namelist() if n.startswith("ppt/slides/slide")], [n for n in z.namelist() if n.startswith("ppt/charts/chart")]
+            for name, open_ in (("satu.pptx", lambda: (g.click("#rc [data-out]"), g.locator("#pop button", has_text="PowerPoint").click())),
+                                ("semua.pptx", lambda: (g.locator('#tool [data-t="report"]').click(), g.wait_for_selector("#dlg [data-b]"), g.click("#dlg [data-b='0']")))):
+                open_()
+                g.wait_for_selector("#f-path")
+                g.fill("#f-path", str(out / name))
+                g.click("#dlg .ok")
+                g.wait_for_selector("#toast button", timeout=60000)
+                wait(500)
+                got = slides(out / name)
+                ok("D5-1", f"{name} ditulis dengan grafik asli", got[0] and got[1], got)
+                js("() => document.querySelector('#toast').hidden = true")
+            g.keyboard.press("Control+z")
+            ok("D5-2", "catatan tahun bisa diurungkan", until(lambda: not g.locator("#rp svg g.yn").count()),
+               js("() => [document.activeElement?.tagName, document.querySelector('#toast')?.innerText, document.querySelector('#dlg').open, !!document.querySelector('#rp')]"))
+
             # Klik pada isi layar sebelumnya selagi data Stok masih dimuat (ditahan supaya pasti terjadi)
             g.reload()
             g.wait_for_selector("#nodes .nd")
@@ -245,6 +352,53 @@ def main(lang, width, height, python=sys.executable):
             wait(600)
             ok("layar", "tombol di layar Stok membuka isiannya", not g.locator("#stk").count() and g.locator("#view").inner_text().strip())
 
+            # Dua galat yang ditemukan klik acak: panel dan menu yang masih menunjuk layar sebelumnya
+            g.keyboard.press("Control+1")
+            wait(600)
+            for i in range(g.locator("#nodes .nd").count()):
+                g.locator("#nodes .nd").nth(i).click()
+                wait(150)
+                if g.locator("[data-pmany] input").count():
+                    break
+            limit, boxes = i, lambda: g.eval_on_selector_all("[data-pmany] input", "e => e.map(x => x.checked)")
+            was, held, seen = boxes(), [], len(errs)
+            g.route("**/api/table", held.append)
+            g.locator("#nodes .nd").nth(1).click()                 # pindah cabang, tetapi layarnya belum datang
+            wait(300)
+            g.locator("[data-pmany] input").nth(was.index(False) if False in was else 0).click()
+            wait(600)
+            for r in held:
+                r.continue_()
+            g.unroute("**/api/table")
+            wait(900)
+            g.locator("#nodes .nd").nth(limit).click()
+            wait(700)
+            ok("layar", "isian Sifat yang belum digambar ulang mengubah cabangnya sendiri", not errs[seen:] and boxes() != was, errs[seen:seen + 2] or (was, boxes()))
+            g.keyboard.press("Control+z")
+            wait(900)
+
+            seen = len(errs)
+            node = lambda n: js("n => [...document.querySelectorAll('#nodes .nd')].find(e => e.innerText.trim() === n).click()", n)     # tanpa menutup daftar yang terbuka
+            node(say("Kiln lama", "Old kiln"))
+            wait(600)
+            rows = g.locator('#grid td.c[data-c="0"]').count()
+            for r in range(rows - 1, 15, -1):                       # baris jauh di bawah, yang tidak dimiliki cabang berikutnya
+                cell = g.locator(f'#grid td.c[data-r="{r}"][data-c="0"]')
+                if cell.count():
+                    cell.dblclick()
+                    wait(100)
+                    if g.locator("#pop").is_visible():
+                        break
+                    g.keyboard.press("Escape")
+            node(say("Semen", "Cement"))
+            wait(900)
+            if g.locator("#pop button").first.is_visible():
+                g.locator("#pop button").nth(2).click()
+                wait(600)
+            ok("layar", "daftar pilihan sel yang tertinggal sesudah pindah cabang tidak galat", not errs[seen:], errs[seen:seen + 2])
+            g.keyboard.press("Control+1")
+            wait(500)
+
             # Semua layar: tidak meluber, tidak ada galat
             for i in range(1, 10):
                 g.keyboard.press(f"Control+{i}")
@@ -258,6 +412,78 @@ def main(lang, width, height, python=sys.executable):
             g.locator("#pop button", has_text=say("Tentang", "About")).last.click()
             wait(300)
             ok("T1-4", "jendela Tentang memuat tagline dan versi", slogan in text("#dlg") and js("() => document.body.dataset.versi") in text("#dlg"))
+            g.keyboard.press("Escape")
+
+            # Banyak pabrik (v2.0)
+            shot = lambda n: os.environ.get("DIVO_FOTO") and g.screenshot(path=str(Path(os.environ["DIVO_FOTO"]) / f"{lang}-{width}-{n}.png"))
+            count = lambda sel: g.locator(sel).count()
+            api("example", name="semen")
+            g.reload()
+            g.wait_for_selector("#nodes .nd")
+            wait(600)
+            g.locator("#menu button", has_text="Model").first.click()
+            g.locator("#pop button", has_text=say("Tambah pabrik…", "Add factory…")).click()
+            g.fill("#dlg [name=first]", "Gresik")
+            g.fill("#dlg [name=name]", "Tuban")
+            shot("tambah-pabrik")
+            g.click("#dlg button.ok")
+            ok("D6-1", "pilihan pabrik muncul di bilah atas", until(lambda: count("#pabrik") == 1))
+            g.select_option("#pabrik", "Tuban")
+            wait(700)
+            node = lambda n: js("n => [...document.querySelectorAll('#nodes .nd')].find(e => e.innerText.trim() === n).click()", n)
+            node(say("Semen", "Cement"))
+            wait(900)
+            column = js("() => [...document.querySelectorAll('#grid thead th[data-c]')].find(t => t.innerText.trim() === '2030')?.dataset.c")
+            g.locator(f'#grid td.c[data-r="0"][data-c="{column}"]').dblclick()
+            g.keyboard.type("999")
+            g.keyboard.press("Enter")
+            own, differs = "#grid td.n .tanda-pabrik:not(.lain)", "#grid td.n .tanda-pabrik.lain"
+            ok("D6-1", "baris yang diubah di pabrik lain bertanda khusus", until(lambda: count(own) == 1), count(own))
+            shot("isian-tuban")
+            g.select_option("#pabrik", "")
+            ok("D6-1", "di pilihan Semua baris itu bertanda beda", until(lambda: count(differs) == 1 and not count(own)), (count(own), count(differs)))
+            shot("isian-semua")
+            g.select_option("#pabrik", "Tuban")
+            until(lambda: count(own) == 1)
+            g.locator("#grid td.n").first.click(button="right")
+            g.locator("#pop button", has_text=say("Ikuti pabrik pertama", "Follow the first factory")).click()
+            ok("D6-1", "ikuti pabrik pertama menghapus isian khususnya", until(lambda: not count(own)))
+            g.keyboard.press("Control+z")
+            ok("D6-1", "dan bisa diurungkan", until(lambda: count(own) == 1))
+            g.select_option("#pabrik", "")
+            wait(700)
+            g.keyboard.press("F9")
+            wait(1500)
+            until(lambda: not count("[data-t=cancel]"), 90000)
+            g.locator('#nav [data-v="hasil"]').click()
+            wait(900)
+            g.locator('#view [data-w="grafik"]').click()
+            wait(900)
+            g.locator("#rc select:has(option[value=pabrik])").select_option("pabrik")
+            wait(900)
+            ok("D6-2", "grafik bisa dikelompokkan per pabrik", "Tuban" in text("#rb") and "Gresik" in text("#rb"))
+            shot("hasil-per-pabrik")
+            g.locator('#view [data-w="abatement"]').click()
+            one = say("satu pabrik", "one factory")
+            ok("D6-2", "kurva abatement meminta satu pabrik", until(lambda: one in text("#view")))
+            shot("abatement-semua")
+            g.select_option("#pabrik", "Tuban")
+            ok("D6-2", "dan tergambar sesudah pabriknya dipilih", until(lambda: count("#rp svg") >= 1))
+            shot("abatement-tuban")
+            g.select_option("#pabrik", "")
+            for bar in ("samping", "klasik", "pita"):
+                api("settings", bilah=bar)
+                g.reload()
+                g.wait_for_selector("#pabrik")
+                wait(600)
+                over = js("() => [document.documentElement, ...document.querySelectorAll('#tool, #nav')].filter(e => e.scrollWidth > e.clientWidth + 2).map(e => e.id || e.tagName)")
+                high = js("() => document.querySelector('#tool').getBoundingClientRect().height")
+                ok("D6-1", f"bilah {bar} dengan pilihan pabrik tidak meluber", not over and high < 130, (over, high))
+                shot(f"bilah-{bar}")
+            g.locator("#menu button", has_text="Model").first.click()
+            g.locator("#pop button", has_text=say("Pabrik…", "Factories…")).click()
+            ok("D6-1", "daftar pabrik memuat keduanya", until(lambda: count("#dlg ul.daftar-pabrik li") == 2))
+            shot("daftar-pabrik")
             g.keyboard.press("Escape")
             ok("layar", "tidak ada galat JavaScript", not errs, errs[:3])
             if bad:

@@ -68,6 +68,12 @@ def _shares(view, p) -> dict:
 
 def items(b, scenario) -> list:
     """Angka yang bisa diuji di satu skenario, dengan rentang awalnya (D4-1, D4-2)."""
+    if b.plants:                                         # angka yang ada di pabrik mana pun; diubah di semua pabrik
+        found = {}
+        for name in b.plants:
+            for x in items(b.for_plant(name), scenario):
+                found.setdefault(x.key, x)
+        return list(found.values())
     view, p = _built(b, scenario)
     out = []
 
@@ -255,12 +261,19 @@ class _Lab:
 
     def run(self, changes=()):
         """Generator: memberi tahu (ke, dari) sebelum setiap hitungan, dan mengembalikan ukurannya."""
+        return self.measure((yield from self.solve(changes)))
+
+    def solve(self, changes=()):
+        """Generator seperti `run`, mengembalikan hasil mesin untuk skenario dan acuannya."""
         got = {}
         for name in self.names:
             self.done += 1
             yield self.done, self.total
             share = self.share[name]
             got[name] = self.b.run(name, change=lambda p: [_apply(p, x, v, share) for x, v in changes])
+        return got
+
+    def measure(self, got) -> dict:
         mine, base = got[self.scenario], got[self.ref]
         rate = base.project.social_discount
         model = lambda r: SimpleNamespace(tables=r.tables, p=r.project, years=[row["tahun"] for row in r.tables["biaya"]])

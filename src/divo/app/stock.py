@@ -37,7 +37,7 @@ def build(b: Book, scenario: str, run=None, pick="", year=None) -> dict:
                     next((k for k in keys if k[10:] in old), keys[0]))
     kind, _, name = pick.partition(":")
     techs = [t for t in b.techs if (t.output if kind == "aliran" else t.name) == name]
-    head = dict(options=options, pick=pick, cara=_ways(b, view, scenario, techs), mode="accounting" if scenario != BASE and b.planned(scenario, TECH, techs[0].name) else "optimasi")
+    head = dict(options=options, pick=pick, cara=_ways(b, view, scenario, techs), horizon=b.horizon(scenario), mode="accounting" if scenario != BASE and b.planned(scenario, TECH, techs[0].name) else "optimasi")
     try:
         m = model(run) if run else None
         p = m.p if m else view.build()[0]

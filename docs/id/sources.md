@@ -45,6 +45,13 @@ Tampilan Divo terinspirasi dari antarmuka LEAP (Stockholm Environment Institute)
 | 37, 39 | Biaya operasi dan fungsi tujuan | [Fungsi tujuan](model.md#fungsi-tujuan) |
 | 40, 41 | Kalibrasi | [Kalibrasi](analysis.md#kalibrasi) |
 
+### Mengurai emisi
+
+- Ang, B. W. (2005). The LMDI approach to decomposition analysis: a practical guide. *Energy Policy*, 33(7), 867–871.
+- Ang, B. W., & Liu, N. (2007). Handling zero values in the logarithmic mean Divisia index decomposition approach. *Energy Policy*, 35(1), 238–246.
+
+Dipakai untuk [penyebab perubahan emisi](analysis.md#penyebab-perubahan-emisi).
+
 ## Mesin hitung
 
 > Huangfu, Q., Hall, J.A.J. (2018). Parallelizing the dual revised simplex method. *Mathematical Programming Computation* 10(1), 119–142. [doi:10.1007/s12532-017-0130-5](https://doi.org/10.1007/s12532-017-0130-5)
@@ -83,6 +90,8 @@ Rumus berikut tidak ada di manual itu. Sebagian adalah rumus ekonomi teknik yang
 | Pensiun dini dan perpanjangan umur | [Umur aset dan biaya](assets.md#tiga-cara-pergantian) |
 | Kontrak, daya tersambung, REC, dua dasar Scope 2 | [Pasokan energi](supply.md) |
 | Rantai pangsa di mode accounting | [Mode accounting](accounting.md) |
+| Seluruh periode, anggaran karbon, banyak pabrik | [Rumus inti](model.md#seluruh-periode) |
+| Kurva abatement berurutan | [Analisis hasil](analysis.md#kurva-abatement-berurutan) |
 | Urutan pelonggaran dan pencarian batas yang bertentangan | [Penyelesaian](solver.md#bila-target-mustahil) |
 | Penyesuaian harga teknologi | [Teknologi rendah karbon](technologies.md#cara-harganya-disesuaikan) |
 
@@ -98,14 +107,14 @@ Rumus berikut tidak ada di manual itu. Sebagian adalah rumus ekonomi teknik yang
 
 Bila Divo dipakai untuk laporan atau makalah, tulis versinya, dan kutip juga Hanaoka dkk. (2015) sebagai asal rumusnya:
 
-> Firmansyah, V. (2026). *Divo: Industrial Decarbonization Modeling Platform*, versi 1.2.1. https://github.com/kyman-code/divo
+> Firmansyah, V. (2027). *Divo: Industrial Decarbonization Modeling Platform*, versi 2.0.0. https://github.com/kyman-code/divo
 
 ```bibtex
 @software{divo2026,
   title   = {Divo: Industrial Decarbonization Modeling Platform},
   author  = {Firmansyah, Vicky},
-  year    = {2026},
-  version = {1.2.1},
+  year    = {2027},
+  version = {2.0.0},
   license = {Apache-2.0},
   url     = {https://github.com/kyman-code/divo}
 }

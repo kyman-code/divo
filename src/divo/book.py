@@ -6,17 +6,18 @@ mengubah satuan, mengisi semua tahun, memeriksa, lalu menyusun `Project` dan `Pl
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fractions import Fraction as Fr
 
 from .bahasa import J, T, Unit, listed, low
 from . import links, references, units
 from .fuels import Fuel, ipcc_fuels
 from .gases import CO2, CO2E, DEFAULT_GWP, GASES, SCOPES
-from .model import (BASES, PURCHASE, REST, BuildLimit, DataError, EmissionLimit, Flow, Mix, MixLimit, Project, Retrofit,
+from .model import (BASES, PURCHASE, REST, BuildLimit, DataError, EmissionBudget, EmissionLimit, Flow, Mix, MixLimit, Project, Retrofit,
                     RetrofitLimit, ShareLimit, State, StockLimit, Supplier, SupplyLimit, Technology, at, validate)
-from .run import Plan, Result, account, copy_to_plan, optimize
-from .schema import (ASSUMPTION, FLOW, FLOW_KINDS, KINDS, LIMIT, LIMIT_TYPES, OPEN, PLANS, PROJECT, SPEC, SUPPLIER, SUPPLIER_TYPES, TECH, Addr, Var)
+from .horizon import optimize_horizon
+from .run import Plan, Result, account, copy_to_plan, optimize, check_budgets
+from .schema import (ASSUMPTION, BUDGET, EMISSION_TYPES, FLOW, FLOW_KINDS, KINDS, LIMIT, LIMIT_TYPES, OPEN, PLANS, PROJECT, SPEC, SUPPLIER, SUPPLIER_TYPES, TECH, Addr, Var)
 from .expression import CycleError, FormulaError, PlaceError, Scope, evaluate
 from .series import fits, SeriesError, Value, compile_formula, expand, formula_names
 
@@ -27,14 +28,41 @@ def choice(text, choices) -> str | None:
 
 
 BASE = "Data dasar"
+SEP = "\x1f"      # memisahkan skenario dan pabrik pada kunci lapisan `Book.cells`; tidak bisa diketik di nama apa pun
 FUELS = T("Daftar bahan bakar")        # asal nilai yang diambil dari daftar bahan bakar
 DEFAULT = "Nilai bawaan"
 OPTIMIZE, ACCOUNT = "optimasi", "accounting"
 FREE_SUPPLY, FREE_DEMAND = "optimasi pasokan", "optimasi permintaan"      # T10-6: satu modul dioptimalkan, modul lainnya mengikuti pangsa pengguna
+YEARLY, PERIOD = "tahunan", "seluruh"         # cara optimasi melihat waktu (v1.3)
+HORIZONS = {YEARLY: T("Tahun demi tahun"), PERIOD: T("Seluruh periode")}
 MODES = {OPTIMIZE: T("Optimasi biaya"), ACCOUNT: T("Accounting (pangsa sendiri)"), FREE_SUPPLY: T("Optimasi pasokan, pangsa sendiri di permintaan"),
          FREE_DEMAND: T("Optimasi permintaan, pangsa sendiri di pasokan")}
 DEMAND_SIDE, SUPPLY_SIDE = "permintaan", "pasokan"
 WRONG, LOOK = "salah", "periksa"
+
+
+def layer(scenario: str, plant: str) -> str:
+    """Kunci isian skenario yang hanya berlaku di satu pabrik (v2.0)."""
+    return scenario + SEP + plant
+
+
+def unlayer(key: str) -> tuple:
+    """(skenario, pabrik) dari satu kunci `Book.cells`; pabrik kosong untuk isian bersama."""
+    scenario, _, plant = key.partition(SEP)
+    return scenario, plant
+
+
+def family(a: Addr) -> bool:
+    """Isian menurut tahun pasang: pabrik menggantinya sekeluarga, tidak mencampurnya dengan pabrik pertama."""
+    spec = SPEC.get((a.kind, a.var))
+    return spec is not None and spec.item == "tahun"
+
+
+def shared(b: "Book", a: Addr) -> bool:
+    """Isian yang berlaku untuk semua pabrik: pengaturan proyek selain harga karbon, dan batas gabungan."""
+    if a.kind == PROJECT:
+        return a.var != "harga karbon"
+    return a.kind == LIMIT and any(x.name == a.name and x.joint and x.type in EMISSION_TYPES for x in b.limits)
 
 
 @dataclass
@@ -77,12 +105,15 @@ class LimitInfo:
     note: str = ""
     basis: str = "lokasi"           # Scope 2 yang dihitung: lokasi | pasar
     gas: str = CO2                  # batas emisi: co2 | co2e
+    first: int = 0                  # anggaran karbon: tahun awal dan akhirnya; 0 = tahun dasar dan tahun akhir
+    last: int = 0
+    joint: bool = False             # batas emisi: berlaku untuk jumlah semua pabrik, bukan tiap pabrik
 
 
     @property
     def covers(self):
         """T10-4: emisi yang dihitung batas ini, beserta basis Scope 2-nya. Kosong untuk jenis batas lain."""
-        if self.type != "emisi":
+        if self.type not in EMISSION_TYPES:
             return ""
         return T("Scope 1") if not self.scope2 else T("Scope 1 dan 2, berbasis pasar") if self.basis == "pasar" else T("Scope 1 dan 2, berbasis lokasi")
 
@@ -95,6 +126,7 @@ class Scenario:
     mode: str = OPTIMIZE
     note: str = ""
     detail: dict | None = None                       # rincian salinan hasil optimasi, lihat copy_result
+    horizon: str = YEARLY                            # hanya untuk mode optimasi
 
 
 @dataclass
@@ -147,6 +179,7 @@ class Book:
     pfd: list = field(default_factory=list)         # lembar gambar pabrik, lihat pfd.py
     alat: dict = field(default_factory=dict)        # salinan alat yang dipakai di gambar, supaya proyek terbuka utuh di komputer lain
     keuangan: dict = field(default_factory=dict)    # pengaturan mode Keuangan, lihat finance.py
+    year_notes: list = field(default_factory=list)  # [{tahun, teks}]: catatan pada grafik per tahun (v1.3, D5-2)
     currencies: list = field(default_factory=lambda: [Currency("USD", 1.0, T("Mata uang utama"))])
     fuels: list = field(default_factory=ipcc_fuels)
     flows: list = field(default_factory=list)
@@ -157,7 +190,8 @@ class Book:
     variables: list = field(default_factory=list)    # variabel buatan sendiri
     links: dict = field(default_factory=dict)        # salinan isi Excel yang disebut rumus: {"berkas|rentang": {isi, waktu}}
     lct: list = field(default_factory=list)          # LCT yang diterapkan, beserta salinan angka sumbernya; tidak memengaruhi perhitungan
-    cells: dict = field(default_factory=lambda: {BASE: {}})      # {skenario: {Addr: Value}}
+    plants: list = field(default_factory=list)      # nama pabrik; kosong selama hanya satu (v2.0), lihat plants.py
+    cells: dict = field(default_factory=lambda: {BASE: {}})      # {skenario atau lapisan pabrik: {Addr: Value}}
 
     # ---- Mengisi ----------------------------------------------------------
 
@@ -175,6 +209,28 @@ class Book:
 
     def scenario(self, name):
         return next((s for s in self.scenarios if s.name == name), None)
+
+    def for_plant(self, name) -> "Book":
+        """Proyek satu pabrik biasa: di setiap skenario, isian pabrik `name` di atas isian pabrik pertama."""
+        if name not in self.plants:
+            raise DataError([T("Pabrik '{0}' tidak ada.", name)])
+        cells = {}
+        for s in [BASE, *(x.name for x in self.scenarios)]:
+            base = self.cells.get(s, {})
+            own = self.cells.get(layer(s, name), {}) if name != self.plants[0] else {}
+            own = {a: v for a, v in own.items() if not shared(self, a)}
+            whole = {a[:3] for a in own if family(a)}
+            cells[s] = {a: v for a, v in base.items() if a[:3] not in whole} | own
+        scenarios = []
+        for s in self.scenarios:
+            if s.detail and "pabrik" in s.detail:
+                common = {k: v for k, v in s.detail.items() if k != "pabrik"}
+                s = replace(s, detail=s.detail["pabrik"].get(name) or common)
+            scenarios.append(s)
+        return replace(self, plants=[], cells=cells, scenarios=scenarios)
+
+    def horizon(self, scenario) -> str:
+        return YEARLY if scenario == BASE else self.scenario(scenario).horizon
 
     def add_scenario(self, name, parent=BASE, sources=(), mode=OPTIMIZE, note=""):
         if name == BASE or self.scenario(name):
@@ -405,7 +461,7 @@ class Book:
         return out
 
     def _limit_slots(self, x):
-        if x.type == "emisi":
+        if x.type in EMISSION_TYPES:
             return [units.Slot(self.emission_unit.replace("CO2", "").strip(), 1, "co2")]
         if x.type == "pasokan":
             return [self._flow_slot(x.flow)]
@@ -478,6 +534,9 @@ class Book:
         ma, mb = self.mode(a), self.mode(b)
         if ma != mb:
             out.append(dict(addr=Addr(PROJECT, "", T("mode hitung")), a=ma, b=mb, asal_a=a, asal_b=b, sebab="diisi"))
+        ha, hb = self.horizon(a), self.horizon(b)
+        if ha != hb:
+            out.append(dict(addr=Addr(PROJECT, "", T("periode optimasi")), a=ha, b=hb, asal_a=a, asal_b=b, sebab="diisi"))
         seen = {x: None for n in self.order(a) + self.order(b) for x in self.cells.get(n, {})}
         for addr in seen:
             if (addr.kind, addr.var) not in SPEC:
@@ -490,6 +549,8 @@ class Book:
 
     def check(self, scenario) -> list:
         """D-07: semua masalah satu skenario, tanpa menghitung."""
+        if self.plants:
+            return plants.check(self, scenario)
         return View(self, scenario).build()[2]
 
     def check_all(self) -> list:
@@ -507,6 +568,8 @@ class Book:
         """Memeriksa lalu menghitung satu skenario dengan mode yang dipilih (S-03).
 
         `change(project)` mengubah model yang sudah disusun sebelum dihitung; dipakai uji sensitivitas. Proyek tidak disentuh."""
+        if self.plants:
+            return plants.run(self, scenario, tick, change)
         p, plan, problems = View(self, scenario).build()
         wrong = [x for x in problems if x.level == WRONG]
         if wrong:
@@ -515,16 +578,28 @@ class Book:
             raise e
         if change:
             change(p)
+        return self.solve(p, plan, scenario, tick)
+
+    def solve(self, p, plan, scenario, tick=None, base=lambda name: name) -> Result:
+        """Menghitung model yang sudah disusun. `base` mengembalikan nama di model gabungan ke nama di proyek."""
         mode = self.mode(scenario)
-        if mode in (OPTIMIZE, ACCOUNT):
-            return optimize(p, scenario, tick) if mode == OPTIMIZE else account(p, plan, scenario, tick)
-        fixed = [{x.name for x in xs if self.planned(scenario, kind, x.name)} for kind, xs in ((FLOW, p.flows), (TECH, p.techs))]
-        r = optimize(p, scenario, tick, plan, fixed)
+        if mode == ACCOUNT:
+            return account(p, plan, scenario, tick)
+        whole = self.horizon(scenario) == PERIOD
+        solver = optimize_horizon if whole else optimize
+        if mode == OPTIMIZE:
+            return solver(p, scenario, tick)
+        fixed = [{x.name for x in xs if self.planned(scenario, kind, base(x.name))} for kind, xs in ((FLOW, p.flows), (TECH, p.techs))]
+        r = solver(p, scenario, tick, plan, fixed)
         r.mode = mode
+        if not whole:
+            check_budgets(r)
         return r
 
     def copy_result(self, r: Result, name: str, note="") -> Scenario:
         """S-04: hasil optimasi menjadi skenario accounting yang bisa diubah."""
+        if r.plants:
+            return plants.copy(self, r, name, note)
         plan, src = copy_to_plan(r), T("Disalin dari hasil optimasi '{0}'", r.scenario)
         s = self.add_scenario(name, r.scenario, mode=ACCOUNT, note=note or src)
 
@@ -914,7 +989,7 @@ class View:
             t = self.book.limit(addr.name)
             if t and t.type.startswith("pangsa"):
                 hi = 1.0
-            if t and t.type != "emisi" and addr.var == "maksimum":
+            if t and t.type not in EMISSION_TYPES and addr.var == "maksimum":
                 spec = Var(spec.kind, spec.name, spec.unit, "", lo=0.0)
         for y, x in out.items():
             if not isinstance(x, (int, float)) or spec.lo <= x <= hi:
@@ -996,7 +1071,7 @@ class View:
         if p.carbon_gas == CO2E:
             here(T("Harga karbon memilih CO2e, tetapi cakupan gas masih CO2, jadi hanya CO2 yang dikenai."), Addr(PROJECT, "", "gas untuk harga karbon"))
         for x in self.book.limits:
-            if x.type == "emisi" and x.gas == CO2E:
+            if x.type in EMISSION_TYPES and x.gas == CO2E:
                 here(T("Batas {0} memilih CO2e, tetapi cakupan gas masih CO2, jadi hanya CO2 yang dibatasi.", x.name), Addr(PROJECT, "", "cakupan gas"))
 
     def _get(self, addr, default=None):
@@ -1067,6 +1142,8 @@ class View:
             sc = b.scenario(s)
             if sc and sc.mode not in MODES:
                 bad(T("Mode '{0}' tidak dikenal. Pilihannya: {1}.", T(sc.mode), listed(MODES)), None, s)
+            if sc and sc.horizon not in HORIZONS:
+                bad(T("Periode optimasi '{0}' tidak dikenal. Pilihannya: {1}.", sc.horizon, listed(HORIZONS)), None, s)
             for a in b.cells.get(s, {}):
                 text = self.misplaced(a)
                 if text:
@@ -1091,6 +1168,10 @@ class View:
             bad(T("Batas retrofit membutuhkan dua teknologi: asal; tujuan."), here)
         if x.type == "pangsa campuran" and (len(x.techs) != 1 or not x.mix):
             bad(T("Batas pangsa campuran membutuhkan satu teknologi dan nama campurannya."), here)
+        if x.type == BUDGET:
+            total = self._get(Addr(LIMIT, x.name, "maksimum"))
+            if isinstance(total, dict) and len({v for v in total.values() if v is not None}) > 1:
+                bad(T("Anggaran karbon diisi satu angka untuk semua tahunnya, bukan angka per tahun."), Addr(LIMIT, x.name, "maksimum"))
 
     def misplaced(self, a) -> str | None:
         """Alasan sebuah alamat tidak sah, atau None."""
@@ -1297,6 +1378,9 @@ class View:
             return SupplyLimit(x.name, x.flow, lo, hi)
         if x.type == "emisi":
             return EmissionLimit(x.name, hi, list(x.processes) or None, x.scope2, x.basis, x.gas)
+        if x.type == BUDGET:
+            total = next((v for v in hi.values() if v is not None), None) if isinstance(hi, dict) else hi
+            return None if total is None else EmissionBudget(x.name, float(total), x.first, x.last, list(x.processes) or None, x.scope2, x.basis, x.gas)
         return RetrofitLimit(x.name, x.techs[0], x.techs[1], hi)
 
     # ---- Accounting -------------------------------------------------------
@@ -1408,5 +1492,8 @@ def users(book: Book, kind: str, name: str) -> list:
             if v.way == "rumus" and name.casefold() in v.text.casefold() and any((kind, name) == x[:2] or name in x[3:] for x in references.used(book, a, v.text))]
 
 
-__all__ = ["ACCOUNT", "BASE", "Book", "Currency", "FREE_DEMAND", "FREE_SUPPLY", "FlowInfo", "Fuel", "LimitInfo", "MODES", "OPTIMIZE", "Problem", "Scenario",
+__all__ = ["ACCOUNT", "BASE", "Book", "HORIZONS", "PERIOD", "YEARLY", "Currency", "FREE_DEMAND", "FREE_SUPPLY", "FlowInfo", "Fuel", "LimitInfo", "MODES", "OPTIMIZE", "Problem", "Scenario",
            "SupplierInfo", "TechInfo", "UserVar", "View", "assumptions_used", "compile_formula"]
+
+
+from . import plants                     # di bawah karena plants memakai Book

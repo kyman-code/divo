@@ -13,18 +13,20 @@ import threading
 import time
 import uuid
 import zlib
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
 from ..bahasa import LANGUAGES, Formula, J, T, revive, say, walk
-from .. import APP, TRIAL, finance, links, store
-from ..book import ACCOUNT, BASE, WRONG, Book
+from .. import APP, TRIAL, finance, links, plants, store
+from ..book import ACCOUNT, BASE, WRONG, Book, unlayer
 from ..examples import EXAMPLES, english_fuels, example
 from ..fuels import esdm_fuels
 from ..model import DataError
 from ..sheet import SheetError, changes, describe, merge, read_csv, read_workbook, unexplained, write_csv, write_fixes, write_workbook
 from ..store import FileError, Run
 from . import alat, board, extract, keuangan, keuangan_xlsx, lct, objects, report, results, sensi, table, views
+from .. import sliders
 from .objects import EditError
 from .outcome import Outcome
 
@@ -185,12 +187,14 @@ class Session:
     def _drop(self):
         self.book, self.path, self.runs, self.history, self.versions = None, None, [], [], []
         self.undo_, self.redo_ = [], []
+        self._slid = {}                                  # hasil pembanding penggeser terakhir
         self.id, self.dirty_since, self.touched = None, None, None
         self._disk = None                                # sidik berkas saat terakhir dibaca atau ditulis di sini
         self._import = None
         self._cache, self.autosaved, self._outcome = {}, "", None
         self.sens_stop()                                # uji sensitivitas dan hasilnya milik proyek yang ditutup
         self.sens = None
+        self.plant = ""                                 # pabrik yang dipilih di layar; kosong = semua (v2.0)
 
     # ---- Berkas -----------------------------------------------------------
 
@@ -383,6 +387,51 @@ class Session:
                 self._changed(looks=looks)
             return out
 
+    # ---- Pabrik (v2.0) ------------------------------------------------------
+
+    def active(self) -> str:
+        return self.plant if self.book and self.plant in self.book.plants else ""
+
+    def data_plant(self) -> str:
+        """Pabrik yang isiannya ditampilkan: yang dipilih, atau pabrik pertama."""
+        return self.active() or (self.book.plants[0] if self.book and self.book.plants else "")
+
+    def data_book(self):
+        return self.book.for_plant(self.data_plant()) if self.book.plants else self.book
+
+    def part(self, run, plant) -> Run | None:
+        """Hasil satu pabrik dari satu perhitungan. Perhitungan lama dari satu pabrik adalah milik pabrik pertama."""
+        if run is None or not plant:
+            return run
+        if plant in run.result.get("plants", {}):
+            return store.plant_run(run, plant)
+        return run if not run.result.get("plants") and self.book.plants and plant == self.book.plants[0] else None
+
+    def on_plant(self, do):
+        """Perubahan isian: bila satu pabrik selain yang pertama dipilih, disimpan sebagai isian pabrik itu."""
+        def wrapped(b):
+            with plants.editing(b, self.active()):
+                return do(b)
+        return wrapped
+
+    def manage_plants(self, do, name="", new="", first="") -> dict:
+        with self.lock:
+            self._need()
+            if do == "pilih":
+                self.plant = name if name in self.book.plants else ""
+                self._cache, self._outcome = {}, None
+                self.rev += 1
+                return dict(name=self.active())
+        words = dict(tambah=T("Tambah pabrik {0}", name), nama=T("Ganti nama pabrik {0}", name), hapus=T("Hapus pabrik {0}", name))
+        if do not in words:
+            raise EditError(T("Perintah tidak dikenal."))
+        run = dict(tambah=lambda b: plants.add(b, name, first), nama=lambda b: plants.rename(b, name, new), hapus=lambda b: plants.remove(b, name))
+        was = self.active()
+        got = self.change(words[do], run[do], dict(branch="proyek"))
+        if do == "nama" and was == name:
+            self.plant = got
+        return dict(name=got or "")
+
     def links_here(self):
         """Nama berkas Excel di rumus dicari di folder proyek ini."""
         links.FOLDER.set(str(self.path.parent) if self.path else None)
@@ -505,17 +554,19 @@ class Session:
         now = self.fingerprints().get(scenario)
         return next((r for r in reversed(mine) if r.data_hash == now), mine[-1] if mine else None)
 
-    def outcome(self, scenario) -> Outcome | None:
-        """Angka hasil untuk ditampilkan di samping isian. Dibaca sekali untuk setiap hasil."""
+    def outcome(self, scenario, total=False) -> Outcome | None:
+        """Angka hasil untuk ditampilkan di samping isian: milik pabrik yang isiannya ditampilkan, atau `total`. Dibaca sekali untuk setiap hasil."""
         r = self.result(scenario) if scenario != BASE else None
         if r is None:
             return None
-        if self._outcome is None or self._outcome[0] is not r:
+        plant = "" if total else self.data_plant()
+        if self._outcome is None or self._outcome[0] is not r or self._outcome[1] != plant:
             try:
-                self._outcome = (r, Outcome(r))
+                part = self.part(r, plant)
+                self._outcome = (r, plant, part and Outcome(part))
             except DataError:                            # hasil lama yang datanya tidak terbaca lagi
-                self._outcome = (r, None)
-        return self._outcome[1]
+                self._outcome = (r, plant, None)
+        return self._outcome[2]
 
     def status(self, scenario) -> str:
         r = self.result(scenario)
@@ -618,6 +669,52 @@ class Session:
         while self.job and self.job["aktif"] and time.monotonic() < end:
             time.sleep(0.02)
 
+    # ---- Penggeser (v1.3, D3-3) --------------------------------------------
+
+    def slide_items(self, scenario=None) -> dict:
+        with self.lock:
+            self._need()
+            book = store.clone(self.book)
+        names = [s.name for s in book.scenarios]
+        if not names:
+            raise EditError(T("Buat minimal satu skenario dulu."))
+        scenario = scenario if scenario in names else names[0]
+        have = self._sliding(lambda: sliders.sliders(book, scenario))
+        return dict(skenario=scenario, daftar_skenario=names, daftar=have, bawaan=sliders.usual(have), paling_banyak=sliders.MOST,
+                    tahun_tersedia=list(range(book.base_year, book.end_year + 1)))
+
+    def _sliding(self, do):
+        try:
+            return do()
+        except (sliders.SliderError, sensi.sens.SensError) as e:
+            raise EditError(str(e)) from None
+        except DataError as e:
+            raise EditError(T("Perhitungan gagal: {0}", str(e.problems[0]) if e.problems else str(e))) from None
+
+    def slide(self, scenario, values, year=None) -> dict:
+        """Menghitung skenario dengan angka yang digeser. Proyeknya tidak disentuh (D3-4)."""
+        with self.lock:
+            self._need()
+            book, mark = store.clone(self.book), self.fingerprints().get(scenario)
+        base = self._slid.get((scenario, mark))
+        if base is None:
+            base = self._sliding(lambda: sliders.measure(book, scenario))
+            self._slid = {(scenario, mark): base}
+        out, new, run = self._sliding(lambda: sliders.compare(book, scenario, values or {}, base))
+        year = year if year in out["tahun"] else out["tahun"][-1]
+        if new.plants:                                   # kurva abatement dibaca per pabrik
+            plant = self.data_plant()
+            run, new = self.part(run, plant), new.for_plant(plant)
+        curve = views.build([run], new, "abatement", order=self._order(), scenario=scenario, year=year, cara="urut")
+        return out | dict(kurva=curve, tahun_kurva=year)
+
+    def slide_save(self, scenario, values) -> dict:
+        """Menyimpan angka yang digeser ke skenario; bisa diurungkan."""
+        if not any((values or {}).values()):
+            raise EditError(T("Belum ada angka yang digeser."))
+        n = self._sliding(lambda: self.change(T("Simpan penggeser ke {0}", scenario), lambda b: sliders.move(b, scenario, values), dict(branch="proyek", scenario=scenario)))
+        return dict(ditulis=n)
+
     # ---- Uji sensitivitas (D4) --------------------------------------------
 
     def sens_items(self, scenario=None, reference=None) -> dict:
@@ -670,7 +767,8 @@ class Session:
             if not h:
                 raise EditError(T("Belum ada hasil uji untuk diekspor."))
             info = extract.info_rows(self.book, T("{0}, acuan {1}", h["skenario"], h["acuan"]))
-        return self._write_table(path, overwrite, T("Uji sensitivitas"), sensi.tables(h), info, sensi.notes(h), lang=lang)
+        name = T("Simulasi Monte Carlo") if h["jenis"] == "mc" else T("Uji sensitivitas")
+        return self._write_table(path, overwrite, name, sensi.tables(h), info, sensi.notes(h), lang=lang)
 
     # ---- Mode Keuangan (D5) ------------------------------------------------
 
@@ -681,6 +779,20 @@ class Session:
         def put(b):
             b.keuangan = keuangan.tidy(isi)
         self.change(T("Ubah pendanaan"), put, dict(keuangan=True), looks=True)
+
+    def year_notes(self, notes=None) -> dict:
+        """D5-2: catatan tahun pada grafik. Tanpa `notes` hanya membaca."""
+        if notes is not None:
+            with self.lock:
+                self._need()
+                new = _year_notes(notes, self.book.first_year, self.book.end_year)
+
+            def put(b):
+                b.year_notes = new
+            self.change(T("Ubah catatan tahun"), put, dict(branch="proyek"), looks=True)
+        with self.lock:
+            self._need()
+            return dict(catatan=[dict(x) for x in self.book.year_notes])
 
     def keu_biaya_modal(self) -> dict:
         return keuangan.capital(self)
@@ -693,7 +805,7 @@ class Session:
             raise EditError(e.args[0]) from None
         with self.lock:
             target, lang = self._target(path, overwrite, ".xlsx"), self.settings.file_lang(lang)
-            info = extract.info_rows(self.book, T("{0}, acuan {1}", s, r), d.runs)
+            info = extract.info_rows(self.book, T("{0}, acuan {1}", s, r), d.runs, self.active())
         return self._put(target, lambda: keuangan_xlsx.write(target, d, cfg, info, lang, self.settings.dec))
 
     def copy_result(self, scenario, name):
@@ -766,17 +878,21 @@ class Session:
             b = self.book
             depth = {BASE: 0}
             rows = []
+            mine = Counter()                             # isian per skenario, termasuk yang khusus satu pabrik
+            for key, cells in b.cells.items():
+                mine[unlayer(key)[0]] += len(cells)
             for s in _by_parent(b):
                 depth[s.name] = depth.get(s.parent, 0) + 1
-                rows.append(dict(name=s.name, parent=s.parent, sources=s.sources, mode=s.mode, note=s.note, depth=depth[s.name], own=len(b.cells.get(s.name, {})),
+                rows.append(dict(name=s.name, parent=s.parent, sources=s.sources, mode=s.mode, horizon=s.horizon, note=s.note, depth=depth[s.name], own=mine[s.name],
                                  copied=bool(s.detail), status=self.status(s.name), bad=bool((r := self.result(s.name)) and r.result["violations"])))
-            base = dict(name=BASE, parent="", sources=[], mode="", note=T("Data historis dan nilai yang dipakai semua skenario"), depth=0,
-                        own=len(b.cells[BASE]), copied=False, status=self.status(BASE) if not b.scenarios else "")
+            base = dict(name=BASE, parent="", sources=[], mode="", horizon="", note=T("Data historis dan nilai yang dipakai semua skenario"), depth=0,
+                        own=mine[BASE], copied=False, status=self.status(BASE) if not b.scenarios else "")
             return out | dict(
                 id=self.id, name=b.name, label=objects.label(b), path=str(self.path or ""), dirty=self.dirty(), autosaved=self.autosaved, folder=str(projects_folder()), tree=objects.tree(b), scenarios=[base, *rows],
                 years=dict(first=b.first_year, base=b.base_year, start=b.start_year, end=b.end_year), undo=self.undo_[-1][0] if self.undo_ else "",
                 redo=self.redo_[-1][0] if self.redo_ else "", job=self.progress(), stale=[s for s in self.scenarios() if self.status(s) == "usang"],
                 missing=[s for s in self.scenarios() if self.status(s) == "belum"], runs=len(self.runs), money=b.money,
+                plants=b.plants, plant=self.active(), data_plant=self.data_plant(),
                 lct=dict(jumlah=len(b.lct), baru=lct.ada_baru(b, self.pustaka) if b.lct else 0), board=b.board, variables=[dict(name=v.name, formula=Formula(v.formula, {x.name for x in b.variables}), unit=v.unit, note=v.note) for v in b.variables])
 
     def progress(self) -> dict | None:
@@ -786,7 +902,8 @@ class Session:
     # ---- Analisis, dasbor, dan laporan (v0.4) ------------------------------
 
     def _latest(self) -> list:
-        return [r for s in self.scenarios() if (r := self.result(s))]
+        """Hasil setiap skenario: total, atau bagian pabrik yang dipilih."""
+        return [x for s in self.scenarios() if (x := self.part(self.result(s), self.active()))]
 
     def _order(self) -> list:
         """Urutan warna dan baris yang tetap, mengikuti pohon."""
@@ -798,7 +915,8 @@ class Session:
         with self.lock:
             self._need()
             runs = self._latest()
-            out = views.build(runs, self.book, what, self._order(), **{k: v for k, v in choice.items() if k not in ("runs", "book", "what", "order")})
+            book = self.data_book() if self.active() else self.book
+            out = views.build(runs, book, what, self._order(), **{k: v for k, v in choice.items() if k not in ("runs", "book", "what", "order")})
             return out | dict(stale=[r.scenario for r in runs if self.status(r.scenario) == "usang"], missing=[s for s in self.scenarios() if self.result(s) is None])
 
     def save_view(self, path, overwrite, what, choice, title="", lang="") -> str:
@@ -806,9 +924,11 @@ class Session:
         with self.lock:
             v = self.view(what, **choice)
             if v["empty"]:
-                raise EditError(T("Belum ada hasil untuk diekspor."))
+                raise EditError(views.needs_plant() if v.get("pilih") else T("Belum ada hasil untuk diekspor."))
             names = v["choice"].get("scenarios") if v["sub"] and what == "grafik" and v["choice"]["by"] == "skenario" else [v["choice"].get("scenario")]
-            info = extract.info_rows(self.book, ", ".join(names or [v["sub"]]) if what != "manfaat" else v["sub"], [r for r in self._latest() if what == "manfaat" or r.scenario in (names or [])])
+            if what == "penyebab" and v["choice"]["mode"] == "acuan":
+                names = [v["choice"]["reference"], v["choice"]["scenario"]]
+            info = extract.info_rows(self.book, ", ".join(names or [v["sub"]]) if what != "manfaat" else v["sub"], [r for r in self._latest() if what == "manfaat" or r.scenario in (names or [])], self.active())
         kind = choice.get("kind") or ("garis" if v["choice"].get("by") == "skenario" else "batang")
         return self._write_table(path, overwrite, title or v["title"], v["tables"], info, v["notes"], kind if what == "grafik" else None, lang)
 
@@ -822,7 +942,7 @@ class Session:
             self._need()
             if not c.get("keys") or not c.get("scenarios"):
                 raise EditError(T("Pilih minimal satu variabel dan satu skenario."))
-            got = extract.extract(self.book, self._latest(), **c)
+            got = extract.extract(self.book, self._latest(), **c, plant=self.active())
             if mark := objects.label(self.book):         # tabel ini tanpa keterangan di atasnya, jadi tandanya ikut di setiap baris
                 t = got["tables"][0]
                 t["cols"], t["rows"] = [*t["cols"], [T("Tanda"), "text"]], [[*r, mark] for r in t["rows"]]
@@ -871,7 +991,23 @@ class Session:
     def compose(self, title="", author="", scenarios=(), sections=None) -> list:
         with self.lock:
             self._need()
-            return report.compose(store.clone(self.book), self._latest(), self._order(), title, author, scenarios, sections, self.problems())
+            return report.compose(store.clone(self.book), self._latest(), self._order(), title, author, scenarios, sections, self.problems(), self.active())
+
+
+def _year_notes(notes, first, last) -> list:
+    if not isinstance(notes, list) or len(notes) > 12:
+        raise EditError(T("Paling banyak 12 catatan tahun."))
+    out = []
+    for x in notes:
+        if not (isinstance(x, (list, tuple)) and len(x) == 2 and isinstance(x[0], int) and not isinstance(x[0], bool) and isinstance(x[1], str)):
+            raise EditError(T("Setiap catatan berisi tahun dan teks."))
+        year, text = x[0], " ".join(x[1].split())
+        if not first <= year <= last:
+            raise EditError(T("Tahun {0} di luar masa model, {1} sampai {2}.", str(year), str(first), str(last)))
+        if not 1 <= len(text) <= 80:
+            raise EditError(T("Catatan tahun {0}: teksnya 1 sampai 80 huruf.", str(year)))
+        out.append(dict(tahun=year, teks=text))
+    return sorted(out, key=lambda x: x["tahun"])
 
 
 def _by_parent(b) -> list:

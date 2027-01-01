@@ -9,11 +9,11 @@ import re
 from copy import deepcopy
 
 from ..bahasa import J, T, Unit, canon, cap, listed
-from ..book import BASE, DEMAND_SIDE, MODES, OPTIMIZE, SUPPLY_SIDE, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, assumptions_used, users
+from ..book import BASE, DEMAND_SIDE, HORIZONS, MODES, OPTIMIZE, SUPPLY_SIDE, Book, Currency, FlowInfo, LimitInfo, Scenario, SupplierInfo, TechInfo, assumptions_used, layer, unlayer, users
 from ..fuels import Fuel
 from ..model import BASES, PURCHASE
 from ..gases import CO2E, SCOPES
-from ..schema import ASSUMPTION, FLOW, FLOW_KINDS, LIMIT, LIMIT_TYPES, PROJECT, SPEC, SUPPLIER, SUPPLIER_TYPES, TECH, Addr
+from ..schema import ASSUMPTION, BUDGET, EMISSION_TYPES, FLOW, FLOW_KINDS, LIMIT, LIMIT_TYPES, PROJECT, SPEC, SUPPLIER, SUPPLIER_TYPES, TECH, Addr
 from ..series import Value
 from .. import references, units, variables
 
@@ -712,7 +712,13 @@ def properties(b: Book, k: str) -> list:
                         help=T("Asal, lalu tujuan.") if x.type == "retrofit" else ""))
     if "campuran" in needs:
         out.append(pick("mix", T("Campuran"), x.mix, [[m, m] for m in dict.fromkeys(mixes(b, x.techs[0] if x.techs else None) + [x.mix])]))
-    if x.type == "emisi":
+    if x.type == BUDGET:
+        out.append(text("first", T("Dari tahun"), str(x.first or ""), T("Kosong berarti tahun dasar.")))
+        out.append(text("last", T("Sampai tahun"), str(x.last or ""), T("Kosong berarti tahun akhir.")))
+    if x.type in EMISSION_TYPES:
+        if b.plants:
+            out.append(pick("joint", T("Cakupan pabrik"), "gabungan" if x.joint else "tiap", [["tiap", T("Tiap pabrik")], ["gabungan", T("Gabungan semua pabrik")]],
+                            T("Tiap pabrik: setiap pabrik punya batasnya sendiri. Gabungan: satu batas untuk jumlah semua pabrik, dengan angka pabrik pertama, dan emisinya diturunkan di pabrik yang paling murah.")))
         out.append(dict(key="processes", label=T("Proses"), value=x.processes, type="many", options=processes(b), help=T("Kosong berarti seluruh model.")))
         out.append(pick("scope2", T("Termasuk Scope 2"), "ya" if x.scope2 else "tidak", [["ya", T("ya")], ["tidak", T("tidak")]]))
         if x.scope2:
@@ -752,12 +758,19 @@ def set_property(b: Book, k: str, prop: str, value) -> str:
     if what == "proyek":
         _set_project(b, prop, value)
         return k
-    x = next(x for x in _list(b, a) if x.name == name)
     if prop not in {p["key"] for p in properties(b, k)}:
         raise EditError(T("Sifat ini tidak bisa diubah."))
+    x = next(x for x in _list(b, a) if x.name == name)
     if prop == "scope2":
         value = value in (True, "ya")
+    if prop == "joint":
+        value = value in (True, "gabungan")
     value = value.strip() if isinstance(value, str) else value
+    if prop in ("first", "last"):
+        try:
+            value = int(str(value or 0))
+        except ValueError:
+            raise EditError(T("'{0}' bukan tahun.", value)) from None
     if prop == "gas" and value not in SCOPES.values():
         raise EditError(T("'{0}' bukan pilihan. Pilihannya: {1}.", value, ", ".join(SCOPES)))
     if a == TECH and prop == "supply":
@@ -875,13 +888,17 @@ def scenario(b: Book, do: str, name: str = "", /, **p) -> str:
         new.name = _free(name, taken)
         b.scenarios.insert(b.scenarios.index(s) + 1, new)
         b.cells[new.name] = deepcopy(b.cells.get(name, {}))
+        b.cells |= {layer(new.name, plant): deepcopy(b.cells[k]) for plant in b.plants if (k := layer(name, plant)) in b.cells}
         return new.name
     if do == "nama":
         from . import board
         new = clean_name(p["new"], [n for n in taken if n != name], T("Nama skenario"))
         _follow(b, scenario=lambda x: new if x.casefold() == name.casefold() else x)
         s.name = new
-        b.cells = {new if k == name else k: v for k, v in b.cells.items()}
+        def moved(key):                                    # lapisan pabrik ikut berganti nama
+            s_, plant = unlayer(key)
+            return key if s_ != name else layer(new, plant) if plant else new
+        b.cells = {moved(k): v for k, v in b.cells.items()}
         for x in b.scenarios:
             x.parent = new if x.parent == name else x.parent
             x.sources = [new if n == name else n for n in x.sources]
@@ -892,10 +909,10 @@ def scenario(b: Book, do: str, name: str = "", /, **p) -> str:
     if do == "hapus":
         if _refs(b, name):
             raise EditError(T("'{0}' masih menjadi induk atau sumber {1}. Ubah atau hapus dulu skenario itu.", name, ', '.join(_refs(b, name))))
-        if said := [a for t, cells in b.cells.items() if t != name for a, v in cells.items() if v.way == "rumus" and name.casefold() in map(str.casefold, references.scenarios_used(v.text))]:
+        if said := [a for t, cells in b.cells.items() if unlayer(t)[0] != name for a, v in cells.items() if v.way == "rumus" and name.casefold() in map(str.casefold, references.scenarios_used(v.text))]:
             raise EditError(T("Skenario '{0}' masih dipakai rumus di {1}. Ubah dulu rumusnya.", name, J("; ", said[:3])))
         b.scenarios.remove(s)
-        b.cells.pop(name, None)
+        b.cells = {k: v for k, v in b.cells.items() if unlayer(k)[0] != name}
         return s.parent
     if do == "urut":
         i = b.scenarios.index(s)
@@ -906,6 +923,10 @@ def scenario(b: Book, do: str, name: str = "", /, **p) -> str:
         if p["mode"] not in MODES:
             raise EditError(T("Mode hitung tidak dikenal."))
         s.mode = p["mode"]
+    elif do == "periode":
+        if p["horizon"] not in HORIZONS:
+            raise EditError(T("Periode optimasi tidak dikenal."))
+        s.horizon = p["horizon"]
     elif do == "induk":
         s.parent = p["parent"]
     elif do == "gabungan":

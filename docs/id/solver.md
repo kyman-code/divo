@@ -58,6 +58,7 @@ Solver juga memberi harga setiap batas: berapa biaya berkurang bila batas itu di
 
 ## Keterbatasan
 
-- Keputusan diambil tahun demi tahun, tanpa melihat tahun berikutnya.
+- Pada tahun demi tahun, keputusan diambil tanpa melihat tahun berikutnya. Seluruh periode menganggap semua harga dan batas masa depan sudah pasti.
+- Keputusan bilangan bulat hanya dipakai untuk batas laju pembangunan berdasar minimum pada seluruh periode.
 - Semua hubungan linear. Skala ekonomi (alat besar lebih murah per ton) tidak dihitung.
-- Tidak ada ketidakpastian. Bandingkan beberapa skenario untuk melihat pengaruh harga yang berbeda.
+- Ketidakpastian tidak ikut dalam optimasi. Pakai uji sensitivitas, simulasi Monte Carlo, atau beberapa skenario.
