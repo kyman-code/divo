@@ -52,3 +52,11 @@ def test_dokumentasi_serupa_dengan_halaman_utama(tmp_path):
         assert (warna(h), logo(h)) == (warna(utama), logo(utama))
     judul = lambda css: re.search(r"--judul:\"([^\"]+)\"", (out / css).read_text("utf-8"))[1]
     assert judul("docs.css") == judul("situs.css")
+
+
+def test_logo_di_bidang_hijau_daunnya_putih(tmp_path):
+    out = situs.build(tmp_path / "hasil")
+    for f in ("index.html", "en/index.html", "docs/id/model.html", "docs/en/model.html"):
+        src = re.search(r'class="logo"[^>]*><img src="([^"]+)"', (out / f).read_text("utf-8"))[1]
+        svg = ((out / f).parent / src).read_text("utf-8").upper()
+        assert "#FFFFFF" in svg and "#A3E635" not in svg, (f, src)      # daun hijau tidak terlihat di bidang hijau

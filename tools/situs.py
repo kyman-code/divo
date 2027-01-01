@@ -352,6 +352,8 @@ def build(out: Path) -> Path:
     for n in ("logo.svg", "logo-terang.svg", "divo.png", "contoh.json"):
         shutil.copyfile(WEB / n, out / n)
     (out / "alat.js").write_text(art(), "utf-8", newline="\n")
+    # Bilah atas berwarna hijau merek, jadi di sana daun logonya dibuat putih
+    (out / "logo-hijau.svg").write_text((WEB / "logo.svg").read_text("utf-8").replace("#A3E635", "#FFFFFF"), "utf-8", newline="\n")
     dl = json.loads((SITUS / "unduhan.json").read_text("utf-8"))
     aim = (ROOT / "docs/id/model.md").read_text("utf-8")
 
