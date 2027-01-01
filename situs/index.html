@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://kyman-code.github.io/divo/gambar/[[berbagi-id||berbagi-en]].png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#374151">
+<meta name="theme-color" content="#a3e635">
 <link rel="icon" type="image/png" href="{{akar}}divo.png">
 <link rel="alternate" hreflang="[[en||id]]" href="[[en/||../]]">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -20,9 +20,10 @@
 <a class="lompat" href="#isi">[[Langsung ke isi||Skip to content]]</a>
 
 <header class="atas">
-  <a class="logo" href="#puncak" aria-label="Divo"><img src="{{akar}}logo-terang.svg" alt="Divo" width="113" height="31"></a>
+  <a class="logo" href="#puncak" aria-label="Divo"><img src="{{akar}}logo.svg" alt="Divo" width="126" height="35"></a>
   <nav aria-label="[[Utama||Main]]">
-    <a href="#layar">[[Isi aplikasi||Inside the app]]</a>
+    <a href="#contoh">[[Contoh||Examples]]</a>
+    <a href="#fitur">[[Fitur||Features]]</a>
     <a href="{{docs}}intro.html">[[Dokumentasi||Documentation]]</a>
     <a href="{{repo}}">GitHub</a>
     <a href="#unduh">[[Unduh||Download]]</a>
@@ -31,23 +32,39 @@
 </header>
 
 <main id="isi">
-<section class="pembuka" id="puncak">
-  <div class="kepala">
-    <h1>[[Hitung jalur dekarbonisasi pabrik dengan biaya terendah.||Find the least-cost path to a low-carbon plant.]]</h1>
-    <div class="ajak">
-      <p>[[Divo adalah aplikasi gratis untuk memodelkan satu atau beberapa pabrik, membandingkan teknologi rendah karbon, dan melihat emisi serta biayanya tahun demi tahun.||Divo is a free application for modeling one or several factories, comparing low-carbon technologies, and seeing emissions and costs year by year.]]</p>
-      <div class="tombol">
-        <a class="utama" href="{{rilis}}{{exe}}">[[Unduh untuk Windows||Download for Windows]] <span>{{mb}} MB</span></a>
-        <a class="kedua" href="{{akar}}demo/?bahasa=[[id||en]]">[[Coba di browser||Try it in your browser]]</a>
-      </div>
+<section class="muka" id="puncak">
+  <h1>[[Pabrik rendah karbon, dengan biaya terendah.||A low-carbon plant, at the least cost.]]</h1>
+  <div class="ajak">
+    <p>[[Aplikasi gratis untuk memodelkan satu atau beberapa pabrik, dari data sampai laporan. Sumber setiap rumusnya disebut.||A free application for modeling one or several factories, from data to report. Every formula names its source.]]</p>
+    <div class="tombol">
+      <a class="utama" href="{{rilis}}{{exe}}">[[Unduh untuk Windows||Download for Windows]] <span>{{mb}} MB</span></a>
+      <a class="kedua" href="{{akar}}demo/?bahasa=[[id||en]]">[[Coba di browser||Try it in your browser]]</a>
     </div>
   </div>
+</section>
 
-  <div class="jelajah" id="jelajah" data-t='[[{"awal":"emisi awal","sama":"sama dengan {0}","turun":"turun {0}% dari {1}","naik":"naik {0}% dari {1}","putar":"Putar","henti":"Berhenti","grafik":"Emisi CO2 setiap skenario, {0} sampai {1}"}||{"awal":"starting emissions","sama":"same as {0}","turun":"down {0}% from {1}","naik":"up {0}% from {1}","putar":"Play","henti":"Stop","grafik":"CO2 emissions of each scenario, {0} to {1}"}]]'>
+<section class="rak" id="contoh">
+  <div class="kepala-rak">
+    <div><h2>[[Tujuh pabrik contoh. Putar emisinya.||Seven example plants. Play their emissions.]]</h2>
+      <p>[[Setiap kartu memakai skenario dengan emisi akhir terendah. Angkanya ilustrasi.||Each card shows the scenario with the lowest final emissions. The numbers are illustrative.]]</p></div>
+    <button class="semua" type="button">[[Putar semua||Play all]]</button>
+  </div>
+  <div class="tujuh">
+      <article class="kartu" data-k="semen"><h3>[[Semen||Cement]]</h3><p class="sk"></p><p class="nilai"><b></b><span></span></p><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg><div class="aksi"><button class="main-kartu" type="button" aria-label="[[Putar: Semen||Play: Cement]]">[[Putar||Play]]</button><button class="lihat" type="button" aria-label="[[Lihat pabriknya: Semen||See the plant: Cement]]">[[Lihat pabriknya||See the plant]]</button></div></article>
+      <article class="kartu" data-k="baja"><h3>[[Baja||Steel]]</h3><p class="sk"></p><p class="nilai"><b></b><span></span></p><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg><div class="aksi"><button class="main-kartu" type="button" aria-label="[[Putar: Baja||Play: Steel]]">[[Putar||Play]]</button><button class="lihat" type="button" aria-label="[[Lihat pabriknya: Baja||See the plant: Steel]]">[[Lihat pabriknya||See the plant]]</button></div></article>
+      <article class="kartu" data-k="pasokan"><h3>[[Pasokan energi||Energy supply]]</h3><p class="sk"></p><p class="nilai"><b></b><span></span></p><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg><div class="aksi"><button class="main-kartu" type="button" aria-label="[[Putar: Pasokan energi||Play: Energy supply]]">[[Putar||Play]]</button><button class="lihat" type="button" aria-label="[[Lihat pabriknya: Pasokan energi||See the plant: Energy supply]]">[[Lihat pabriknya||See the plant]]</button></div></article>
+      <article class="kartu" data-k="kertas"><h3>[[Pulp dan kertas||Pulp and paper]]</h3><p class="sk"></p><p class="nilai"><b></b><span></span></p><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg><div class="aksi"><button class="main-kartu" type="button" aria-label="[[Putar: Pulp dan kertas||Play: Pulp and paper]]">[[Putar||Play]]</button><button class="lihat" type="button" aria-label="[[Lihat pabriknya: Pulp dan kertas||See the plant: Pulp and paper]]">[[Lihat pabriknya||See the plant]]</button></div></article>
+      <article class="kartu" data-k="amonia"><h3>[[Amonia dan pupuk||Ammonia and fertiliser]]</h3><p class="sk"></p><p class="nilai"><b></b><span></span></p><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg><div class="aksi"><button class="main-kartu" type="button" aria-label="[[Putar: Amonia dan pupuk||Play: Ammonia and fertiliser]]">[[Putar||Play]]</button><button class="lihat" type="button" aria-label="[[Lihat pabriknya: Amonia dan pupuk||See the plant: Ammonia and fertiliser]]">[[Lihat pabriknya||See the plant]]</button></div></article>
+      <article class="kartu" data-k="tekstil"><h3>[[Tekstil||Textiles]]</h3><p class="sk"></p><p class="nilai"><b></b><span></span></p><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg><div class="aksi"><button class="main-kartu" type="button" aria-label="[[Putar: Tekstil||Play: Textiles]]">[[Putar||Play]]</button><button class="lihat" type="button" aria-label="[[Lihat pabriknya: Tekstil||See the plant: Textiles]]">[[Lihat pabriknya||See the plant]]</button></div></article>
+      <article class="kartu" data-k="minuman"><h3>[[Makanan dan minuman||Food and beverage]]</h3><p class="sk"></p><p class="nilai"><b></b><span></span></p><svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg><div class="aksi"><button class="main-kartu" type="button" aria-label="[[Putar: Makanan dan minuman||Play: Food and beverage]]">[[Putar||Play]]</button><button class="lihat" type="button" aria-label="[[Lihat pabriknya: Makanan dan minuman||See the plant: Food and beverage]]">[[Lihat pabriknya||See the plant]]</button></div></article>
+    <a class="ajakan" href="{{akar}}demo/?bahasa=[[id||en]]">[[Buka contohnya di browser||Open the examples in your browser]]</a>
+  </div>
+</section>
+
+<section class="panggung" id="pabrik">
+  <h2>[[Pabriknya:||The plant:]] <span id="nama-pabrik">[[Semen||Cement]]</span></h2>
+  <div class="jelajah" id="jelajah" data-t='[[{"awal":"emisi awal","sama":"sama dengan {0}","turun":"turun {0}% dari {1}","naik":"naik {0}% dari {1}","putar":"Putar","henti":"Berhenti","kturun":"turun {0}%","knaik":"naik {0}%","ktetap":"tetap","kawal":"awal","grafik":"Emisi CO2 setiap skenario, {0} sampai {1}"}||{"awal":"starting emissions","sama":"same as {0}","turun":"down {0}% from {1}","naik":"up {0}% from {1}","putar":"Play","henti":"Stop","kturun":"down {0}%","knaik":"up {0}%","ktetap":"unchanged","kawal":"start","grafik":"CO2 emissions of each scenario, {0} to {1}"}]]'>
     <div class="kendali">
-      <div class="contoh" role="group" aria-label="[[Contoh||Example]]">
-        <button data-contoh="semen" aria-pressed="true">[[Pabrik semen||Cement plant]]</button><button data-contoh="baja" aria-pressed="false">[[Pabrik baja||Steel plant]]</button><button data-contoh="pasokan" aria-pressed="false">[[Pasokan energi||Energy supply]]</button>
-      </div>
       <div class="skenario" role="group" aria-label="[[Skenario||Scenario]]"></div>
     </div>
     <div class="adegan">
@@ -56,35 +73,47 @@
     </div>
     <div class="kurva"></div>
     <div class="sumbu"><input id="tahun" type="range" min="0" max="25" value="15" aria-label="[[Tahun||Year]]"><div class="angka" aria-hidden="true"></div></div>
-    <p class="keterangan">[[Emisi CO2 Scope 1 dan 2, hasil hitung Divo untuk proyek contoh di dalam aplikasi. Angkanya ilustrasi.||Scope 1 and 2 CO2 emissions, calculated by Divo for the example projects in the application. The numbers are illustrative.]]</p>
+    <p class="keterangan">[[Emisi Scope 1 dan 2, hasil hitung Divo untuk proyek contoh di dalam aplikasi. Angkanya ilustrasi.||Scope 1 and 2 emissions, calculated by Divo for the example projects in the application. The numbers are illustrative.]]</p>
     <noscript><img src="{{akar}}gambar/[[awal-id||awal-en]].webp" alt="[[Halaman awal Divo||The Divo start page]]" width="2160" height="1290"></noscript>
   </div>
 </section>
 
-<section class="layar" id="layar">
-  <h2>[[Satu aplikasi, dari data sampai laporan||One application, from data to report]]</h2>
-  <div class="peraga">
-    <div class="tab" role="tablist" aria-label="[[Layar aplikasi||Application screens]]">
-      <button role="tab" id="t-data" aria-controls="panel" aria-selected="true" data-gambar="{{akar}}gambar/[[data-id||data-en]].webp"><b>Data</b><span>[[Isi angka per tahun, langsung atau dengan rumus. Setiap angka punya satuan dan tempat untuk mencatat sumbernya.||Enter yearly numbers directly or as formulas. Every number has a unit and a place to record its source.]]</span></button>
-      <button role="tab" id="t-pfd" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[pfd-id||pfd-en]].webp"><b>[[Gambar pabrik||Plant drawing]]</b><span>[[Susun diagram proses dari 61 alat. Neraca massa dan energinya diperiksa otomatis.||Lay out the process from 61 equipment items. Mass and energy balances are checked for you.]]</span></button>
-      <button role="tab" id="t-lct" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[lct-id||lct-en]].webp"><b>[[Teknologi rendah karbon||Low-carbon technologies]]</b><span>[[Pilih dari 186 teknologi untuk enam industri dan utilitas umum, lalu terapkan ke model Anda.||Choose from 186 technologies for six industries and general utilities, then apply them to your model.]]</span></button>
-      <button role="tab" id="t-stok" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[stok-id||stok-en]].webp"><b>[[Stok aset||Asset stock]]</b><span>[[Lihat umur setiap aset: kapan dibangun, dipensiunkan, atau diretrofit.||See the life of every asset: when it is built, retired, or retrofitted.]]</span></button>
-      <button role="tab" id="t-hasil" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[hasil-id||hasil-en]].webp"><b>[[Hasil||Results]]</b><span>[[Bandingkan emisi, energi, biaya, dan kapasitas antarskenario dan antarpabrik. Lihat penyebab turunnya emisi, lalu ekspor ke Excel, Word, atau PowerPoint.||Compare emissions, energy, costs, and capacity across scenarios and factories. See why emissions fall, then export to Excel, Word, or PowerPoint.]]</span></button>
-      <button role="tab" id="t-sankey" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[sankey-id||sankey-en]].webp"><b>[[Aliran energi||Energy flows]]</b><span>[[Ikuti energi dari pembelian sampai ke proses dengan Sankey untuk tahun mana pun.||Follow energy from purchase to process with a Sankey for any year.]]</span></button>
-      <button role="tab" id="t-keuangan" aria-controls="panel" aria-selected="false" tabindex="-1" data-gambar="{{akar}}gambar/[[keuangan-id||keuangan-en]].webp"><b>[[Keuangan||Finance]]</b><span>[[Hitung siapa membayar, siapa mendapat apa, dan siapa menanggung risiko: kredit, leasing, ESCO, PPA, dan hibah.||Work out who pays, who gets what, and who bears the risk: loans, leasing, ESCO, PPAs, and grants.]]</span></button>
-    </div>
-    <div class="bingkai" id="panel" role="tabpanel" aria-labelledby="t-data"><a href="{{akar}}gambar/[[data-id||data-en]].webp" aria-label="[[Buka gambar ukuran penuh||Open the full-size image]]"><img src="{{akar}}gambar/[[data-id||data-en]].webp" alt="[[Layar Data di Divo||The Data screen in Divo]]" width="2160" height="1290" loading="lazy"></a></div>
-  </div>
-</section>
+<div class="mosaik" id="fitur">
+  <article class="blok b0"><h2>[[Seperti apa pabriknya?||What does the plant look like?]]</h2><p>[[Gambar proses dari 61 alat, dengan neraca massa dan energi yang diperiksa otomatis.||A process drawing from 61 equipment items, with mass and energy balances checked for you.]]</p>
+    <a href="{{akar}}gambar/[[pfd-id||pfd-en]].webp" aria-label="[[Buka gambar ukuran penuh: Seperti apa pabriknya?||Open the full-size image: What does the plant look like?]]"><img src="{{akar}}gambar/[[pfd-id||pfd-en]].webp" alt="[[Seperti apa pabriknya?||What does the plant look like?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b1"><h2>[[Bagaimana mengisinya?||How do I enter data?]]</h2><p>[[Angka per tahun diisi langsung, dengan rumus, atau dari Excel. Setiap angka punya satuan dan tempat untuk mencatat sumbernya.||Yearly numbers are typed in, written as formulas, or brought from Excel. Every number has a unit and a place to record its source.]]</p>
+    <a href="{{akar}}gambar/[[data-id||data-en]].webp" aria-label="[[Buka gambar ukuran penuh: Bagaimana mengisinya?||Open the full-size image: How do I enter data?]]"><img src="{{akar}}gambar/[[data-id||data-en]].webp" alt="[[Bagaimana mengisinya?||How do I enter data?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b2"><h2>[[Teknologi apa yang tersedia?||Which technologies are there?]]</h2><p>[[186 teknologi rendah karbon untuk enam industri dan utilitas umum, dengan sumbernya, siap diterapkan ke model.||186 low-carbon technologies for six industries and general utilities, with their sources, ready to apply to your model.]]</p>
+    <a href="{{akar}}gambar/[[lct-id||lct-en]].webp" aria-label="[[Buka gambar ukuran penuh: Teknologi apa yang tersedia?||Open the full-size image: Which technologies are there?]]"><img src="{{akar}}gambar/[[lct-id||lct-en]].webp" alt="[[Teknologi apa yang tersedia?||Which technologies are there?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b3"><h2>[[Mengapa emisinya turun?||Why do emissions fall?]]</h2><p>[[Selisih dua skenario dipecah menurut penyebabnya, tanpa sisa. Bisa juga dilihat sebagai grafik wedge per proses.||The difference between two scenarios is split into its causes, with nothing left over. It can also be drawn as a wedge chart per process.]]</p>
+    <a href="{{akar}}gambar/[[penyebab-id||penyebab-en]].webp" aria-label="[[Buka gambar ukuran penuh: Mengapa emisinya turun?||Open the full-size image: Why do emissions fall?]]"><img src="{{akar}}gambar/[[penyebab-id||penyebab-en]].webp" alt="[[Mengapa emisinya turun?||Why do emissions fall?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b0"><h2>[[Langkah mana dulu?||What should come first?]]</h2><p>[[Kurva biaya abatement berurutan: yang termurah diterapkan dulu, jadi penurunannya tidak terhitung dua kali.||A sequential abatement cost curve: the cheapest step is applied first, so no reduction is counted twice.]]</p>
+    <a href="{{akar}}gambar/[[kurva-id||kurva-en]].webp" aria-label="[[Buka gambar ukuran penuh: Langkah mana dulu?||Open the full-size image: What should come first?]]"><img src="{{akar}}gambar/[[kurva-id||kurva-en]].webp" alt="[[Langkah mana dulu?||What should come first?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b1"><h2>[[Bagaimana kalau angkanya berubah?||What if the numbers change?]]</h2><p>[[Geser harga, produksi, atau tingkat diskonto, dan hasilnya dihitung ulang. Perubahannya bisa disimpan ke skenario.||Drag a price, an output, or the discount rate and the results are recalculated. The change can be saved to a scenario.]]</p>
+    <a href="{{akar}}gambar/[[penggeser-id||penggeser-en]].webp" aria-label="[[Buka gambar ukuran penuh: Bagaimana kalau angkanya berubah?||Open the full-size image: What if the numbers change?]]"><img src="{{akar}}gambar/[[penggeser-id||penggeser-en]].webp" alt="[[Bagaimana kalau angkanya berubah?||What if the numbers change?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b2"><h2>[[Seberapa yakin hasilnya?||How sure is the result?]]</h2><p>[[Monte Carlo dengan rentang yang Anda isi: P10, P50, P90, dan pita emisi per tahun. Ada juga diagram tornado.||Monte Carlo over ranges you enter: P10, P50, P90, and an emission band per year. There is also a tornado chart.]]</p>
+    <a href="{{akar}}gambar/[[montecarlo-id||montecarlo-en]].webp" aria-label="[[Buka gambar ukuran penuh: Seberapa yakin hasilnya?||Open the full-size image: How sure is the result?]]"><img src="{{akar}}gambar/[[montecarlo-id||montecarlo-en]].webp" alt="[[Seberapa yakin hasilnya?||How sure is the result?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b3"><h2>[[Punya lebih dari satu pabrik?||More than one factory?]]</h2><p>[[Hasil per pabrik dan totalnya, dengan batas emisi sendiri-sendiri atau gabungan.||Results per factory and in total, with separate or joint emission limits.]]</p>
+    <a href="{{akar}}gambar/[[pabrik-id||pabrik-en]].webp" aria-label="[[Buka gambar ukuran penuh: Punya lebih dari satu pabrik?||Open the full-size image: More than one factory?]]"><img src="{{akar}}gambar/[[pabrik-id||pabrik-en]].webp" alt="[[Punya lebih dari satu pabrik?||More than one factory?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b0"><h2>[[Siapa yang membayar?||Who pays?]]</h2><p>[[Kredit, leasing, ESCO, PPA, dan hibah, dengan arus kas, NPV, dan IRR setiap pihak.||Loans, leasing, ESCO, PPAs, and grants, with cash flow, NPV, and IRR for each party.]]</p>
+    <a href="{{akar}}gambar/[[keuangan-id||keuangan-en]].webp" aria-label="[[Buka gambar ukuran penuh: Siapa yang membayar?||Open the full-size image: Who pays?]]"><img src="{{akar}}gambar/[[keuangan-id||keuangan-en]].webp" alt="[[Siapa yang membayar?||Who pays?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b1"><h2>[[Kapan alat diganti?||When is equipment replaced?]]</h2><p>[[Umur setiap aset terlihat: kapan dibangun, dipensiunkan, atau diretrofit.||See the life of every asset: when it is built, retired, or retrofitted.]]</p>
+    <a href="{{akar}}gambar/[[stok-id||stok-en]].webp" aria-label="[[Buka gambar ukuran penuh: Kapan alat diganti?||Open the full-size image: When is equipment replaced?]]"><img src="{{akar}}gambar/[[stok-id||stok-en]].webp" alt="[[Kapan alat diganti?||When is equipment replaced?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b2"><h2>[[Ke mana energinya?||Where does the energy go?]]</h2><p>[[Diagram Sankey dari pembelian sampai ke proses, untuk tahun mana pun.||A Sankey diagram from purchase to process, for any year.]]</p>
+    <a href="{{akar}}gambar/[[sankey-id||sankey-en]].webp" aria-label="[[Buka gambar ukuran penuh: Ke mana energinya?||Open the full-size image: Where does the energy go?]]"><img src="{{akar}}gambar/[[sankey-id||sankey-en]].webp" alt="[[Ke mana energinya?||Where does the energy go?]]" width="2160" height="1290" loading="lazy"></a></article>
+  <article class="blok b3"><h2>[[Bagaimana melaporkannya?||How do I report it?]]</h2><p>[[PowerPoint dengan grafik yang bisa diedit, juga Word, PDF, dan Excel.||PowerPoint with charts you can edit, plus Word, PDF, and Excel.]]</p>
+    <a href="{{akar}}gambar/[[ppt-id||ppt-en]].webp" aria-label="[[Buka gambar ukuran penuh: Bagaimana melaporkannya?||Open the full-size image: How do I report it?]]"><img src="{{akar}}gambar/[[ppt-id||ppt-en]].webp" alt="[[Bagaimana melaporkannya?||How do I report it?]]" width="1280" height="720" loading="lazy"></a></article>
+</div>
 
 <section class="mode">
   <h2>[[Solver yang memilih, atau Anda sendiri||Let the solver choose, or choose yourself]]</h2>
-  <p class="antar">[[Rumus kedua mode sama, jadi hasilnya bisa dibandingkan langsung.||Both modes use the same formulas, so their results can be compared directly.]]</p>
+  <p class="antar">[[Rumus kedua mode sama, jadi hasilnya bisa dibandingkan langsung. Keduanya menghitung CO2, CH4, N2O, dan gas rumah kaca lain.||Both modes use the same formulas, so their results can be compared directly. Both count CO2, CH4, N2O, and other greenhouse gases.]]</p>
   <div class="geser" tabindex="0"><table>
     <thead><tr><td></td><th scope="col">[[Optimasi biaya||Cost optimization]]</th><th scope="col">Accounting</th></tr></thead>
     <tbody>
       <tr><th scope="row">[[Anda mengisi||You enter]]</th><td>[[Teknologi yang tersedia, harga, dan batas emisi||Available technologies, prices, and emission limits]]</td><td>[[Pangsa setiap teknologi per tahun||The share of each technology per year]]</td></tr>
       <tr><th scope="row">[[Divo mencari||Divo finds]]</th><td>[[Kombinasi termurah yang memenuhi semuanya||The cheapest combination that meets them all]]</td><td>[[Energi, emisi, dan biaya dari rencana itu||The energy, emissions, and cost of that plan]]</td></tr>
+      <tr><th scope="row">[[Menghitung waktu||Time]]</th><td>[[Tahun demi tahun, atau seluruh periode sekaligus dengan anggaran karbon||Year by year, or the whole period at once with a carbon budget]]</td><td>[[Tahun demi tahun||Year by year]]</td></tr>
       <tr><th scope="row">[[Menjawab||It answers]]</th><td>[[Apa jalur termurah untuk mencapai target?||What is the cheapest way to reach the target?]]</td><td>[[Apa akibat dari rencana yang sudah ada?||What happens if we follow the plan we have?]]</td></tr>
       <tr><th scope="row">[[Bila tidak mungkin||If it is impossible]]</th><td>[[Menunjukkan batas mana yang bertentangan||Shows which limits conflict]]</td><td>[[Menandai batas yang dilanggar||Marks the limits that are broken]]</td></tr>
     </tbody>
@@ -143,6 +172,8 @@
       <p>[[Pakai sebagai perkiraan awal. Harganya berasal dari Amerika Serikat dan Eropa, sebagian dari tahun 2008 dan 2009. Divo menyesuaikan inflasi dan kursnya; faktor lokasi dan penawaran pemasok perlu Anda isi sendiri.||Use them as a first estimate. They come from the United States and Europe, some from 2008 and 2009. Divo adjusts inflation and currency; the location factor and supplier quotes are yours to enter.]] <a href="{{docs}}technologies.html">[[Semua sumbernya||All sources]]</a></p></details>
     <details><summary>[[Bolehkah Divo dipakai untuk pekerjaan komersial?||Can I use Divo for commercial work?]]</summary>
       <p>[[Boleh. Lisensi Apache 2.0 mengizinkan pemakaian, perubahan, dan penyebaran, termasuk untuk pekerjaan berbayar, selama pemberitahuan lisensinya ikut disertakan. Bila hasilnya Anda terbitkan, sebutkan Divo dan sumber rumusnya.||Yes. The Apache 2.0 licence allows use, changes, and distribution, including for paid work, as long as the licence notices are kept. If you publish results, name Divo and the source of its formulas.]] <a href="{{docs}}sources.html#[[cara-mengutip-divo||how-to-cite-divo]]">[[Cara mengutip||How to cite]]</a></p></details>
+    <details><summary>[[Bisakah dipakai dari Python atau perintah terminal?||Can I use it from Python or the command line?]]</summary>
+      <p>[[Bisa. Proyek yang sama bisa dibuka, dihitung, dan diekspor dari kode Python atau dari terminal.||Yes. The same project can be opened, calculated, and exported from Python code or from a terminal.]] <a href="{{docs}}python.html">[[Akses Python||Python access]]</a></p></details>
     <details><summary>[[Saya baru mengenal pemodelan. Mulai dari mana?||I am new to modeling. Where do I start?]]</summary>
       <p>[[Ikuti tutorial dua belas langkah, sekitar satu setengah jam, dari membuka contoh sampai membuat model sendiri.||Follow the twelve-step tutorial. It takes about an hour and a half, from opening an example to building your own model.]] <a href="{{docs}}tutorial.html">Tutorial</a></p></details>
   </div>

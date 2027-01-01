@@ -1,18 +1,22 @@
-// Penjelajah di halaman unduhan. Angkanya hasil hitung Divo untuk proyek contoh (contoh.json, berkas yang sama dengan di aplikasi).
+// Penjelajah di halaman utama. Angkanya hasil hitung Divo untuk proyek contoh (contoh.json, berkas yang sama dengan di aplikasi).
 import {ART, PUFF} from './alat.js';
 
-const root = document.getElementById('jelajah'), q = s => root.querySelector(s), T = JSON.parse(root.dataset.t), en = document.documentElement.lang === 'en';
+const root = document.getElementById('jelajah'), q = s => root.querySelector(s);
+export const T = JSON.parse(root.dataset.t);
+const en = document.documentElement.lang === 'en';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-const say = (k, ...a) => T[k].replace(/\{(\d)\}/g, (_, i) => a[i]);
-const num = (v, d = 3) => new Intl.NumberFormat(en ? 'en' : 'id', Math.abs(v) >= 100 ? {maximumFractionDigits: 0} : {maximumSignificantDigits: d}).format(v);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const D = await (await fetch(document.body.dataset.akar + 'contoh.json')).json();
-const own = n => en ? D.inggris[n] ?? n : n;
+export const say = (k, ...a) => T[k].replace(/\{(\d)\}/g, (_, i) => a[i]);
+export const num = (v, d = 3) => new Intl.NumberFormat(en ? 'en' : 'id', Math.abs(v) >= 100 ? {maximumFractionDigits: 0} : {maximumSignificantDigits: d}).format(v);
+export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const D = await (await fetch(document.body.dataset.akar + 'contoh.json')).json();
+export const own = n => en ? D.inggris[n] ?? n : n;
 const at = {ex: 'semen', sc: '', y: 15};
 let timer = 0;
 
 const cur = () => D[at.ex], run = () => cur().skenario[at.sc], first = () => cur().tahun[0], last = () => cur().tahun[1] - first();
-const pick = ex => { at.ex = ex; at.sc = Object.keys(cur().skenario)[3]; };
+// Skenario dengan emisi akhir terendah; skenario yang sengaja dibuat mustahil tidak dihitung
+export const lowest = ex => { const s = D[ex].skenario; return Object.keys(s).filter(n => n !== 'Target terlalu ketat').reduce((a, b) => s[b].emisi.at(-1) < s[a].emisi.at(-1) ? b : a); };
+const pick = ex => { at.ex = ex; at.sc = lowest(ex); };
 
 // Kerangka pabrik dibuat sekali per contoh; tahun dan skenario hanya mengubah angkanya, supaya asapnya tidak mulai dari awal
 function frame() {
@@ -53,7 +57,6 @@ function draw() {
   q('.emisi').innerHTML = `<b>${num(e[at.y])} ${esc(cur().satuan)}</b>${at.y === 0 ? say('awal') : Math.abs(d) < .005 ? say('sama', first()) : say(d < 0 ? 'turun' : 'naik', num(Math.abs(d) * 100, 2), first())}`;
   const s = q('#tahun'); s.value = at.y; s.setAttribute('aria-valuetext', first() + at.y);
   root.querySelectorAll('[data-skenario]').forEach(b => b.setAttribute('aria-pressed', b.dataset.skenario === at.sc));
-  root.querySelectorAll('[data-contoh]').forEach(b => b.setAttribute('aria-pressed', b.dataset.contoh === at.ex));
   const p = q('.putar'), word = say(timer ? 'henti' : 'putar');
   p.innerHTML = `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="${timer ? 'M2 2h10v10H2z' : 'M2 1l11 6-11 6z'}"/></svg>${word}`; p.setAttribute('aria-label', word);
 }
@@ -67,8 +70,7 @@ function play(to = last()) {
 pick('semen'); frame();
 root.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.contoh) { stop(); pick(b.dataset.contoh); frame(); draw(); }
-  else if (b.dataset.skenario) { at.sc = b.dataset.skenario; draw(); }
+  if (b.dataset.skenario) { at.sc = b.dataset.skenario; draw(); }
   else if (b.classList.contains('putar')) { if (timer) { stop(); draw(); } else play(); }
 });
 q('#tahun').addEventListener('input', e => { stop(); at.y = +e.target.value; draw(); });
@@ -76,5 +78,6 @@ const box = q('.kurva'), drag = e => { const r = box.getBoundingClientRect(); st
 box.addEventListener('pointerdown', e => { box.setPointerCapture(e.pointerId); drag(e); });
 box.addEventListener('pointermove', e => { if (e.buttons) drag(e); });
 new ResizeObserver(() => chart()).observe(box);
-// Sekali saat dibuka: dari 2025 sampai emisinya turun
-if (calm) draw(); else { at.y = 0; play(16); }
+draw();
+// Membuka satu contoh dari kartunya, lalu memutarnya dari tahun pertama
+export function buka(ex) { stop(); pick(ex); frame(); at.y = calm ? last() : 0; if (calm) draw(); else play(); }
